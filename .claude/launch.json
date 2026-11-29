@@ -4,14 +4,14 @@
     {
       "name": "api",
       "runtimeExecutable": "backend/.venv/Scripts/python.exe",
-      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "127.0.0.1", "--port", "8765", "--reload", "--reload-dir", "backend/app"],
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "0.0.0.0", "--port", "8765", "--reload", "--reload-dir", "backend/app"],
       "port": 8765,
       "url": "http://127.0.0.1:8765"
     },
     {
       "name": "web",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--host", "127.0.0.1"],
+      "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--host", "0.0.0.0"],
       "port": 5173
     }
   ]

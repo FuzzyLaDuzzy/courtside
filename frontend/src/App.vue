@@ -3,9 +3,12 @@ import AppFooter from '@/components/layout/AppFooter.vue'
 import AppSidebar from '@/components/layout/AppSidebar.vue'
 import BottomTabs from '@/components/layout/BottomTabs.vue'
 import MobileTopBar from '@/components/layout/MobileTopBar.vue'
+import { WifiOff } from '@lucide/vue'
+import { usePwa } from '@/pwa'
 import { useSettingsStore } from '@/stores/settings'
 
 useSettingsStore() // applies the saved theme
+const { online } = usePwa()
 </script>
 
 <template>
@@ -21,6 +24,16 @@ useSettingsStore() // applies the saved theme
 
   <div class="relative z-10 flex min-h-dvh flex-col lg:pl-64">
     <MobileTopBar class="lg:hidden" />
+    <Transition name="fade">
+      <div
+        v-if="!online"
+        class="sticky top-[calc(env(safe-area-inset-top)+3.5rem)] z-10 flex items-center justify-center gap-2 bg-canvas-raised/95 px-4 py-1.5 text-xs font-medium text-ink-muted lg:top-0"
+        role="status"
+        data-testid="offline-banner"
+      >
+        <WifiOff class="size-3.5" /> Offline · showing saved data
+      </div>
+    </Transition>
     <main id="main" class="mx-auto w-full max-w-[1680px] flex-1 px-4 pt-5 sm:px-6 lg:px-10 lg:pt-10">
       <RouterView v-slot="{ Component, route }">
         <Transition name="page" mode="out-in">

@@ -5,7 +5,7 @@ export default defineConfigWithVueTs(
   { name: 'app/files-to-lint', files: ['**/*.{ts,mts,vue}'] },
   {
     name: 'app/files-to-ignore',
-    ignores: ['**/dist/**', '**/dev-dist/**', '**/coverage/**', 'playwright-report/**', 'test-results/**'],
+    ignores: ['**/dist/**', '**/dev-dist/**', '**/coverage/**', 'playwright-report/**', 'test-results/**', 'android/**'],
   },
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,

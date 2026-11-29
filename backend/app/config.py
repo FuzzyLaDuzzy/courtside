@@ -15,7 +15,8 @@ class Settings(BaseSettings):
     user_agent: str = "Courtside/0.1 (self-hosted basketball stats app)"
 
     # Comma-free JSON list, e.g. COURTSIDE_CORS_ORIGINS='["http://localhost:5173"]'
-    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173"]
+    # "http://localhost" is the Android app (Capacitor WebView) origin.
+    cors_origins: list[str] = ["http://localhost:5173", "http://127.0.0.1:5173", "http://localhost"]
 
     # Cache TTLs in seconds
     ttl_live: int = 30

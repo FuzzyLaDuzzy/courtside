@@ -1,0 +1,46 @@
+import { expect, FIXTURES, test } from './fixtures'
+
+test.describe('Home', () => {
+  test("shows today's live games and yesterday's results", async ({ page }) => {
+    await page.goto('/')
+    await expect(page.getByRole('heading', { name: "Today's games" })).toBeVisible()
+    const cards = page.getByTestId('game-card')
+    await expect(cards.first()).toBeVisible()
+    await expect(page.getByTestId('game-status').first()).toHaveText(/Q3 5:42|Half/)
+    await expect(page.getByRole('heading', { name: 'Yesterday' })).toBeVisible()
+    await expect(page.getByText('Final').first()).toBeVisible()
+    await expect(page.getByText('Not affiliated with the NBA. Data and images from ESPN.')).toBeVisible()
+  })
+
+  test('falls back to team initials when logos cannot load', async ({ page }) => {
+    await page.goto(`/?d=${FIXTURES.finalDay}`)
+    const card = page.getByTestId('game-card').filter({ hasText: 'Knicks' })
+    await expect(card.getByText('NY', { exact: true }).first()).toBeVisible()
+  })
+
+  test('the date strip moves to the next day', async ({ page }) => {
+    await page.goto('/')
+    await page.locator('li:has([aria-current="date"]) + li button').click()
+    await expect(page).toHaveURL(/\?d=\d{8}/)
+    await expect(page.getByText('Tomorrow', { exact: true }).first()).toBeVisible()
+  })
+
+  test('a game card opens the game', async ({ page }) => {
+    await page.goto(`/?d=${FIXTURES.finalDay}`)
+    await page.getByTestId('game-card').filter({ hasText: 'Knicks' }).click()
+    await expect(page).toHaveURL(new RegExp(`/game/${FIXTURES.finalGame}$`))
+    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/)
+  })
+
+  test('navigation: bottom tabs on phones, sidebar on desktop', async ({ page, isPhone }) => {
+    await page.goto('/')
+    const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true })
+    await expect(nav).toHaveCount(1)
+    await nav.getByRole('link', { name: 'Standings' }).click()
+    await expect(page).toHaveURL(/\/standings$/)
+    const box = await nav.boundingBox()
+    expect(box).not.toBeNull()
+    if (isPhone) expect(box!.y).toBeGreaterThan(500) // pinned to the bottom
+    else expect(box!.x).toBeLessThan(300) // left sidebar
+  })
+})

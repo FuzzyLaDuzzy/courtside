@@ -2,6 +2,7 @@
 import { useRoute } from 'vue-router'
 import BackButton from '@/components/ui/BackButton.vue'
 import BrandMark from './BrandMark.vue'
+import InstallButton from './InstallButton.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import Wordmark from './Wordmark.vue'
 
@@ -18,7 +19,10 @@ const route = useRoute()
           <Wordmark class="text-[1.45rem]" />
         </RouterLink>
       </div>
-      <ThemeToggle />
+      <div class="flex items-center gap-2">
+        <InstallButton />
+        <ThemeToggle />
+      </div>
     </div>
   </header>
 </template>

@@ -38,6 +38,7 @@ const label = computed(() => (props.decorative ? undefined : `${props.team.displ
     loading="lazy"
     decoding="async"
     referrerpolicy="no-referrer"
+      crossorigin="anonymous"
     @error="failed = true"
   />
   <span

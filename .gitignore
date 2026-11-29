@@ -29,3 +29,11 @@ Thumbs.db
 .vscode/*
 !.vscode/extensions.json
 .idea/
+
+# Android build output
+*.apk
+.env.android
+
+# Playwright
+frontend/playwright-report/
+frontend/test-results/

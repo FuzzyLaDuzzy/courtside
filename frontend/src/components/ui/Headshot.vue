@@ -30,6 +30,7 @@ const fallback = computed(() => {
       loading="lazy"
       decoding="async"
       referrerpolicy="no-referrer"
+      crossorigin="anonymous"
       @error="failed = true"
     />
     <span

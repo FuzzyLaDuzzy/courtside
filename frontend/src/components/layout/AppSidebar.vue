@@ -2,6 +2,7 @@
 import { useRoute } from 'vue-router'
 import BrandMark from './BrandMark.vue'
 import { NAV_ITEMS } from './nav'
+import InstallButton from './InstallButton.vue'
 import ThemeToggle from './ThemeToggle.vue'
 import Wordmark from './Wordmark.vue'
 
@@ -36,7 +37,8 @@ const route = useRoute()
       </RouterLink>
     </nav>
 
-    <div class="mt-auto">
+    <div class="mt-auto space-y-2">
+      <InstallButton with-label />
       <ThemeToggle with-label />
     </div>
   </aside>

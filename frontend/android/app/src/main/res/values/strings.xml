@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Courtside</string>
+    <string name="title_activity_main">Courtside</string>
+    <string name="package_name">app.courtside</string>
+    <string name="custom_url_scheme">app.courtside</string>
+</resources>
