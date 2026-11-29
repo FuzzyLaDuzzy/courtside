@@ -1,0 +1,3059 @@
+{
+ "name": "National Basketball Association",
+ "seasons": [
+  {
+   "displayName": "2026-27",
+   "year": 2027
+  }
+ ],
+ "children": [
+  {
+   "id": "5",
+   "name": "Eastern Conference",
+   "abbreviation": "East",
+   "standings": {
+    "entries": [
+     {
+      "team": {
+       "id": "15",
+       "location": "Milwaukee",
+       "name": "Bucks",
+       "abbreviation": "MIL",
+       "displayName": "Milwaukee Bucks",
+       "shortDisplayName": "Bucks",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mil.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "119.9",
+        "value": 119.85
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "108.5",
+        "value": 108.5
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-11.3",
+        "value": -11.299999999999997
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "18",
+        "value": 18.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "15",
+        "value": 15.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L2",
+        "value": -2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".100",
+        "value": 0.1
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "2",
+        "value": 2.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "1-9",
+        "summary": "1-9"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "1-9",
+        "summary": "1-9"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "1-9",
+        "summary": "1-9"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "17",
+       "location": "Brooklyn",
+       "name": "Nets",
+       "abbreviation": "BKN",
+       "displayName": "Brooklyn Nets",
+       "shortDisplayName": "Nets",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/bkn.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/bkn.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "119.2",
+        "value": 119.166664
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "110.2",
+        "value": 110.166664
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-9.0",
+        "value": -9.0
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "11",
+        "value": 11.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".222",
+        "value": 0.22222222
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "1-6",
+        "summary": "1-6"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "3-8",
+        "summary": "3-8"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "2-8",
+        "summary": "2-8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "30",
+       "location": "Charlotte",
+       "name": "Hornets",
+       "abbreviation": "CHA",
+       "displayName": "Charlotte Hornets",
+       "shortDisplayName": "Hornets",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/cha.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/cha.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "110.6",
+        "value": 110.64706
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "100.9",
+        "value": 100.882355
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-9.7",
+        "value": -9.699999999999989
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "10.5",
+        "value": 10.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "13",
+        "value": 13.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "13",
+        "value": 13.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L6",
+        "value": -6.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".235",
+        "value": 0.23529412
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "3-6",
+        "summary": "3-6"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "1-7",
+        "summary": "1-7"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "1-9",
+        "summary": "1-9"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "11",
+       "location": "Indiana",
+       "name": "Pacers",
+       "abbreviation": "IND",
+       "displayName": "Indiana Pacers",
+       "shortDisplayName": "Pacers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/ind.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/ind.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "115.5",
+        "value": 115.47369
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "111.1",
+        "value": 111.052635
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-4.4",
+        "value": -4.400000000000006
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "9.5",
+        "value": 9.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "13",
+        "value": 13.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".316",
+        "value": 0.31578946
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "3-6",
+        "summary": "3-6"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "3-6",
+        "summary": "3-6"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "3-7",
+        "summary": "3-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "4",
+       "location": "Chicago",
+       "name": "Bulls",
+       "abbreviation": "CHI",
+       "displayName": "Chicago Bulls",
+       "shortDisplayName": "Bulls",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/chi.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "122.6",
+        "value": 122.55556
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "116.4",
+        "value": 116.388885
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-6.2",
+        "value": -6.199999999999989
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "11",
+        "value": 11.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W2",
+        "value": 2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".333",
+        "value": 0.33333334
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "2-6",
+        "summary": "2-6"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "4-6",
+        "summary": "4-6"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "5-5",
+        "summary": "5-5"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "27",
+       "location": "Washington",
+       "name": "Wizards",
+       "abbreviation": "WSH",
+       "displayName": "Washington Wizards",
+       "shortDisplayName": "Wizards",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/wsh.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "116.2",
+        "value": 116.210526
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "110.6",
+        "value": 110.63158
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-5.6",
+        "value": -5.6000000000000085
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "8.5",
+        "value": 8.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "10",
+        "value": 10.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".368",
+        "value": 0.36842105
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "3-6",
+        "summary": "3-6"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "4-6",
+        "summary": "4-6"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "3-7",
+        "summary": "3-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "28",
+       "location": "Toronto",
+       "name": "Raptors",
+       "abbreviation": "TOR",
+       "displayName": "Toronto Raptors",
+       "shortDisplayName": "Raptors",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/tor.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "111.0",
+        "value": 111.0
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "112.2",
+        "value": 112.22222
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+1.2",
+        "value": 1.2000000000000028
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "8",
+        "value": 8.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "11",
+        "value": 11.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W1",
+        "value": 1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".389",
+        "value": 0.3888889
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "3-7",
+        "summary": "3-7"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "4-4",
+        "summary": "4-4"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "3-7",
+        "summary": "3-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "19",
+       "location": "Orlando",
+       "name": "Magic",
+       "abbreviation": "ORL",
+       "displayName": "Orlando Magic",
+       "shortDisplayName": "Magic",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/orl.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "112.4",
+        "value": 112.35294
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "107.4",
+        "value": 107.411766
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-5.0",
+        "value": -5.0
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "7.5",
+        "value": 7.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "10",
+        "value": 10.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "8",
+        "value": 8.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L2",
+        "value": -2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".412",
+        "value": 0.4117647
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "1-6",
+        "summary": "1-6"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "6-4",
+        "summary": "6-4"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "5-5",
+        "summary": "5-5"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "5",
+       "location": "Cleveland",
+       "name": "Cavaliers",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Cavaliers",
+       "shortDisplayName": "Cavaliers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/cle.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "117.0",
+        "value": 117.0
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "117.4",
+        "value": 117.36842
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+0.4",
+        "value": 0.4000000000000057
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "6.5",
+        "value": 6.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "10",
+        "value": 10.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L2",
+        "value": -2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".474",
+        "value": 0.47368422
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "2-7",
+        "summary": "2-7"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "4-6",
+        "summary": "4-6"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "14",
+       "location": "Miami",
+       "name": "Heat",
+       "abbreviation": "MIA",
+       "displayName": "Miami Heat",
+       "shortDisplayName": "Heat",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mia.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "118.2",
+        "value": 118.166664
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "119.1",
+        "value": 119.05556
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+0.9",
+        "value": 0.8999999999999915
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W1",
+        "value": 1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".611",
+        "value": 0.6111111
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "11",
+        "value": 11.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "6-3",
+        "summary": "6-3"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "5-4",
+        "summary": "5-4"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "8-2",
+        "summary": "8-2"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "2",
+       "location": "Boston",
+       "name": "Celtics",
+       "abbreviation": "BOS",
+       "displayName": "Boston Celtics",
+       "shortDisplayName": "Celtics",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/bos.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "102.1",
+        "value": 102.052635
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "110.9",
+        "value": 110.947365
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+8.8",
+        "value": 8.800000000000011
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "3.5",
+        "value": 3.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".632",
+        "value": 0.6315789
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "6-2",
+        "summary": "6-2"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "6-5",
+        "summary": "6-5"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "5-5",
+        "summary": "5-5"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "18",
+       "location": "New York",
+       "name": "Knicks",
+       "abbreviation": "NY",
+       "displayName": "New York Knicks",
+       "shortDisplayName": "Knicks",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/ny.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "103.4",
+        "value": 103.42105
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "109.4",
+        "value": 109.36842
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+6.0",
+        "value": 6.0
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "3.5",
+        "value": 3.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "5",
+        "value": 5.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".632",
+        "value": 0.6315789
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "7-4",
+        "summary": "7-4"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "5-3",
+        "summary": "5-3"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "1",
+       "location": "Atlanta",
+       "name": "Hawks",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Hawks",
+       "shortDisplayName": "Hawks",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/atl.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "112.1",
+        "value": 112.05556
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "115.1",
+        "value": 115.05556
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+3.0",
+        "value": 3.0
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "3",
+        "value": 3.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "2",
+        "value": 2.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W5",
+        "value": 5.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".667",
+        "value": 0.6666667
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "5-3",
+        "summary": "5-3"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "8-2",
+        "summary": "8-2"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "8",
+       "location": "Detroit",
+       "name": "Pistons",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons",
+       "shortDisplayName": "Pistons",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/det.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "106.7",
+        "value": 106.72222
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "112.8",
+        "value": 112.833336
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+6.1",
+        "value": 6.099999999999994
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "3",
+        "value": 3.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "3",
+        "value": 3.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W2",
+        "value": 2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".667",
+        "value": 0.6666667
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "4-3",
+        "summary": "4-3"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "8-3",
+        "summary": "8-3"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "6-4",
+        "summary": "6-4"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "20",
+       "location": "Philadelphia",
+       "name": "76ers",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers",
+       "shortDisplayName": "76ers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/phi.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "111.7",
+        "value": 111.65
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "114.9",
+        "value": 114.85
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+3.1",
+        "value": 3.0999999999999943
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "-",
+        "value": 0.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "1",
+        "value": 1.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W2",
+        "value": 2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".800",
+        "value": 0.8
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "16",
+        "value": 16.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "8-3",
+        "summary": "8-3"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "8-1",
+        "summary": "8-1"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "8-2",
+        "summary": "8-2"
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "6",
+   "name": "Western Conference",
+   "abbreviation": "West",
+   "standings": {
+    "entries": [
+     {
+      "team": {
+       "id": "26",
+       "location": "Utah",
+       "name": "Jazz",
+       "abbreviation": "UTAH",
+       "displayName": "Utah Jazz",
+       "shortDisplayName": "Jazz",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/utah.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/utah.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "115.6",
+        "value": 115.6
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "107.8",
+        "value": 107.8
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-7.8",
+        "value": -7.799999999999997
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "13",
+        "value": 13.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "17",
+        "value": 17.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L4",
+        "value": -4.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".150",
+        "value": 0.15
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "3",
+        "value": 3.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "1-10",
+        "summary": "1-10"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "2-7",
+        "summary": "2-7"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "2-8",
+        "summary": "2-8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "23",
+       "location": "Sacramento",
+       "name": "Kings",
+       "abbreviation": "SAC",
+       "displayName": "Sacramento Kings",
+       "shortDisplayName": "Kings",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/sac.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "119.9",
+        "value": 119.888885
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "107.0",
+        "value": 107.0
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-12.9",
+        "value": -12.900000000000006
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "13",
+        "value": 13.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "16",
+        "value": 16.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "15",
+        "value": 15.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L2",
+        "value": -2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".111",
+        "value": 0.11111111
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "2",
+        "value": 2.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "1-10",
+        "summary": "1-10"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "1-6",
+        "summary": "1-6"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "1-9",
+        "summary": "1-9"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "12",
+       "location": "LA",
+       "name": "Clippers",
+       "abbreviation": "LAC",
+       "displayName": "LA Clippers",
+       "shortDisplayName": "Clippers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lac.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/lac.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "116.7",
+        "value": 116.666664
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "109.6",
+        "value": 109.55556
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-7.1",
+        "value": -7.1000000000000085
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "11",
+        "value": 11.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "13",
+        "value": 13.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L6",
+        "value": -6.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".222",
+        "value": 0.22222222
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "4-5",
+        "summary": "4-5"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "0-9",
+        "summary": "0-9"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "3-7",
+        "summary": "3-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "3",
+       "location": "New Orleans",
+       "name": "Pelicans",
+       "abbreviation": "NO",
+       "displayName": "New Orleans Pelicans",
+       "shortDisplayName": "Pelicans",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/no.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/no.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "121.6",
+        "value": 121.6
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "114.1",
+        "value": 114.05
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-7.5",
+        "value": -7.5
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "10",
+        "value": 10.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W1",
+        "value": 1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".300",
+        "value": 0.3
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "4-8",
+        "summary": "4-8"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "2-6",
+        "summary": "2-6"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "2-8",
+        "summary": "2-8"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "21",
+       "location": "Phoenix",
+       "name": "Suns",
+       "abbreviation": "PHX",
+       "displayName": "Phoenix Suns",
+       "shortDisplayName": "Suns",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/phx.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/phx.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "114.9",
+        "value": 114.94444
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "113.6",
+        "value": 113.55556
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-1.3",
+        "value": -1.3000000000000114
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "11",
+        "value": 11.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L2",
+        "value": -2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".500",
+        "value": 0.5
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "5-5",
+        "summary": "5-5"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "4-4",
+        "summary": "4-4"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "6-4",
+        "summary": "6-4"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "25",
+       "location": "Oklahoma City",
+       "name": "Thunder",
+       "abbreviation": "OKC",
+       "displayName": "Oklahoma City Thunder",
+       "shortDisplayName": "Thunder",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/okc.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "110.4",
+        "value": 110.36842
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "113.0",
+        "value": 113.0
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+2.6",
+        "value": 2.5999999999999943
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "5.5",
+        "value": 5.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L3",
+        "value": -3.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".526",
+        "value": 0.5263158
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "10",
+        "value": 10.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "6-2",
+        "summary": "6-2"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "4-7",
+        "summary": "4-7"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "3-7",
+        "summary": "3-7"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "9",
+       "location": "Golden State",
+       "name": "Warriors",
+       "abbreviation": "GS",
+       "displayName": "Golden State Warriors",
+       "shortDisplayName": "Warriors",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/gs.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "112.2",
+        "value": 112.1579
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "111.3",
+        "value": 111.26316
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "-0.9",
+        "value": -0.9000000000000057
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "5.5",
+        "value": 5.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "9",
+        "value": 9.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "10",
+        "value": 10.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".526",
+        "value": 0.5263158
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "10",
+        "value": 10.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "8-1",
+        "summary": "8-1"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "2-8",
+        "summary": "2-8"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "4-6",
+        "summary": "4-6"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "7",
+       "location": "Denver",
+       "name": "Nuggets",
+       "abbreviation": "DEN",
+       "displayName": "Denver Nuggets",
+       "shortDisplayName": "Nuggets",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/den.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "115.0",
+        "value": 115.0
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "116.2",
+        "value": 116.23529
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+1.2",
+        "value": 1.2000000000000028
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "3.5",
+        "value": 3.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W1",
+        "value": 1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".647",
+        "value": 0.64705884
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "11",
+        "value": 11.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "4-4",
+        "summary": "4-4"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "6-2",
+        "summary": "6-2"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "6",
+       "location": "Dallas",
+       "name": "Mavericks",
+       "abbreviation": "DAL",
+       "displayName": "Dallas Mavericks",
+       "shortDisplayName": "Mavericks",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/dal.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/dal.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "111.7",
+        "value": 111.68421
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "112.8",
+        "value": 112.8421
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+1.1",
+        "value": 1.0999999999999943
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "3.5",
+        "value": 3.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "7",
+        "value": 7.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "8",
+        "value": 8.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W5",
+        "value": 5.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".632",
+        "value": 0.6315789
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "12",
+        "value": 12.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "7-2",
+        "summary": "7-2"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "5-5",
+        "summary": "5-5"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "22",
+       "location": "Portland",
+       "name": "Trail Blazers",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers",
+       "shortDisplayName": "Trail Blazers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/por.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "109.5",
+        "value": 109.52631
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "116.7",
+        "value": 116.73684
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+7.2",
+        "value": 7.200000000000003
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "2.5",
+        "value": 2.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W3",
+        "value": 3.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".684",
+        "value": 0.68421054
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "13",
+        "value": 13.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "5-2",
+        "summary": "5-2"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "8-4",
+        "summary": "8-4"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "16",
+       "location": "Minnesota",
+       "name": "Timberwolves",
+       "abbreviation": "MIN",
+       "displayName": "Minnesota Timberwolves",
+       "shortDisplayName": "Timberwolves",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/min.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/min.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "106.2",
+        "value": 106.2
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "115.9",
+        "value": 115.85
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+9.6",
+        "value": 9.599999999999994
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "2",
+        "value": 2.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "6",
+        "value": 6.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "5",
+        "value": 5.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".700",
+        "value": 0.7
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "9-4",
+        "summary": "9-4"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "5-2",
+        "summary": "5-2"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "10",
+       "location": "Houston",
+       "name": "Rockets",
+       "abbreviation": "HOU",
+       "displayName": "Houston Rockets",
+       "shortDisplayName": "Rockets",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/hou.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/hou.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "109.9",
+        "value": 109.89474
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "118.0",
+        "value": 118.0
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+8.1",
+        "value": 8.099999999999994
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "1.5",
+        "value": 1.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "5",
+        "value": 5.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W2",
+        "value": 2.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".737",
+        "value": 0.7368421
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "14",
+        "value": 14.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "9-1",
+        "summary": "9-1"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "5-4",
+        "summary": "5-4"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "7-3",
+        "summary": "7-3"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "29",
+       "location": "Memphis",
+       "name": "Grizzlies",
+       "abbreviation": "MEM",
+       "displayName": "Memphis Grizzlies",
+       "shortDisplayName": "Grizzlies",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mem.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mem.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "110.6",
+        "value": 110.6
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "119.8",
+        "value": 119.75
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+9.2",
+        "value": 9.200000000000003
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "1",
+        "value": 1.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "5",
+        "value": 5.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "3",
+        "value": 3.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W3",
+        "value": 3.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".750",
+        "value": 0.75
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "15",
+        "value": 15.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "5-4",
+        "summary": "5-4"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "10-1",
+        "summary": "10-1"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "8-2",
+        "summary": "8-2"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "13",
+       "location": "Los Angeles",
+       "name": "Lakers",
+       "abbreviation": "LAL",
+       "displayName": "Los Angeles Lakers",
+       "shortDisplayName": "Lakers",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/lal.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "112.0",
+        "value": 112.0
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "118.2",
+        "value": 118.1579
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+6.2",
+        "value": 6.200000000000003
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "0.5",
+        "value": 0.5
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "2",
+        "value": 2.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "L1",
+        "value": -1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".789",
+        "value": 0.7894737
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "15",
+        "value": 15.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "8-2",
+        "summary": "8-2"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "7-2",
+        "summary": "7-2"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "8-2",
+        "summary": "8-2"
+       }
+      ]
+     },
+     {
+      "team": {
+       "id": "24",
+       "location": "San Antonio",
+       "name": "Spurs",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs",
+       "shortDisplayName": "Spurs",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/sa.png",
+         "rel": [
+          "full",
+          "scoreboard",
+          "dark"
+         ]
+        }
+       ]
+      },
+      "stats": [
+       {
+        "name": "avgPointsAgainst",
+        "type": "avgpointsagainst",
+        "displayValue": "105.5",
+        "value": 105.5
+       },
+       {
+        "name": "avgPointsFor",
+        "type": "avgpointsfor",
+        "displayValue": "116.4",
+        "value": 116.35
+       },
+       {
+        "name": "differential",
+        "type": "differential",
+        "displayValue": "+10.8",
+        "value": 10.799999999999997
+       },
+       {
+        "name": "gamesBehind",
+        "type": "gamesbehind",
+        "displayValue": "-",
+        "value": 0.0
+       },
+       {
+        "name": "losses",
+        "type": "losses",
+        "displayValue": "4",
+        "value": 4.0
+       },
+       {
+        "name": "playoffSeed",
+        "type": "playoffseed",
+        "displayValue": "1",
+        "value": 1.0
+       },
+       {
+        "name": "streak",
+        "type": "streak",
+        "displayValue": "W1",
+        "value": 1.0
+       },
+       {
+        "name": "winPercent",
+        "type": "winpercent",
+        "displayValue": ".800",
+        "value": 0.8
+       },
+       {
+        "name": "wins",
+        "type": "wins",
+        "displayValue": "16",
+        "value": 16.0
+       },
+       {
+        "name": "Home",
+        "type": "home",
+        "displayValue": "8-3",
+        "summary": "8-3"
+       },
+       {
+        "name": "Road",
+        "type": "road",
+        "displayValue": "8-1",
+        "summary": "8-1"
+       },
+       {
+        "name": "Last Ten Games",
+        "type": "lasttengames",
+        "displayValue": "8-2",
+        "summary": "8-2"
+       }
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

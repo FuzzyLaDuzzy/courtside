@@ -1,0 +1,17 @@
+name: courtside
+
+services:
+  api:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      COURTSIDE_CORS_ORIGINS: '["http://localhost:${COURTSIDE_PORT:-8080}"]'
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${COURTSIDE_PORT:-8080}:80"
+    depends_on:
+      api:
+        condition: service_healthy

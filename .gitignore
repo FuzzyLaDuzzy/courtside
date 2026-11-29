@@ -1,0 +1,31 @@
+# dependencies & environments
+node_modules/
+.venv/
+
+# build output
+dist/
+dev-dist/
+
+# caches & reports
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+
+# local config
+.env
+.env.*
+!.env.example
+*.local
+.claude/settings.local.json
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/

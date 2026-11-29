@@ -1,0 +1,871 @@
+{
+ "leagues": [
+  {
+   "id": "46",
+   "season": {
+    "year": 2027,
+    "startDate": "2026-09-30T07:00Z",
+    "endDate": "2027-06-26T06:59Z",
+    "displayName": "2026-27",
+    "type": {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg"
+    }
+   },
+   "calendarType": "day",
+   "calendar": [
+    "2026-10-03T07:00Z",
+    "2026-10-04T07:00Z",
+    "2026-10-05T07:00Z",
+    "2026-10-06T07:00Z",
+    "2026-10-07T07:00Z",
+    "2026-10-08T07:00Z",
+    "2026-10-09T07:00Z",
+    "2026-10-10T07:00Z",
+    "2026-10-11T07:00Z",
+    "2026-10-12T07:00Z",
+    "2026-10-13T07:00Z",
+    "2026-10-14T07:00Z",
+    "2026-10-15T07:00Z",
+    "2026-10-16T07:00Z",
+    "2026-10-20T07:00Z",
+    "2026-10-21T07:00Z",
+    "2026-10-22T07:00Z",
+    "2026-10-23T07:00Z",
+    "2026-10-24T07:00Z",
+    "2026-10-25T07:00Z",
+    "2026-10-26T07:00Z",
+    "2026-10-27T07:00Z",
+    "2026-10-28T07:00Z",
+    "2026-10-29T07:00Z",
+    "2026-10-30T07:00Z",
+    "2026-10-31T07:00Z",
+    "2026-11-01T07:00Z",
+    "2026-11-02T08:00Z",
+    "2026-11-04T08:00Z",
+    "2026-11-05T08:00Z",
+    "2026-11-06T08:00Z",
+    "2026-11-07T08:00Z",
+    "2026-11-08T08:00Z",
+    "2026-11-09T08:00Z",
+    "2026-11-10T08:00Z",
+    "2026-11-11T08:00Z",
+    "2026-11-12T08:00Z",
+    "2026-11-13T08:00Z",
+    "2026-11-14T08:00Z",
+    "2026-11-15T08:00Z",
+    "2026-11-16T08:00Z",
+    "2026-11-17T08:00Z",
+    "2026-11-18T08:00Z",
+    "2026-11-19T08:00Z",
+    "2026-11-20T08:00Z",
+    "2026-11-21T08:00Z",
+    "2026-11-22T08:00Z",
+    "2026-11-23T08:00Z",
+    "2026-11-24T08:00Z",
+    "2026-11-25T08:00Z",
+    "2026-11-27T08:00Z",
+    "2026-11-28T08:00Z",
+    "2026-11-29T08:00Z",
+    "2026-11-30T08:00Z",
+    "2026-12-01T08:00Z",
+    "2026-12-02T08:00Z",
+    "2026-12-03T08:00Z",
+    "2026-12-04T08:00Z",
+    "2026-12-05T08:00Z",
+    "2026-12-06T08:00Z",
+    "2026-12-07T08:00Z",
+    "2026-12-08T08:00Z",
+    "2026-12-10T08:00Z",
+    "2026-12-11T08:00Z",
+    "2026-12-12T08:00Z",
+    "2026-12-13T08:00Z",
+    "2026-12-14T08:00Z",
+    "2026-12-15T08:00Z",
+    "2026-12-16T08:00Z",
+    "2026-12-17T08:00Z",
+    "2026-12-18T08:00Z",
+    "2026-12-19T08:00Z",
+    "2026-12-20T08:00Z",
+    "2026-12-21T08:00Z",
+    "2026-12-22T08:00Z",
+    "2026-12-23T08:00Z",
+    "2026-12-25T08:00Z",
+    "2026-12-26T08:00Z",
+    "2026-12-27T08:00Z",
+    "2026-12-28T08:00Z",
+    "2026-12-29T08:00Z",
+    "2026-12-30T08:00Z",
+    "2026-12-31T08:00Z",
+    "2027-01-01T08:00Z",
+    "2027-01-02T08:00Z",
+    "2027-01-03T08:00Z",
+    "2027-01-04T08:00Z",
+    "2027-01-05T08:00Z",
+    "2027-01-06T08:00Z",
+    "2027-01-07T08:00Z",
+    "2027-01-08T08:00Z",
+    "2027-01-09T08:00Z",
+    "2027-01-10T08:00Z",
+    "2027-01-11T08:00Z",
+    "2027-01-12T08:00Z",
+    "2027-01-13T08:00Z",
+    "2027-01-14T08:00Z",
+    "2027-01-15T08:00Z",
+    "2027-01-16T08:00Z",
+    "2027-01-17T08:00Z",
+    "2027-01-18T08:00Z",
+    "2027-01-19T08:00Z",
+    "2027-01-20T08:00Z",
+    "2027-01-21T08:00Z",
+    "2027-01-22T08:00Z",
+    "2027-01-23T08:00Z",
+    "2027-01-24T08:00Z",
+    "2027-01-25T08:00Z",
+    "2027-01-26T08:00Z",
+    "2027-01-27T08:00Z",
+    "2027-01-28T08:00Z",
+    "2027-01-29T08:00Z",
+    "2027-01-30T08:00Z",
+    "2027-01-31T08:00Z",
+    "2027-02-01T08:00Z",
+    "2027-02-02T08:00Z",
+    "2027-02-03T08:00Z",
+    "2027-02-04T08:00Z",
+    "2027-02-05T08:00Z",
+    "2027-02-06T08:00Z",
+    "2027-02-07T08:00Z",
+    "2027-02-08T08:00Z",
+    "2027-02-09T08:00Z",
+    "2027-02-10T08:00Z",
+    "2027-02-11T08:00Z",
+    "2027-02-12T08:00Z",
+    "2027-02-13T08:00Z",
+    "2027-02-14T08:00Z",
+    "2027-02-15T08:00Z",
+    "2027-02-16T08:00Z",
+    "2027-02-17T08:00Z",
+    "2027-02-18T08:00Z",
+    "2027-02-25T08:00Z",
+    "2027-02-26T08:00Z",
+    "2027-02-27T08:00Z",
+    "2027-02-28T08:00Z",
+    "2027-03-01T08:00Z",
+    "2027-03-02T08:00Z",
+    "2027-03-03T08:00Z",
+    "2027-03-04T08:00Z",
+    "2027-03-05T08:00Z",
+    "2027-03-06T08:00Z",
+    "2027-03-07T08:00Z",
+    "2027-03-08T08:00Z",
+    "2027-03-09T08:00Z",
+    "2027-03-10T08:00Z",
+    "2027-03-11T08:00Z",
+    "2027-03-12T08:00Z",
+    "2027-03-13T08:00Z",
+    "2027-03-14T08:00Z",
+    "2027-03-15T07:00Z",
+    "2027-03-16T07:00Z",
+    "2027-03-17T07:00Z",
+    "2027-03-18T07:00Z",
+    "2027-03-19T07:00Z",
+    "2027-03-20T07:00Z",
+    "2027-03-21T07:00Z",
+    "2027-03-22T07:00Z",
+    "2027-03-23T07:00Z",
+    "2027-03-24T07:00Z",
+    "2027-03-25T07:00Z",
+    "2027-03-26T07:00Z",
+    "2027-03-27T07:00Z",
+    "2027-03-28T07:00Z",
+    "2027-03-29T07:00Z",
+    "2027-03-30T07:00Z",
+    "2027-03-31T07:00Z",
+    "2027-04-01T07:00Z",
+    "2027-04-02T07:00Z",
+    "2027-04-03T07:00Z",
+    "2027-04-04T07:00Z",
+    "2027-04-05T07:00Z",
+    "2027-04-06T07:00Z",
+    "2027-04-07T07:00Z",
+    "2027-04-08T07:00Z",
+    "2027-04-09T07:00Z",
+    "2027-04-11T07:00Z"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "401910046",
+   "uid": "s:40~l:46~e:401910046",
+   "date": "2026-11-28T22:00Z",
+   "name": "Orlando Magic at Washington Wizards",
+   "shortName": "ORL @ WSH",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401910046",
+     "uid": "s:40~l:46~e:401910046~c:401910046",
+     "date": "2026-11-28T22:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": true,
+     "venue": {
+      "id": "1823",
+      "fullName": "Capital One Arena",
+      "address": {
+       "city": "Washington",
+       "state": "DC"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "27",
+       "uid": "s:40~l:46~t:27",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "27",
+        "uid": "s:40~l:46~t:27",
+        "location": "Washington",
+        "name": "Wizards",
+        "abbreviation": "WSH",
+        "displayName": "Washington Wizards",
+        "shortDisplayName": "Wizards",
+        "color": "e31837",
+        "alternateColor": "002b5c",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/wsh.png"
+       },
+       "score": "0",
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": "7-12"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "3-6"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "4-6"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "18.1",
+           "value": 18.105262756347656,
+           "athlete": {
+            "id": "5174563",
+            "fullName": "Kyshawn George",
+            "displayName": "Kyshawn George",
+            "shortName": "K. George",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5174563.png",
+            "jersey": "18",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "27"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "27"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "19",
+       "uid": "s:40~l:46~t:19",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "19",
+        "uid": "s:40~l:46~t:19",
+        "location": "Orlando",
+        "name": "Magic",
+        "abbreviation": "ORL",
+        "displayName": "Orlando Magic",
+        "shortDisplayName": "Magic",
+        "color": "0150b5",
+        "alternateColor": "9ca0a3",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/orl.png"
+       },
+       "score": "0",
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": "7-10"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "1-6"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "6-4"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "24.2",
+           "value": 24.235294342041016,
+           "athlete": {
+            "id": "4566434",
+            "fullName": "Franz Wagner",
+            "displayName": "Franz Wagner",
+            "shortName": "F. Wagner",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4566434.png",
+            "jersey": "22",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "19"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "19"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0.0",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 5:00 PM EST",
+       "shortDetail": "11/28 - 5:00 PM EST"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "home",
+       "names": [
+        "MNMT2",
+        "MNMT"
+       ]
+      }
+     ],
+     "startDate": "2026-11-28T22:00Z",
+     "broadcast": ""
+    }
+   ],
+   "status": {
+    "clock": 0.0,
+    "displayClock": "0.0",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 5:00 PM EST",
+     "shortDetail": "11/28 - 5:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401910047",
+   "uid": "s:40~l:46~e:401910047",
+   "date": "2026-11-28T23:00Z",
+   "name": "Brooklyn Nets at Charlotte Hornets",
+   "shortName": "BKN @ CHA",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401910047",
+     "uid": "s:40~l:46~e:401910047~c:401910047",
+     "date": "2026-11-28T23:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": true,
+     "venue": {
+      "id": "1893",
+      "fullName": "Spectrum Center",
+      "address": {
+       "city": "Charlotte",
+       "state": "NC"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "30",
+       "uid": "s:40~l:46~t:30",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "30",
+        "uid": "s:40~l:46~t:30",
+        "location": "Charlotte",
+        "name": "Hornets",
+        "abbreviation": "CHA",
+        "displayName": "Charlotte Hornets",
+        "shortDisplayName": "Hornets",
+        "color": "008ca8",
+        "alternateColor": "1d1060",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/cha.png"
+       },
+       "score": "0",
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": "4-13"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "3-6"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "1-7"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "20.9",
+           "value": 20.866666793823242,
+           "athlete": {
+            "id": "4433287",
+            "fullName": "Brandon Miller",
+            "displayName": "Brandon Miller",
+            "shortName": "B. Miller",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4433287.png",
+            "jersey": "24",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "30"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "30"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "17",
+       "uid": "s:40~l:46~t:17",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "17",
+        "uid": "s:40~l:46~t:17",
+        "location": "Brooklyn",
+        "name": "Nets",
+        "abbreviation": "BKN",
+        "displayName": "Brooklyn Nets",
+        "shortDisplayName": "Nets",
+        "color": "000000",
+        "alternateColor": "ffffff",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/bkn.png"
+       },
+       "score": "0",
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": "4-14"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "1-6"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "3-8"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "21.9",
+           "value": 21.88888931274414,
+           "athlete": {
+            "id": "3064514",
+            "fullName": "Julius Randle",
+            "displayName": "Julius Randle",
+            "shortName": "J. Randle",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3064514.png",
+            "jersey": "30",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "17"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "17"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0.0",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 6:00 PM EST",
+       "shortDetail": "11/28 - 6:00 PM EST"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "away",
+       "names": [
+        "DAZN (YES)"
+       ]
+      }
+     ],
+     "startDate": "2026-11-28T23:00Z",
+     "broadcast": ""
+    }
+   ],
+   "status": {
+    "clock": 0.0,
+    "displayClock": "0.0",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 6:00 PM EST",
+     "shortDetail": "11/28 - 6:00 PM EST"
+    }
+   }
+  },
+  {
+   "id": "401910048",
+   "uid": "s:40~l:46~e:401910048",
+   "date": "2026-11-29T01:00Z",
+   "name": "Indiana Pacers at Chicago Bulls",
+   "shortName": "IND @ CHI",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401910048",
+     "uid": "s:40~l:46~e:401910048~c:401910048",
+     "date": "2026-11-29T01:00Z",
+     "attendance": 0,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": false,
+     "recent": true,
+     "venue": {
+      "id": "1847",
+      "fullName": "United Center",
+      "address": {
+       "city": "Chicago",
+       "state": "IL"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "4",
+       "uid": "s:40~l:46~t:4",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "4",
+        "uid": "s:40~l:46~t:4",
+        "location": "Chicago",
+        "name": "Bulls",
+        "abbreviation": "CHI",
+        "displayName": "Chicago Bulls",
+        "shortDisplayName": "Bulls",
+        "color": "ce1141",
+        "alternateColor": "000000",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/chi.png"
+       },
+       "score": "0",
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": "6-12"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "2-6"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "4-6"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "15.6",
+           "value": 15.61111068725586,
+           "athlete": {
+            "id": "4711294",
+            "fullName": "Matas Buzelis",
+            "displayName": "Matas Buzelis",
+            "shortName": "M. Buzelis",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4711294.png",
+            "jersey": "14",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "4"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "4"
+           }
+          }
+         ]
+        }
+       ]
+      },
+      {
+       "id": "11",
+       "uid": "s:40~l:46~t:11",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "11",
+        "uid": "s:40~l:46~t:11",
+        "location": "Indiana",
+        "name": "Pacers",
+        "abbreviation": "IND",
+        "displayName": "Indiana Pacers",
+        "shortDisplayName": "Pacers",
+        "color": "0c2340",
+        "alternateColor": "ffd520",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/ind.png"
+       },
+       "score": "0",
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Total",
+         "type": "total",
+         "summary": "6-13"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "3-6"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "3-6"
+        }
+       ],
+       "leaders": [
+        {
+         "name": "pointsPerGame",
+         "displayName": "Points Per Game",
+         "shortDisplayName": "PPG",
+         "abbreviation": "PTS",
+         "leaders": [
+          {
+           "displayValue": "22.3",
+           "value": 22.27777862548828,
+           "athlete": {
+            "id": "3149673",
+            "fullName": "Pascal Siakam",
+            "displayName": "Pascal Siakam",
+            "shortName": "P. Siakam",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3149673.png",
+            "jersey": "43",
+            "position": {
+             "abbreviation": "F"
+            },
+            "team": {
+             "id": "11"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "11"
+           }
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "notes": [],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0.0",
+      "period": 0,
+      "type": {
+       "id": "1",
+       "name": "STATUS_SCHEDULED",
+       "state": "pre",
+       "completed": false,
+       "description": "Scheduled",
+       "detail": "Sat, November 28th at 8:00 PM EST",
+       "shortDetail": "11/28 - 8:00 PM EST"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "away",
+       "names": [
+        "DAZN IND"
+       ]
+      }
+     ],
+     "startDate": "2026-11-29T01:00Z",
+     "broadcast": ""
+    }
+   ],
+   "status": {
+    "clock": 0.0,
+    "displayClock": "0.0",
+    "period": 0,
+    "type": {
+     "id": "1",
+     "name": "STATUS_SCHEDULED",
+     "state": "pre",
+     "completed": false,
+     "description": "Scheduled",
+     "detail": "Sat, November 28th at 8:00 PM EST",
+     "shortDetail": "11/28 - 8:00 PM EST"
+    }
+   }
+  }
+ ]
+}

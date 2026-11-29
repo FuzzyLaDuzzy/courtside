@@ -1,0 +1,627 @@
+{
+ "athletes": [
+  {
+   "id": "4683730",
+   "firstName": "Jaden",
+   "lastName": "Akins",
+   "fullName": "Jaden Akins",
+   "displayName": "Jaden Akins",
+   "shortName": "J. Akins",
+   "weight": 195.0,
+   "displayWeight": "195 lbs",
+   "height": 76.0,
+   "displayHeight": "6' 4\"",
+   "age": 23,
+   "dateOfBirth": "2003-02-25T08:00Z",
+   "birthPlace": {
+    "city": "Farmington",
+    "state": "MI",
+    "country": "USA"
+   },
+   "college": {
+    "id": "127",
+    "mascot": "Spartans",
+    "name": "Michigan State",
+    "shortName": "Michigan St",
+    "abbrev": "MSU",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-23T01:44Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/127.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2026-01-05T20:05Z"
+     }
+    ]
+   },
+   "slug": "jaden-akins",
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/4683730.png",
+    "alt": "Jaden Akins"
+   },
+   "jersey": "14",
+   "position": {
+    "id": "3",
+    "name": "Guard",
+    "displayName": "Guard",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [],
+   "teams": [
+    {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/18?lang=en&region=us"
+    }
+   ],
+   "experience": {
+    "years": 0
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "4277869",
+   "firstName": "Jose",
+   "lastName": "Alvarado",
+   "fullName": "Jose Alvarado",
+   "displayName": "Jose Alvarado",
+   "shortName": "J. Alvarado",
+   "weight": 179.0,
+   "displayWeight": "179 lbs",
+   "height": 72.0,
+   "displayHeight": "6' 0\"",
+   "age": 28,
+   "dateOfBirth": "1998-04-12T07:00Z",
+   "birthPlace": {
+    "city": "Brooklyn",
+    "state": "NY",
+    "country": "USA"
+   },
+   "college": {
+    "id": "59",
+    "mascot": "Yellow Jackets",
+    "name": "Georgia Tech",
+    "shortName": "Georgia Tech",
+    "abbrev": "GT",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/59.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-19T22:33Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/59.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2025-12-19T22:35Z"
+     }
+    ]
+   },
+   "slug": "jose-alvarado",
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/4277869.png",
+    "alt": "Jose Alvarado"
+   },
+   "jersey": "5",
+   "position": {
+    "id": "3",
+    "name": "Guard",
+    "displayName": "Guard",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [],
+   "teams": [
+    {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/18?lang=en&region=us"
+    }
+   ],
+   "experience": {
+    "years": 6
+   },
+   "contract": {
+    "birdStatus": 0,
+    "baseYearCompensation": {
+     "active": false
+    },
+    "poisonPillProvision": {
+     "active": false
+    },
+    "incomingTradeValue": 4500000,
+    "outgoingTradeValue": 4500000,
+    "minimumSalaryException": false,
+    "optionType": 0,
+    "salary": 4500000,
+    "salaryRemaining": 0,
+    "yearsRemaining": 1,
+    "season": {
+     "year": 2027,
+     "startDate": "2026-09-30T07:00Z",
+     "endDate": "2027-06-26T06:59Z"
+    },
+    "tradeKicker": {
+     "active": false,
+     "percentage": 0.0,
+     "value": 0,
+     "tradeValue": 0
+    },
+    "tradeRestriction": false,
+    "unsignedForeignPick": false,
+    "active": true
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "3934719",
+   "firstName": "OG",
+   "lastName": "Anunoby",
+   "fullName": "OG Anunoby",
+   "displayName": "OG Anunoby",
+   "shortName": "O. Anunoby",
+   "weight": 240.0,
+   "displayWeight": "240 lbs",
+   "height": 79.0,
+   "displayHeight": "6' 7\"",
+   "age": 29,
+   "dateOfBirth": "1997-07-17T07:00Z",
+   "debutYear": 2017,
+   "birthPlace": {
+    "city": "London",
+    "country": "England"
+   },
+   "college": {
+    "id": "84",
+    "mascot": "Hoosiers",
+    "name": "Indiana",
+    "shortName": "Indiana",
+    "abbrev": "IU",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-23T01:44Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/84.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2025-12-30T19:45Z"
+     }
+    ]
+   },
+   "slug": "og-anunoby",
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/3934719.png",
+    "alt": "OG Anunoby"
+   },
+   "jersey": "8",
+   "position": {
+    "id": "7",
+    "name": "Forward",
+    "displayName": "Forward",
+    "abbreviation": "F",
+    "leaf": false
+   },
+   "injuries": [
+    {
+     "status": "Out",
+     "date": "2026-11-27T18:20Z"
+    }
+   ],
+   "teams": [
+    {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/18?lang=en&region=us"
+    }
+   ],
+   "experience": {
+    "years": 10
+   },
+   "contract": {
+    "birdStatus": 0,
+    "baseYearCompensation": {
+     "active": false
+    },
+    "poisonPillProvision": {
+     "active": false
+    },
+    "incomingTradeValue": 42500000,
+    "outgoingTradeValue": 42500000,
+    "minimumSalaryException": false,
+    "optionType": 0,
+    "salary": 42500000,
+    "salaryRemaining": 0,
+    "yearsRemaining": 3,
+    "season": {
+     "year": 2027,
+     "startDate": "2026-09-30T07:00Z",
+     "endDate": "2027-06-26T06:59Z"
+    },
+    "tradeKicker": {
+     "active": false,
+     "percentage": 0.0,
+     "value": 0,
+     "tradeValue": 0
+    },
+    "tradeRestriction": false,
+    "unsignedForeignPick": false,
+    "active": true
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "3147657",
+   "firstName": "Mikal",
+   "lastName": "Bridges",
+   "fullName": "Mikal Bridges",
+   "displayName": "Mikal Bridges",
+   "shortName": "M. Bridges",
+   "weight": 209.0,
+   "displayWeight": "209 lbs",
+   "height": 78.0,
+   "displayHeight": "6' 6\"",
+   "age": 30,
+   "dateOfBirth": "1996-08-30T07:00Z",
+   "debutYear": 2018,
+   "birthPlace": {
+    "city": "Malvern",
+    "state": "PA",
+    "country": "USA"
+   },
+   "college": {
+    "id": "222",
+    "mascot": "Wildcats",
+    "name": "Villanova",
+    "shortName": "Villanova",
+    "abbrev": "VILL",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2022-12-09T15:57Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/222.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2022-12-09T15:58Z"
+     }
+    ]
+   },
+   "slug": "mikal-bridges",
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/3147657.png",
+    "alt": "Mikal Bridges"
+   },
+   "jersey": "25",
+   "position": {
+    "id": "3",
+    "name": "Guard",
+    "displayName": "Guard",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [],
+   "teams": [
+    {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/18?lang=en&region=us"
+    }
+   ],
+   "experience": {
+    "years": 9
+   },
+   "contract": {
+    "birdStatus": 0,
+    "baseYearCompensation": {
+     "active": false
+    },
+    "poisonPillProvision": {
+     "active": false
+    },
+    "incomingTradeValue": 33482143,
+    "outgoingTradeValue": 33482143,
+    "minimumSalaryException": false,
+    "optionType": 0,
+    "salary": 33482143,
+    "salaryRemaining": 0,
+    "yearsRemaining": 4,
+    "season": {
+     "year": 2027,
+     "startDate": "2026-09-30T07:00Z",
+     "endDate": "2027-06-26T06:59Z"
+    },
+    "tradeKicker": {
+     "active": false,
+     "percentage": 0.0,
+     "value": 0,
+     "tradeValue": 0
+    },
+    "tradeRestriction": false,
+    "unsignedForeignPick": false,
+    "active": true
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "3934672",
+   "firstName": "Jalen",
+   "lastName": "Brunson",
+   "fullName": "Jalen Brunson",
+   "displayName": "Jalen Brunson",
+   "shortName": "J. Brunson",
+   "weight": 190.0,
+   "displayWeight": "190 lbs",
+   "height": 74.0,
+   "displayHeight": "6' 2\"",
+   "age": 30,
+   "dateOfBirth": "1996-08-31T07:00Z",
+   "debutYear": 2018,
+   "birthPlace": {
+    "city": "New Brunswick",
+    "state": "NJ",
+    "country": "USA"
+   },
+   "college": {
+    "id": "222",
+    "mascot": "Wildcats",
+    "name": "Villanova",
+    "shortName": "Villanova",
+    "abbrev": "VILL",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2022-12-09T15:57Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/222.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2022-12-09T15:58Z"
+     }
+    ]
+   },
+   "slug": "jalen-brunson",
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
+    "alt": "Jalen Brunson"
+   },
+   "jersey": "11",
+   "position": {
+    "id": "3",
+    "name": "Guard",
+    "displayName": "Guard",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [],
+   "teams": [
+    {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/18?lang=en&region=us"
+    }
+   ],
+   "experience": {
+    "years": 9
+   },
+   "contract": {
+    "birdStatus": 0,
+    "baseYearCompensation": {
+     "active": false
+    },
+    "poisonPillProvision": {
+     "active": false
+    },
+    "incomingTradeValue": 37739521,
+    "outgoingTradeValue": 37739521,
+    "minimumSalaryException": false,
+    "optionType": 0,
+    "salary": 37739521,
+    "salaryRemaining": 0,
+    "yearsRemaining": 3,
+    "season": {
+     "year": 2027,
+     "startDate": "2026-09-30T07:00Z",
+     "endDate": "2027-06-26T06:59Z"
+    },
+    "tradeKicker": {
+     "active": false,
+     "percentage": 0.0,
+     "value": 0,
+     "tradeValue": 0
+    },
+    "tradeRestriction": false,
+    "unsignedForeignPick": false,
+    "active": true
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  },
+  {
+   "id": "2528426",
+   "firstName": "Jordan",
+   "lastName": "Clarkson",
+   "fullName": "Jordan Clarkson",
+   "displayName": "Jordan Clarkson",
+   "shortName": "J. Clarkson",
+   "weight": 194.0,
+   "displayWeight": "194 lbs",
+   "height": 77.0,
+   "displayHeight": "6' 5\"",
+   "age": 34,
+   "dateOfBirth": "1992-06-07T07:00Z",
+   "debutYear": 2014,
+   "birthPlace": {
+    "city": "San Antonio",
+    "state": "TX",
+    "country": "USA"
+   },
+   "college": {
+    "id": "142",
+    "mascot": "Tigers",
+    "name": "Missouri",
+    "shortName": "Missouri",
+    "abbrev": "MIZ",
+    "logos": [
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "default"
+      ],
+      "lastUpdated": "2025-12-19T23:48Z"
+     },
+     {
+      "href": "https://a.espncdn.com/i/teamlogos/ncaa/500-dark/142.png",
+      "width": 500,
+      "height": 500,
+      "alt": "",
+      "rel": [
+       "full",
+       "dark"
+      ],
+      "lastUpdated": "2025-12-19T23:47Z"
+     }
+    ]
+   },
+   "slug": "jordan-clarkson",
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/2528426.png",
+    "alt": "Jordan Clarkson"
+   },
+   "jersey": "00",
+   "position": {
+    "id": "3",
+    "name": "Guard",
+    "displayName": "Guard",
+    "abbreviation": "G",
+    "leaf": false
+   },
+   "injuries": [
+    {
+     "status": "Out",
+     "date": "2026-11-27T18:19Z"
+    }
+   ],
+   "teams": [
+    {
+     "$ref": "http://sports.core.api.espn.pvt/v2/sports/basketball/leagues/nba/seasons/2027/teams/18?lang=en&region=us"
+    }
+   ],
+   "experience": {
+    "years": 13
+   },
+   "status": {
+    "id": "1",
+    "name": "Active",
+    "type": "active",
+    "abbreviation": "Active"
+   }
+  }
+ ],
+ "coach": [
+  {
+   "id": "3612",
+   "firstName": "Mike",
+   "lastName": "Brown",
+   "experience": 12
+  }
+ ],
+ "team": {
+  "id": "18",
+  "abbreviation": "NY",
+  "location": "New York",
+  "name": "Knicks",
+  "displayName": "New York Knicks",
+  "clubhouse": "https://www.espn.com/nba/team/_/name/ny/new-york-knicks",
+  "color": "1d428a",
+  "logo": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+  "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/ny.png",
+  "recordSummary": "12-7",
+  "seasonSummary": "2026-27",
+  "standingSummary": "2nd in Atlantic Division"
+ }
+}

@@ -1,0 +1,355 @@
+{
+ "athlete": {
+  "id": "3934672",
+  "type": "basketball",
+  "firstName": "Jalen",
+  "lastName": "Brunson",
+  "displayName": "Jalen Brunson",
+  "fullName": "Jalen Brunson",
+  "debutYear": 2018,
+  "jersey": "11",
+  "college": {
+   "id": "222",
+   "mascot": "Wildcats",
+   "name": "Villanova",
+   "shortName": "Villanova",
+   "abbrev": "VILL"
+  },
+  "headshot": {
+   "href": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
+   "alt": "Jalen Brunson"
+  },
+  "position": {
+   "id": "3",
+   "name": "Guard",
+   "displayName": "Guard",
+   "abbreviation": "G",
+   "leaf": false,
+   "slug": "guard"
+  },
+  "team": {
+   "id": "18",
+   "slug": "new-york-knicks",
+   "location": "New York",
+   "name": "Knicks",
+   "abbreviation": "NY",
+   "displayName": "New York Knicks",
+   "shortDisplayName": "Knicks",
+   "color": "1d428a",
+   "alternateColor": "f58426",
+   "isActive": true,
+   "isAllStar": false,
+   "logos": [
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+     "width": 500,
+     "height": 500,
+     "rel": [
+      "full",
+      "default"
+     ]
+    },
+    {
+     "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/ny.png",
+     "width": 500,
+     "height": 500,
+     "rel": [
+      "full",
+      "dark"
+     ]
+    }
+   ],
+   "groups": {
+    "id": "1",
+    "name": "Atlantic",
+    "abbreviation": "AT",
+    "slug": "atlantic",
+    "season": {
+     "year": 2027,
+     "startDate": "2026-09-30T07:00:00.000+00:00",
+     "endDate": "2027-06-26T06:59:00.000+00:00",
+     "type": {
+      "id": "2",
+      "type": 2,
+      "name": "Regular Season",
+      "abbreviation": "reg",
+      "slug": "regular-season",
+      "startDate": "2026-10-20T07:00:00.000+00:00",
+      "endDate": "2027-04-12T06:59:00.000+00:00",
+      "hasGroups": false,
+      "hasStandings": true,
+      "hasLegs": false,
+      "week": {
+       "number": 6,
+       "startDate": "2026-11-24T08:00:00.000+00:00",
+       "endDate": "2026-12-01T07:59:00.000+00:00",
+       "text": "Week 6"
+      },
+      "weeks": {},
+      "year": 2027
+     },
+     "types": {
+      "count": 5,
+      "pageIndex": 1,
+      "pageSize": 5,
+      "pageCount": 1,
+      "items": [
+       {
+        "id": "1",
+        "type": 1,
+        "name": "Preseason",
+        "abbreviation": "pre",
+        "slug": "preseason",
+        "startDate": "2026-09-30T07:00:00.000+00:00",
+        "endDate": "2026-10-20T06:59:00.000+00:00",
+        "hasGroups": false,
+        "hasStandings": true,
+        "hasLegs": false,
+        "weeks": {},
+        "year": 2027
+       },
+       {
+        "id": "2",
+        "type": 2,
+        "name": "Regular Season",
+        "abbreviation": "reg",
+        "slug": "regular-season",
+        "startDate": "2026-10-20T07:00:00.000+00:00",
+        "endDate": "2027-04-12T06:59:00.000+00:00",
+        "hasGroups": false,
+        "hasStandings": true,
+        "hasLegs": false,
+        "week": {
+         "number": 6,
+         "startDate": "2026-11-24T08:00:00.000+00:00",
+         "endDate": "2026-12-01T07:59:00.000+00:00",
+         "text": "Week 6"
+        },
+        "weeks": {},
+        "year": 2027
+       },
+       {
+        "id": "3",
+        "type": 3,
+        "name": "Postseason",
+        "abbreviation": "post",
+        "slug": "post-season",
+        "startDate": "2027-04-17T07:00:00.000+00:00",
+        "endDate": "2027-06-26T06:59:00.000+00:00",
+        "hasGroups": false,
+        "hasStandings": false,
+        "hasLegs": false,
+        "weeks": {},
+        "year": 2027
+       },
+       {
+        "id": "4",
+        "type": 4,
+        "name": "Off Season",
+        "abbreviation": "off",
+        "slug": "off-season",
+        "startDate": "2027-06-26T07:00:00.000+00:00",
+        "endDate": "2027-09-30T06:59:00.000+00:00",
+        "hasGroups": false,
+        "hasStandings": false,
+        "hasLegs": false,
+        "weeks": {},
+        "year": 2027
+       },
+       {
+        "id": "5",
+        "type": 5,
+        "name": "Play-In Season",
+        "abbreviation": "playin",
+        "slug": "play-in-season",
+        "startDate": "2027-04-12T07:00:00.000+00:00",
+        "endDate": "2027-04-17T06:59:00.000+00:00",
+        "hasGroups": false,
+        "hasStandings": false,
+        "hasLegs": false,
+        "weeks": {},
+        "year": 2027
+       }
+      ]
+     },
+     "displayName": "2026-27"
+    },
+    "parent": {
+     "id": "5",
+     "name": "Eastern Conference",
+     "abbreviation": "East",
+     "slug": "eastern-conference",
+     "season": {},
+     "parent": {},
+     "standings": {},
+     "isConference": true,
+     "teams": {}
+    },
+    "standings": {},
+    "isConference": false,
+    "teams": {}
+   },
+   "coaches": {},
+   "venue": {
+    "id": "1830",
+    "fullName": "Madison Square Garden",
+    "shortName": "Madison Square Garde",
+    "address": {
+     "city": "New York",
+     "state": "NY"
+    },
+    "grass": false,
+    "indoor": true,
+    "images": [
+     {
+      "href": "https://a.espncdn.com/i/venues/nba/day/1830.jpg",
+      "width": 2000,
+      "height": 1125,
+      "rel": [
+       "full",
+       "day"
+      ]
+     }
+    ]
+   },
+   "record": {},
+   "athletes": {},
+   "againstTheSpreadRecords": {},
+   "ranks": {},
+   "franchise": {
+    "id": "18",
+    "slug": "new-york-knicks",
+    "abbreviation": "NY",
+    "displayName": "New York Knicks",
+    "location": "New York",
+    "name": "Knicks",
+    "shortDisplayName": "Knicks"
+   }
+  },
+  "active": true,
+  "status": {
+   "id": "1",
+   "name": "Active",
+   "type": "active",
+   "abbreviation": "Active"
+  },
+  "displayBirthPlace": "New Brunswick, NJ",
+  "displayHeight": "6' 2\"",
+  "displayWeight": "190 lbs",
+  "displayDOB": "31/8/1996",
+  "age": 30,
+  "displayJersey": "#11",
+  "displayExperience": "9th Season",
+  "displayDraft": "2018: Rd 2, Pk 33 (DAL)"
+ },
+ "season": {
+  "year": 2027,
+  "startDate": "2026-09-30T07:00:00.000+00:00",
+  "endDate": "2027-06-26T06:59:00.000+00:00",
+  "type": {
+   "id": "2",
+   "type": 2,
+   "name": "Regular Season",
+   "abbreviation": "reg",
+   "slug": "regular-season",
+   "startDate": "2026-10-20T07:00:00.000+00:00",
+   "endDate": "2027-04-12T06:59:00.000+00:00",
+   "hasGroups": false,
+   "hasStandings": true,
+   "hasLegs": false,
+   "week": {
+    "number": 6,
+    "startDate": "2026-11-24T08:00:00.000+00:00",
+    "endDate": "2026-12-01T07:59:00.000+00:00",
+    "text": "Week 6"
+   },
+   "weeks": {},
+   "year": 2027
+  },
+  "types": {
+   "count": 5,
+   "pageIndex": 1,
+   "pageSize": 5,
+   "pageCount": 1,
+   "items": [
+    {
+     "id": "1",
+     "type": 1,
+     "name": "Preseason",
+     "abbreviation": "pre",
+     "slug": "preseason",
+     "startDate": "2026-09-30T07:00:00.000+00:00",
+     "endDate": "2026-10-20T06:59:00.000+00:00",
+     "hasGroups": false,
+     "hasStandings": true,
+     "hasLegs": false,
+     "weeks": {},
+     "year": 2027
+    },
+    {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg",
+     "slug": "regular-season",
+     "startDate": "2026-10-20T07:00:00.000+00:00",
+     "endDate": "2027-04-12T06:59:00.000+00:00",
+     "hasGroups": false,
+     "hasStandings": true,
+     "hasLegs": false,
+     "week": {
+      "number": 6,
+      "startDate": "2026-11-24T08:00:00.000+00:00",
+      "endDate": "2026-12-01T07:59:00.000+00:00",
+      "text": "Week 6"
+     },
+     "weeks": {},
+     "year": 2027
+    },
+    {
+     "id": "3",
+     "type": 3,
+     "name": "Postseason",
+     "abbreviation": "post",
+     "slug": "post-season",
+     "startDate": "2027-04-17T07:00:00.000+00:00",
+     "endDate": "2027-06-26T06:59:00.000+00:00",
+     "hasGroups": false,
+     "hasStandings": false,
+     "hasLegs": false,
+     "weeks": {},
+     "year": 2027
+    },
+    {
+     "id": "4",
+     "type": 4,
+     "name": "Off Season",
+     "abbreviation": "off",
+     "slug": "off-season",
+     "startDate": "2027-06-26T07:00:00.000+00:00",
+     "endDate": "2027-09-30T06:59:00.000+00:00",
+     "hasGroups": false,
+     "hasStandings": false,
+     "hasLegs": false,
+     "weeks": {},
+     "year": 2027
+    },
+    {
+     "id": "5",
+     "type": 5,
+     "name": "Play-In Season",
+     "abbreviation": "playin",
+     "slug": "play-in-season",
+     "startDate": "2027-04-12T07:00:00.000+00:00",
+     "endDate": "2027-04-17T06:59:00.000+00:00",
+     "hasGroups": false,
+     "hasStandings": false,
+     "hasLegs": false,
+     "weeks": {},
+     "year": 2027
+    }
+   ]
+  },
+  "displayName": "2026-27"
+ }
+}

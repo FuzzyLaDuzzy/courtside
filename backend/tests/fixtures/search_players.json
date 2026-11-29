@@ -1,0 +1,229 @@
+{
+ "count": 4,
+ "items": [
+  {
+   "id": "1966",
+   "displayName": "LeBron James",
+   "shortName": "L. James",
+   "type": "player",
+   "league": "nba",
+   "jersey": "23",
+   "position": {
+    "id": "7",
+    "name": "Forward",
+    "displayName": "Forward",
+    "abbreviation": "F",
+    "leaf": false,
+    "slug": "forward"
+   },
+   "isRetired": false,
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/1966.png",
+    "alt": "LeBron James"
+   },
+   "teamRelationships": [
+    {
+     "type": "team",
+     "displayName": "Philadelphia 76ers",
+     "core": {
+      "id": "20",
+      "location": "Philadelphia",
+      "name": "76ers",
+      "abbreviation": "PHI",
+      "displayName": "Philadelphia 76ers",
+      "color": "1d428a",
+      "alternateColor": "e01234",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "default"
+        ]
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/phi.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "dark"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "5175737",
+   "displayName": "Yaxel Lendeborg",
+   "shortName": "Y. Lendeborg",
+   "type": "player",
+   "league": "nba",
+   "jersey": "1",
+   "position": {
+    "id": "7",
+    "name": "Forward",
+    "displayName": "Forward",
+    "abbreviation": "F",
+    "leaf": false,
+    "slug": "forward"
+   },
+   "isRetired": false,
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/5175737.png",
+    "alt": "Yaxel Lendeborg"
+   },
+   "teamRelationships": [
+    {
+     "type": "team",
+     "displayName": "Golden State Warriors",
+     "core": {
+      "id": "9",
+      "location": "Golden State",
+      "name": "Warriors",
+      "abbreviation": "GS",
+      "displayName": "Golden State Warriors",
+      "color": "fdb927",
+      "alternateColor": "1d428a",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "default"
+        ]
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/gs.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "dark"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "6450",
+   "displayName": "Kawhi Leonard",
+   "shortName": "K. Leonard",
+   "type": "player",
+   "league": "nba",
+   "jersey": "2",
+   "position": {
+    "id": "7",
+    "name": "Forward",
+    "displayName": "Forward",
+    "abbreviation": "F",
+    "leaf": false,
+    "slug": "forward"
+   },
+   "isRetired": false,
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/6450.png",
+    "alt": "Kawhi Leonard"
+   },
+   "teamRelationships": [
+    {
+     "type": "team",
+     "displayName": "Toronto Raptors",
+     "core": {
+      "id": "28",
+      "location": "Toronto",
+      "name": "Raptors",
+      "abbreviation": "TOR",
+      "displayName": "Toronto Raptors",
+      "color": "d91244",
+      "alternateColor": "000000",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500/tor.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "default"
+        ]
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/tor.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "dark"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "2991043",
+   "displayName": "Caris LeVert",
+   "shortName": "C. LeVert",
+   "type": "player",
+   "league": "nba",
+   "jersey": "12",
+   "position": {
+    "id": "3",
+    "name": "Guard",
+    "displayName": "Guard",
+    "abbreviation": "G",
+    "leaf": false,
+    "slug": "guard"
+   },
+   "isRetired": false,
+   "headshot": {
+    "href": "https://a.espncdn.com/i/headshots/nba/players/full/2991043.png",
+    "alt": "Caris LeVert"
+   },
+   "teamRelationships": [
+    {
+     "type": "team",
+     "displayName": "Milwaukee Bucks",
+     "core": {
+      "id": "15",
+      "location": "Milwaukee",
+      "name": "Bucks",
+      "abbreviation": "MIL",
+      "displayName": "Milwaukee Bucks",
+      "color": "00471b",
+      "alternateColor": "eee1c6",
+      "logos": [
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "default"
+        ]
+       },
+       {
+        "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mil.png",
+        "width": 500,
+        "height": 500,
+        "rel": [
+         "full",
+         "dark"
+        ]
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

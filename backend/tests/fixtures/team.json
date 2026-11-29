@@ -1,0 +1,223 @@
+{
+ "team": {
+  "abbreviation": "NY",
+  "alternateColor": "f58426",
+  "color": "1d428a",
+  "displayName": "New York Knicks",
+  "franchise": {
+   "abbreviation": "NY",
+   "color": "1d428a",
+   "displayName": "New York Knicks",
+   "id": "18",
+   "isActive": true,
+   "location": "New York",
+   "name": "Knicks",
+   "shortDisplayName": "Knicks",
+   "slug": "new-york-knicks",
+   "venue": {
+    "address": {
+     "city": "New York",
+     "state": "NY"
+    },
+    "fullName": "Madison Square Garden",
+    "grass": false,
+    "id": "1830",
+    "images": [
+     {
+      "alt": "",
+      "height": 1125,
+      "href": "https://a.espncdn.com/i/venues/nba/day/1830.jpg",
+      "rel": [
+       "full",
+       "day"
+      ],
+      "width": 2000
+     }
+    ],
+    "indoor": true,
+    "shortName": "Madison Square Garde"
+   }
+  },
+  "groups": {
+   "id": "1",
+   "isConference": false,
+   "parent": {
+    "id": "5"
+   }
+  },
+  "id": "18",
+  "isActive": true,
+  "location": "New York",
+  "logos": [
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+    "rel": [
+     "full",
+     "default"
+    ],
+    "width": 500
+   },
+   {
+    "alt": "",
+    "height": 500,
+    "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/ny.png",
+    "rel": [
+     "full",
+     "dark"
+    ],
+    "width": 500
+   }
+  ],
+  "name": "Knicks",
+  "record": {
+   "items": [
+    {
+     "description": "Overall Record",
+     "stats": [
+      {
+       "name": "OTLosses",
+       "value": 0.0
+      },
+      {
+       "name": "OTWins",
+       "value": 0.0
+      },
+      {
+       "name": "avgPointsAgainst",
+       "value": 103.42105
+      },
+      {
+       "name": "avgPointsFor",
+       "value": 109.36842
+      },
+      {
+       "name": "differential",
+       "value": 5.9473700000000065
+      },
+      {
+       "name": "divisionWinPercent",
+       "value": 0.5
+      },
+      {
+       "name": "gamesBehind",
+       "value": 3.5
+      },
+      {
+       "name": "gamesPlayed",
+       "value": 19.0
+      },
+      {
+       "name": "leagueWinPercent",
+       "value": 0.5882353
+      },
+      {
+       "name": "losses",
+       "value": 7.0
+      },
+      {
+       "name": "playoffSeed",
+       "value": 5.0
+      },
+      {
+       "name": "pointDifferential",
+       "value": 113.0
+      },
+      {
+       "name": "points",
+       "value": 2.5
+      },
+      {
+       "name": "pointsAgainst",
+       "value": 1965.0
+      },
+      {
+       "name": "pointsFor",
+       "value": 2078.0
+      },
+      {
+       "name": "streak",
+       "value": -1.0
+      },
+      {
+       "name": "ties",
+       "value": 0.0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.6315789
+      },
+      {
+       "name": "wins",
+       "value": 12.0
+      },
+      {
+       "name": "gamesAhead",
+       "value": 10.5
+      }
+     ],
+     "summary": "12-7",
+     "type": "total"
+    },
+    {
+     "description": "Home Record",
+     "stats": [
+      {
+       "name": "wins",
+       "value": 7.0
+      },
+      {
+       "name": "losses",
+       "value": 4.0
+      },
+      {
+       "name": "ties",
+       "value": 0.0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.6363636363636364
+      },
+      {
+       "name": "OTLosses",
+       "value": 0.0
+      }
+     ],
+     "summary": "7-4",
+     "type": "home"
+    },
+    {
+     "description": "Away Record",
+     "stats": [
+      {
+       "name": "wins",
+       "value": 5.0
+      },
+      {
+       "name": "losses",
+       "value": 3.0
+      },
+      {
+       "name": "ties",
+       "value": 0.0
+      },
+      {
+       "name": "winPercent",
+       "value": 0.625
+      },
+      {
+       "name": "OTLosses",
+       "value": 0.0
+      }
+     ],
+     "summary": "5-3",
+     "type": "road"
+    }
+   ]
+  },
+  "shortDisplayName": "Knicks",
+  "slug": "new-york-knicks",
+  "standingSummary": "2nd in Atlantic Division"
+ }
+}

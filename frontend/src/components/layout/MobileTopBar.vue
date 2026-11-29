@@ -1,0 +1,24 @@
+<script setup lang="ts">
+import { useRoute } from 'vue-router'
+import BackButton from '@/components/ui/BackButton.vue'
+import BrandMark from './BrandMark.vue'
+import ThemeToggle from './ThemeToggle.vue'
+import Wordmark from './Wordmark.vue'
+
+const route = useRoute()
+</script>
+
+<template>
+  <header class="glass-bar pt-safe sticky top-0 z-20 border-b border-line">
+    <div class="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
+      <div class="flex min-w-0 items-center gap-2.5">
+        <BackButton v-if="route.meta.detail" icon-only />
+        <RouterLink to="/" class="flex items-center gap-2" aria-label="Courtside home">
+          <BrandMark class="size-8" />
+          <Wordmark class="text-[1.45rem]" />
+        </RouterLink>
+      </div>
+      <ThemeToggle />
+    </div>
+  </header>
+</template>

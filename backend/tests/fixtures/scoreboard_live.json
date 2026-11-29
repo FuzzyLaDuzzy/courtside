@@ -1,0 +1,544 @@
+{
+ "leagues": [
+  {
+   "id": "46",
+   "season": {
+    "year": 2027,
+    "startDate": "2026-09-30T07:00Z",
+    "endDate": "2027-06-26T06:59Z",
+    "displayName": "2026-27",
+    "type": {
+     "id": "2",
+     "type": 2,
+     "name": "Regular Season",
+     "abbreviation": "reg"
+    }
+   },
+   "calendarType": "day",
+   "calendar": [
+    "2026-10-03T07:00Z",
+    "2026-10-04T07:00Z",
+    "2026-10-05T07:00Z",
+    "2026-10-06T07:00Z",
+    "2026-10-07T07:00Z"
+   ]
+  }
+ ],
+ "events": [
+  {
+   "id": "401909326",
+   "uid": "s:40~l:46~e:401909326",
+   "date": "2026-11-28T00:00Z",
+   "name": "Miami Heat at New York Knicks",
+   "shortName": "MIA @ NY",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401909326",
+     "uid": "s:40~l:46~e:401909326~c:401909326",
+     "date": "2026-11-28T00:00Z",
+     "attendance": 19812,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": true,
+     "recent": false,
+     "venue": {
+      "id": "1830",
+      "fullName": "Madison Square Garden",
+      "address": {
+       "city": "New York",
+       "state": "NY"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "18",
+       "uid": "s:40~l:46~t:18",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "18",
+        "uid": "s:40~l:46~t:18",
+        "location": "New York",
+        "name": "Knicks",
+        "abbreviation": "NY",
+        "displayName": "New York Knicks",
+        "shortDisplayName": "Knicks",
+        "color": "1d428a",
+        "alternateColor": "f58426",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/ny.png"
+       },
+       "score": "79",
+       "linescores": [
+        {
+         "value": 21.0,
+         "displayValue": "21",
+         "period": 1
+        },
+        {
+         "value": 23.0,
+         "displayValue": "23",
+         "period": 2
+        },
+        {
+         "value": 35.0,
+         "displayValue": "35",
+         "period": 3
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "27",
+           "value": 27.0,
+           "athlete": {
+            "id": "3934672",
+            "fullName": "Jalen Brunson",
+            "displayName": "Jalen Brunson",
+            "shortName": "J. Brunson",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/3934672.png",
+            "jersey": "11",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "18"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "18"
+           }
+          }
+         ]
+        }
+       ],
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-7"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "7-4"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "5-3"
+        }
+       ]
+      },
+      {
+       "id": "14",
+       "uid": "s:40~l:46~t:14",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "14",
+        "uid": "s:40~l:46~t:14",
+        "location": "Miami",
+        "name": "Heat",
+        "abbreviation": "MIA",
+        "displayName": "Miami Heat",
+        "shortDisplayName": "Heat",
+        "color": "98002e",
+        "alternateColor": "000000",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mia.png"
+       },
+       "score": "86",
+       "linescores": [
+        {
+         "value": 31.0,
+         "displayValue": "31",
+         "period": 1
+        },
+        {
+         "value": 29.0,
+         "displayValue": "29",
+         "period": 2
+        },
+        {
+         "value": 26.0,
+         "displayValue": "26",
+         "period": 3
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "25",
+           "value": 25.0,
+           "athlete": {
+            "id": "4066261",
+            "fullName": "Bam Adebayo",
+            "displayName": "Bam Adebayo",
+            "shortName": "B. Adebayo",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png",
+            "jersey": "13",
+            "position": {
+             "abbreviation": "C"
+            },
+            "team": {
+             "id": "14"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "14"
+           }
+          }
+         ]
+        }
+       ],
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "11-7"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "6-3"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "5-4"
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA Cup - Group Play"
+      }
+     ],
+     "status": {
+      "clock": 720.0,
+      "displayClock": "12:00",
+      "period": 4,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "national",
+       "names": [
+        "Prime Video"
+       ]
+      }
+     ],
+     "startDate": "2026-11-28T00:00Z",
+     "broadcast": "Prime Video"
+    }
+   ],
+   "status": {
+    "clock": 342.0,
+    "displayClock": "5:42",
+    "period": 3,
+    "type": {
+     "id": "2",
+     "name": "STATUS_IN_PROGRESS",
+     "state": "in",
+     "completed": false,
+     "description": "In Progress",
+     "detail": "5:42 - 3rd Quarter",
+     "shortDetail": "5:42 - 3rd"
+    }
+   }
+  },
+  {
+   "id": "401909327",
+   "uid": "s:40~l:46~e:401909327",
+   "date": "2026-11-28T00:30Z",
+   "name": "Milwaukee Bucks at Detroit Pistons",
+   "shortName": "MIL @ DET",
+   "season": {
+    "year": 2027,
+    "type": 2,
+    "slug": "regular-season"
+   },
+   "competitions": [
+    {
+     "id": "401909327",
+     "uid": "s:40~l:46~e:401909327~c:401909327",
+     "date": "2026-11-28T00:30Z",
+     "attendance": 19109,
+     "type": {
+      "id": "1",
+      "abbreviation": "STD"
+     },
+     "timeValid": true,
+     "neutralSite": false,
+     "conferenceCompetition": false,
+     "playByPlayAvailable": true,
+     "recent": false,
+     "venue": {
+      "id": "5404",
+      "fullName": "Little Caesars Arena",
+      "address": {
+       "city": "Detroit",
+       "state": "MI"
+      },
+      "indoor": true
+     },
+     "competitors": [
+      {
+       "id": "8",
+       "uid": "s:40~l:46~t:8",
+       "type": "team",
+       "order": 0,
+       "homeAway": "home",
+       "team": {
+        "id": "8",
+        "uid": "s:40~l:46~t:8",
+        "location": "Detroit",
+        "name": "Pistons",
+        "abbreviation": "DET",
+        "displayName": "Detroit Pistons",
+        "shortDisplayName": "Pistons",
+        "color": "1d428a",
+        "alternateColor": "c8102e",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/det.png"
+       },
+       "score": "48",
+       "linescores": [
+        {
+         "value": 24.0,
+         "displayValue": "24",
+         "period": 1
+        },
+        {
+         "value": 24.0,
+         "displayValue": "24",
+         "period": 2
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "22",
+           "value": 22.0,
+           "athlete": {
+            "id": "4395702",
+            "fullName": "Isaiah Joe",
+            "displayName": "Isaiah Joe",
+            "shortName": "I. Joe",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/4395702.png",
+            "jersey": "17",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "8"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "8"
+           }
+          }
+         ]
+        }
+       ],
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "12-6"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "4-3"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "8-3"
+        }
+       ]
+      },
+      {
+       "id": "15",
+       "uid": "s:40~l:46~t:15",
+       "type": "team",
+       "order": 1,
+       "homeAway": "away",
+       "team": {
+        "id": "15",
+        "uid": "s:40~l:46~t:15",
+        "location": "Milwaukee",
+        "name": "Bucks",
+        "abbreviation": "MIL",
+        "displayName": "Milwaukee Bucks",
+        "shortDisplayName": "Bucks",
+        "color": "00471b",
+        "alternateColor": "eee1c6",
+        "isActive": true,
+        "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+        "logoDark": "https://a.espncdn.com/i/teamlogos/nba/500-dark/scoreboard/mil.png"
+       },
+       "score": "50",
+       "linescores": [
+        {
+         "value": 29.0,
+         "displayValue": "29",
+         "period": 1
+        },
+        {
+         "value": 21.0,
+         "displayValue": "21",
+         "period": 2
+        }
+       ],
+       "leaders": [
+        {
+         "name": "points",
+         "displayName": "Points",
+         "shortDisplayName": "Pts",
+         "abbreviation": "Pts",
+         "leaders": [
+          {
+           "displayValue": "23",
+           "value": 23.0,
+           "athlete": {
+            "id": "5082206",
+            "fullName": "Brayden Burries",
+            "displayName": "Brayden Burries",
+            "shortName": "B. Burries",
+            "headshot": "https://a.espncdn.com/i/headshots/nba/players/full/5082206.png",
+            "jersey": "0",
+            "position": {
+             "abbreviation": "G"
+            },
+            "team": {
+             "id": "15"
+            },
+            "active": true
+           },
+           "team": {
+            "id": "15"
+           }
+          }
+         ]
+        }
+       ],
+       "records": [
+        {
+         "name": "overall",
+         "abbreviation": "Game",
+         "type": "total",
+         "summary": "2-18"
+        },
+        {
+         "name": "Home",
+         "type": "home",
+         "summary": "1-9"
+        },
+        {
+         "name": "Road",
+         "type": "road",
+         "summary": "1-9"
+        }
+       ]
+      }
+     ],
+     "notes": [
+      {
+       "type": "event",
+       "headline": "NBA Cup - Group Play"
+      }
+     ],
+     "status": {
+      "clock": 0.0,
+      "displayClock": "0.0",
+      "period": 4,
+      "type": {
+       "id": "3",
+       "name": "STATUS_FINAL",
+       "state": "post",
+       "completed": true,
+       "description": "Final",
+       "detail": "Final",
+       "shortDetail": "Final"
+      }
+     },
+     "broadcasts": [
+      {
+       "market": "away",
+       "names": [
+        "MyMi",
+        "Bucks App"
+       ]
+      }
+     ],
+     "startDate": "2026-11-28T00:30Z",
+     "broadcast": ""
+    }
+   ],
+   "status": {
+    "clock": 0.0,
+    "displayClock": "0.0",
+    "period": 2,
+    "type": {
+     "id": "23",
+     "name": "STATUS_HALFTIME",
+     "state": "in",
+     "completed": false,
+     "description": "Halftime",
+     "detail": "Halftime",
+     "shortDetail": "Halftime"
+    }
+   }
+  }
+ ]
+}
