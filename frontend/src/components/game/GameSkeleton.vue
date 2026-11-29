@@ -1,6 +1,11 @@
+<script setup lang="ts">
+/** `transitionName` lets a tapped game card grow into this placeholder. */
+defineProps<{ transitionName?: string }>()
+</script>
+
 <template>
   <div aria-busy="true" aria-label="Loading game" data-testid="game-skeleton">
-    <div class="glass rounded-3xl px-4 py-6 sm:px-8 sm:py-8">
+    <div class="glass rounded-3xl px-4 py-6 sm:px-8 sm:py-8" :style="{ viewTransitionName: transitionName }">
       <div class="skeleton mx-auto h-7 w-24 rounded-full" />
       <div class="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4">
         <div class="flex flex-col items-center gap-2">

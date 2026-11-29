@@ -15,8 +15,10 @@ A fast, installable basketball stats app: live scores, box scores, standings and
 | --- | --- |
 | ![Box score and team comparison](docs/screenshots/desktop-game.png) | ![Player page with points trend](docs/screenshots/desktop-player.png) |
 | ![Team page](docs/screenshots/desktop-team.png) | ![Standings](docs/screenshots/desktop-standings.png) |
+| ![League leaders](docs/screenshots/desktop-players.png) | ![All teams](docs/screenshots/desktop-teams.png) |
 | ![Search](docs/screenshots/desktop-search.png) | ![Light mode](docs/screenshots/desktop-game-light.png) |
 | ![Home on a phone](docs/screenshots/phone-home.png) | ![Standings on a phone](docs/screenshots/phone-standings.png) |
+| ![Leaders on a phone](docs/screenshots/phone-players.png) | ![Teams on a phone](docs/screenshots/phone-teams.png) |
 
 Screenshots are generated from recorded data (`npm run screenshots`). ESPN images are blocked while capturing, so logos and headshots show the app's team-coloured initials fallback instead.
 </details>
@@ -27,10 +29,13 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 - **Game**: score by quarter (with overtime), full box score for both teams, team comparison bars (FG%, 3P%, REB, AST, TOV), top performers. Before tip-off: season averages and team leaders.
 - **Player**: bio, season averages with career comparison, last 10 games, points-per-game trend chart with a 5-game average.
 - **Team**: record (home/road), standing, roster with headshots and injuries, last and next 5 games.
+- **Teams**: all 30 teams by conference with record, seed and streak; follow any of them in one tap.
+- **Players**: league leaders in 11 categories (points, rebounds, assists, steals, blocks, threes, shooting %, double-doubles, minutes), top 10 each, plus the players you follow.
 - **Standings**: East/West with W-L, PCT, GB, streak, home/away, last 10; playoff and play-in zones.
 - **Search**: teams match instantly as you type (nicknames like "sixers" or "dubs" work), players follow a moment later; full keyboard support.
 - **Favorites**: follow teams and players; saved on the device.
-- Dark mode first with a light mode toggle, skeleton loaders, pull-to-refresh on phones, clear empty, error and offline states.
+- Violet, dark-first design with a light mode (the theme spreads in a circle from the toggle), skeleton loaders, pull-to-refresh on phones, clear empty, error and offline states.
+- Motion: pages slide in, a game card grows into its game page, the active tab slides, lists rise in and re-order smoothly, live scores pop when they change, stats count up and charts draw in. Everything respects the system's "reduce motion" setting.
 
 ## Install it as an app
 
@@ -93,7 +98,7 @@ You can also try the app on a phone on your Wi-Fi without building anything: run
 | Scoreboard / game with a live game (or one tipping off within 15 min) | 30 s |
 | Upcoming games | until 15 min before tip-off, max 10 min |
 | Finished games | 24 h |
-| Standings, season averages, rosters | 6 h |
+| Standings, season averages, rosters, league leaders | 6 h |
 | Player game log (last 10 games, points trend) | 30 min |
 | Team schedule (last/next 5) | 15 min, 30 s while the team is playing or about to |
 | Team list, player search | 24 h, 1 h |
@@ -190,6 +195,7 @@ Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origi
 | `GET /api/teams` | All 30 teams (used for instant team search) |
 | `GET /api/teams/{id}` | Record, roster, last 5 and next 5 games |
 | `GET /api/standings` | East/West tables; win % and games behind are computed, not copied |
+| `GET /api/leaders` | League leaders by category, top 10 each (percentages normalised to 0-100) |
 | `GET /api/search?q=` | Players whose name starts with `q` (2+ characters) |
 | `GET /api/health` | Liveness, provider, cache size |
 

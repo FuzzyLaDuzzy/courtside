@@ -48,9 +48,10 @@ const ZONE_BAR = { playoff: 'bg-accent', playin: 'bg-ink-dim', out: 'bg-transpar
       </thead>
       <tbody>
         <tr
-          v-for="{ entry, zone: z, newZone, streak } in rows"
+          v-for="({ entry, zone: z, newZone, streak }, i) in rows"
           :key="entry.team.id"
-          class="group"
+          class="rise group"
+          :style="{ '--i': i }"
           :class="newZone ? 'border-t-2 border-line-strong' : 'border-t border-line'"
           :data-zone="z"
         >

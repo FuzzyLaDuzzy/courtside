@@ -7,9 +7,11 @@ import { createEntryCache } from './entryCache'
 export const useLeagueStore = defineStore('league', () => {
   const teamsCache = createEntryCache((_key, { fresh }) => api.teams({ fresh }))
   const standingsCache = createEntryCache((_key, { fresh }) => api.standings({ fresh }))
+  const leadersCache = createEntryCache((_key, { fresh }) => api.leaders({ fresh }))
 
   const teams = computed(() => teamsCache.get('all'))
   const standings = computed(() => standingsCache.get('current'))
+  const leaders = computed(() => leadersCache.get('current'))
 
   function loadTeams({ fresh = false } = {}) {
     if (!fresh && teams.value.data) return Promise.resolve()
@@ -20,12 +22,19 @@ export const useLeagueStore = defineStore('league', () => {
     return standingsCache.load('current', { fresh })
   }
 
+  function loadLeaders({ fresh = false } = {}) {
+    return leadersCache.load('current', { fresh })
+  }
+
   return {
     teamsEntries: teamsCache.entries,
     standingsEntries: standingsCache.entries,
+    leadersEntries: leadersCache.entries,
     teams,
     standings,
     loadTeams,
     loadStandings,
+    leaders,
+    loadLeaders,
   }
 })

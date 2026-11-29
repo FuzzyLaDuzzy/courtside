@@ -1,52 +1,58 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------ tokens */
+/* Accent contrast (WCAG): dark #a98bff 7.4:1 on canvas, ink-on-accent 7.1:1;
+   light #6b38f0 5.4:1 on canvas, white-on-accent 6.1:1. */
 
 :root {
   color-scheme: dark;
-  --c-canvas: #07090e;
-  --c-canvas-raised: #0d1119;
+  --c-canvas: #07080f;
+  --c-canvas-raised: #0e0d1a;
   --c-surface: rgb(255 255 255 / 0.045);
   --c-surface-2: rgb(255 255 255 / 0.085);
   --c-line: rgb(255 255 255 / 0.08);
   --c-line-strong: rgb(255 255 255 / 0.15);
-  --c-ink: #f3f5fa;
-  --c-ink-muted: #9aa3b5;
-  --c-ink-dim: #5f687b;
-  --c-accent: #ff7a2f;
-  --c-accent-ink: #1a0b02;
+  --c-ink: #f4f3fb;
+  --c-ink-muted: #9d9db5;
+  --c-ink-dim: #62637c;
+  --c-accent: #a98bff;
+  --c-accent-strong: #7c4dff;
+  --c-accent-ink: #13092b;
   --c-live: #ff4757;
   --c-win: #3ddc97;
-  --c-bar: rgb(9 12 18 / 0.72);
+  --c-bar: rgb(10 9 20 / 0.72);
   /* chart series (validated: categorical slots 1-2, dark steps) */
   --c-series-1: #3987e5;
   --c-series-2: #d95926;
-  --glow-a: rgb(255 122 47 / 0.11);
-  --glow-b: rgb(64 112 255 / 0.1);
+  --glow-a: rgb(148 102 255 / 0.17);
+  --glow-b: rgb(56 189 248 / 0.07);
   --shadow-card: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 32px -18px rgb(0 0 0 / 0.75);
+  --shadow-glow: 0 0 0 1px rgb(169 139 255 / 0.35), 0 18px 40px -18px rgb(124 77 255 / 0.55);
 }
 
 :root.light {
   color-scheme: light;
-  --c-canvas: #eef1f6;
-  --c-canvas-raised: #f7f8fb;
+  --c-canvas: #f1f0f8;
+  --c-canvas-raised: #f9f8fd;
   --c-surface: rgb(255 255 255 / 0.74);
   --c-surface-2: rgb(255 255 255 / 0.98);
-  --c-line: rgb(12 20 40 / 0.08);
-  --c-line-strong: rgb(12 20 40 / 0.16);
-  --c-ink: #0b1020;
-  --c-ink-muted: #545f73;
-  --c-ink-dim: #8b94a6;
-  --c-accent: #df540c;
+  --c-line: rgb(24 16 56 / 0.08);
+  --c-line-strong: rgb(24 16 56 / 0.16);
+  --c-ink: #0e0b20;
+  --c-ink-muted: #565473;
+  --c-ink-dim: #8e8ca8;
+  --c-accent: #6b38f0;
+  --c-accent-strong: #5b2ee6;
   --c-accent-ink: #ffffff;
   --c-live: #e11d38;
   --c-win: #0c9a5f;
-  --c-bar: rgb(247 248 251 / 0.8);
+  --c-bar: rgb(249 248 253 / 0.8);
   --c-series-1: #2a78d6;
   --c-series-2: #eb6834;
-  --glow-a: rgb(255 122 47 / 0.13);
-  --glow-b: rgb(64 112 255 / 0.09);
-  --shadow-card: 0 1px 2px rgb(12 20 40 / 0.05), 0 14px 32px -20px rgb(12 20 40 / 0.22);
+  --glow-a: rgb(124 77 255 / 0.14);
+  --glow-b: rgb(56 189 248 / 0.1);
+  --shadow-card: 0 1px 2px rgb(24 16 56 / 0.05), 0 14px 32px -20px rgb(24 16 56 / 0.22);
+  --shadow-glow: 0 0 0 1px rgb(107 56 240 / 0.3), 0 18px 40px -20px rgb(107 56 240 / 0.45);
 }
 
 @custom-variant light (&:where(.light, .light *));
@@ -65,6 +71,7 @@
   --color-ink-muted: var(--c-ink-muted);
   --color-ink-dim: var(--c-ink-dim);
   --color-accent: var(--c-accent);
+  --color-accent-strong: var(--c-accent-strong);
   --color-accent-ink: var(--c-accent-ink);
   --color-live: var(--c-live);
   --color-win: var(--c-win);
@@ -102,6 +109,10 @@
   button {
     cursor: pointer;
   }
+
+  ::selection {
+    background: color-mix(in srgb, var(--c-accent) 35%, transparent);
+  }
 }
 
 /* --------------------------------------------------------------- utilities */
@@ -118,6 +129,23 @@
   -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
+/* Interactive cards: lift and a soft violet edge on hover/focus. */
+@utility lift {
+  transition:
+    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+  &:hover,
+  &:focus-visible {
+    transform: translateY(-2px);
+    border-color: transparent;
+    box-shadow: var(--shadow-glow);
+  }
+  &:active {
+    transform: translateY(0) scale(0.99);
+  }
+}
+
 @utility tabular {
   font-variant-numeric: tabular-nums;
 }
@@ -131,7 +159,12 @@
 }
 
 @utility skeleton {
-  background: linear-gradient(90deg, var(--c-surface) 0%, var(--c-surface-2) 50%, var(--c-surface) 100%);
+  background: linear-gradient(
+    90deg,
+    var(--c-surface) 0%,
+    color-mix(in srgb, var(--c-surface-2), var(--c-accent) 6%) 50%,
+    var(--c-surface) 100%
+  );
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
   border-radius: 0.5rem;
@@ -156,18 +189,113 @@
 
 /* -------------------------------------------------------------- background */
 
+/* Two soft glows drifting slowly; only transforms animate (cheap on phones). */
 .app-backdrop {
   position: fixed;
   inset: 0;
   z-index: 0;
+  overflow: hidden;
   pointer-events: none;
-  background:
-    radial-gradient(60rem 36rem at 12% -8%, var(--glow-a), transparent 60%),
-    radial-gradient(50rem 30rem at 100% 0%, var(--glow-b), transparent 60%);
 }
 
-/* ------------------------------------------------------------- transitions */
+.app-backdrop::before,
+.app-backdrop::after {
+  content: '';
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform;
+}
 
+.app-backdrop::before {
+  width: 70rem;
+  height: 44rem;
+  left: -22rem;
+  top: -22rem;
+  background: radial-gradient(closest-side, var(--glow-a), transparent);
+  animation: drift-a 38s ease-in-out infinite alternate;
+}
+
+.app-backdrop::after {
+  width: 60rem;
+  height: 38rem;
+  right: -20rem;
+  top: -18rem;
+  background: radial-gradient(closest-side, var(--glow-b), transparent);
+  animation: drift-b 46s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+  to {
+    transform: translate(14rem, 6rem) scale(1.12);
+  }
+}
+
+@keyframes drift-b {
+  to {
+    transform: translate(-12rem, 9rem) scale(0.92);
+  }
+}
+
+/* ---------------------------------------------------------- page transitions */
+
+/* Browsers with View Transitions: the page content slides, everything else stays. */
+#main {
+  view-transition-name: page;
+}
+
+::view-transition-old(page) {
+  animation: page-out 0.14s ease-in both;
+}
+
+::view-transition-new(page) {
+  animation: page-in 0.32s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+/* A game card growing into the game page (and back). */
+::view-transition-group(*) {
+  animation-duration: 0.38s;
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Theme switch: the new theme spreads in a circle from the toggle button. */
+.theme-switching * {
+  view-transition-name: none !important;
+}
+
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+.theme-switching::view-transition-new(root) {
+  animation: theme-reveal 0.55s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+@keyframes theme-reveal {
+  from {
+    clip-path: circle(0 at var(--reveal-x, 50%) var(--reveal-y, 0));
+  }
+  to {
+    clip-path: circle(var(--reveal-r, 150vmax) at var(--reveal-x, 50%) var(--reveal-y, 0));
+  }
+}
+
+/* Fallback for browsers without View Transitions. */
 .page-enter-active,
 .page-leave-active {
   transition:
@@ -185,6 +313,33 @@
   transform: translateY(-4px);
 }
 
+/* ------------------------------------------------------------- list motion */
+
+/* Items rise in one after another; set --i on each (index). */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+.rise {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 40ms);
+}
+
+/* Game grids: enter staggered, leave fading, slide when the order changes. */
+.cards-enter-active {
+  animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(min(var(--i, 0), 12) * 40ms);
+}
+
+/* No leave animation: replaced cards vanish at once, so the grid never jumps. */
+
+.cards-move {
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity 0.2s ease;
@@ -195,12 +350,98 @@
   opacity: 0;
 }
 
+/* Theme toggle icon. */
+.spin-enter-active,
+.spin-leave-active {
+  transition:
+    opacity 0.25s ease,
+    transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.spin-enter-from {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}
+
+.spin-leave-to {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.6);
+}
+
+/* ------------------------------------------------------------ data motion */
+
+/* A score that just changed. */
+@keyframes bump {
+  0% {
+    transform: scale(1);
+  }
+  30% {
+    transform: scale(1.22);
+    color: var(--c-accent);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.score-bump {
+  display: inline-block;
+  animation: bump 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* Chart: bars grow from the baseline, the average line draws itself. */
+@keyframes grow-up {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+.bar-grow {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: grow-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(min(var(--i, 0), 40) * 14ms);
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+.line-draw {
+  stroke-dasharray: 1;
+  animation: draw 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.35s both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.pop-in {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pop-in 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) 1.1s both;
+}
+
+/* -------------------------------------------------------------- reduced motion */
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

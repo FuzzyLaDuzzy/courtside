@@ -13,6 +13,7 @@ from app.models import (
     Calendar,
     GameDetail,
     GameSummary,
+    LeagueLeaders,
     PlayerGame,
     PlayerHit,
     PlayerOverview,
@@ -76,4 +77,8 @@ class StatsProvider(Protocol):
 
     async def search_players(self, query: str, limit: int = 12) -> list[PlayerHit]:
         """Players whose name starts with the query."""
+        ...
+
+    async def leaders(self) -> LeagueLeaders:
+        """League leaders by category (points, rebounds, ...)."""
         ...

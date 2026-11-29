@@ -158,7 +158,8 @@ const summary = computed(() => {
             v-for="(p, i) in points"
             :key="p.id"
             :d="barPath(i, p.points)"
-            class="fill-series-1 transition-opacity duration-150"
+            :style="{ '--i': i }"
+            class="bar-grow fill-series-1 transition-opacity duration-150"
             :opacity="active == null || active === i ? 1 : 0.45"
           />
         </g>
@@ -169,13 +170,22 @@ const summary = computed(() => {
         </g>
 
         <!-- rolling average line + end dot -->
-        <path v-if="rollingPath" :d="rollingPath" fill="none" class="stroke-series-2" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" />
+        <path
+          v-if="rollingPath"
+          :d="rollingPath"
+          pathLength="1"
+          fill="none"
+          class="line-draw stroke-series-2"
+          stroke-width="2"
+          stroke-linejoin="round"
+          stroke-linecap="round"
+        />
         <circle
           v-if="lastRolling"
           :cx="cx(lastRolling.i)"
           :cy="y(lastRolling.value)"
           r="4"
-          class="fill-series-2 stroke-canvas-raised"
+          class="pop-in fill-series-2 stroke-canvas-raised"
           stroke-width="2"
         />
 

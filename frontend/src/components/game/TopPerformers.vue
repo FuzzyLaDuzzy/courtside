@@ -18,13 +18,13 @@ const rows = computed(() =>
 
 <template>
   <ul v-if="rows.length" class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl:grid-cols-1">
-    <li v-for="row in rows" :key="row.player.id">
+    <li v-for="(row, i) in rows" :key="row.player.id" class="rise" :style="{ '--i': i }">
       <RouterLink
         :to="{ name: 'player', params: { id: row.player.id } }"
-        class="flex items-center gap-2.5 rounded-xl border border-line bg-surface p-3 transition hover:bg-surface-2 sm:gap-3"
+        class="lift flex items-center gap-2.5 rounded-xl border border-line bg-surface p-3 sm:gap-3"
         data-testid="top-performer"
       >
-        <Headshot :src="row.player.headshot" :name="row.player.name" :size="44" :color="row.accent" />
+        <Headshot :src="row.player.headshot" :name="row.player.name" :size="40" :color="row.accent" />
         <div class="min-w-0 flex-1">
           <div class="flex items-center gap-1.5">
             <TeamLogo :team="row.team" :size="16" />

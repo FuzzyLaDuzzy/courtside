@@ -10,6 +10,7 @@ from app.cache import CacheResult
 from app.models import (
     Calendar,
     GameDetail,
+    LeagueLeaders,
     PlayerDetail,
     Scoreboard,
     SearchResults,
@@ -87,6 +88,11 @@ async def teams(request: Request, response: Response) -> Any:
 @router.get("/teams/{team_id}", response_model=TeamDetail)
 async def team(request: Request, response: Response, team_id: EspnId) -> Any:
     return _send(response, await _service(request).team(team_id))
+
+
+@router.get("/leaders", response_model=LeagueLeaders)
+async def leaders(request: Request, response: Response) -> Any:
+    return _send(response, await _service(request).leaders())
 
 
 @router.get("/standings", response_model=Standings)

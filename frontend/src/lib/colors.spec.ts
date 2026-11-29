@@ -55,7 +55,7 @@ describe('teamAccent', () => {
   })
 
   it('falls back to a neutral when colors are missing', () => {
-    expect(teamAccent({ color: null, altColor: null }, 'dark')).toBe('#9aa3b5')
+    expect(teamAccent({ color: null, altColor: null }, 'dark')).toBe('#9d9db5')
   })
 })
 
@@ -96,6 +96,6 @@ describe('matchupAccents', () => {
 
   it('falls back to neutral when nothing distinct is available', () => {
     const twin = { color: '#1d428a', altColor: '#1d428a' }
-    expect(matchupAccents(twin, twin, 'dark').home).toBe('#9aa3b5')
+    expect(matchupAccents(twin, twin, 'dark').home).toBe('#9d9db5')
   })
 })

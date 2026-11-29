@@ -201,11 +201,19 @@ const errorCopy = computed(() => {
         <TransitionGroup
           v-else
           tag="div"
-          name="fade"
+          name="cards"
+          appear
           class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4"
           :class="showPrior ? '2xl:grid-cols-3' : 'xl:grid-cols-3 2xl:grid-cols-4'"
         >
-          <GameCard v-for="game in games" :key="game.id" :game="game" :league-day="selected" :favorite="isFavorite(game)" />
+          <GameCard
+            v-for="(game, i) in games"
+            :key="game.id"
+            :game="game"
+            :league-day="selected"
+            :favorite="isFavorite(game)"
+            :style="{ '--i': i }"
+          />
         </TransitionGroup>
       </section>
 
@@ -217,9 +225,17 @@ const errorCopy = computed(() => {
         <div v-if="!prior?.data" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <GameCardSkeleton v-for="n in 3" :key="n" compact />
         </div>
-        <div v-else class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
-          <GameCard v-for="game in priorGames" :key="game.id" :game="game" :league-day="yesterday" compact :favorite="isFavorite(game)" />
-        </div>
+        <TransitionGroup v-else tag="div" name="cards" appear class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
+          <GameCard
+            v-for="(game, i) in priorGames"
+            :key="game.id"
+            :game="game"
+            :league-day="yesterday"
+            compact
+            :favorite="isFavorite(game)"
+            :style="{ '--i': i + games.length }"
+          />
+        </TransitionGroup>
       </section>
     </div>
   </div>

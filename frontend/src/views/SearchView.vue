@@ -135,7 +135,7 @@ const isActive = (id: string) => activeId.value === id
       <h2 id="browse-heading" class="font-display text-xl font-bold tracking-tight uppercase">Browse teams</h2>
       <ul class="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
         <template v-if="allTeams.length">
-          <li v-for="team in allTeams" :key="team.id">
+          <li v-for="(team, i) in allTeams" :key="team.id" class="rise" :style="{ '--i': i }">
             <RouterLink
               :to="{ name: 'team', params: { id: team.id } }"
               class="flex items-center gap-2.5 rounded-xl border border-line bg-surface p-2.5 transition hover:bg-surface-2"
@@ -153,7 +153,7 @@ const isActive = (id: string) => activeId.value === id
       <section v-if="teamHits.length" role="group" aria-labelledby="teams-heading">
         <h2 id="teams-heading" class="eyebrow text-ink-muted">Teams</h2>
         <ul class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3" role="presentation">
-          <li v-for="team in teamHits" :key="team.id" role="presentation">
+          <li v-for="(team, i) in teamHits" :key="team.id" role="presentation" class="rise" :style="{ '--i': i }">
             <RouterLink
               :id="`opt-team-${team.id}`"
               :to="{ name: 'team', params: { id: team.id } }"
@@ -193,7 +193,7 @@ const isActive = (id: string) => activeId.value === id
           :class="refreshing ? 'opacity-50' : ''"
           role="presentation"
         >
-          <li v-for="player in players" :key="player.id" role="presentation">
+          <li v-for="(player, i) in players" :key="player.id" role="presentation" class="rise" :style="{ '--i': i }">
             <RouterLink
               :id="`opt-player-${player.id}`"
               :to="{ name: 'player', params: { id: player.id } }"

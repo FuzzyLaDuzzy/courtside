@@ -35,6 +35,14 @@ test('capture README screenshots', async ({ page }, testInfo) => {
   await expect(page.getByTestId('standings-east')).toBeVisible()
   await shot(page, 'standings', project)
 
+  await page.goto('/players')
+  await expect(page.getByTestId('leader-card').first()).toBeVisible()
+  await shot(page, 'players', project)
+
+  await page.goto('/teams')
+  await expect(page.getByTestId('teams-east')).toBeVisible()
+  await shot(page, 'teams', project)
+
   if (project === 'desktop') {
     await page.goto(`/team/${FIXTURES.team}`)
     await expect(page.getByTestId('roster')).toBeVisible()

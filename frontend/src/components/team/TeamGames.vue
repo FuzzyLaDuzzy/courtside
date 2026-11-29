@@ -27,7 +27,7 @@ const rows = computed(() =>
 <template>
   <p v-if="!rows.length" class="py-4 text-sm text-ink-muted">{{ empty }}</p>
   <ul v-else class="-mx-2 divide-y divide-line">
-    <li v-for="{ game, view, day, status } in rows" :key="game.id">
+    <li v-for="({ game, view, day, status }, i) in rows" :key="game.id" class="rise" :style="{ '--i': i }">
       <RouterLink
         :to="{ name: 'game', params: { id: game.id } }"
         class="flex items-center gap-3 rounded-lg px-2 py-2.5 transition hover:bg-surface"

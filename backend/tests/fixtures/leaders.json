@@ -1,0 +1,2065 @@
+{
+ "requestedSeason": {
+  "displayName": "2026-27"
+ },
+ "leaders": {
+  "categories": [
+   {
+    "name": "pointsPerGame",
+    "displayName": "Points Per Game",
+    "abbreviation": "PTS",
+    "leaders": [
+     {
+      "displayValue": "36.3",
+      "value": 36.29411697387695,
+      "athlete": {
+       "id": "3945274",
+       "displayName": "Luka Doncic",
+       "shortName": "L. Doncic",
+       "jersey": "77",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
+        "alt": "Luka Doncic"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "13",
+       "abbreviation": "LAL",
+       "displayName": "Los Angeles Lakers",
+       "name": "Lakers",
+       "color": "552583",
+       "alternateColor": "fdb927",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "32.0",
+      "value": 32.0,
+      "athlete": {
+       "id": "4278073",
+       "displayName": "Shai Gilgeous-Alexander",
+       "shortName": "S. Gilgeous-Alexander",
+       "jersey": "2",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4278073.png",
+        "alt": "Shai Gilgeous-Alexander"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "25",
+       "abbreviation": "OKC",
+       "displayName": "Oklahoma City Thunder",
+       "name": "Thunder",
+       "color": "007ac1",
+       "alternateColor": "ef3b24",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/okc.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/okc.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "30.4",
+      "value": 30.36842155456543,
+      "athlete": {
+       "id": "5104157",
+       "displayName": "Victor Wembanyama",
+       "shortName": "V. Wembanyama",
+       "jersey": "1",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
+        "alt": "Victor Wembanyama"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs",
+       "name": "Spurs",
+       "color": "000000",
+       "alternateColor": "c4ced4",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "28.1",
+      "value": 28.058822631835938,
+      "athlete": {
+       "id": "3032977",
+       "displayName": "Giannis Antetokounmpo",
+       "shortName": "G. Antetokounmpo",
+       "jersey": "7",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
+        "alt": "Giannis Antetokounmpo"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "14",
+       "abbreviation": "MIA",
+       "displayName": "Miami Heat",
+       "name": "Heat",
+       "color": "98002e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "26.9",
+      "value": 26.882352828979492,
+      "athlete": {
+       "id": "4065648",
+       "displayName": "Jayson Tatum",
+       "shortName": "J. Tatum",
+       "jersey": "0",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4065648.png",
+        "alt": "Jayson Tatum"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "2",
+       "abbreviation": "BOS",
+       "displayName": "Boston Celtics",
+       "name": "Celtics",
+       "color": "008348",
+       "alternateColor": "ffffff",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/bos.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "assistsPerGame",
+    "displayName": "Assists Per Game",
+    "abbreviation": "AST",
+    "leaders": [
+     {
+      "displayValue": "9.3",
+      "value": 9.29411792755127,
+      "athlete": {
+       "id": "3112335",
+       "displayName": "Nikola Jokic",
+       "shortName": "N. Jokic",
+       "jersey": "15",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3112335.png",
+        "alt": "Nikola Jokic"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "7",
+       "abbreviation": "DEN",
+       "displayName": "Denver Nuggets",
+       "name": "Nuggets",
+       "color": "0e2240",
+       "alternateColor": "fec524",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/den.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "9.2",
+      "value": 9.222222328186035,
+      "athlete": {
+       "id": "4871145",
+       "displayName": "Josh Giddey",
+       "shortName": "J. Giddey",
+       "jersey": "3",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4871145.png",
+        "alt": "Josh Giddey"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "4",
+       "abbreviation": "CHI",
+       "displayName": "Chicago Bulls",
+       "name": "Bulls",
+       "color": "ce1141",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/chi.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/chi.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "8.9",
+      "value": 8.850000381469727,
+      "athlete": {
+       "id": "4277905",
+       "displayName": "Trae Young",
+       "shortName": "T. Young",
+       "jersey": "3",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4277905.png",
+        "alt": "Trae Young"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "27",
+       "abbreviation": "WSH",
+       "displayName": "Washington Wizards",
+       "name": "Wizards",
+       "color": "e31837",
+       "alternateColor": "002b5c",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/wsh.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/wsh.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "8.7",
+      "value": 8.722222328186035,
+      "athlete": {
+       "id": "4278053",
+       "displayName": "Davion Mitchell",
+       "shortName": "D. Mitchell",
+       "jersey": "2",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4278053.png",
+        "alt": "Davion Mitchell"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "14",
+       "abbreviation": "MIA",
+       "displayName": "Miami Heat",
+       "name": "Heat",
+       "color": "98002e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "8.3",
+      "value": 8.333333015441895,
+      "athlete": {
+       "id": "4432166",
+       "displayName": "Cade Cunningham",
+       "shortName": "C. Cunningham",
+       "jersey": "2",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4432166.png",
+        "alt": "Cade Cunningham"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons",
+       "name": "Pistons",
+       "color": "1d428a",
+       "alternateColor": "c8102e",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/det.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "fieldGoalPercentage",
+    "displayName": "Field Goal Percentage",
+    "abbreviation": "FG%",
+    "leaders": [
+     {
+      "displayValue": "66.7",
+      "value": 66.66699981689453,
+      "athlete": {
+       "id": "4433136",
+       "displayName": "Walker Kessler",
+       "shortName": "W. Kessler",
+       "jersey": "14",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png",
+        "alt": "Walker Kessler"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "13",
+       "abbreviation": "LAL",
+       "displayName": "Los Angeles Lakers",
+       "name": "Lakers",
+       "color": "552583",
+       "alternateColor": "fdb927",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "65.4",
+      "value": 65.35900115966797,
+      "athlete": {
+       "id": "3155942",
+       "displayName": "Domantas Sabonis",
+       "shortName": "D. Sabonis",
+       "jersey": "11",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png",
+        "alt": "Domantas Sabonis"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "23",
+       "abbreviation": "SAC",
+       "displayName": "Sacramento Kings",
+       "name": "Kings",
+       "color": "5a2d81",
+       "alternateColor": "6a7a82",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/sac.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "63.0",
+      "value": 62.992000579833984,
+      "athlete": {
+       "id": "4066328",
+       "displayName": "Jarrett Allen",
+       "shortName": "J. Allen",
+       "jersey": "31",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4066328.png",
+        "alt": "Jarrett Allen"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "5",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Cavaliers",
+       "name": "Cavaliers",
+       "color": "860038",
+       "alternateColor": "bc945c",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/cle.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "59.8",
+      "value": 59.80400085449219,
+      "athlete": {
+       "id": "3032977",
+       "displayName": "Giannis Antetokounmpo",
+       "shortName": "G. Antetokounmpo",
+       "jersey": "7",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
+        "alt": "Giannis Antetokounmpo"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "14",
+       "abbreviation": "MIA",
+       "displayName": "Miami Heat",
+       "name": "Heat",
+       "color": "98002e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "59.5",
+      "value": 59.50400161743164,
+      "athlete": {
+       "id": "4397424",
+       "displayName": "Neemias Queta",
+       "shortName": "N. Queta",
+       "jersey": "88",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4397424.png",
+        "alt": "Neemias Queta"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "2",
+       "abbreviation": "BOS",
+       "displayName": "Boston Celtics",
+       "name": "Celtics",
+       "color": "008348",
+       "alternateColor": "ffffff",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/bos.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "reboundsPerGame",
+    "displayName": "Rebounds Per Game",
+    "abbreviation": "REB",
+    "leaders": [
+     {
+      "displayValue": "13.4",
+      "value": 13.44444465637207,
+      "athlete": {
+       "id": "3136195",
+       "displayName": "Karl-Anthony Towns",
+       "shortName": "K. Towns",
+       "jersey": "32",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3136195.png",
+        "alt": "Karl-Anthony Towns"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "18",
+       "abbreviation": "NY",
+       "displayName": "New York Knicks",
+       "name": "Knicks",
+       "color": "1d428a",
+       "alternateColor": "f58426",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/ny.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/ny.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "13.3",
+      "value": 13.29411792755127,
+      "athlete": {
+       "id": "3032977",
+       "displayName": "Giannis Antetokounmpo",
+       "shortName": "G. Antetokounmpo",
+       "jersey": "7",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3032977.png",
+        "alt": "Giannis Antetokounmpo"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "14",
+       "abbreviation": "MIA",
+       "displayName": "Miami Heat",
+       "name": "Heat",
+       "color": "98002e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "13.3",
+      "value": 13.29411792755127,
+      "athlete": {
+       "id": "3155942",
+       "displayName": "Domantas Sabonis",
+       "shortName": "D. Sabonis",
+       "jersey": "11",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3155942.png",
+        "alt": "Domantas Sabonis"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "23",
+       "abbreviation": "SAC",
+       "displayName": "Sacramento Kings",
+       "name": "Kings",
+       "color": "5a2d81",
+       "alternateColor": "6a7a82",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sac.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/sac.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "12.7",
+      "value": 12.684210777282715,
+      "athlete": {
+       "id": "5104157",
+       "displayName": "Victor Wembanyama",
+       "shortName": "V. Wembanyama",
+       "jersey": "1",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
+        "alt": "Victor Wembanyama"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs",
+       "name": "Spurs",
+       "color": "000000",
+       "alternateColor": "c4ced4",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "11.2",
+      "value": 11.1578950881958,
+      "athlete": {
+       "id": "5105565",
+       "displayName": "Donovan Clingan",
+       "shortName": "D. Clingan",
+       "jersey": "23",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png",
+        "alt": "Donovan Clingan"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers",
+       "name": "Trail Blazers",
+       "color": "e03a3e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/por.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "stealsPerGame",
+    "displayName": "Steals Per Game",
+    "abbreviation": "STL",
+    "leaders": [
+     {
+      "displayValue": "3.1",
+      "value": 3.055555582046509,
+      "athlete": {
+       "id": "4869342",
+       "displayName": "Dyson Daniels",
+       "shortName": "D. Daniels",
+       "jersey": "5",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4869342.png",
+        "alt": "Dyson Daniels"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "1",
+       "abbreviation": "ATL",
+       "displayName": "Atlanta Hawks",
+       "name": "Hawks",
+       "color": "c8102e",
+       "alternateColor": "fdb927",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/atl.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/atl.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "2.4",
+      "value": 2.3684210777282715,
+      "athlete": {
+       "id": "3907498",
+       "displayName": "Matisse Thybulle",
+       "shortName": "M. Thybulle",
+       "jersey": "4",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3907498.png",
+        "alt": "Matisse Thybulle"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "13",
+       "abbreviation": "LAL",
+       "displayName": "Los Angeles Lakers",
+       "name": "Lakers",
+       "color": "552583",
+       "alternateColor": "fdb927",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "2.1",
+      "value": 2.125,
+      "athlete": {
+       "id": "4251",
+       "displayName": "Paul George",
+       "shortName": "P. George",
+       "jersey": "13",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4251.png",
+        "alt": "Paul George"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "2",
+       "abbreviation": "BOS",
+       "displayName": "Boston Celtics",
+       "name": "Celtics",
+       "color": "008348",
+       "alternateColor": "ffffff",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/bos.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/bos.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "2.1",
+      "value": 2.058823585510254,
+      "athlete": {
+       "id": "4431767",
+       "displayName": "Christian Braun",
+       "shortName": "C. Braun",
+       "jersey": "0",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4431767.png",
+        "alt": "Christian Braun"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "7",
+       "abbreviation": "DEN",
+       "displayName": "Denver Nuggets",
+       "name": "Nuggets",
+       "color": "0e2240",
+       "alternateColor": "fec524",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/den.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/den.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "1.9",
+      "value": 1.9444444179534912,
+      "athlete": {
+       "id": "4066261",
+       "displayName": "Bam Adebayo",
+       "shortName": "B. Adebayo",
+       "jersey": "13",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4066261.png",
+        "alt": "Bam Adebayo"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "14",
+       "abbreviation": "MIA",
+       "displayName": "Miami Heat",
+       "name": "Heat",
+       "color": "98002e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "blocksPerGame",
+    "displayName": "Blocks Per Game",
+    "abbreviation": "BLK",
+    "leaders": [
+     {
+      "displayValue": "3.7",
+      "value": 3.736842155456543,
+      "athlete": {
+       "id": "5104157",
+       "displayName": "Victor Wembanyama",
+       "shortName": "V. Wembanyama",
+       "jersey": "1",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
+        "alt": "Victor Wembanyama"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs",
+       "name": "Spurs",
+       "color": "000000",
+       "alternateColor": "c4ced4",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "2.3",
+      "value": 2.263157844543457,
+      "athlete": {
+       "id": "3133628",
+       "displayName": "Myles Turner",
+       "shortName": "M. Turner",
+       "jersey": "3",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3133628.png",
+        "alt": "Myles Turner"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "15",
+       "abbreviation": "MIL",
+       "displayName": "Milwaukee Bucks",
+       "name": "Bucks",
+       "color": "00471b",
+       "alternateColor": "eee1c6",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mil.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mil.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "2.1",
+      "value": 2.1052632331848145,
+      "athlete": {
+       "id": "5105565",
+       "displayName": "Donovan Clingan",
+       "shortName": "D. Clingan",
+       "jersey": "23",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5105565.png",
+        "alt": "Donovan Clingan"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "22",
+       "abbreviation": "POR",
+       "displayName": "Portland Trail Blazers",
+       "name": "Trail Blazers",
+       "color": "e03a3e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/por.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/por.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "2.1",
+      "value": 2.055555582046509,
+      "athlete": {
+       "id": "4433136",
+       "displayName": "Walker Kessler",
+       "shortName": "W. Kessler",
+       "jersey": "14",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4433136.png",
+        "alt": "Walker Kessler"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "13",
+       "abbreviation": "LAL",
+       "displayName": "Los Angeles Lakers",
+       "name": "Lakers",
+       "color": "552583",
+       "alternateColor": "fdb927",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "1.8",
+      "value": 1.7999999523162842,
+      "athlete": {
+       "id": "4576087",
+       "displayName": "Peyton Watson",
+       "shortName": "P. Watson",
+       "jersey": "8",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4576087.png",
+        "alt": "Peyton Watson"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "5",
+       "abbreviation": "CLE",
+       "displayName": "Cleveland Cavaliers",
+       "name": "Cavaliers",
+       "color": "860038",
+       "alternateColor": "bc945c",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/cle.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/cle.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "PER",
+    "displayName": "Player Efficiency Rating",
+    "abbreviation": "PER",
+    "leaders": [
+     {
+      "displayValue": "36.8",
+      "value": 36.808998107910156,
+      "athlete": {
+       "id": "5104157",
+       "displayName": "Victor Wembanyama",
+       "shortName": "V. Wembanyama",
+       "jersey": "1",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/5104157.png",
+        "alt": "Victor Wembanyama"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "24",
+       "abbreviation": "SA",
+       "displayName": "San Antonio Spurs",
+       "name": "Spurs",
+       "color": "000000",
+       "alternateColor": "c4ced4",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/sa.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "33.5",
+      "value": 33.46200180053711,
+      "athlete": {
+       "id": "3975",
+       "displayName": "Stephen Curry",
+       "shortName": "S. Curry",
+       "jersey": "30",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png",
+        "alt": "Stephen Curry"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "9",
+       "abbreviation": "GS",
+       "displayName": "Golden State Warriors",
+       "name": "Warriors",
+       "color": "fdb927",
+       "alternateColor": "1d428a",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/gs.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "32.1",
+      "value": 32.09400177001953,
+      "athlete": {
+       "id": "4870562",
+       "displayName": "Dominick Barlow",
+       "shortName": "D. Barlow",
+       "jersey": "25",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4870562.png",
+        "alt": "Dominick Barlow"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "20",
+       "abbreviation": "PHI",
+       "displayName": "Philadelphia 76ers",
+       "name": "76ers",
+       "color": "1d428a",
+       "alternateColor": "e01234",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/phi.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/phi.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "31.0",
+      "value": 31.006999969482422,
+      "athlete": {
+       "id": "4397204",
+       "displayName": "Colin Castleton",
+       "shortName": "C. Castleton",
+       "jersey": "14",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4397204.png",
+        "alt": "Colin Castleton"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "19",
+       "abbreviation": "ORL",
+       "displayName": "Orlando Magic",
+       "name": "Magic",
+       "color": "0150b5",
+       "alternateColor": "9ca0a3",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/orl.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "30.2",
+      "value": 30.17799949645996,
+      "athlete": {
+       "id": "4433621",
+       "displayName": "Jalen Duren",
+       "shortName": "J. Duren",
+       "jersey": "0",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4433621.png",
+        "alt": "Jalen Duren"
+       },
+       "position": {
+        "id": "9",
+        "name": "Center",
+        "displayName": "Center",
+        "abbreviation": "C",
+        "leaf": false,
+        "slug": "center"
+       }
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons",
+       "name": "Pistons",
+       "color": "1d428a",
+       "alternateColor": "c8102e",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/det.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   },
+   {
+    "name": "3PointsMadePerGame",
+    "displayName": "Average 3-Point Field Goals Made",
+    "abbreviation": "3PM",
+    "leaders": [
+     {
+      "displayValue": "4.6",
+      "value": 4.588235378265381,
+      "athlete": {
+       "id": "3945274",
+       "displayName": "Luka Doncic",
+       "shortName": "L. Doncic",
+       "jersey": "77",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3945274.png",
+        "alt": "Luka Doncic"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "13",
+       "abbreviation": "LAL",
+       "displayName": "Los Angeles Lakers",
+       "name": "Lakers",
+       "color": "552583",
+       "alternateColor": "fdb927",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/lal.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "4.3",
+      "value": 4.300000190734863,
+      "athlete": {
+       "id": "3975",
+       "displayName": "Stephen Curry",
+       "shortName": "S. Curry",
+       "jersey": "30",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3975.png",
+        "alt": "Stephen Curry"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "9",
+       "abbreviation": "GS",
+       "displayName": "Golden State Warriors",
+       "name": "Warriors",
+       "color": "fdb927",
+       "alternateColor": "1d428a",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/gs.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/gs.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "4.0",
+      "value": 4.0,
+      "athlete": {
+       "id": "4066320",
+       "displayName": "Desmond Bane",
+       "shortName": "D. Bane",
+       "jersey": "3",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/4066320.png",
+        "alt": "Desmond Bane"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "19",
+       "abbreviation": "ORL",
+       "displayName": "Orlando Magic",
+       "name": "Magic",
+       "color": "0150b5",
+       "alternateColor": "9ca0a3",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/orl.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/orl.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "3.9",
+      "value": 3.9166667461395264,
+      "athlete": {
+       "id": "3157465",
+       "displayName": "Duncan Robinson",
+       "shortName": "D. Robinson",
+       "jersey": "55",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/3157465.png",
+        "alt": "Duncan Robinson"
+       },
+       "position": {
+        "id": "7",
+        "name": "Forward",
+        "displayName": "Forward",
+        "abbreviation": "F",
+        "leaf": false,
+        "slug": "forward"
+       }
+      },
+      "team": {
+       "id": "8",
+       "abbreviation": "DET",
+       "displayName": "Detroit Pistons",
+       "name": "Pistons",
+       "color": "1d428a",
+       "alternateColor": "c8102e",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/det.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/det.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     },
+     {
+      "displayValue": "3.7",
+      "value": 3.7058823108673096,
+      "athlete": {
+       "id": "6475",
+       "displayName": "Klay Thompson",
+       "shortName": "K. Thompson",
+       "jersey": "11",
+       "headshot": {
+        "href": "https://a.espncdn.com/i/headshots/nba/players/full/6475.png",
+        "alt": "Klay Thompson"
+       },
+       "position": {
+        "id": "3",
+        "name": "Guard",
+        "displayName": "Guard",
+        "abbreviation": "G",
+        "leaf": false,
+        "slug": "guard"
+       }
+      },
+      "team": {
+       "id": "14",
+       "abbreviation": "MIA",
+       "displayName": "Miami Heat",
+       "name": "Heat",
+       "color": "98002e",
+       "alternateColor": "000000",
+       "logos": [
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "default"
+         ]
+        },
+        {
+         "href": "https://a.espncdn.com/i/teamlogos/nba/500-dark/mia.png",
+         "width": 500,
+         "height": 500,
+         "rel": [
+          "full",
+          "dark"
+         ]
+        }
+       ]
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

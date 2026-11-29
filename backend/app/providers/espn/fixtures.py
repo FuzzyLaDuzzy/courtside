@@ -100,6 +100,7 @@ class FixtureEspnClient:
             self.urls.search: self._search,
             self.urls.teams: lambda _p: self._load("teams"),
             self.urls.standings: lambda _p: self._load("standings"),
+            self.urls.leaders: lambda _p: self._load("leaders"),
         }
         if url in fixed:
             return fixed[url](params)

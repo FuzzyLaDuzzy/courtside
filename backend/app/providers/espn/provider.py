@@ -8,6 +8,7 @@ from app.models import (
     Calendar,
     GameDetail,
     GameSummary,
+    LeagueLeaders,
     PlayerGame,
     PlayerHit,
     PlayerOverview,
@@ -17,7 +18,7 @@ from app.models import (
     TeamRef,
 )
 from app.providers.base import NotFound, UpstreamUnavailable
-from app.providers.espn import athletes, boxscore, mappers, teams
+from app.providers.espn import athletes, boxscore, leaders, mappers, teams
 from app.providers.espn.client import JsonSource
 
 
@@ -115,3 +116,9 @@ class EspnProvider:
             "league": "nba",
         }
         return teams.map_player_search(await self._client.get_json(self._urls.search, params))
+
+    async def leaders(self) -> LeagueLeaders:
+        result = leaders.map_leaders(await self._client.get_json(self._urls.leaders))
+        if not result.categories:
+            raise UpstreamUnavailable("ESPN leaders had no categories")
+        return result

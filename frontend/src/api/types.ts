@@ -297,3 +297,31 @@ export interface SearchResults {
   query: string
   players: PlayerHit[]
 }
+
+// --------------------------------------------------------------------- leaders
+
+export interface LeaderEntry {
+  rank: number
+  athleteId: string
+  name: string
+  shortName: string
+  headshot: string | null
+  position: string | null
+  jersey: string | null
+  team: TeamRef | null
+  value: number | null
+  displayValue: string
+}
+
+export interface LeaderCategory {
+  /** points, rebounds, assists, steals, blocks, threes, fgPct, tpPct, ftPct, doubleDoubles, minutes */
+  key: string
+  label: string
+  title: string
+  leaders: LeaderEntry[]
+}
+
+export interface LeagueLeaders {
+  season: string | null
+  categories: LeaderCategory[]
+}

@@ -61,6 +61,11 @@ class EspnUrls:
     def search(self) -> str:
         return f"{self.web}/common/v3/search"
 
+    @property
+    def leaders(self) -> str:
+        # Same host as the site API, but the v3 path.
+        return f"{self.site.replace('/apis/site/v2/', '/apis/site/v3/')}/leaders"
+
 
 class JsonSource(Protocol):
     """What the ESPN provider needs: URL builders and a JSON getter."""

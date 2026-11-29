@@ -11,10 +11,10 @@ const details = (p: RosterPlayer) =>
 <template>
   <p v-if="!roster.length" class="text-sm text-ink-muted">Roster not available.</p>
   <ul v-else class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 2xl:grid-cols-3" data-testid="roster">
-    <li v-for="player in roster" :key="player.id">
+    <li v-for="(player, i) in roster" :key="player.id" class="rise" :style="{ '--i': i }">
       <RouterLink
         :to="{ name: 'player', params: { id: player.id } }"
-        class="flex items-center gap-3 rounded-xl border border-line bg-surface p-3 transition hover:bg-surface-2"
+        class="lift flex items-center gap-3 rounded-xl border border-line bg-surface p-3"
       >
         <Headshot :src="player.headshot" :name="player.name" :size="48" :color="accent" />
         <div class="min-w-0 flex-1">

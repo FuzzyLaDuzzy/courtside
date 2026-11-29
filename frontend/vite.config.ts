@@ -28,8 +28,8 @@ export default defineConfig({
         scope: '/',
         display: 'standalone',
         orientation: 'any',
-        theme_color: '#07090e',
-        background_color: '#07090e',
+        theme_color: '#07080f',
+        background_color: '#07080f',
         categories: ['sports', 'news'],
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
@@ -79,7 +79,13 @@ export default defineConfig({
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
   },
-  server: { port: 5173, strictPort: true, proxy },
+  server: {
+    port: 5173,
+    strictPort: true,
+    proxy,
+    // The Android project copies the build into itself; don't reload on those files.
+    watch: { ignored: ['**/android/**', '**/playwright-report/**', '**/test-results/**'] },
+  },
   preview: { port: 4173, strictPort: true, proxy },
   test: {
     environment: 'happy-dom',

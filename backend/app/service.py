@@ -13,6 +13,7 @@ from app.models import (
     Calendar,
     GameDetail,
     GameSummary,
+    LeagueLeaders,
     PlayerDetail,
     PlayerGame,
     PlayerOverview,
@@ -111,6 +112,12 @@ class StatsService:
         coming = [g for g in games if g.status.state in ("in", "pre", "postponed")]
         detail = TeamDetail(**dict(overview.value), last_games=finished[-5:][::-1], next_games=coming[:5])
         return _merge(detail, overview, schedule)
+
+    async def leaders(self) -> CacheResult[LeagueLeaders]:
+        async def load() -> tuple[LeagueLeaders, int]:
+            return await self.provider.leaders(), self.settings.ttl_season
+
+        return await self.cache.get_or_load(self._key("leaders"), load)
 
     async def standings(self) -> CacheResult[Standings]:
         async def load() -> tuple[Standings, int]:

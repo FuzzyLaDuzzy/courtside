@@ -73,7 +73,15 @@ const removedName = computed(() => {
         </div>
         <p v-else-if="!todaysGames.length" class="text-sm text-ink-muted">None of your teams play today.</p>
         <div v-else class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          <GameCard v-for="game in todaysGames" :key="game.id" :game="game" :league-day="today" favorite />
+          <GameCard
+            v-for="(game, i) in todaysGames"
+            :key="game.id"
+            class="rise"
+            :style="{ '--i': i }"
+            :game="game"
+            :league-day="today"
+            favorite
+          />
         </div>
       </SectionCard>
 

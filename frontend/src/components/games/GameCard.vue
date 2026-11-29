@@ -3,6 +3,7 @@ import { Star } from '@lucide/vue'
 import { computed } from 'vue'
 import type { GameSummary, GameTeam } from '@/api/types'
 import Headshot from '@/components/ui/Headshot.vue'
+import ScoreNumber from '@/components/ui/ScoreNumber.vue'
 import StatusPill from '@/components/ui/StatusPill.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
 import { matchupAccents } from '@/lib/colors'
@@ -37,7 +38,8 @@ const ariaLabel = computed(() => {
 <template>
   <RouterLink
     :to="{ name: 'game', params: { id: game.id } }"
-    class="glass group relative block overflow-hidden rounded-2xl transition duration-200 hover:-translate-y-0.5 hover:border-line-strong"
+    class="glass lift group relative block overflow-hidden rounded-2xl"
+    :style="{ viewTransitionName: `game-${game.id}` }"
     :aria-label="ariaLabel"
     data-testid="game-card"
   >
@@ -73,7 +75,7 @@ const ariaLabel = computed(() => {
             class="font-display leading-none font-extrabold tabular"
             :class="[compact ? 'text-3xl' : 'text-[2.5rem]', isLoser(side) ? 'text-ink-dim' : 'text-ink']"
           >
-            {{ side.score ?? '–' }}
+            <ScoreNumber :value="side.score" />
           </span>
           <span
             v-if="started"

@@ -1,5 +1,7 @@
+import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import type { Tab } from '@/components/layout/nav'
+import { viewTransitions } from '@/lib/motion'
 import HomeView from '@/views/HomeView.vue'
 
 declare module 'vue-router' {
@@ -26,13 +28,25 @@ export const router = createRouter({
       path: '/player/:id(\\d+)',
       name: 'player',
       component: () => import('@/views/PlayerView.vue'),
-      meta: { title: 'Player', tab: 'search', detail: true },
+      meta: { title: 'Player', tab: 'players', detail: true },
     },
     {
       path: '/team/:id(\\d+)',
       name: 'team',
       component: () => import('@/views/TeamView.vue'),
-      meta: { title: 'Team', tab: 'standings', detail: true },
+      meta: { title: 'Team', tab: 'teams', detail: true },
+    },
+    {
+      path: '/teams',
+      name: 'teams',
+      component: () => import('@/views/TeamsView.vue'),
+      meta: { title: 'Teams', tab: 'teams' },
+    },
+    {
+      path: '/players',
+      name: 'players',
+      component: () => import('@/views/PlayersView.vue'),
+      meta: { title: 'Players', tab: 'players' },
     },
     {
       path: '/standings',
@@ -58,6 +72,29 @@ export const router = createRouter({
     if (savedPosition) return savedPosition
     if (to.path !== from.path) return { top: 0 }
   },
+})
+
+/*
+ * Page changes run inside a View Transition when the browser supports it: the old
+ * page is captured, the navigation finishes, and the new page animates in (see
+ * main.css). Query-only changes (date strip, search box) don't animate.
+ */
+router.beforeResolve((to, from) => {
+  const start = viewTransitions()
+  if (!start || !from.matched.length || to.path === from.path) return
+  return new Promise<void>((resolve) => {
+    start(async () => {
+      const rendered = new Promise<void>((done) => {
+        const stop = router.afterEach(() => {
+          stop()
+          void nextTick(() => done())
+        })
+        setTimeout(done, 1000) // never hold the screen if something goes wrong
+      })
+      resolve()
+      await rendered
+    })
+  })
 })
 
 router.afterEach((to) => {

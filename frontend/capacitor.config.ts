@@ -20,7 +20,7 @@ const config: CapacitorConfig = {
   appName: 'Courtside',
   webDir: 'dist',
   server: localNetwork ? { androidScheme: 'http', cleartext: true } : { androidScheme: 'https' },
-  android: { backgroundColor: '#07090e' },
+  android: { backgroundColor: '#07080f' },
 }
 
 export default config

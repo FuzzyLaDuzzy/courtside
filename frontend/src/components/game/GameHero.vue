@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { GameSummary } from '@/api/types'
+import ScoreNumber from '@/components/ui/ScoreNumber.vue'
 import StatusPill from '@/components/ui/StatusPill.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
 import { formatTipoff, localTimeZone } from '@/lib/dates'
@@ -52,7 +53,11 @@ const facts = computed(() =>
 </script>
 
 <template>
-  <section class="glass relative overflow-hidden rounded-3xl" aria-label="Scoreboard">
+  <section
+    class="glass relative overflow-hidden rounded-3xl"
+    aria-label="Scoreboard"
+    :style="{ viewTransitionName: `game-${game.id}` }"
+  >
     <div class="pointer-events-none absolute inset-0" :style="{ background: wash }" aria-hidden="true" />
     <div class="relative px-3 pt-5 pb-5 sm:px-8 sm:pt-7 sm:pb-6">
       <div class="flex justify-center">
@@ -84,14 +89,14 @@ const facts = computed(() =>
                 class="text-5xl sm:text-7xl lg:text-8xl"
                 :class="game.away.winner === false ? 'text-ink-dim' : 'text-ink'"
               >
-                {{ game.away.score ?? 0 }}
+                <ScoreNumber :value="game.away.score ?? 0" />
               </span>
               <span class="text-2xl text-ink-dim sm:text-4xl" aria-hidden="true">–</span>
               <span
                 class="text-5xl sm:text-7xl lg:text-8xl"
                 :class="game.home.winner === false ? 'text-ink-dim' : 'text-ink'"
               >
-                {{ game.home.score ?? 0 }}
+                <ScoreNumber :value="game.home.score ?? 0" />
               </span>
             </div>
             <div v-else class="text-center">

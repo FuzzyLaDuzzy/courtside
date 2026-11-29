@@ -5,6 +5,7 @@ import BottomTabs from '@/components/layout/BottomTabs.vue'
 import MobileTopBar from '@/components/layout/MobileTopBar.vue'
 import { Hourglass, WifiOff } from '@lucide/vue'
 import { slowRequests } from '@/api/activity'
+import { supportsViewTransitions } from '@/lib/motion'
 import { usePwa } from '@/pwa'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -45,7 +46,8 @@ const { online } = usePwa()
     </Transition>
     <main id="main" class="mx-auto w-full max-w-[1680px] flex-1 px-4 pt-5 sm:px-6 lg:px-10 lg:pt-10">
       <RouterView v-slot="{ Component, route }">
-        <Transition name="page" mode="out-in">
+        <component :is="Component" v-if="supportsViewTransitions" :key="route.path" />
+        <Transition v-else name="page" mode="out-in">
           <component :is="Component" :key="route.path" />
         </Transition>
       </RouterView>

@@ -33,7 +33,11 @@ const route = useRoute()
           :class="route.meta.tab === item.tab ? 'text-accent' : 'text-ink-dim group-hover:text-ink-muted'"
         />
         {{ item.label }}
-        <span v-if="route.meta.tab === item.tab" class="ml-auto h-5 w-1 rounded-full bg-accent" />
+        <span
+          v-if="route.meta.tab === item.tab"
+          class="ml-auto h-5 w-1 rounded-full bg-accent"
+          style="view-transition-name: nav-marker"
+        />
       </RouterLink>
     </nav>
 

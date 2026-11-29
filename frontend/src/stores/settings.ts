@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
-import { ref, watch } from 'vue'
+import { nextTick, ref, watch } from 'vue'
 import { CANVAS, type Theme } from '@/lib/colors'
+import { viewTransitions } from '@/lib/motion'
 import { storage } from '@/lib/storage'
 
 const THEME_KEY = 'courtside:theme'
@@ -23,8 +24,24 @@ export const useSettingsStore = defineStore('settings', () => {
     { immediate: true },
   )
 
-  function toggleTheme() {
-    theme.value = theme.value === 'dark' ? 'light' : 'dark'
+  /** Switch theme; with `origin` (a click point) the new theme spreads in a circle from there. */
+  function toggleTheme(origin?: { x: number; y: number }) {
+    const next: Theme = theme.value === 'dark' ? 'light' : 'dark'
+    const start = viewTransitions()
+    if (!start || !origin) {
+      theme.value = next
+      return
+    }
+    const html = document.documentElement
+    const radius = Math.hypot(Math.max(origin.x, innerWidth - origin.x), Math.max(origin.y, innerHeight - origin.y))
+    html.style.setProperty('--reveal-x', `${origin.x}px`)
+    html.style.setProperty('--reveal-y', `${origin.y}px`)
+    html.style.setProperty('--reveal-r', `${radius}px`)
+    html.classList.add('theme-switching')
+    start(async () => {
+      theme.value = next
+      await nextTick()
+    }).finished.finally(() => html.classList.remove('theme-switching'))
   }
 
   return { theme, toggleTheme }

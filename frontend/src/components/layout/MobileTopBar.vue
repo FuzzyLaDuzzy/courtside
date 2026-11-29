@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Search } from '@lucide/vue'
 import { useRoute } from 'vue-router'
 import BackButton from '@/components/ui/BackButton.vue'
 import BrandMark from './BrandMark.vue'
@@ -21,6 +22,16 @@ const route = useRoute()
       </div>
       <div class="flex items-center gap-2">
         <InstallButton />
+        <RouterLink
+          to="/search"
+          class="grid size-10 place-items-center rounded-full border border-line transition"
+          :class="route.meta.tab === 'search' ? 'bg-accent/15 text-accent' : 'bg-surface text-ink-muted hover:bg-surface-2 hover:text-ink'"
+          aria-label="Search"
+          :aria-current="route.meta.tab === 'search' ? 'page' : undefined"
+          data-testid="top-search"
+        >
+          <Search class="size-[18px]" />
+        </RouterLink>
         <ThemeToggle />
       </div>
     </div>

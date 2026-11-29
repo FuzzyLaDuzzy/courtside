@@ -1,21 +1,9 @@
 import httpx
 import pytest
-import respx
-from fastapi.testclient import TestClient
 
-from app.config import Settings
-from app.main import create_app
 from tests.conftest import load_fixture
 
 SCOREBOARD = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"
-
-
-@pytest.fixture
-def client():
-    app = create_app(Settings(_env_file=None))
-    with respx.mock(assert_all_called=False) as mock, TestClient(app) as test_client:
-        test_client.mock = mock  # type: ignore[attr-defined]
-        yield test_client
 
 
 def test_scoreboard_returns_camel_case_and_caches(client):

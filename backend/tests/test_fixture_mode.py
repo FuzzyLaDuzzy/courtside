@@ -37,6 +37,7 @@ def test_today_has_a_live_game_and_other_days_are_final(client):
         ("/api/teams/18", lambda b: b["team"]["abbreviation"] == "NY" and len(b["nextGames"]) == 5),
         ("/api/teams", lambda b: len(b["teams"]) == 30),
         ("/api/standings", lambda b: len(b["conferences"]) == 2),
+        ("/api/leaders", lambda b: b["categories"][0]["key"] == "points"),
     ],
 )
 def test_every_screen_has_data(client, path, check):

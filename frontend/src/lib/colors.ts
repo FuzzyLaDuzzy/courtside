@@ -3,8 +3,8 @@ import type { TeamRef } from '@/api/types'
 export type Theme = 'dark' | 'light'
 
 /** Page background per theme; keep in sync with --c-canvas in main.css. */
-export const CANVAS: Record<Theme, string> = { dark: '#07090e', light: '#eef1f6' }
-const NEUTRAL: Record<Theme, string> = { dark: '#9aa3b5', light: '#545f73' }
+export const CANVAS: Record<Theme, string> = { dark: '#07080f', light: '#f1f0f8' }
+const NEUTRAL: Record<Theme, string> = { dark: '#9d9db5', light: '#565473' }
 
 const HEX_RE = /^#?([0-9a-f]{6})$/i
 

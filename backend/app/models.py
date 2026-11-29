@@ -320,3 +320,31 @@ class PlayerHit(ApiModel):
 class SearchResults(ApiModel):
     query: str
     players: list[PlayerHit]
+
+
+# --------------------------------------------------------------------- leaders
+
+
+class LeaderEntry(ApiModel):
+    rank: int
+    athlete_id: str
+    name: str
+    short_name: str
+    headshot: str | None = None
+    position: str | None = None
+    jersey: str | None = None
+    team: TeamRef | None = None
+    value: float | None = None
+    display_value: str
+
+
+class LeaderCategory(ApiModel):
+    key: str
+    label: str
+    title: str
+    leaders: list[LeaderEntry]
+
+
+class LeagueLeaders(ApiModel):
+    season: str | None = None
+    categories: list[LeaderCategory]
