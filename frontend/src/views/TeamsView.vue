@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { RefreshCw, TriangleAlert } from '@lucide/vue'
+import { RefreshCw, Swords, TriangleAlert } from '@lucide/vue'
 import { computed, onMounted } from 'vue'
 import type { StandingsEntry } from '@/api/types'
 import SectionCard from '@/components/ui/SectionCard.vue'
@@ -41,9 +41,18 @@ const wash = (e: StandingsEntry) =>
 
 <template>
   <div>
-    <header>
-      <p class="eyebrow text-accent">{{ entry.data?.season ? `${entry.data.season} season` : 'League' }}</p>
-      <h1 class="mt-1 font-display text-4xl leading-none font-extrabold tracking-tight uppercase sm:text-5xl">Teams</h1>
+    <header class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="eyebrow text-accent">{{ entry.data?.season ? `${entry.data.season} season` : 'League' }}</p>
+        <h1 class="mt-1 font-display text-4xl leading-none font-extrabold tracking-tight uppercase sm:text-5xl">Teams</h1>
+      </div>
+      <RouterLink
+        to="/matchup"
+        class="inline-flex items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-2 text-sm font-semibold transition hover:bg-surface-2"
+        data-testid="teams-matchup-link"
+      >
+        <Swords class="size-4 text-accent" aria-hidden="true" /> Simulate a matchup
+      </RouterLink>
     </header>
 
     <div v-if="!entry.data && entry.status !== 'error'" class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2" aria-busy="true">

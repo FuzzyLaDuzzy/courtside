@@ -8,6 +8,8 @@ import GameHero from '@/components/game/GameHero.vue'
 import GameSkeleton from '@/components/game/GameSkeleton.vue'
 import LineScore from '@/components/game/LineScore.vue'
 import SeasonLeaders from '@/components/game/SeasonLeaders.vue'
+import StoryCard from '@/components/game/StoryCard.vue'
+import WinProbabilityCard from '@/components/game/WinProbabilityCard.vue'
 import TeamComparison from '@/components/game/TeamComparison.vue'
 import TopPerformers from '@/components/game/TopPerformers.vue'
 import BackButton from '@/components/ui/BackButton.vue'
@@ -134,6 +136,14 @@ const errorCopy = computed(() => {
 
     <template v-else-if="game">
       <GameHero :game="game" :league-day="leagueDay" :accents="accents" :attendance="detail.attendance" />
+      <StoryCard :game="game" class="mt-6" />
+      <WinProbabilityCard
+        v-if="game.status.state !== 'postponed' && game.status.state !== 'canceled'"
+        class="mt-6"
+        :game="game"
+        :win-probability="detail.winProbability"
+        :accents="accents"
+      />
 
       <!-- before tip-off: season comparison and leaders -->
       <div v-if="isPre" class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">

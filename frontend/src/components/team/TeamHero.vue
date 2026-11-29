@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { TeamDetail } from '@/api/types'
+import AskLink from '@/components/ui/AskLink.vue'
 import StarButton from '@/components/ui/StarButton.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
 import { useFavoritesStore } from '@/stores/favorites'
@@ -42,12 +43,14 @@ const facts = computed(() =>
           {{ detail.team.name }}
         </h1>
         <p v-if="detail.standing" class="mt-2 text-sm font-medium text-ink-muted">{{ detail.standing }}</p>
-        <StarButton
-          class="mt-4"
-          :active="favorites.isTeam(detail.team.id)"
-          :label="detail.team.displayName"
-          @toggle="favorites.toggleTeam(detail.team)"
-        />
+        <div class="mt-4 flex flex-wrap gap-2">
+          <StarButton
+            :active="favorites.isTeam(detail.team.id)"
+            :label="detail.team.displayName"
+            @toggle="favorites.toggleTeam(detail.team)"
+          />
+          <AskLink :query="{ team: detail.team.id }" :label="detail.team.displayName" />
+        </div>
       </div>
 
       <dl v-if="records.length" class="flex gap-6 sm:ml-auto sm:gap-8">

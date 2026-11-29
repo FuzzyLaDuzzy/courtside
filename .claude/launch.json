@@ -9,6 +9,14 @@
       "url": "http://127.0.0.1:8765"
     },
     {
+      "name": "api-ai-demo",
+      "runtimeExecutable": "backend/.venv/Scripts/python.exe",
+      "runtimeArgs": ["-m", "uvicorn", "app.main:app", "--app-dir", "backend", "--host", "0.0.0.0", "--port", "8765"],
+      "env": { "COURTSIDE_AI_PROVIDER": "fake" },
+      "port": 8765,
+      "url": "http://127.0.0.1:8765"
+    },
+    {
       "name": "web",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["--prefix", "frontend", "run", "dev", "--", "--host", "0.0.0.0"],

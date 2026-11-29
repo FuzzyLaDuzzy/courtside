@@ -54,6 +54,24 @@ export const router = createRouter({
       component: () => import('@/views/StandingsView.vue'),
       meta: { title: 'Standings', tab: 'standings' },
     },
+    {
+      path: '/standings/odds',
+      name: 'odds',
+      component: () => import('@/views/OddsView.vue'),
+      meta: { title: 'Playoff odds', tab: 'standings' },
+    },
+    {
+      path: '/standings/lottery',
+      name: 'lottery',
+      component: () => import('@/views/LotteryView.vue'),
+      meta: { title: 'Draft lottery', tab: 'standings' },
+    },
+    {
+      path: '/matchup',
+      name: 'matchup',
+      component: () => import('@/views/MatchupView.vue'),
+      meta: { title: 'Matchup sim', tab: 'matchup' },
+    },
     { path: '/search', name: 'search', component: () => import('@/views/SearchView.vue'), meta: { title: 'Search', tab: 'search' } },
     {
       path: '/favorites',
@@ -61,6 +79,7 @@ export const router = createRouter({
       component: () => import('@/views/FavoritesView.vue'),
       meta: { title: 'Favorites', tab: 'favorites' },
     },
+    { path: '/ask', name: 'ask', component: () => import('@/views/AskView.vue'), meta: { title: 'Ask', tab: 'ask' } },
     {
       path: '/:pathMatch(.*)*',
       name: 'not-found',

@@ -17,9 +17,13 @@ from app.models import (
     PlayerGame,
     PlayerHit,
     PlayerOverview,
+    PlayerSeasons,
     Scoreboard,
+    SeasonGame,
+    SimPlayer,
     Standings,
     TeamOverview,
+    TeamRates,
     TeamRef,
 )
 
@@ -81,4 +85,28 @@ class StatsProvider(Protocol):
 
     async def leaders(self) -> LeagueLeaders:
         """League leaders by category (points, rebounds, ...)."""
+        ...
+
+    async def season_games(self, months: list[str]) -> list[SeasonGame]:
+        """Every regular-season game in the given months (YYYYMM)."""
+        ...
+
+    async def team_season_stats(self) -> dict[str, tuple[TeamRates, TeamRates]]:
+        """Per-game stats for every team: its own and its opponents'."""
+        ...
+
+    async def player_season_stats(self) -> dict[str, list[SimPlayer]]:
+        """Per-game averages for every player, grouped by team id."""
+        ...
+
+    async def player_seasons(self, player_id: str) -> PlayerSeasons:
+        """A player's averages season by season, regular season and playoffs."""
+        ...
+
+    async def season_players(self, season: int) -> dict[str, list[SimPlayer]]:
+        """Every player's averages in a season (the year it ends), by team id."""
+        ...
+
+    async def team_record(self, season: int, team_id: str) -> str | None:
+        """A team's overall record in a season, e.g. "53-29"."""
         ...

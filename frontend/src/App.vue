@@ -7,9 +7,11 @@ import { Hourglass, WifiOff } from '@lucide/vue'
 import { slowRequests } from '@/api/activity'
 import { supportsViewTransitions } from '@/lib/motion'
 import { usePwa } from '@/pwa'
+import { useAiStore } from '@/stores/ai'
 import { useSettingsStore } from '@/stores/settings'
 
 useSettingsStore() // applies the saved theme
+void useAiStore().loadStatus() // AI features appear once the server says they're on
 const { online } = usePwa()
 </script>
 

@@ -1588,5 +1588,18 @@
     }
    ]
   }
- ]
+ ],
+ "predictor": {
+  "header": "Matchup Predictor",
+  "homeTeam": {
+   "id": "27",
+   "gameProjection": "54.6",
+   "teamChanceLoss": "45.4"
+  },
+  "awayTeam": {
+   "id": "19",
+   "gameProjection": "45.4",
+   "teamChanceLoss": "54.6"
+  }
+ }
 }

@@ -1,16 +1,27 @@
 import { trackSlow } from './activity'
 
-export type ApiErrorKind = 'offline' | 'timeout' | 'network' | 'not_found' | 'server'
+export type ApiErrorKind =
+  | 'offline'
+  | 'timeout'
+  | 'network'
+  | 'not_found'
+  | 'rate_limited'
+  | 'unavailable'
+  | 'invalid'
+  | 'server'
 
 export class ApiError extends Error {
   readonly kind: ApiErrorKind
   readonly status?: number
+  /** Seconds to wait, when the server sent Retry-After (429). */
+  readonly retryAfter?: number
 
-  constructor(kind: ApiErrorKind, message: string, status?: number) {
+  constructor(kind: ApiErrorKind, message: string, status?: number, retryAfter?: number) {
     super(message)
     this.name = 'ApiError'
     this.kind = kind
     this.status = status
+    this.retryAfter = retryAfter
   }
 }
 
@@ -38,7 +49,31 @@ function isOffline(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false
 }
 
-export async function getJSON<T>(path: string, params?: Params, options: RequestOptions = {}): Promise<T> {
+const KIND_BY_STATUS: Record<number, ApiErrorKind> = {
+  404: 'not_found',
+  422: 'invalid',
+  429: 'rate_limited',
+  503: 'unavailable',
+}
+
+async function errorFrom(response: Response): Promise<ApiError> {
+  let detail = ''
+  try {
+    const body = (await response.json()) as { detail?: unknown }
+    if (typeof body.detail === 'string') detail = body.detail
+  } catch {
+    /* no JSON body */
+  }
+  const kind = KIND_BY_STATUS[response.status] ?? 'server'
+  const retryAfter = Number(response.headers.get('Retry-After')) || undefined
+  return new ApiError(kind, detail || (kind === 'not_found' ? 'Not found' : `Server error (${response.status})`), response.status, retryAfter)
+}
+
+async function request<T>(
+  method: 'GET' | 'POST',
+  path: string,
+  { params, body, ...options }: RequestOptions & { params?: Params; body?: unknown } = {},
+): Promise<T> {
   // Generous: a sleeping free-tier server can take most of a minute to wake up.
   const { signal, fresh = false, timeoutMs = 45_000 } = options
   const controller = new AbortController()
@@ -54,9 +89,11 @@ export async function getJSON<T>(path: string, params?: Params, options: Request
   try {
     response = await trackSlow(
       fetch(buildUrl(path, params), {
+        method,
         signal: controller.signal,
-        cache: fresh ? 'no-cache' : 'default',
-        headers: { Accept: 'application/json' },
+        cache: fresh || method !== 'GET' ? 'no-cache' : 'default',
+        headers: body === undefined ? { Accept: 'application/json' } : { Accept: 'application/json', 'Content-Type': 'application/json' },
+        body: body === undefined ? undefined : JSON.stringify(body),
       }),
     )
   } catch (error) {
@@ -69,13 +106,20 @@ export async function getJSON<T>(path: string, params?: Params, options: Request
     signal?.removeEventListener('abort', forwardAbort)
   }
 
-  if (response.status === 404) throw new ApiError('not_found', 'Not found', 404)
-  if (!response.ok) throw new ApiError('server', `Server error (${response.status})`, response.status)
+  if (!response.ok) throw await errorFrom(response)
   try {
     return (await response.json()) as T
   } catch {
     throw new ApiError('server', 'The server sent an unreadable response', response.status)
   }
+}
+
+export function getJSON<T>(path: string, params?: Params, options: RequestOptions = {}): Promise<T> {
+  return request<T>('GET', path, { ...options, params })
+}
+
+export function postJSON<T>(path: string, body: unknown, options: RequestOptions = {}): Promise<T> {
+  return request<T>('POST', path, { ...options, body })
 }
 
 export function toApiError(error: unknown): ApiError {

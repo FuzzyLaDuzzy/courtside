@@ -12,13 +12,17 @@ from app.models import (
     PlayerGame,
     PlayerHit,
     PlayerOverview,
+    PlayerSeasons,
     Scoreboard,
+    SeasonGame,
+    SimPlayer,
     Standings,
     TeamOverview,
+    TeamRates,
     TeamRef,
 )
 from app.providers.base import NotFound, UpstreamUnavailable
-from app.providers.espn import athletes, boxscore, leaders, mappers, teams
+from app.providers.espn import athletes, boxscore, history, leaders, mappers, sim, teams
 from app.providers.espn.client import JsonSource
 
 
@@ -122,3 +126,60 @@ class EspnProvider:
         if not result.categories:
             raise UpstreamUnavailable("ESPN leaders had no categories")
         return result
+
+    async def season_games(self, months: list[str]) -> list[SeasonGame]:
+        """Every regular-season game, fetched a month at a time (each month is a few MB)."""
+        gate = asyncio.Semaphore(2)  # keep at most two raw months in memory
+
+        async def month(value: str) -> list[SeasonGame]:
+            async with gate:
+                raw = await self._client.get_json(self._urls.scoreboard, {"dates": value, "limit": 1000})
+                return sim.map_season_games(raw)
+
+        games: dict[str, SeasonGame] = {}
+        for batch in await asyncio.gather(*(month(m) for m in months)):
+            games.update((g.id, g) for g in batch)
+        if not games:
+            raise UpstreamUnavailable("ESPN returned no games for the season")
+        return list(games.values())
+
+    async def team_season_stats(self) -> dict[str, tuple[TeamRates, TeamRates]]:
+        raw = await self._client.get_json(self._urls.team_stats, {"limit": 50, "seasontype": 2})
+        stats = sim.map_team_season_stats(raw)
+        if not stats:
+            raise UpstreamUnavailable("ESPN team stats were empty")
+        return stats
+
+    async def player_season_stats(self) -> dict[str, list[SimPlayer]]:
+        raw = await self._client.get_json(self._urls.player_stats, {"limit": 1000, "seasontype": 2})
+        return sim.map_player_season_stats(raw)
+
+    # -------------------------------------------------------------- history
+
+    async def player_seasons(self, player_id: str) -> PlayerSeasons:
+        url = self._urls.athlete_stats(player_id)
+        regular, playoffs = await asyncio.gather(
+            self._client.get_json(url, {"seasontype": 2}),
+            self._client.get_json(url, {"seasontype": 3}),
+            return_exceptions=True,
+        )
+        if isinstance(regular, NotFound):
+            regular = {}  # hasn't played yet
+        elif isinstance(regular, BaseException):
+            raise regular
+        return PlayerSeasons(
+            regular=history.map_career(regular),
+            playoffs=history.map_career({} if isinstance(playoffs, BaseException) else playoffs),
+        )
+
+    async def season_players(self, season: int) -> dict[str, list[SimPlayer]]:
+        """Everyone's per-game averages in one season, by the team they finished it with."""
+        params = {"limit": 1000, "seasontype": 2, "season": season}
+        return sim.map_player_season_stats(await self._client.get_json(self._urls.player_stats, params))
+
+    async def team_record(self, season: int, team_id: str) -> str | None:
+        try:
+            raw = await self._client.get_json(self._urls.team_record(season, team_id))
+        except NotFound:
+            return None
+        return history.map_record(raw)

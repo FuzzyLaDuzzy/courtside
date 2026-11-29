@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import type { PlayerProfile } from '@/api/types'
+import AskLink from '@/components/ui/AskLink.vue'
 import StarButton from '@/components/ui/StarButton.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
 import { initials, readableOn } from '@/lib/colors'
@@ -103,8 +104,9 @@ const facts = computed(() =>
         >
           <span class="size-1.5 rounded-full bg-live" aria-hidden="true" /> {{ profile.injury }}
         </p>
-        <div>
-          <StarButton class="mt-4" :active="following" :label="profile.name" @toggle="$emit('follow')" />
+        <div class="mt-4 flex flex-wrap gap-2">
+          <StarButton :active="following" :label="profile.name" @toggle="$emit('follow')" />
+          <AskLink :query="{ player: profile.id }" :label="profile.name" />
         </div>
       </div>
     </div>

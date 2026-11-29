@@ -39,13 +39,15 @@ test.describe('Navigation', () => {
   test('desktop sidebar lists every section; phones use five tabs and a search icon', async ({ page, isPhone }) => {
     await page.goto('/')
     const nav = page.getByRole('navigation', { name: 'Main' }).filter({ visible: true })
+    // AI is on in tests; its entry appears once the server confirms it.
+    await expect(isPhone ? page.getByTestId('top-ask') : nav.getByRole('link', { name: 'Ask Courtside' })).toBeVisible()
     const labels = (await nav.getByRole('link').allTextContents()).map((t) => t.trim())
     if (isPhone) {
       expect(labels).toEqual(['Home', 'Teams', 'Players', 'Standings', 'Favorites'])
       await page.getByTestId('top-search').click()
       await expect(page).toHaveURL(/\/search$/)
     } else {
-      expect(labels).toEqual(['Home', 'Teams', 'Players', 'Standings', 'Search', 'Favorites'])
+      expect(labels).toEqual(['Home', 'Teams', 'Players', 'Standings', 'Matchup sim', 'Search', 'Favorites', 'Ask Courtside'])
       await nav.getByRole('link', { name: 'Players' }).click()
       await expect(page).toHaveURL(/\/players$/)
     }

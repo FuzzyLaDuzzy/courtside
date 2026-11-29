@@ -2186,5 +2186,7449 @@
     }
    ]
   }
+ ],
+ "plays": [
+  {
+   "id": "4019093264",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "4019093267",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:37"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "4019093268",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:37"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "4019093269",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:34"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "40190932610",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:23"
+   },
+   "homeScore": 0,
+   "awayScore": 3
+  },
+  {
+   "id": "40190932612",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:06"
+   },
+   "homeScore": 0,
+   "awayScore": 3
+  },
+  {
+   "id": "40190932613",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "10:56"
+   },
+   "homeScore": 3,
+   "awayScore": 3
+  },
+  {
+   "id": "40190932615",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "10:31"
+   },
+   "homeScore": 3,
+   "awayScore": 6
+  },
+  {
+   "id": "40190932617",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "10:17"
+   },
+   "homeScore": 3,
+   "awayScore": 6
+  },
+  {
+   "id": "40190932619",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "10:06"
+   },
+   "homeScore": 3,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932621",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:52"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932622",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:41"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932623",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:41"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932624",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:31"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932625",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:31"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932626",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:26"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932628",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:17"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932629",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:17"
+   },
+   "homeScore": 5,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932630",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "9:03"
+   },
+   "homeScore": 7,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932632",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:50"
+   },
+   "homeScore": 7,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932633",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:50"
+   },
+   "homeScore": 7,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932634",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:46"
+   },
+   "homeScore": 7,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932635",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:46"
+   },
+   "homeScore": 7,
+   "awayScore": 8
+  },
+  {
+   "id": "40190932636",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:44"
+   },
+   "homeScore": 7,
+   "awayScore": 10
+  },
+  {
+   "id": "40190932637",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:35"
+   },
+   "homeScore": 7,
+   "awayScore": 10
+  },
+  {
+   "id": "40190932639",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:24"
+   },
+   "homeScore": 7,
+   "awayScore": 10
+  },
+  {
+   "id": "40190932640",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:24"
+   },
+   "homeScore": 7,
+   "awayScore": 10
+  },
+  {
+   "id": "40190932641",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:15"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932643",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:00"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932644",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "8:00"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932645",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:46"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932646",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:46"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932647",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:45"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932649",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:36"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932650",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:36"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932651",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:22"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932652",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:22"
+   },
+   "homeScore": 7,
+   "awayScore": 13
+  },
+  {
+   "id": "40190932653",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:05"
+   },
+   "homeScore": 7,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932655",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:03"
+   },
+   "homeScore": 7,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932657",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7:03"
+   },
+   "homeScore": 7,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932658",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "6:46"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932659",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "6:25"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932660",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "6:25"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932661",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "6:16"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932662",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "6:16"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932663",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "6:08"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932664",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "6:08"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932665",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:55"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932667",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:40"
+   },
+   "homeScore": 9,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932669",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:34"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932671",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932675",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932676",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932677",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932680",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932681",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932682",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:10"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932683",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:10"
+   },
+   "homeScore": 11,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932684",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "5:04"
+   },
+   "homeScore": 13,
+   "awayScore": 15
+  },
+  {
+   "id": "40190932686",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "4:52"
+   },
+   "homeScore": 13,
+   "awayScore": 18
+  },
+  {
+   "id": "40190932688",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "4:33"
+   },
+   "homeScore": 13,
+   "awayScore": 18
+  },
+  {
+   "id": "40190932689",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "4:33"
+   },
+   "homeScore": 13,
+   "awayScore": 18
+  },
+  {
+   "id": "40190932690",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "4:23"
+   },
+   "homeScore": 13,
+   "awayScore": 20
+  },
+  {
+   "id": "40190932692",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "4:23"
+   },
+   "homeScore": 13,
+   "awayScore": 20
+  },
+  {
+   "id": "40190932694",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "4:23"
+   },
+   "homeScore": 13,
+   "awayScore": 21
+  },
+  {
+   "id": "40190932695",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "4:08"
+   },
+   "homeScore": 16,
+   "awayScore": 21
+  },
+  {
+   "id": "40190932697",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:49"
+   },
+   "homeScore": 16,
+   "awayScore": 21
+  },
+  {
+   "id": "40190932699",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:44"
+   },
+   "homeScore": 16,
+   "awayScore": 21
+  },
+  {
+   "id": "401909326100",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:44"
+   },
+   "homeScore": 16,
+   "awayScore": 21
+  },
+  {
+   "id": "401909326101",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:34"
+   },
+   "homeScore": 16,
+   "awayScore": 21
+  },
+  {
+   "id": "401909326102",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:34"
+   },
+   "homeScore": 16,
+   "awayScore": 21
+  },
+  {
+   "id": "401909326103",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:32"
+   },
+   "homeScore": 16,
+   "awayScore": 21
+  },
+  {
+   "id": "401909326105",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:24"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326107",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:13"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326112",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:13"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326113",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:13"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326115",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:13"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326116",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:06"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326117",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "3:06"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326118",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:54"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326119",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:54"
+   },
+   "homeScore": 16,
+   "awayScore": 23
+  },
+  {
+   "id": "401909326120",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:52"
+   },
+   "homeScore": 16,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326121",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:35"
+   },
+   "homeScore": 16,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326122",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:35"
+   },
+   "homeScore": 16,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326123",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:15"
+   },
+   "homeScore": 16,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326125",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:05"
+   },
+   "homeScore": 16,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326127",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:05"
+   },
+   "homeScore": 16,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326128",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:05"
+   },
+   "homeScore": 16,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326129",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:05"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326132",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:05"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326133",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "2:05"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326134",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:48"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326135",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:48"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326139",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:40"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326140",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:40"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326164",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:40"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326143",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:37"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326144",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:37"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326148",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:31"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326149",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:31"
+   },
+   "homeScore": 17,
+   "awayScore": 25
+  },
+  {
+   "id": "401909326150",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1:21"
+   },
+   "homeScore": 17,
+   "awayScore": 28
+  },
+  {
+   "id": "401909326152",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "57.4"
+   },
+   "homeScore": 19,
+   "awayScore": 28
+  },
+  {
+   "id": "401909326154",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "36.6"
+   },
+   "homeScore": 19,
+   "awayScore": 28
+  },
+  {
+   "id": "401909326155",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "36.6"
+   },
+   "homeScore": 19,
+   "awayScore": 28
+  },
+  {
+   "id": "401909326156",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "28.8"
+   },
+   "homeScore": 21,
+   "awayScore": 28
+  },
+  {
+   "id": "401909326158",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "7.3"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326160",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1.9"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326161",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "1.9"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326162",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "0.0"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326168",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326169",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326170",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326172",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11:50"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326173",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11:50"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326174",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11:40"
+   },
+   "homeScore": 21,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326176",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11:33"
+   },
+   "homeScore": 23,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326178",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11:21"
+   },
+   "homeScore": 23,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326179",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11:07"
+   },
+   "homeScore": 23,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326180",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11:07"
+   },
+   "homeScore": 23,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326181",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "10:44"
+   },
+   "homeScore": 23,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326182",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "10:44"
+   },
+   "homeScore": 23,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326184",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "10:27"
+   },
+   "homeScore": 25,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326186",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "10:14"
+   },
+   "homeScore": 25,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326187",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "10:14"
+   },
+   "homeScore": 25,
+   "awayScore": 31
+  },
+  {
+   "id": "401909326188",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "10:01"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326190",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:48"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326191",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:48"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326192",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:38"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326193",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:38"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326194",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:33"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326195",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:33"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326196",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:17"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326198",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:09"
+   },
+   "homeScore": 25,
+   "awayScore": 33
+  },
+  {
+   "id": "401909326200",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:09"
+   },
+   "homeScore": 25,
+   "awayScore": 34
+  },
+  {
+   "id": "401909326201",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:09"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326203",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "9:09"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326204",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:56"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326206",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:56"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326208",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:56"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326210",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:56"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326211",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:45"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326212",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:45"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326213",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:36"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326214",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:36"
+   },
+   "homeScore": 25,
+   "awayScore": 35
+  },
+  {
+   "id": "401909326215",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:29"
+   },
+   "homeScore": 25,
+   "awayScore": 38
+  },
+  {
+   "id": "401909326217",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:09"
+   },
+   "homeScore": 25,
+   "awayScore": 38
+  },
+  {
+   "id": "401909326218",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "8:09"
+   },
+   "homeScore": 25,
+   "awayScore": 38
+  },
+  {
+   "id": "401909326219",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:57"
+   },
+   "homeScore": 25,
+   "awayScore": 41
+  },
+  {
+   "id": "401909326221",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:35"
+   },
+   "homeScore": 25,
+   "awayScore": 41
+  },
+  {
+   "id": "401909326223",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:32"
+   },
+   "homeScore": 25,
+   "awayScore": 41
+  },
+  {
+   "id": "401909326225",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:32"
+   },
+   "homeScore": 25,
+   "awayScore": 42
+  },
+  {
+   "id": "401909326226",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:32"
+   },
+   "homeScore": 25,
+   "awayScore": 43
+  },
+  {
+   "id": "401909326230",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:32"
+   },
+   "homeScore": 25,
+   "awayScore": 43
+  },
+  {
+   "id": "401909326231",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:32"
+   },
+   "homeScore": 25,
+   "awayScore": 43
+  },
+  {
+   "id": "401909326232",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:32"
+   },
+   "homeScore": 25,
+   "awayScore": 43
+  },
+  {
+   "id": "401909326233",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:14"
+   },
+   "homeScore": 25,
+   "awayScore": 43
+  },
+  {
+   "id": "401909326234",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:14"
+   },
+   "homeScore": 25,
+   "awayScore": 43
+  },
+  {
+   "id": "401909326235",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "7:06"
+   },
+   "homeScore": 25,
+   "awayScore": 43
+  },
+  {
+   "id": "401909326237",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:58"
+   },
+   "homeScore": 25,
+   "awayScore": 46
+  },
+  {
+   "id": "401909326239",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:45"
+   },
+   "homeScore": 27,
+   "awayScore": 46
+  },
+  {
+   "id": "401909326241",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:39"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326242",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:39"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326244",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:39"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326247",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:39"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326248",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:39"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326249",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:23"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326250",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:23"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326251",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:19"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326252",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:19"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326253",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:07"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326254",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "6:07"
+   },
+   "homeScore": 27,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326255",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "5:54"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326258",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "5:27"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326259",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "5:27"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326260",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326263",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "5:22"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326264",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "5:05"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326265",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "5:05"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326266",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:52"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326267",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:52"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326268",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:48"
+   },
+   "homeScore": 29,
+   "awayScore": 48
+  },
+  {
+   "id": "401909326270",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:47"
+   },
+   "homeScore": 29,
+   "awayScore": 50
+  },
+  {
+   "id": "401909326271",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:46"
+   },
+   "homeScore": 29,
+   "awayScore": 50
+  },
+  {
+   "id": "401909326307",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:43"
+   },
+   "homeScore": 29,
+   "awayScore": 50
+  },
+  {
+   "id": "401909326308",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:43"
+   },
+   "homeScore": 29,
+   "awayScore": 50
+  },
+  {
+   "id": "401909326273",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:33"
+   },
+   "homeScore": 31,
+   "awayScore": 50
+  },
+  {
+   "id": "401909326275",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:25"
+   },
+   "homeScore": 31,
+   "awayScore": 50
+  },
+  {
+   "id": "401909326276",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:25"
+   },
+   "homeScore": 31,
+   "awayScore": 50
+  },
+  {
+   "id": "401909326277",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:18"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326278",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:18"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326280",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:18"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326282",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:18"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326285",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:18"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326286",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:18"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326287",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:18"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326289",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:01"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326290",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "4:01"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326291",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "3:47"
+   },
+   "homeScore": 31,
+   "awayScore": 52
+  },
+  {
+   "id": "401909326293",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "3:47"
+   },
+   "homeScore": 31,
+   "awayScore": 53
+  },
+  {
+   "id": "401909326294",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "3:47"
+   },
+   "homeScore": 31,
+   "awayScore": 54
+  },
+  {
+   "id": "401909326295",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "3:23"
+   },
+   "homeScore": 34,
+   "awayScore": 54
+  },
+  {
+   "id": "401909326297",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "3:08"
+   },
+   "homeScore": 34,
+   "awayScore": 54
+  },
+  {
+   "id": "401909326298",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "3:08"
+   },
+   "homeScore": 34,
+   "awayScore": 54
+  },
+  {
+   "id": "401909326299",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:55"
+   },
+   "homeScore": 34,
+   "awayScore": 54
+  },
+  {
+   "id": "401909326300",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:55"
+   },
+   "homeScore": 34,
+   "awayScore": 54
+  },
+  {
+   "id": "401909326301",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:46"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326303",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326305",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326306",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326311",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326312",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326315",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326316",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326317",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 34,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326318",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:22"
+   },
+   "homeScore": 35,
+   "awayScore": 56
+  },
+  {
+   "id": "401909326319",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "2:07"
+   },
+   "homeScore": 35,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326321",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:50"
+   },
+   "homeScore": 35,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326323",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:50"
+   },
+   "homeScore": 36,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326324",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:50"
+   },
+   "homeScore": 37,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326326",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:50"
+   },
+   "homeScore": 37,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326327",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:31"
+   },
+   "homeScore": 37,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326328",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:31"
+   },
+   "homeScore": 37,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326329",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:20"
+   },
+   "homeScore": 40,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326331",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:04"
+   },
+   "homeScore": 40,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326332",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "1:04"
+   },
+   "homeScore": 40,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326333",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "58.3"
+   },
+   "homeScore": 40,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326335",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "58.3"
+   },
+   "homeScore": 41,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326336",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "58.3"
+   },
+   "homeScore": 42,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326337",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "43.0"
+   },
+   "homeScore": 42,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326338",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "43.0"
+   },
+   "homeScore": 42,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326339",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "36.6"
+   },
+   "homeScore": 44,
+   "awayScore": 58
+  },
+  {
+   "id": "401909326340",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "28.0"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326342",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "11.6"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326344",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "0.8"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326345",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "0.8"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326346",
+   "period": {
+    "number": 2
+   },
+   "clock": {
+    "displayValue": "0.0"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326349",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326350",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:45"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326351",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:45"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326352",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:41"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326354",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:41"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326355",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:41"
+   },
+   "homeScore": 44,
+   "awayScore": 60
+  },
+  {
+   "id": "401909326356",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:41"
+   },
+   "homeScore": 44,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326357",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:31"
+   },
+   "homeScore": 47,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326359",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:15"
+   },
+   "homeScore": 47,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326360",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "11:15"
+   },
+   "homeScore": 47,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326361",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:59"
+   },
+   "homeScore": 49,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326363",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:49"
+   },
+   "homeScore": 49,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326365",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:43"
+   },
+   "homeScore": 49,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326367",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:32"
+   },
+   "homeScore": 49,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326368",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:32"
+   },
+   "homeScore": 49,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326369",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:18"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326371",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:07"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326372",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:07"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326373",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:05"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326375",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "10:00"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326377",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "9:55"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326378",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "9:55"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326379",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "9:41"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326380",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "9:41"
+   },
+   "homeScore": 51,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326381",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "9:15"
+   },
+   "homeScore": 53,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326383",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "9:14"
+   },
+   "homeScore": 53,
+   "awayScore": 61
+  },
+  {
+   "id": "401909326384",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "9:04"
+   },
+   "homeScore": 53,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326524",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:44"
+   },
+   "homeScore": 53,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326389",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:34"
+   },
+   "homeScore": 53,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326391",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 55,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326392",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 55,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326394",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 56,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326395",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:12"
+   },
+   "homeScore": 56,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326396",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:12"
+   },
+   "homeScore": 56,
+   "awayScore": 63
+  },
+  {
+   "id": "401909326397",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 56,
+   "awayScore": 65
+  },
+  {
+   "id": "401909326398",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:46"
+   },
+   "homeScore": 58,
+   "awayScore": 65
+  },
+  {
+   "id": "401909326400",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:36"
+   },
+   "homeScore": 58,
+   "awayScore": 65
+  },
+  {
+   "id": "401909326401",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:36"
+   },
+   "homeScore": 58,
+   "awayScore": 65
+  },
+  {
+   "id": "401909326402",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:27"
+   },
+   "homeScore": 58,
+   "awayScore": 65
+  },
+  {
+   "id": "401909326403",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:27"
+   },
+   "homeScore": 58,
+   "awayScore": 65
+  },
+  {
+   "id": "401909326404",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:24"
+   },
+   "homeScore": 58,
+   "awayScore": 65
+  },
+  {
+   "id": "401909326406",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:24"
+   },
+   "homeScore": 58,
+   "awayScore": 66
+  },
+  {
+   "id": "401909326407",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:24"
+   },
+   "homeScore": 58,
+   "awayScore": 66
+  },
+  {
+   "id": "401909326408",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:24"
+   },
+   "homeScore": 58,
+   "awayScore": 66
+  },
+  {
+   "id": "401909326409",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:08"
+   },
+   "homeScore": 58,
+   "awayScore": 66
+  },
+  {
+   "id": "401909326411",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "7:04"
+   },
+   "homeScore": 58,
+   "awayScore": 68
+  },
+  {
+   "id": "401909326412",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "6:49"
+   },
+   "homeScore": 61,
+   "awayScore": 68
+  },
+  {
+   "id": "401909326414",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "6:39"
+   },
+   "homeScore": 61,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326416",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "6:38"
+   },
+   "homeScore": 61,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326417",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "6:23"
+   },
+   "homeScore": 63,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326419",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "6:01"
+   },
+   "homeScore": 63,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326420",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "6:01"
+   },
+   "homeScore": 63,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326421",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:50"
+   },
+   "homeScore": 65,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326423",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:34"
+   },
+   "homeScore": 65,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326424",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:34"
+   },
+   "homeScore": 65,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326425",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:19"
+   },
+   "homeScore": 65,
+   "awayScore": 70
+  },
+  {
+   "id": "401909326427",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:12"
+   },
+   "homeScore": 65,
+   "awayScore": 72
+  },
+  {
+   "id": "401909326428",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:12"
+   },
+   "homeScore": 65,
+   "awayScore": 72
+  },
+  {
+   "id": "401909326430",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:12"
+   },
+   "homeScore": 65,
+   "awayScore": 73
+  },
+  {
+   "id": "401909326433",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:12"
+   },
+   "homeScore": 65,
+   "awayScore": 73
+  },
+  {
+   "id": "401909326434",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "5:12"
+   },
+   "homeScore": 65,
+   "awayScore": 73
+  },
+  {
+   "id": "401909326435",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "4:55"
+   },
+   "homeScore": 65,
+   "awayScore": 73
+  },
+  {
+   "id": "401909326437",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "4:49"
+   },
+   "homeScore": 65,
+   "awayScore": 75
+  },
+  {
+   "id": "401909326439",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "4:36"
+   },
+   "homeScore": 65,
+   "awayScore": 75
+  },
+  {
+   "id": "401909326441",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "4:31"
+   },
+   "homeScore": 65,
+   "awayScore": 75
+  },
+  {
+   "id": "401909326442",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "4:31"
+   },
+   "homeScore": 65,
+   "awayScore": 75
+  },
+  {
+   "id": "401909326443",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "4:11"
+   },
+   "homeScore": 68,
+   "awayScore": 75
+  },
+  {
+   "id": "401909326445",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:55"
+   },
+   "homeScore": 68,
+   "awayScore": 77
+  },
+  {
+   "id": "401909326447",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:39"
+   },
+   "homeScore": 68,
+   "awayScore": 77
+  },
+  {
+   "id": "401909326448",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:39"
+   },
+   "homeScore": 68,
+   "awayScore": 77
+  },
+  {
+   "id": "401909326449",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:27"
+   },
+   "homeScore": 68,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326450",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:26"
+   },
+   "homeScore": 68,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326454",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:26"
+   },
+   "homeScore": 68,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326455",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:26"
+   },
+   "homeScore": 68,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326456",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:26"
+   },
+   "homeScore": 68,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326458",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:26"
+   },
+   "homeScore": 68,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326459",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "3:06"
+   },
+   "homeScore": 70,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326461",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "homeScore": 70,
+   "awayScore": 79
+  },
+  {
+   "id": "401909326463",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "homeScore": 70,
+   "awayScore": 80
+  },
+  {
+   "id": "401909326464",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "homeScore": 70,
+   "awayScore": 81
+  },
+  {
+   "id": "401909326465",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:36"
+   },
+   "homeScore": 70,
+   "awayScore": 81
+  },
+  {
+   "id": "401909326467",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:31"
+   },
+   "homeScore": 70,
+   "awayScore": 81
+  },
+  {
+   "id": "401909326469",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:26"
+   },
+   "homeScore": 70,
+   "awayScore": 81
+  },
+  {
+   "id": "401909326471",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:26"
+   },
+   "homeScore": 71,
+   "awayScore": 81
+  },
+  {
+   "id": "401909326472",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:26"
+   },
+   "homeScore": 72,
+   "awayScore": 81
+  },
+  {
+   "id": "401909326473",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "2:07"
+   },
+   "homeScore": 72,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326474",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:47"
+   },
+   "homeScore": 72,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326476",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:37"
+   },
+   "homeScore": 72,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326477",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:37"
+   },
+   "homeScore": 72,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326478",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:25"
+   },
+   "homeScore": 72,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326479",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:25"
+   },
+   "homeScore": 72,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326480",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:17"
+   },
+   "homeScore": 74,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326482",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:17"
+   },
+   "homeScore": 74,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326484",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:17"
+   },
+   "homeScore": 75,
+   "awayScore": 83
+  },
+  {
+   "id": "401909326485",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1:04"
+   },
+   "homeScore": 75,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326487",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "43.8"
+   },
+   "homeScore": 77,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326489",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "37.5"
+   },
+   "homeScore": 77,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326491",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "37.5"
+   },
+   "homeScore": 77,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326493",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "37.5"
+   },
+   "homeScore": 77,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326494",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "32.2"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326496",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8.5"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326497",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8.5"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326498",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "8.0"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326499",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1.8"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326502",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1.8"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326503",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "1.8"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326504",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "0.0"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326505",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "0.0"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326506",
+   "period": {
+    "number": 3
+   },
+   "clock": {
+    "displayValue": "0.0"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326509",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326510",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326512",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326514",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11:37"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326515",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11:37"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326517",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11:20"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326518",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11:20"
+   },
+   "homeScore": 79,
+   "awayScore": 86
+  },
+  {
+   "id": "401909326520",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11:10"
+   },
+   "homeScore": 79,
+   "awayScore": 88
+  },
+  {
+   "id": "401909326522",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:57"
+   },
+   "homeScore": 79,
+   "awayScore": 88
+  },
+  {
+   "id": "401909326526",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:45"
+   },
+   "homeScore": 81,
+   "awayScore": 88
+  },
+  {
+   "id": "401909326528",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:17"
+   },
+   "homeScore": 81,
+   "awayScore": 88
+  },
+  {
+   "id": "401909326530",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:17"
+   },
+   "homeScore": 81,
+   "awayScore": 88
+  },
+  {
+   "id": "401909326531",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:17"
+   },
+   "homeScore": 81,
+   "awayScore": 88
+  },
+  {
+   "id": "401909326532",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:17"
+   },
+   "homeScore": 81,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326533",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:10"
+   },
+   "homeScore": 81,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326536",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:10"
+   },
+   "homeScore": 81,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326537",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:04"
+   },
+   "homeScore": 81,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326538",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "10:04"
+   },
+   "homeScore": 81,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326539",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:53"
+   },
+   "homeScore": 81,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326540",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:53"
+   },
+   "homeScore": 81,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326541",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:35"
+   },
+   "homeScore": 83,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326543",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:27"
+   },
+   "homeScore": 83,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326544",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:27"
+   },
+   "homeScore": 83,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326545",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:16"
+   },
+   "homeScore": 83,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326546",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:09"
+   },
+   "homeScore": 85,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326547",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:09"
+   },
+   "homeScore": 85,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326549",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9:09"
+   },
+   "homeScore": 85,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326550",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:54"
+   },
+   "homeScore": 85,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326552",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:54"
+   },
+   "homeScore": 85,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326553",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:54"
+   },
+   "homeScore": 85,
+   "awayScore": 89
+  },
+  {
+   "id": "401909326554",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:54"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326555",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:38"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326556",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:38"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326557",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:36"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326558",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:36"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326560",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326562",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326564",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 85,
+   "awayScore": 90
+  },
+  {
+   "id": "401909326565",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326568",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326569",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326571",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:27"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326572",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326574",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326575",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326576",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326577",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 85,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326578",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 86,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326579",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "8:08"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326580",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:53"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326581",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:53"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326582",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:41"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326583",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:41"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326584",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:30"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326586",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:17"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326587",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:17"
+   },
+   "homeScore": 87,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326588",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7:02"
+   },
+   "homeScore": 90,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326589",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "6:44"
+   },
+   "homeScore": 90,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326590",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "6:44"
+   },
+   "homeScore": 90,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326591",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "6:23"
+   },
+   "homeScore": 92,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326593",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "6:04"
+   },
+   "homeScore": 92,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326594",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "6:04"
+   },
+   "homeScore": 92,
+   "awayScore": 91
+  },
+  {
+   "id": "401909326595",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "6:00"
+   },
+   "homeScore": 92,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326596",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:43"
+   },
+   "homeScore": 92,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326598",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:43"
+   },
+   "homeScore": 93,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326599",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:43"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326601",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:43"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326606",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:43"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326607",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:43"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326608",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:43"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326610",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:26"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326611",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:26"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326612",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "5:18"
+   },
+   "homeScore": 94,
+   "awayScore": 93
+  },
+  {
+   "id": "401909326613",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:59"
+   },
+   "homeScore": 94,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326614",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:37"
+   },
+   "homeScore": 94,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326616",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:37"
+   },
+   "homeScore": 95,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326617",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:37"
+   },
+   "homeScore": 95,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326619",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:37"
+   },
+   "homeScore": 95,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326620",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:37"
+   },
+   "homeScore": 95,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326621",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:25"
+   },
+   "homeScore": 95,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326623",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:15"
+   },
+   "homeScore": 95,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326624",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:15"
+   },
+   "homeScore": 95,
+   "awayScore": 95
+  },
+  {
+   "id": "401909326626",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "4:02"
+   },
+   "homeScore": 95,
+   "awayScore": 97
+  },
+  {
+   "id": "401909326628",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:35"
+   },
+   "homeScore": 95,
+   "awayScore": 97
+  },
+  {
+   "id": "401909326629",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:35"
+   },
+   "homeScore": 95,
+   "awayScore": 97
+  },
+  {
+   "id": "401909326630",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:26"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326632",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:23"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326635",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:23"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326636",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:23"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326637",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:10"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326638",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "3:10"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326639",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326640",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:48"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326642",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:29"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326643",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:29"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326644",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:19"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326645",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:19"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326646",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:14"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326647",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:14"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326648",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "homeScore": 95,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326650",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "homeScore": 96,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326651",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "2:08"
+   },
+   "homeScore": 97,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326652",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:49"
+   },
+   "homeScore": 97,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326653",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:49"
+   },
+   "homeScore": 97,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326654",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:41"
+   },
+   "homeScore": 97,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326656",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:41"
+   },
+   "homeScore": 98,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326657",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:41"
+   },
+   "homeScore": 99,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326658",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:19"
+   },
+   "homeScore": 99,
+   "awayScore": 100
+  },
+  {
+   "id": "401909326660",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:19"
+   },
+   "homeScore": 99,
+   "awayScore": 101
+  },
+  {
+   "id": "401909326661",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:19"
+   },
+   "homeScore": 99,
+   "awayScore": 102
+  },
+  {
+   "id": "401909326662",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:07"
+   },
+   "homeScore": 99,
+   "awayScore": 102
+  },
+  {
+   "id": "401909326663",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:07"
+   },
+   "homeScore": 99,
+   "awayScore": 102
+  },
+  {
+   "id": "401909326664",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "homeScore": 99,
+   "awayScore": 102
+  },
+  {
+   "id": "401909326666",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "homeScore": 100,
+   "awayScore": 102
+  },
+  {
+   "id": "401909326667",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "homeScore": 100,
+   "awayScore": 102
+  },
+  {
+   "id": "401909326668",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "1:05"
+   },
+   "homeScore": 100,
+   "awayScore": 102
+  },
+  {
+   "id": "401909326669",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "43.7"
+   },
+   "homeScore": 100,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326671",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "36.9"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326672",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "13.9"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326674",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "13.9"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326675",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "13.9"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326676",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "13.9"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326678",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "13.9"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326679",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "13.9"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326680",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12.8"
+   },
+   "homeScore": 102,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326682",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12.8"
+   },
+   "homeScore": 103,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326683",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12.8"
+   },
+   "homeScore": 103,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326685",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12.8"
+   },
+   "homeScore": 103,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326686",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12.8"
+   },
+   "homeScore": 103,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326687",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12.5"
+   },
+   "homeScore": 103,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326689",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "12.5"
+   },
+   "homeScore": 103,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326690",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11.7"
+   },
+   "homeScore": 103,
+   "awayScore": 104
+  },
+  {
+   "id": "401909326692",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11.7"
+   },
+   "homeScore": 103,
+   "awayScore": 105
+  },
+  {
+   "id": "401909326693",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11.7"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326695",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11.7"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326696",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11.7"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326698",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "11.7"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326699",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326701",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326702",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326704",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326705",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 103,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326706",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 104,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326707",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 105,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326708",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 105,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326710",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "9.8"
+   },
+   "homeScore": 105,
+   "awayScore": 106
+  },
+  {
+   "id": "401909326711",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "7.2"
+   },
+   "homeScore": 105,
+   "awayScore": 108
+  },
+  {
+   "id": "401909326713",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "0.1"
+   },
+   "homeScore": 105,
+   "awayScore": 108
+  },
+  {
+   "id": "401909326714",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "0.1"
+   },
+   "homeScore": 105,
+   "awayScore": 108
+  },
+  {
+   "id": "401909326715",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "0.0"
+   },
+   "homeScore": 105,
+   "awayScore": 108
+  },
+  {
+   "id": "401909326716",
+   "period": {
+    "number": 4
+   },
+   "clock": {
+    "displayValue": "0.0"
+   },
+   "homeScore": 105,
+   "awayScore": 108
+  }
+ ],
+ "winprobability": [
+  {
+   "playId": "4019093264",
+   "homeWinPercentage": 0.653
+  },
+  {
+   "playId": "4019093267",
+   "homeWinPercentage": 0.639
+  },
+  {
+   "playId": "4019093268",
+   "homeWinPercentage": 0.652
+  },
+  {
+   "playId": "4019093269",
+   "homeWinPercentage": 0.634
+  },
+  {
+   "playId": "40190932610",
+   "homeWinPercentage": 0.584
+  },
+  {
+   "playId": "40190932612",
+   "homeWinPercentage": 0.556
+  },
+  {
+   "playId": "40190932613",
+   "homeWinPercentage": 0.633
+  },
+  {
+   "playId": "40190932615",
+   "homeWinPercentage": 0.582
+  },
+  {
+   "playId": "40190932617",
+   "homeWinPercentage": 0.554
+  },
+  {
+   "playId": "40190932619",
+   "homeWinPercentage": 0.531
+  },
+  {
+   "playId": "40190932621",
+   "homeWinPercentage": 0.553
+  },
+  {
+   "playId": "40190932622",
+   "homeWinPercentage": 0.573
+  },
+  {
+   "playId": "40190932623",
+   "homeWinPercentage": 0.58
+  },
+  {
+   "playId": "40190932624",
+   "homeWinPercentage": 0.559
+  },
+  {
+   "playId": "40190932625",
+   "homeWinPercentage": 0.552
+  },
+  {
+   "playId": "40190932626",
+   "homeWinPercentage": 0.555
+  },
+  {
+   "playId": "40190932628",
+   "homeWinPercentage": 0.572
+  },
+  {
+   "playId": "40190932629",
+   "homeWinPercentage": 0.578
+  },
+  {
+   "playId": "40190932630",
+   "homeWinPercentage": 0.601
+  },
+  {
+   "playId": "40190932632",
+   "homeWinPercentage": 0.621
+  },
+  {
+   "playId": "40190932633",
+   "homeWinPercentage": 0.6
+  },
+  {
+   "playId": "40190932634",
+   "homeWinPercentage": 0.621
+  },
+  {
+   "playId": "40190932635",
+   "homeWinPercentage": 0.6
+  },
+  {
+   "playId": "40190932636",
+   "homeWinPercentage": 0.577
+  },
+  {
+   "playId": "40190932637",
+   "homeWinPercentage": 0.576
+  },
+  {
+   "playId": "40190932639",
+   "homeWinPercentage": 0.556
+  },
+  {
+   "playId": "40190932640",
+   "homeWinPercentage": 0.55
+  },
+  {
+   "playId": "40190932641",
+   "homeWinPercentage": 0.498
+  },
+  {
+   "playId": "40190932643",
+   "homeWinPercentage": 0.476
+  },
+  {
+   "playId": "40190932644",
+   "homeWinPercentage": 0.469
+  },
+  {
+   "playId": "40190932645",
+   "homeWinPercentage": 0.489
+  },
+  {
+   "playId": "40190932646",
+   "homeWinPercentage": 0.468
+  },
+  {
+   "playId": "40190932647",
+   "homeWinPercentage": 0.469
+  },
+  {
+   "playId": "40190932649",
+   "homeWinPercentage": 0.49
+  },
+  {
+   "playId": "40190932650",
+   "homeWinPercentage": 0.497
+  },
+  {
+   "playId": "40190932651",
+   "homeWinPercentage": 0.475
+  },
+  {
+   "playId": "40190932652",
+   "homeWinPercentage": 0.468
+  },
+  {
+   "playId": "40190932653",
+   "homeWinPercentage": 0.441
+  },
+  {
+   "playId": "40190932655",
+   "homeWinPercentage": 0.441
+  },
+  {
+   "playId": "40190932657",
+   "homeWinPercentage": 0.441
+  },
+  {
+   "playId": "40190932658",
+   "homeWinPercentage": 0.465
+  },
+  {
+   "playId": "40190932659",
+   "homeWinPercentage": 0.485
+  },
+  {
+   "playId": "40190932660",
+   "homeWinPercentage": 0.492
+  },
+  {
+   "playId": "40190932661",
+   "homeWinPercentage": 0.47
+  },
+  {
+   "playId": "40190932662",
+   "homeWinPercentage": 0.463
+  },
+  {
+   "playId": "40190932663",
+   "homeWinPercentage": 0.484
+  },
+  {
+   "playId": "40190932664",
+   "homeWinPercentage": 0.491
+  },
+  {
+   "playId": "40190932665",
+   "homeWinPercentage": 0.462
+  },
+  {
+   "playId": "40190932667",
+   "homeWinPercentage": 0.49
+  },
+  {
+   "playId": "40190932669",
+   "homeWinPercentage": 0.516
+  },
+  {
+   "playId": "40190932671",
+   "homeWinPercentage": 0.515
+  },
+  {
+   "playId": "40190932675",
+   "homeWinPercentage": 0.515
+  },
+  {
+   "playId": "40190932676",
+   "homeWinPercentage": 0.515
+  },
+  {
+   "playId": "40190932677",
+   "homeWinPercentage": 0.515
+  },
+  {
+   "playId": "40190932680",
+   "homeWinPercentage": 0.515
+  },
+  {
+   "playId": "40190932681",
+   "homeWinPercentage": 0.515
+  },
+  {
+   "playId": "40190932682",
+   "homeWinPercentage": 0.536
+  },
+  {
+   "playId": "40190932683",
+   "homeWinPercentage": 0.543
+  },
+  {
+   "playId": "40190932684",
+   "homeWinPercentage": 0.567
+  },
+  {
+   "playId": "40190932686",
+   "homeWinPercentage": 0.513
+  },
+  {
+   "playId": "40190932688",
+   "homeWinPercentage": 0.489
+  },
+  {
+   "playId": "40190932689",
+   "homeWinPercentage": 0.482
+  },
+  {
+   "playId": "40190932690",
+   "homeWinPercentage": 0.457
+  },
+  {
+   "playId": "40190932692",
+   "homeWinPercentage": 0.407
+  },
+  {
+   "playId": "40190932694",
+   "homeWinPercentage": 0.429
+  },
+  {
+   "playId": "40190932695",
+   "homeWinPercentage": 0.483
+  },
+  {
+   "playId": "40190932697",
+   "homeWinPercentage": 0.511
+  },
+  {
+   "playId": "40190932699",
+   "homeWinPercentage": 0.489
+  },
+  {
+   "playId": "401909326100",
+   "homeWinPercentage": 0.481
+  },
+  {
+   "playId": "401909326101",
+   "homeWinPercentage": 0.503
+  },
+  {
+   "playId": "401909326102",
+   "homeWinPercentage": 0.481
+  },
+  {
+   "playId": "401909326103",
+   "homeWinPercentage": 0.438
+  },
+  {
+   "playId": "401909326105",
+   "homeWinPercentage": 0.452
+  },
+  {
+   "playId": "401909326107",
+   "homeWinPercentage": 0.453
+  },
+  {
+   "playId": "401909326112",
+   "homeWinPercentage": 0.453
+  },
+  {
+   "playId": "401909326113",
+   "homeWinPercentage": 0.453
+  },
+  {
+   "playId": "401909326115",
+   "homeWinPercentage": 0.453
+  },
+  {
+   "playId": "401909326116",
+   "homeWinPercentage": 0.428
+  },
+  {
+   "playId": "401909326117",
+   "homeWinPercentage": 0.421
+  },
+  {
+   "playId": "401909326118",
+   "homeWinPercentage": 0.443
+  },
+  {
+   "playId": "401909326119",
+   "homeWinPercentage": 0.42
+  },
+  {
+   "playId": "401909326120",
+   "homeWinPercentage": 0.392
+  },
+  {
+   "playId": "401909326121",
+   "homeWinPercentage": 0.37
+  },
+  {
+   "playId": "401909326122",
+   "homeWinPercentage": 0.364
+  },
+  {
+   "playId": "401909326123",
+   "homeWinPercentage": 0.388
+  },
+  {
+   "playId": "401909326125",
+   "homeWinPercentage": 0.436
+  },
+  {
+   "playId": "401909326127",
+   "homeWinPercentage": 0.413
+  },
+  {
+   "playId": "401909326128",
+   "homeWinPercentage": 0.389
+  },
+  {
+   "playId": "401909326129",
+   "homeWinPercentage": 0.388
+  },
+  {
+   "playId": "401909326132",
+   "homeWinPercentage": 0.389
+  },
+  {
+   "playId": "401909326133",
+   "homeWinPercentage": 0.389
+  },
+  {
+   "playId": "401909326134",
+   "homeWinPercentage": 0.412
+  },
+  {
+   "playId": "401909326135",
+   "homeWinPercentage": 0.42
+  },
+  {
+   "playId": "401909326139",
+   "homeWinPercentage": 0.394
+  },
+  {
+   "playId": "401909326140",
+   "homeWinPercentage": 0.419
+  },
+  {
+   "playId": "401909326143",
+   "homeWinPercentage": 0.394
+  },
+  {
+   "playId": "401909326144",
+   "homeWinPercentage": 0.419
+  },
+  {
+   "playId": "401909326148",
+   "homeWinPercentage": 0.393
+  },
+  {
+   "playId": "401909326149",
+   "homeWinPercentage": 0.385
+  },
+  {
+   "playId": "401909326150",
+   "homeWinPercentage": 0.332
+  },
+  {
+   "playId": "401909326152",
+   "homeWinPercentage": 0.354
+  },
+  {
+   "playId": "401909326154",
+   "homeWinPercentage": 0.374
+  },
+  {
+   "playId": "401909326155",
+   "homeWinPercentage": 0.381
+  },
+  {
+   "playId": "401909326156",
+   "homeWinPercentage": 0.409
+  },
+  {
+   "playId": "401909326158",
+   "homeWinPercentage": 0.354
+  },
+  {
+   "playId": "401909326160",
+   "homeWinPercentage": 0.332
+  },
+  {
+   "playId": "401909326161",
+   "homeWinPercentage": 0.325
+  },
+  {
+   "playId": "401909326162",
+   "homeWinPercentage": 0.342
+  },
+  {
+   "playId": "401909326164",
+   "homeWinPercentage": 0.419
+  },
+  {
+   "playId": "401909326168",
+   "homeWinPercentage": 0.342
+  },
+  {
+   "playId": "401909326169",
+   "homeWinPercentage": 0.342
+  },
+  {
+   "playId": "401909326170",
+   "homeWinPercentage": 0.342
+  },
+  {
+   "playId": "401909326172",
+   "homeWinPercentage": 0.342
+  },
+  {
+   "playId": "401909326173",
+   "homeWinPercentage": 0.348
+  },
+  {
+   "playId": "401909326174",
+   "homeWinPercentage": 0.348
+  },
+  {
+   "playId": "401909326176",
+   "homeWinPercentage": 0.377
+  },
+  {
+   "playId": "401909326178",
+   "homeWinPercentage": 0.408
+  },
+  {
+   "playId": "401909326179",
+   "homeWinPercentage": 0.383
+  },
+  {
+   "playId": "401909326180",
+   "homeWinPercentage": 0.375
+  },
+  {
+   "playId": "401909326181",
+   "homeWinPercentage": 0.397
+  },
+  {
+   "playId": "401909326182",
+   "homeWinPercentage": 0.405
+  },
+  {
+   "playId": "401909326184",
+   "homeWinPercentage": 0.428
+  },
+  {
+   "playId": "401909326186",
+   "homeWinPercentage": 0.452
+  },
+  {
+   "playId": "401909326187",
+   "homeWinPercentage": 0.427
+  },
+  {
+   "playId": "401909326188",
+   "homeWinPercentage": 0.402
+  },
+  {
+   "playId": "401909326190",
+   "homeWinPercentage": 0.375
+  },
+  {
+   "playId": "401909326191",
+   "homeWinPercentage": 0.4
+  },
+  {
+   "playId": "401909326192",
+   "homeWinPercentage": 0.374
+  },
+  {
+   "playId": "401909326193",
+   "homeWinPercentage": 0.4
+  },
+  {
+   "playId": "401909326194",
+   "homeWinPercentage": 0.374
+  },
+  {
+   "playId": "401909326195",
+   "homeWinPercentage": 0.399
+  },
+  {
+   "playId": "401909326196",
+   "homeWinPercentage": 0.364
+  },
+  {
+   "playId": "401909326198",
+   "homeWinPercentage": 0.321
+  },
+  {
+   "playId": "401909326200",
+   "homeWinPercentage": 0.313
+  },
+  {
+   "playId": "401909326201",
+   "homeWinPercentage": 0.335
+  },
+  {
+   "playId": "401909326203",
+   "homeWinPercentage": 0.335
+  },
+  {
+   "playId": "401909326204",
+   "homeWinPercentage": 0.304
+  },
+  {
+   "playId": "401909326206",
+   "homeWinPercentage": 0.304
+  },
+  {
+   "playId": "401909326208",
+   "homeWinPercentage": 0.304
+  },
+  {
+   "playId": "401909326210",
+   "homeWinPercentage": 0.304
+  },
+  {
+   "playId": "401909326211",
+   "homeWinPercentage": 0.325
+  },
+  {
+   "playId": "401909326212",
+   "homeWinPercentage": 0.333
+  },
+  {
+   "playId": "401909326213",
+   "homeWinPercentage": 0.31
+  },
+  {
+   "playId": "401909326214",
+   "homeWinPercentage": 0.302
+  },
+  {
+   "playId": "401909326215",
+   "homeWinPercentage": 0.251
+  },
+  {
+   "playId": "401909326217",
+   "homeWinPercentage": 0.227
+  },
+  {
+   "playId": "401909326218",
+   "homeWinPercentage": 0.22
+  },
+  {
+   "playId": "401909326219",
+   "homeWinPercentage": 0.175
+  },
+  {
+   "playId": "401909326221",
+   "homeWinPercentage": 0.152
+  },
+  {
+   "playId": "401909326223",
+   "homeWinPercentage": 0.124
+  },
+  {
+   "playId": "401909326225",
+   "homeWinPercentage": 0.119
+  },
+  {
+   "playId": "401909326226",
+   "homeWinPercentage": 0.133
+  },
+  {
+   "playId": "401909326230",
+   "homeWinPercentage": 0.133
+  },
+  {
+   "playId": "401909326231",
+   "homeWinPercentage": 0.133
+  },
+  {
+   "playId": "401909326232",
+   "homeWinPercentage": 0.133
+  },
+  {
+   "playId": "401909326233",
+   "homeWinPercentage": 0.118
+  },
+  {
+   "playId": "401909326234",
+   "homeWinPercentage": 0.114
+  },
+  {
+   "playId": "401909326235",
+   "homeWinPercentage": 0.113
+  },
+  {
+   "playId": "401909326237",
+   "homeWinPercentage": 0.085
+  },
+  {
+   "playId": "401909326239",
+   "homeWinPercentage": 0.096
+  },
+  {
+   "playId": "401909326241",
+   "homeWinPercentage": 0.083
+  },
+  {
+   "playId": "401909326242",
+   "homeWinPercentage": 0.083
+  },
+  {
+   "playId": "401909326244",
+   "homeWinPercentage": 0.083
+  },
+  {
+   "playId": "401909326247",
+   "homeWinPercentage": 0.083
+  },
+  {
+   "playId": "401909326248",
+   "homeWinPercentage": 0.083
+  },
+  {
+   "playId": "401909326249",
+   "homeWinPercentage": 0.072
+  },
+  {
+   "playId": "401909326250",
+   "homeWinPercentage": 0.082
+  },
+  {
+   "playId": "401909326251",
+   "homeWinPercentage": 0.072
+  },
+  {
+   "playId": "401909326252",
+   "homeWinPercentage": 0.069
+  },
+  {
+   "playId": "401909326253",
+   "homeWinPercentage": 0.077
+  },
+  {
+   "playId": "401909326254",
+   "homeWinPercentage": 0.081
+  },
+  {
+   "playId": "401909326255",
+   "homeWinPercentage": 0.092
+  },
+  {
+   "playId": "401909326258",
+   "homeWinPercentage": 0.102
+  },
+  {
+   "playId": "401909326259",
+   "homeWinPercentage": 0.106
+  },
+  {
+   "playId": "401909326260",
+   "homeWinPercentage": 0.104
+  },
+  {
+   "playId": "401909326263",
+   "homeWinPercentage": 0.104
+  },
+  {
+   "playId": "401909326264",
+   "homeWinPercentage": 0.091
+  },
+  {
+   "playId": "401909326265",
+   "homeWinPercentage": 0.087
+  },
+  {
+   "playId": "401909326266",
+   "homeWinPercentage": 0.098
+  },
+  {
+   "playId": "401909326267",
+   "homeWinPercentage": 0.102
+  },
+  {
+   "playId": "401909326268",
+   "homeWinPercentage": 0.085
+  },
+  {
+   "playId": "401909326270",
+   "homeWinPercentage": 0.074
+  },
+  {
+   "playId": "401909326271",
+   "homeWinPercentage": 0.061
+  },
+  {
+   "playId": "401909326273",
+   "homeWinPercentage": 0.084
+  },
+  {
+   "playId": "401909326275",
+   "homeWinPercentage": 0.095
+  },
+  {
+   "playId": "401909326276",
+   "homeWinPercentage": 0.083
+  },
+  {
+   "playId": "401909326277",
+   "homeWinPercentage": 0.072
+  },
+  {
+   "playId": "401909326278",
+   "homeWinPercentage": 0.053
+  },
+  {
+   "playId": "401909326280",
+   "homeWinPercentage": 0.073
+  },
+  {
+   "playId": "401909326282",
+   "homeWinPercentage": 0.053
+  },
+  {
+   "playId": "401909326285",
+   "homeWinPercentage": 0.053
+  },
+  {
+   "playId": "401909326286",
+   "homeWinPercentage": 0.053
+  },
+  {
+   "playId": "401909326287",
+   "homeWinPercentage": 0.073
+  },
+  {
+   "playId": "401909326289",
+   "homeWinPercentage": 0.062
+  },
+  {
+   "playId": "401909326290",
+   "homeWinPercentage": 0.059
+  },
+  {
+   "playId": "401909326291",
+   "homeWinPercentage": 0.045
+  },
+  {
+   "playId": "401909326293",
+   "homeWinPercentage": 0.043
+  },
+  {
+   "playId": "401909326294",
+   "homeWinPercentage": 0.049
+  },
+  {
+   "playId": "401909326295",
+   "homeWinPercentage": 0.066
+  },
+  {
+   "playId": "401909326297",
+   "homeWinPercentage": 0.074
+  },
+  {
+   "playId": "401909326298",
+   "homeWinPercentage": 0.077
+  },
+  {
+   "playId": "401909326299",
+   "homeWinPercentage": 0.067
+  },
+  {
+   "playId": "401909326300",
+   "homeWinPercentage": 0.064
+  },
+  {
+   "playId": "401909326301",
+   "homeWinPercentage": 0.055
+  },
+  {
+   "playId": "401909326303",
+   "homeWinPercentage": 0.069
+  },
+  {
+   "playId": "401909326305",
+   "homeWinPercentage": 0.06
+  },
+  {
+   "playId": "401909326306",
+   "homeWinPercentage": 0.069
+  },
+  {
+   "playId": "401909326307",
+   "homeWinPercentage": 0.072
+  },
+  {
+   "playId": "401909326308",
+   "homeWinPercentage": 0.075
+  },
+  {
+   "playId": "401909326311",
+   "homeWinPercentage": 0.069
+  },
+  {
+   "playId": "401909326312",
+   "homeWinPercentage": 0.069
+  },
+  {
+   "playId": "401909326315",
+   "homeWinPercentage": 0.069
+  },
+  {
+   "playId": "401909326316",
+   "homeWinPercentage": 0.069
+  },
+  {
+   "playId": "401909326317",
+   "homeWinPercentage": 0.053
+  },
+  {
+   "playId": "401909326318",
+   "homeWinPercentage": 0.052
+  },
+  {
+   "playId": "401909326319",
+   "homeWinPercentage": 0.043
+  },
+  {
+   "playId": "401909326321",
+   "homeWinPercentage": 0.055
+  },
+  {
+   "playId": "401909326323",
+   "homeWinPercentage": 0.058
+  },
+  {
+   "playId": "401909326324",
+   "homeWinPercentage": 0.049
+  },
+  {
+   "playId": "401909326326",
+   "homeWinPercentage": 0.049
+  },
+  {
+   "playId": "401909326327",
+   "homeWinPercentage": 0.056
+  },
+  {
+   "playId": "401909326328",
+   "homeWinPercentage": 0.058
+  },
+  {
+   "playId": "401909326329",
+   "homeWinPercentage": 0.085
+  },
+  {
+   "playId": "401909326331",
+   "homeWinPercentage": 0.094
+  },
+  {
+   "playId": "401909326332",
+   "homeWinPercentage": 0.097
+  },
+  {
+   "playId": "401909326333",
+   "homeWinPercentage": 0.121
+  },
+  {
+   "playId": "401909326335",
+   "homeWinPercentage": 0.125
+  },
+  {
+   "playId": "401909326336",
+   "homeWinPercentage": 0.108
+  },
+  {
+   "playId": "401909326337",
+   "homeWinPercentage": 0.123
+  },
+  {
+   "playId": "401909326338",
+   "homeWinPercentage": 0.128
+  },
+  {
+   "playId": "401909326339",
+   "homeWinPercentage": 0.146
+  },
+  {
+   "playId": "401909326340",
+   "homeWinPercentage": 0.127
+  },
+  {
+   "playId": "401909326342",
+   "homeWinPercentage": 0.106
+  },
+  {
+   "playId": "401909326344",
+   "homeWinPercentage": 0.12
+  },
+  {
+   "playId": "401909326345",
+   "homeWinPercentage": 0.104
+  },
+  {
+   "playId": "401909326346",
+   "homeWinPercentage": 0.114
+  },
+  {
+   "playId": "401909326349",
+   "homeWinPercentage": 0.113
+  },
+  {
+   "playId": "401909326350",
+   "homeWinPercentage": 0.115
+  },
+  {
+   "playId": "401909326351",
+   "homeWinPercentage": 0.102
+  },
+  {
+   "playId": "401909326352",
+   "homeWinPercentage": 0.078
+  },
+  {
+   "playId": "401909326354",
+   "homeWinPercentage": 0.089
+  },
+  {
+   "playId": "401909326355",
+   "homeWinPercentage": 0.102
+  },
+  {
+   "playId": "401909326356",
+   "homeWinPercentage": 0.102
+  },
+  {
+   "playId": "401909326357",
+   "homeWinPercentage": 0.137
+  },
+  {
+   "playId": "401909326359",
+   "homeWinPercentage": 0.153
+  },
+  {
+   "playId": "401909326360",
+   "homeWinPercentage": 0.159
+  },
+  {
+   "playId": "401909326361",
+   "homeWinPercentage": 0.18
+  },
+  {
+   "playId": "401909326363",
+   "homeWinPercentage": 0.181
+  },
+  {
+   "playId": "401909326365",
+   "homeWinPercentage": 0.182
+  },
+  {
+   "playId": "401909326367",
+   "homeWinPercentage": 0.199
+  },
+  {
+   "playId": "401909326368",
+   "homeWinPercentage": 0.205
+  },
+  {
+   "playId": "401909326369",
+   "homeWinPercentage": 0.232
+  },
+  {
+   "playId": "401909326371",
+   "homeWinPercentage": 0.252
+  },
+  {
+   "playId": "401909326372",
+   "homeWinPercentage": 0.23
+  },
+  {
+   "playId": "401909326373",
+   "homeWinPercentage": 0.189
+  },
+  {
+   "playId": "401909326375",
+   "homeWinPercentage": 0.26
+  },
+  {
+   "playId": "401909326377",
+   "homeWinPercentage": 0.238
+  },
+  {
+   "playId": "401909326378",
+   "homeWinPercentage": 0.231
+  },
+  {
+   "playId": "401909326379",
+   "homeWinPercentage": 0.25
+  },
+  {
+   "playId": "401909326380",
+   "homeWinPercentage": 0.257
+  },
+  {
+   "playId": "401909326381",
+   "homeWinPercentage": 0.285
+  },
+  {
+   "playId": "401909326383",
+   "homeWinPercentage": 0.285
+  },
+  {
+   "playId": "401909326384",
+   "homeWinPercentage": 0.251
+  },
+  {
+   "playId": "401909326389",
+   "homeWinPercentage": 0.247
+  },
+  {
+   "playId": "401909326391",
+   "homeWinPercentage": 0.278
+  },
+  {
+   "playId": "401909326392",
+   "homeWinPercentage": 0.341
+  },
+  {
+   "playId": "401909326394",
+   "homeWinPercentage": 0.314
+  },
+  {
+   "playId": "401909326395",
+   "homeWinPercentage": 0.338
+  },
+  {
+   "playId": "401909326396",
+   "homeWinPercentage": 0.312
+  },
+  {
+   "playId": "401909326397",
+   "homeWinPercentage": 0.278
+  },
+  {
+   "playId": "401909326398",
+   "homeWinPercentage": 0.308
+  },
+  {
+   "playId": "401909326400",
+   "homeWinPercentage": 0.333
+  },
+  {
+   "playId": "401909326401",
+   "homeWinPercentage": 0.341
+  },
+  {
+   "playId": "401909326402",
+   "homeWinPercentage": 0.314
+  },
+  {
+   "playId": "401909326403",
+   "homeWinPercentage": 0.305
+  },
+  {
+   "playId": "401909326404",
+   "homeWinPercentage": 0.251
+  },
+  {
+   "playId": "401909326406",
+   "homeWinPercentage": 0.243
+  },
+  {
+   "playId": "401909326407",
+   "homeWinPercentage": 0.304
+  },
+  {
+   "playId": "401909326408",
+   "homeWinPercentage": 0.304
+  },
+  {
+   "playId": "401909326409",
+   "homeWinPercentage": 0.266
+  },
+  {
+   "playId": "401909326411",
+   "homeWinPercentage": 0.234
+  },
+  {
+   "playId": "401909326412",
+   "homeWinPercentage": 0.299
+  },
+  {
+   "playId": "401909326414",
+   "homeWinPercentage": 0.262
+  },
+  {
+   "playId": "401909326416",
+   "homeWinPercentage": 0.262
+  },
+  {
+   "playId": "401909326417",
+   "homeWinPercentage": 0.294
+  },
+  {
+   "playId": "401909326419",
+   "homeWinPercentage": 0.317
+  },
+  {
+   "playId": "401909326420",
+   "homeWinPercentage": 0.326
+  },
+  {
+   "playId": "401909326421",
+   "homeWinPercentage": 0.365
+  },
+  {
+   "playId": "401909326423",
+   "homeWinPercentage": 0.394
+  },
+  {
+   "playId": "401909326424",
+   "homeWinPercentage": 0.404
+  },
+  {
+   "playId": "401909326425",
+   "homeWinPercentage": 0.361
+  },
+  {
+   "playId": "401909326427",
+   "homeWinPercentage": 0.318
+  },
+  {
+   "playId": "401909326428",
+   "homeWinPercentage": 0.254
+  },
+  {
+   "playId": "401909326430",
+   "homeWinPercentage": 0.281
+  },
+  {
+   "playId": "401909326433",
+   "homeWinPercentage": 0.254
+  },
+  {
+   "playId": "401909326434",
+   "homeWinPercentage": 0.254
+  },
+  {
+   "playId": "401909326435",
+   "homeWinPercentage": 0.242
+  },
+  {
+   "playId": "401909326437",
+   "homeWinPercentage": 0.21
+  },
+  {
+   "playId": "401909326439",
+   "homeWinPercentage": 0.177
+  },
+  {
+   "playId": "401909326441",
+   "homeWinPercentage": 0.199
+  },
+  {
+   "playId": "401909326442",
+   "homeWinPercentage": 0.206
+  },
+  {
+   "playId": "401909326443",
+   "homeWinPercentage": 0.271
+  },
+  {
+   "playId": "401909326445",
+   "homeWinPercentage": 0.234
+  },
+  {
+   "playId": "401909326447",
+   "homeWinPercentage": 0.203
+  },
+  {
+   "playId": "401909326448",
+   "homeWinPercentage": 0.194
+  },
+  {
+   "playId": "401909326449",
+   "homeWinPercentage": 0.164
+  },
+  {
+   "playId": "401909326450",
+   "homeWinPercentage": 0.164
+  },
+  {
+   "playId": "401909326454",
+   "homeWinPercentage": 0.164
+  },
+  {
+   "playId": "401909326455",
+   "homeWinPercentage": 0.164
+  },
+  {
+   "playId": "401909326456",
+   "homeWinPercentage": 0.164
+  },
+  {
+   "playId": "401909326458",
+   "homeWinPercentage": 0.164
+  },
+  {
+   "playId": "401909326459",
+   "homeWinPercentage": 0.187
+  },
+  {
+   "playId": "401909326461",
+   "homeWinPercentage": 0.141
+  },
+  {
+   "playId": "401909326463",
+   "homeWinPercentage": 0.134
+  },
+  {
+   "playId": "401909326464",
+   "homeWinPercentage": 0.156
+  },
+  {
+   "playId": "401909326465",
+   "homeWinPercentage": 0.125
+  },
+  {
+   "playId": "401909326467",
+   "homeWinPercentage": 0.153
+  },
+  {
+   "playId": "401909326469",
+   "homeWinPercentage": 0.198
+  },
+  {
+   "playId": "401909326471",
+   "homeWinPercentage": 0.207
+  },
+  {
+   "playId": "401909326472",
+   "homeWinPercentage": 0.179
+  },
+  {
+   "playId": "401909326473",
+   "homeWinPercentage": 0.148
+  },
+  {
+   "playId": "401909326474",
+   "homeWinPercentage": 0.191
+  },
+  {
+   "playId": "401909326476",
+   "homeWinPercentage": 0.123
+  },
+  {
+   "playId": "401909326477",
+   "homeWinPercentage": 0.116
+  },
+  {
+   "playId": "401909326478",
+   "homeWinPercentage": 0.134
+  },
+  {
+   "playId": "401909326479",
+   "homeWinPercentage": 0.141
+  },
+  {
+   "playId": "401909326480",
+   "homeWinPercentage": 0.163
+  },
+  {
+   "playId": "401909326482",
+   "homeWinPercentage": 0.227
+  },
+  {
+   "playId": "401909326484",
+   "homeWinPercentage": 0.199
+  },
+  {
+   "playId": "401909326485",
+   "homeWinPercentage": 0.137
+  },
+  {
+   "playId": "401909326487",
+   "homeWinPercentage": 0.156
+  },
+  {
+   "playId": "401909326489",
+   "homeWinPercentage": 0.193
+  },
+  {
+   "playId": "401909326491",
+   "homeWinPercentage": 0.193
+  },
+  {
+   "playId": "401909326493",
+   "homeWinPercentage": 0.193
+  },
+  {
+   "playId": "401909326494",
+   "homeWinPercentage": 0.226
+  },
+  {
+   "playId": "401909326496",
+   "homeWinPercentage": 0.25
+  },
+  {
+   "playId": "401909326497",
+   "homeWinPercentage": 0.22
+  },
+  {
+   "playId": "401909326498",
+   "homeWinPercentage": 0.26
+  },
+  {
+   "playId": "401909326499",
+   "homeWinPercentage": 0.218
+  },
+  {
+   "playId": "401909326502",
+   "homeWinPercentage": 0.218
+  },
+  {
+   "playId": "401909326503",
+   "homeWinPercentage": 0.218
+  },
+  {
+   "playId": "401909326504",
+   "homeWinPercentage": 0.25
+  },
+  {
+   "playId": "401909326505",
+   "homeWinPercentage": 0.221
+  },
+  {
+   "playId": "401909326506",
+   "homeWinPercentage": 0.24
+  },
+  {
+   "playId": "401909326509",
+   "homeWinPercentage": 0.24
+  },
+  {
+   "playId": "401909326510",
+   "homeWinPercentage": 0.24
+  },
+  {
+   "playId": "401909326512",
+   "homeWinPercentage": 0.24
+  },
+  {
+   "playId": "401909326514",
+   "homeWinPercentage": 0.22
+  },
+  {
+   "playId": "401909326515",
+   "homeWinPercentage": 0.253
+  },
+  {
+   "playId": "401909326517",
+   "homeWinPercentage": 0.216
+  },
+  {
+   "playId": "401909326518",
+   "homeWinPercentage": 0.205
+  },
+  {
+   "playId": "401909326520",
+   "homeWinPercentage": 0.17
+  },
+  {
+   "playId": "401909326522",
+   "homeWinPercentage": 0.179
+  },
+  {
+   "playId": "401909326524",
+   "homeWinPercentage": 0.218
+  },
+  {
+   "playId": "401909326526",
+   "homeWinPercentage": 0.202
+  },
+  {
+   "playId": "401909326528",
+   "homeWinPercentage": 0.136
+  },
+  {
+   "playId": "401909326530",
+   "homeWinPercentage": 0.164
+  },
+  {
+   "playId": "401909326531",
+   "homeWinPercentage": 0.19
+  },
+  {
+   "playId": "401909326532",
+   "homeWinPercentage": 0.196
+  },
+  {
+   "playId": "401909326533",
+   "homeWinPercentage": 0.208
+  },
+  {
+   "playId": "401909326536",
+   "homeWinPercentage": 0.208
+  },
+  {
+   "playId": "401909326537",
+   "homeWinPercentage": 0.169
+  },
+  {
+   "playId": "401909326538",
+   "homeWinPercentage": 0.158
+  },
+  {
+   "playId": "401909326539",
+   "homeWinPercentage": 0.187
+  },
+  {
+   "playId": "401909326540",
+   "homeWinPercentage": 0.198
+  },
+  {
+   "playId": "401909326541",
+   "homeWinPercentage": 0.231
+  },
+  {
+   "playId": "401909326543",
+   "homeWinPercentage": 0.265
+  },
+  {
+   "playId": "401909326544",
+   "homeWinPercentage": 0.277
+  },
+  {
+   "playId": "401909326545",
+   "homeWinPercentage": 0.226
+  },
+  {
+   "playId": "401909326546",
+   "homeWinPercentage": 0.32
+  },
+  {
+   "playId": "401909326547",
+   "homeWinPercentage": 0.32
+  },
+  {
+   "playId": "401909326549",
+   "homeWinPercentage": 0.32
+  },
+  {
+   "playId": "401909326550",
+   "homeWinPercentage": 0.23
+  },
+  {
+   "playId": "401909326552",
+   "homeWinPercentage": 0.274
+  },
+  {
+   "playId": "401909326553",
+   "homeWinPercentage": 0.31
+  },
+  {
+   "playId": "401909326554",
+   "homeWinPercentage": 0.313
+  },
+  {
+   "playId": "401909326555",
+   "homeWinPercentage": 0.272
+  },
+  {
+   "playId": "401909326556",
+   "homeWinPercentage": 0.31
+  },
+  {
+   "playId": "401909326557",
+   "homeWinPercentage": 0.271
+  },
+  {
+   "playId": "401909326558",
+   "homeWinPercentage": 0.259
+  },
+  {
+   "playId": "401909326560",
+   "homeWinPercentage": 0.175
+  },
+  {
+   "playId": "401909326562",
+   "homeWinPercentage": 0.212
+  },
+  {
+   "playId": "401909326564",
+   "homeWinPercentage": 0.248
+  },
+  {
+   "playId": "401909326565",
+   "homeWinPercentage": 0.252
+  },
+  {
+   "playId": "401909326568",
+   "homeWinPercentage": 0.248
+  },
+  {
+   "playId": "401909326569",
+   "homeWinPercentage": 0.248
+  },
+  {
+   "playId": "401909326571",
+   "homeWinPercentage": 0.248
+  },
+  {
+   "playId": "401909326572",
+   "homeWinPercentage": 0.343
+  },
+  {
+   "playId": "401909326574",
+   "homeWinPercentage": 0.292
+  },
+  {
+   "playId": "401909326575",
+   "homeWinPercentage": 0.343
+  },
+  {
+   "playId": "401909326576",
+   "homeWinPercentage": 0.204
+  },
+  {
+   "playId": "401909326577",
+   "homeWinPercentage": 0.255
+  },
+  {
+   "playId": "401909326578",
+   "homeWinPercentage": 0.346
+  },
+  {
+   "playId": "401909326579",
+   "homeWinPercentage": 0.302
+  },
+  {
+   "playId": "401909326580",
+   "homeWinPercentage": 0.341
+  },
+  {
+   "playId": "401909326581",
+   "homeWinPercentage": 0.356
+  },
+  {
+   "playId": "401909326582",
+   "homeWinPercentage": 0.309
+  },
+  {
+   "playId": "401909326583",
+   "homeWinPercentage": 0.294
+  },
+  {
+   "playId": "401909326584",
+   "homeWinPercentage": 0.349
+  },
+  {
+   "playId": "401909326586",
+   "homeWinPercentage": 0.301
+  },
+  {
+   "playId": "401909326587",
+   "homeWinPercentage": 0.345
+  },
+  {
+   "playId": "401909326588",
+   "homeWinPercentage": 0.461
+  },
+  {
+   "playId": "401909326589",
+   "homeWinPercentage": 0.509
+  },
+  {
+   "playId": "401909326590",
+   "homeWinPercentage": 0.526
+  },
+  {
+   "playId": "401909326591",
+   "homeWinPercentage": 0.583
+  },
+  {
+   "playId": "401909326593",
+   "homeWinPercentage": 0.633
+  },
+  {
+   "playId": "401909326594",
+   "homeWinPercentage": 0.582
+  },
+  {
+   "playId": "401909326595",
+   "homeWinPercentage": 0.521
+  },
+  {
+   "playId": "401909326596",
+   "homeWinPercentage": 0.633
+  },
+  {
+   "playId": "401909326598",
+   "homeWinPercentage": 0.649
+  },
+  {
+   "playId": "401909326599",
+   "homeWinPercentage": 0.595
+  },
+  {
+   "playId": "401909326601",
+   "homeWinPercentage": 0.649
+  },
+  {
+   "playId": "401909326606",
+   "homeWinPercentage": 0.649
+  },
+  {
+   "playId": "401909326607",
+   "homeWinPercentage": 0.649
+  },
+  {
+   "playId": "401909326608",
+   "homeWinPercentage": 0.649
+  },
+  {
+   "playId": "401909326610",
+   "homeWinPercentage": 0.648
+  },
+  {
+   "playId": "401909326611",
+   "homeWinPercentage": 0.665
+  },
+  {
+   "playId": "401909326612",
+   "homeWinPercentage": 0.595
+  },
+  {
+   "playId": "401909326613",
+   "homeWinPercentage": 0.528
+  },
+  {
+   "playId": "401909326614",
+   "homeWinPercentage": 0.634
+  },
+  {
+   "playId": "401909326616",
+   "homeWinPercentage": 0.651
+  },
+  {
+   "playId": "401909326617",
+   "homeWinPercentage": 0.522
+  },
+  {
+   "playId": "401909326619",
+   "homeWinPercentage": 0.651
+  },
+  {
+   "playId": "401909326620",
+   "homeWinPercentage": 0.522
+  },
+  {
+   "playId": "401909326621",
+   "homeWinPercentage": 0.395
+  },
+  {
+   "playId": "401909326623",
+   "homeWinPercentage": 0.564
+  },
+  {
+   "playId": "401909326624",
+   "homeWinPercentage": 0.502
+  },
+  {
+   "playId": "401909326626",
+   "homeWinPercentage": 0.429
+  },
+  {
+   "playId": "401909326628",
+   "homeWinPercentage": 0.363
+  },
+  {
+   "playId": "401909326629",
+   "homeWinPercentage": 0.343
+  },
+  {
+   "playId": "401909326630",
+   "homeWinPercentage": 0.208
+  },
+  {
+   "playId": "401909326632",
+   "homeWinPercentage": 0.206
+  },
+  {
+   "playId": "401909326635",
+   "homeWinPercentage": 0.206
+  },
+  {
+   "playId": "401909326636",
+   "homeWinPercentage": 0.206
+  },
+  {
+   "playId": "401909326637",
+   "homeWinPercentage": 0.158
+  },
+  {
+   "playId": "401909326638",
+   "homeWinPercentage": 0.144
+  },
+  {
+   "playId": "401909326639",
+   "homeWinPercentage": 0.174
+  },
+  {
+   "playId": "401909326640",
+   "homeWinPercentage": 0.188
+  },
+  {
+   "playId": "401909326642",
+   "homeWinPercentage": 0.134
+  },
+  {
+   "playId": "401909326643",
+   "homeWinPercentage": 0.119
+  },
+  {
+   "playId": "401909326644",
+   "homeWinPercentage": 0.156
+  },
+  {
+   "playId": "401909326645",
+   "homeWinPercentage": 0.113
+  },
+  {
+   "playId": "401909326646",
+   "homeWinPercentage": 0.153
+  },
+  {
+   "playId": "401909326647",
+   "homeWinPercentage": 0.167
+  },
+  {
+   "playId": "401909326648",
+   "homeWinPercentage": 0.269
+  },
+  {
+   "playId": "401909326650",
+   "homeWinPercentage": 0.287
+  },
+  {
+   "playId": "401909326651",
+   "homeWinPercentage": 0.228
+  },
+  {
+   "playId": "401909326652",
+   "homeWinPercentage": 0.277
+  },
+  {
+   "playId": "401909326653",
+   "homeWinPercentage": 0.297
+  },
+  {
+   "playId": "401909326654",
+   "homeWinPercentage": 0.439
+  },
+  {
+   "playId": "401909326656",
+   "homeWinPercentage": 0.462
+  },
+  {
+   "playId": "401909326657",
+   "homeWinPercentage": 0.38
+  },
+  {
+   "playId": "401909326658",
+   "homeWinPercentage": 0.237
+  },
+  {
+   "playId": "401909326660",
+   "homeWinPercentage": 0.216
+  },
+  {
+   "playId": "401909326661",
+   "homeWinPercentage": 0.286
+  },
+  {
+   "playId": "401909326662",
+   "homeWinPercentage": 0.21
+  },
+  {
+   "playId": "401909326663",
+   "homeWinPercentage": 0.281
+  },
+  {
+   "playId": "401909326664",
+   "homeWinPercentage": 0.433
+  },
+  {
+   "playId": "401909326666",
+   "homeWinPercentage": 0.456
+  },
+  {
+   "playId": "401909326667",
+   "homeWinPercentage": 0.271
+  },
+  {
+   "playId": "401909326668",
+   "homeWinPercentage": 0.271
+  },
+  {
+   "playId": "401909326669",
+   "homeWinPercentage": 0.177
+  },
+  {
+   "playId": "401909326671",
+   "homeWinPercentage": 0.235
+  },
+  {
+   "playId": "401909326672",
+   "homeWinPercentage": 0.072
+  },
+  {
+   "playId": "401909326674",
+   "homeWinPercentage": 0.113
+  },
+  {
+   "playId": "401909326675",
+   "homeWinPercentage": 0.177
+  },
+  {
+   "playId": "401909326676",
+   "homeWinPercentage": 0.314
+  },
+  {
+   "playId": "401909326678",
+   "homeWinPercentage": 0.177
+  },
+  {
+   "playId": "401909326679",
+   "homeWinPercentage": 0.314
+  },
+  {
+   "playId": "401909326680",
+   "homeWinPercentage": 0.51
+  },
+  {
+   "playId": "401909326682",
+   "homeWinPercentage": 0.536
+  },
+  {
+   "playId": "401909326683",
+   "homeWinPercentage": 0.3
+  },
+  {
+   "playId": "401909326685",
+   "homeWinPercentage": 0.536
+  },
+  {
+   "playId": "401909326686",
+   "homeWinPercentage": 0.3
+  },
+  {
+   "playId": "401909326687",
+   "homeWinPercentage": 0.299
+  },
+  {
+   "playId": "401909326689",
+   "homeWinPercentage": 0.299
+  },
+  {
+   "playId": "401909326690",
+   "homeWinPercentage": 0.129
+  },
+  {
+   "playId": "401909326692",
+   "homeWinPercentage": 0.106
+  },
+  {
+   "playId": "401909326693",
+   "homeWinPercentage": 0.176
+  },
+  {
+   "playId": "401909326695",
+   "homeWinPercentage": 0.176
+  },
+  {
+   "playId": "401909326696",
+   "homeWinPercentage": 0.176
+  },
+  {
+   "playId": "401909326698",
+   "homeWinPercentage": 0.176
+  },
+  {
+   "playId": "401909326699",
+   "homeWinPercentage": 0.38
+  },
+  {
+   "playId": "401909326701",
+   "homeWinPercentage": 0.264
+  },
+  {
+   "playId": "401909326702",
+   "homeWinPercentage": 0.122
+  },
+  {
+   "playId": "401909326704",
+   "homeWinPercentage": 0.122
+  },
+  {
+   "playId": "401909326705",
+   "homeWinPercentage": 0.166
+  },
+  {
+   "playId": "401909326706",
+   "homeWinPercentage": 0.418
+  },
+  {
+   "playId": "401909326707",
+   "homeWinPercentage": 0.286
+  },
+  {
+   "playId": "401909326708",
+   "homeWinPercentage": 0.286
+  },
+  {
+   "playId": "401909326710",
+   "homeWinPercentage": 0.286
+  },
+  {
+   "playId": "401909326711",
+   "homeWinPercentage": 0.121
+  },
+  {
+   "playId": "401909326713",
+   "homeWinPercentage": 0.001
+  },
+  {
+   "playId": "401909326714",
+   "homeWinPercentage": 0.001
+  },
+  {
+   "playId": "401909326715",
+   "homeWinPercentage": 0.0
+  },
+  {
+   "playId": "401909326716",
+   "homeWinPercentage": 0.0
+  }
  ]
 }

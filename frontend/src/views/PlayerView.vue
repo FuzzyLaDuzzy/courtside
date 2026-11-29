@@ -3,6 +3,7 @@ import { RefreshCw, SearchX, TriangleAlert, WifiOff } from '@lucide/vue'
 import { computed, watch, watchEffect } from 'vue'
 import { useRoute } from 'vue-router'
 import AverageTiles from '@/components/player/AverageTiles.vue'
+import CareerTable from '@/components/player/CareerTable.vue'
 import GameLogTable from '@/components/player/GameLogTable.vue'
 import PlayerHero from '@/components/player/PlayerHero.vue'
 import PointsTrendChart from '@/components/player/PointsTrendChart.vue'
@@ -12,8 +13,11 @@ import StateMessage from '@/components/ui/StateMessage.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { usePullToRefresh } from '@/composables/usePullToRefresh'
 import { teamAccent } from '@/lib/colors'
+import { leagueToday } from '@/lib/dates'
+import { currentSeason } from '@/lib/sim'
 import type { FavoritePlayer } from '@/lib/favorites'
 import { usePlayerStore } from '@/stores/details'
+import { useHistoryStore } from '@/stores/history'
 import { useFavoritesStore } from '@/stores/favorites'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -24,6 +28,11 @@ const favorites = useFavoritesStore()
 
 const id = computed(() => String(route.params.id))
 watch(id, (value) => void store.load(value), { immediate: true })
+
+const history = useHistoryStore()
+watch(id, (value) => void history.loadCareer(value), { immediate: true })
+const career = computed(() => history.career(id.value))
+const thisSeason = currentSeason(leagueToday())
 
 const entry = computed(() => store.get(id.value))
 const player = computed(() => entry.value.data)
@@ -121,6 +130,17 @@ const errorCopy = computed(() => {
           <GameLogTable :games="lastTen" />
         </SectionCard>
       </div>
+
+      <SectionCard title="Career" class="mt-6" solid data-testid="career">
+        <div v-if="!career.data && career.status !== 'error'" class="space-y-2" aria-busy="true" aria-label="Loading career">
+          <div v-for="n in 5" :key="n" class="skeleton h-8" />
+        </div>
+        <p v-else-if="!career.data" class="text-sm text-ink-muted">
+          Couldn't load past seasons.
+          <button type="button" class="ml-1 font-semibold text-accent" @click="history.loadCareer(id, { fresh: true })">Try again</button>
+        </p>
+        <CareerTable v-else :seasons="career.data" :current-season="thisSeason" />
+      </SectionCard>
     </template>
   </div>
 </template>

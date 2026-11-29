@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     # Upstream provider
     espn_site_base: str = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
     espn_web_base: str = "https://site.web.api.espn.com/apis"
+    espn_core_base: str = "https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba"
     http_timeout: float = 10.0
     user_agent: str = "Courtside/0.1 (self-hosted basketball stats app)"
 
@@ -30,6 +31,8 @@ class Settings(BaseSettings):
     ttl_search: int = 3_600
     ttl_calendar: int = 86_400
     ttl_teams: int = 86_400
+    ttl_sim: int = 3_600  # season simulation inputs (the whole schedule: ~20 MB from ESPN)
+    ttl_history: int = 604_800  # finished seasons don't change
 
     # How long an expired entry may still be served when the upstream is failing
     stale_grace: int = 86_400
@@ -41,6 +44,17 @@ class Settings(BaseSettings):
 
     # Serve the built web app (frontend/dist) from this folder: single-container deploys.
     static_dir: str | None = None
+
+    # AI (any OpenAI-compatible chat API). Free options: "gemini" (Google AI Studio key),
+    # "groq", or "ollama"/"openrouter"/"custom" with ai_base_url + ai_model. "fake" returns
+    # canned text (tests, demos). Unset = AI features are hidden.
+    ai_provider: str | None = None
+    ai_api_key: str | None = None
+    ai_base_url: str | None = None
+    ai_model: str | None = None
+    ai_timeout: float = 30.0
+    ai_ask_per_minute: int = 6  # per visitor
+    ai_ask_per_day: int = 200  # whole server: protects a free quota
 
 
 @lru_cache

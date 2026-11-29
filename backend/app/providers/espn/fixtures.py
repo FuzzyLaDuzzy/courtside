@@ -23,16 +23,19 @@ _ID = r"(\d+)"
 
 class FixtureEspnClient:
     def __init__(self, directory: Path, settings: Settings, today: Callable[[], str] = league_today) -> None:
-        self.urls = EspnUrls(settings.espn_site_base, settings.espn_web_base)
+        self.urls = EspnUrls(settings.espn_site_base, settings.espn_web_base, settings.espn_core_base)
         self._dir = directory
         self._today = today
         self._loaded: dict[str, Any] = {}
         site, athletes = re.escape(self.urls.site), re.escape(self.urls.athlete("X")[:-1])
+        core = re.escape(self.urls.core)
+        self._record_url = re.compile(rf"^{core}/seasons/{_ID}/types/2/teams/{_ID}/record$")
         self._routes: list[tuple[re.Pattern[str], Callable[..., Any]]] = [
             (re.compile(rf"^{site}/teams/{_ID}/roster$"), self._roster),
             (re.compile(rf"^{site}/teams/{_ID}/schedule$"), self._schedule),
             (re.compile(rf"^{site}/teams/{_ID}$"), self._team),
             (re.compile(rf"^{athletes}{_ID}/overview$"), lambda i, p: self._athlete(i, "athlete_overview")),
+            (re.compile(rf"^{athletes}{_ID}/stats$"), self._athlete_stats),
             (re.compile(rf"^{athletes}{_ID}/gamelog$"), lambda i, p: self._athlete(i, "athlete_gamelog")),
             (re.compile(rf"^{athletes}{_ID}$"), lambda i, p: self._athlete(i, "athlete")),
         ]
@@ -73,8 +76,13 @@ class FixtureEspnClient:
         return self._load(name)
 
     def _scoreboard(self, params: dict[str, Any]) -> Any:
+        dates = str(params.get("dates") or "")
+        if len(dates) == 6:  # a whole month (YYYYMM): the season simulation's schedule
+            month = f"{dates[:4]}-{dates[4:]}"
+            events = self._load("scoreboard_season").get("events", [])
+            return {"events": [e for e in events if str(e.get("date", "")).startswith(month)]}
         # Today's slate has a live game; any other day shows finished games.
-        return self._load("scoreboard_live" if params.get("dates") == self._today() else "scoreboard_final")
+        return self._load("scoreboard_live" if dates == self._today() else "scoreboard_final")
 
     def _summary(self, params: dict[str, Any]) -> Any:
         event = str(params.get("event", ""))
@@ -82,6 +90,23 @@ class FixtureEspnClient:
             if str(self._load(name).get("header", {}).get("id")) == event:
                 return self._load(name)
         raise NotFound(f"No fixture for game {event}")
+
+    def _athlete_stats(self, athlete_id: str, params: dict[str, Any]) -> Any:
+        playoffs = str(params.get("seasontype")) == "3"
+        return self._athlete(athlete_id, "athlete_stats_playoffs" if playoffs else "athlete_stats")
+
+    def _player_stats(self, params: dict[str, Any]) -> Any:
+        season = params.get("season")
+        if season is None:
+            return self._load("player_stats")
+        try:
+            return self._load(f"player_stats_{int(season)}")
+        except NotFound:
+            return {"athletes": [], "categories": []}  # no recording for that season
+
+    def _team_record(self, season: str, team_id: str) -> Any:
+        self._team(team_id, {})
+        return self._load(f"team_record_{season}")
 
     def _search(self, params: dict[str, Any]) -> Any:
         query = str(params.get("query", "")).lower()
@@ -101,9 +126,14 @@ class FixtureEspnClient:
             self.urls.teams: lambda _p: self._load("teams"),
             self.urls.standings: lambda _p: self._load("standings"),
             self.urls.leaders: lambda _p: self._load("leaders"),
+            self.urls.team_stats: lambda _p: self._load("team_stats"),
+            self.urls.player_stats: self._player_stats,
         }
         if url in fixed:
             return fixed[url](params)
+        record = self._record_url.match(url)
+        if record:
+            return self._team_record(record.group(1), record.group(2))
         for pattern, handler in self._routes:
             match = pattern.match(url)
             if match:

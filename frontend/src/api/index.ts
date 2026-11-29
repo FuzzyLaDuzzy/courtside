@@ -1,14 +1,22 @@
-import { getJSON, type RequestOptions } from './client'
+import { getJSON, postJSON, type RequestOptions } from './client'
 import type {
+  AIStatus,
+  AskAnswer,
+  AskRequest,
+  GameStory,
   Calendar,
   GameDetail,
   LeagueLeaders,
+  Matchup,
   PlayerDetail,
+  PlayerSeasons,
   Scoreboard,
   SearchResults,
+  SeasonSimInput,
   Standings,
   TeamDetail,
   TeamList,
+  TeamSeason,
 } from './types'
 
 const path = (base: string, id: string) => `${base}/${encodeURIComponent(id)}`
@@ -24,6 +32,17 @@ export const api = {
   standings: (options?: RequestOptions) => getJSON<Standings>('/standings', undefined, options),
   leaders: (options?: RequestOptions) => getJSON<LeagueLeaders>('/leaders', undefined, options),
   search: (q: string, options?: RequestOptions) => getJSON<SearchResults>('/search', { q }, options),
+  aiStatus: (options?: RequestOptions) => getJSON<AIStatus>('/ai', undefined, options),
+  gameStory: (id: string, options?: RequestOptions) =>
+    getJSON<GameStory>(`${path('/games', id)}/story`, undefined, { timeoutMs: 60_000, ...options }),
+  ask: (body: AskRequest, options?: RequestOptions) => postJSON<AskAnswer>('/ask', body, { timeoutMs: 60_000, ...options }),
+  seasonSim: (options?: RequestOptions) => getJSON<SeasonSimInput>('/sim/season', undefined, options),
+  playerSeasons: (id: string, options?: RequestOptions) =>
+    getJSON<PlayerSeasons>(`${path('/players', id)}/seasons`, undefined, options),
+  teamSeason: (id: string, season: number, options?: RequestOptions) =>
+    getJSON<TeamSeason>(`${path('/teams', id)}/seasons/${season}`, undefined, options),
+  matchup: (away: string, home: string, options?: RequestOptions) =>
+    getJSON<Matchup>('/sim/matchup', { away, home }, options),
 }
 
 export { ApiError, toApiError } from './client'

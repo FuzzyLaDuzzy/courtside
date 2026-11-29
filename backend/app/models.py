@@ -8,7 +8,7 @@ from __future__ import annotations
 from datetime import datetime
 from typing import Literal
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 from pydantic.alias_generators import to_camel
 
 GameState = Literal["pre", "in", "post", "postponed", "canceled"]
@@ -155,11 +155,28 @@ class TeamLeaders(ApiModel):
     leaders: list[Leader] = []
 
 
+class WinProbPoint(ApiModel):
+    """The home team's chance of winning (0-1) after a play."""
+
+    elapsed: int  # seconds of game time played
+    home: float
+    period: int
+    clock: str | None = None
+    home_score: int = 0
+    away_score: int = 0
+
+
+class WinProbability(ApiModel):
+    pregame_home: float | None = None
+    points: list[WinProbPoint] = []
+
+
 class GameDetail(ApiModel):
     game: GameSummary
     attendance: int | None = None
     teams: list[TeamBox] = []
     leaders: list[TeamLeaders] = []
+    win_probability: WinProbability | None = None
 
 
 # --------------------------------------------------------------------- players
@@ -348,3 +365,184 @@ class LeaderCategory(ApiModel):
 class LeagueLeaders(ApiModel):
     season: str | None = None
     categories: list[LeaderCategory]
+
+
+# -------------------------------------------------------------------------- AI
+
+
+class AIStatus(ApiModel):
+    enabled: bool
+    provider: str | None = None
+    model: str | None = None
+
+
+StoryKind = Literal["recap", "live", "preview"]
+
+
+class GameStory(ApiModel):
+    game_id: str
+    kind: StoryKind
+    text: str
+    model: str
+    generated_at: datetime
+
+
+class AskRequest(ApiModel):
+    question: str = Field(min_length=3, max_length=300)
+    game_id: str | None = Field(default=None, pattern=r"^\d{1,12}$")
+    player_id: str | None = Field(default=None, pattern=r"^\d{1,12}$")
+    team_id: str | None = Field(default=None, pattern=r"^\d{1,12}$")
+
+
+class AskAnswer(ApiModel):
+    question: str
+    answer: str
+    model: str
+    sources: list[str]
+
+
+# ----------------------------------------------------------------- simulations
+
+
+class SeasonGame(ApiModel):
+    """One regular-season game, as the season simulation sees it."""
+
+    id: str
+    date: datetime | None = None
+    home: str  # team ids
+    away: str
+    state: GameState = "pre"
+    home_score: int | None = None
+    away_score: int | None = None
+
+
+class SimTeam(ApiModel):
+    team: TeamRef
+    conference: str
+    wins: int
+    losses: int
+    rating: float  # points per game better than an average team, on a neutral floor
+    uncertainty: float  # standard deviation of that rating
+    games_left: int
+
+
+class SimGame(ApiModel):
+    id: str
+    date: datetime | None = None
+    home: str
+    away: str
+
+
+class SeasonSimInput(ApiModel):
+    """Everything the browser needs to simulate the rest of the season."""
+
+    season: str | None = None
+    updated: datetime
+    home_court: float  # points
+    game_sd: float  # spread of single-game margins around the expected margin
+    teams: list[SimTeam]
+    remaining: list[SimGame]
+
+
+class TeamRates(ApiModel):
+    """Per-game averages for a team (or for its opponents), for the game simulation."""
+
+    games: int = 0
+    points: float = 0
+    fgm: float = 0
+    fga: float = 0
+    tpm: float = 0
+    tpa: float = 0
+    ftm: float = 0
+    fta: float = 0
+    oreb: float = 0
+    dreb: float = 0
+    ast: float = 0
+    tov: float = 0
+    stl: float = 0
+    blk: float = 0
+
+
+class SimPlayer(ApiModel):
+    """A player's per-game averages this season."""
+
+    id: str
+    name: str
+    short_name: str
+    position: str | None = None
+    headshot: str | None = None
+    games: int = 0
+    minutes: float = 0
+    points: float = 0
+    fgm: float = 0
+    fga: float = 0
+    tpm: float = 0
+    tpa: float = 0
+    ftm: float = 0
+    fta: float = 0
+    reb: float = 0
+    ast: float = 0
+    stl: float = 0
+    blk: float = 0
+    tov: float = 0
+    injury: str | None = None
+
+
+class MatchupTeam(ApiModel):
+    team: TeamRef
+    record: str | None = None
+    offense: TeamRates
+    defense: TeamRates  # what opponents average against this team
+    players: list[SimPlayer] = []
+
+
+class Matchup(ApiModel):
+    away: MatchupTeam
+    home: MatchupTeam
+    league: TeamRates  # the average team
+    home_court: float
+
+
+# --------------------------------------------------------------------- history
+
+
+class SeasonLine(ApiModel):
+    """A player's per-game averages for one season (with one team, or all of them)."""
+
+    season: int  # the year the season ends: 2026 = 2025-26
+    label: str  # "2025-26"
+    team: TeamRef | None = None
+    #: The combined line of a season split between teams (after a trade).
+    total: bool = False
+    games: int = 0
+    starts: int | None = None
+    minutes: float | None = None
+    points: float | None = None
+    rebounds: float | None = None
+    assists: float | None = None
+    steals: float | None = None
+    blocks: float | None = None
+    turnovers: float | None = None
+    fg_pct: float | None = None
+    tp_pct: float | None = None
+    ft_pct: float | None = None
+
+
+class CareerSplit(ApiModel):
+    seasons: list[SeasonLine] = []  # newest first
+    career: SeasonLine | None = None
+
+
+class PlayerSeasons(ApiModel):
+    regular: CareerSplit
+    playoffs: CareerSplit
+
+
+class TeamSeason(ApiModel):
+    """Who played for a team in a past season, with their per-game averages there."""
+
+    season: int
+    label: str
+    team: TeamRef
+    record: str | None = None
+    players: list[SimPlayer] = []

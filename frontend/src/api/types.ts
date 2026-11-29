@@ -136,12 +136,29 @@ export interface TeamLeaders {
   leaders: Leader[]
 }
 
+/** The home team's chance of winning (0..1) after a play. */
+export interface WinProbPoint {
+  /** Seconds of game time played. */
+  elapsed: number
+  home: number
+  period: number
+  clock: string | null
+  homeScore: number
+  awayScore: number
+}
+
+export interface WinProbability {
+  pregameHome: number | null
+  points: WinProbPoint[]
+}
+
 export interface GameDetail {
   game: GameSummary
   attendance: number | null
   /** Away first, then home. */
   teams: TeamBox[]
   leaders: TeamLeaders[]
+  winProbability: WinProbability | null
 }
 
 // --------------------------------------------------------------------- players
@@ -324,4 +341,166 @@ export interface LeaderCategory {
 export interface LeagueLeaders {
   season: string | null
   categories: LeaderCategory[]
+}
+
+// -------------------------------------------------------------------------- AI
+
+export interface AIStatus {
+  enabled: boolean
+  provider: string | null
+  model: string | null
+}
+
+export interface GameStory {
+  gameId: string
+  kind: 'recap' | 'live' | 'preview'
+  text: string
+  model: string
+  generatedAt: string
+}
+
+export interface AskRequest {
+  question: string
+  gameId?: string
+  playerId?: string
+  teamId?: string
+}
+
+export interface AskAnswer {
+  question: string
+  answer: string
+  model: string
+  sources: string[]
+}
+
+// ----------------------------------------------------------------- simulations
+
+export interface SimTeam {
+  team: TeamRef
+  conference: string
+  wins: number
+  losses: number
+  /** Points per game better than an average team, on a neutral floor. */
+  rating: number
+  /** Standard deviation of that rating. */
+  uncertainty: number
+  gamesLeft: number
+}
+
+export interface SimGame {
+  id: string
+  date: string | null
+  home: string
+  away: string
+}
+
+export interface SeasonSimInput {
+  season: string | null
+  updated: string
+  homeCourt: number
+  gameSd: number
+  teams: SimTeam[]
+  remaining: SimGame[]
+}
+
+/** Per-game averages for a team, or for its opponents. */
+export interface TeamRates {
+  games: number
+  points: number
+  fgm: number
+  fga: number
+  tpm: number
+  tpa: number
+  ftm: number
+  fta: number
+  oreb: number
+  dreb: number
+  ast: number
+  tov: number
+  stl: number
+  blk: number
+}
+
+export interface SimPlayer {
+  id: string
+  name: string
+  shortName: string
+  position: string | null
+  headshot: string | null
+  games: number
+  minutes: number
+  points: number
+  fgm: number
+  fga: number
+  tpm: number
+  tpa: number
+  ftm: number
+  fta: number
+  reb: number
+  ast: number
+  stl: number
+  blk: number
+  tov: number
+  injury: string | null
+}
+
+export interface MatchupTeam {
+  team: TeamRef
+  record: string | null
+  offense: TeamRates
+  /** What opponents average against this team. */
+  defense: TeamRates
+  players: SimPlayer[]
+}
+
+export interface Matchup {
+  away: MatchupTeam
+  home: MatchupTeam
+  league: TeamRates
+  homeCourt: number
+}
+
+// --------------------------------------------------------------------- history
+
+/** A player's per-game averages for one season (with one team, or the combined line after a trade). */
+export interface SeasonLine {
+  /** The year the season ends: 2026 = 2025-26. */
+  season: number
+  label: string
+  team: TeamRef | null
+  /** The combined line of a season split between teams. */
+  total: boolean
+  games: number
+  starts: number | null
+  minutes: number | null
+  points: number | null
+  rebounds: number | null
+  assists: number | null
+  steals: number | null
+  blocks: number | null
+  turnovers: number | null
+  /** 0..100 */
+  fgPct: number | null
+  tpPct: number | null
+  ftPct: number | null
+}
+
+export interface CareerSplit {
+  /** Newest first. */
+  seasons: SeasonLine[]
+  career: SeasonLine | null
+}
+
+export interface PlayerSeasons {
+  regular: CareerSplit
+  playoffs: CareerSplit
+}
+
+/** Who played for a team in a past season, with their averages there. */
+export interface TeamSeason {
+  season: number
+  label: string
+  team: TeamRef
+  record: string | null
+  players: SimPlayer[]
 }

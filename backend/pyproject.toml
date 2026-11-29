@@ -16,3 +16,7 @@ target-version = "py312"
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM", "RUF"]
 ignore = ["RUF001"]
+
+[tool.ruff.lint.per-file-ignores]
+# Prompt prose reads better unwrapped.
+"app/ai/prompts.py" = ["E501"]

@@ -14,6 +14,7 @@ from app.providers.espn.mappers import (
     position_abbr,
     sized_image,
 )
+from app.providers.espn.sim import map_win_probability
 from app.providers.espn.stats import stat_fields, stat_line
 
 # Team box score statistics (by ESPN "name") beyond the shared stat keys.
@@ -127,4 +128,5 @@ def map_game_detail(raw: Any) -> GameDetail | None:
         attendance=attendance or None,
         teams=sorted((b for b in boxes.values() if b.team_id in rank), key=lambda b: rank[b.team_id]),
         leaders=sorted((t for t in leaders if t.team_id in rank), key=lambda t: rank[t.team_id]),
+        win_probability=map_win_probability(data),
     )

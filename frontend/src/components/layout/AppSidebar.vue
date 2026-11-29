@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import { useRoute } from 'vue-router'
+import { useAiStore } from '@/stores/ai'
 import BrandMark from './BrandMark.vue'
 import { NAV_ITEMS } from './nav'
 import InstallButton from './InstallButton.vue'
@@ -7,6 +9,8 @@ import ThemeToggle from './ThemeToggle.vue'
 import Wordmark from './Wordmark.vue'
 
 const route = useRoute()
+const ai = useAiStore()
+const items = computed(() => NAV_ITEMS.filter((item) => !item.ai || ai.enabled))
 </script>
 
 <template>
@@ -18,7 +22,7 @@ const route = useRoute()
 
     <nav class="mt-10 flex flex-col gap-1" aria-label="Main">
       <RouterLink
-        v-for="item in NAV_ITEMS"
+        v-for="item in items"
         :key="item.tab"
         :to="item.to"
         class="group relative flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition"

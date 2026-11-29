@@ -2102,5 +2102,129 @@
     }
    ]
   }
+ ],
+ "plays": [
+  {
+   "id": "4019100464",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "12:00"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "4019100467",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:44"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "4019100468",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:44"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "4019100469",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:26"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "40191004610",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:26"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "40191004611",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:14"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "40191004612",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:14"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  },
+  {
+   "id": "40191004614",
+   "period": {
+    "number": 1
+   },
+   "clock": {
+    "displayValue": "11:04"
+   },
+   "homeScore": 0,
+   "awayScore": 0
+  }
+ ],
+ "winprobability": [
+  {
+   "playId": "4019100464",
+   "homeWinPercentage": 0.472
+  },
+  {
+   "playId": "4019100467",
+   "homeWinPercentage": 0.458
+  },
+  {
+   "playId": "4019100468",
+   "homeWinPercentage": 0.453
+  },
+  {
+   "playId": "4019100469",
+   "homeWinPercentage": 0.468
+  },
+  {
+   "playId": "40191004610",
+   "homeWinPercentage": 0.473
+  },
+  {
+   "playId": "40191004611",
+   "homeWinPercentage": 0.458
+  },
+  {
+   "playId": "40191004612",
+   "homeWinPercentage": 0.453
+  },
+  {
+   "playId": "40191004614",
+   "homeWinPercentage": 0.473
+  }
  ]
 }

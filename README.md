@@ -27,13 +27,19 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 
 - **Home**: today's games with live score, quarter and clock (refreshing every 30 s), tip-off in your time zone, yesterday's results, a date strip and calendar picker. Your favorite teams' games come first.
 - **Game**: score by quarter (with overtime), full box score for both teams, team comparison bars (FG%, 3P%, REB, AST, TOV), top performers. Before tip-off: season averages and team leaders.
-- **Player**: bio, season averages with career comparison, last 10 games, points-per-game trend chart with a 5-game average.
-- **Team**: record (home/road), standing, roster with headshots and injuries, last and next 5 games.
+- **Player**: bio, season averages with career comparison, last 10 games, points-per-game trend chart with a 5-game average, and a **career table**: per-game averages for every season (regular season or playoffs), one row per team in traded seasons, the best scoring year highlighted. Each past team opens that team's roster from that season.
+- **Team**: record (home/road), standing, roster with headshots and injuries, last and next 5 games, and **player stats** for the whole roster, sortable by any column (points, rebounds, assists, steals, blocks, shooting…). Pick any of the last 20 seasons to see who played for the team that year and its record.
 - **Teams**: all 30 teams by conference with record, seed and streak; follow any of them in one tap.
 - **Players**: league leaders in 11 categories (points, rebounds, assists, steals, blocks, threes, shooting %, double-doubles, minutes), top 10 each, plus the players you follow.
 - **Standings**: East/West with W-L, PCT, GB, streak, home/away, last 10; playoff and play-in zones.
 - **Search**: teams match instantly as you type (nicknames like "sixers" or "dubs" work), players follow a moment later; full keyboard support.
 - **Favorites**: follow teams and players; saved on the device.
+- **Simulations** (run on your own device, no AI needed):
+  - **Playoff odds** (Standings → Playoff odds): the rest of the season simulated 10,000 times, then the play-in and four best-of-7 rounds. Each team's chances of a top-6 seed, the playoffs, the Finals and the title, plus a seed-by-seed breakdown. **What if** lets you decide any remaining game (or a team's whole schedule) and watch every team's odds move.
+  - **Draft lottery** (Standings → Lottery): the official odds for the 14 lottery teams "if the season ended today", with ties split the NBA way, and an animated draw you can rerun.
+  - **Win probability** on every game page: how each team's chances moved through the game (ESPN's model), or the pre-game prediction.
+  - **Matchup sim** (sidebar, Teams page, or any game page): play any two teams possession by possession from their season stats, with a live play-by-play, a scoring-margin chart and a box score, or play the matchup 1,000 times for win odds and the spread of final margins.
+- **AI (optional, free)**: a short recap of every finished game, a running take during live games and a preview before tip-off, plus **Ask Courtside** for questions like "who leads the league in assists?" or "how has Brunson played lately?". Runs on a free model (Gemini or Groq) and only uses Courtside's own data. Hidden until you add a key; see [Turn on AI](#turn-on-ai-free).
 - Violet, dark-first design with a light mode (the theme spreads in a circle from the toggle), skeleton loaders, pull-to-refresh on phones, clear empty, error and offline states.
 - Motion: pages slide in, a game card grows into its game page, the active tab slides, lists rise in and re-order smoothly, live scores pop when they change, stats count up and charts draw in. Everything respects the system's "reduce motion" setting.
 
@@ -76,6 +82,39 @@ cd android && ./gradlew assembleDebug       # needs Android Studio's JDK and SDK
 For a quick local-network test instead, use `VITE_API_BASE=http://<your-computer's-IP>:8765/api` and run the API with `uvicorn app.main:app --host 0.0.0.0 --port 8765`; the phone must then be on the same Wi-Fi.
 
 You can also try the app on a phone on your Wi-Fi without building anything: run it on your computer and open `http://<your-computer's-IP>:5173` on the phone (browser only; installing needs HTTPS).
+
+## Turn on AI (free)
+
+The AI features work with any free model that speaks the OpenAI chat format. Two good free options:
+
+| Provider | Get a key | Default model |
+| --- | --- | --- |
+| **Google Gemini** (recommended) | [Google AI Studio](https://aistudio.google.com/apikey) → **Create API key** | `gemini-3.5-flash-lite` |
+| **Groq** | [console.groq.com/keys](https://console.groq.com/keys) → **Create API Key** | `llama-3.3-70b-versatile` |
+
+Then give the key to the **server** (never to the web app or the APK):
+
+- **On Render**: Dashboard → your Courtside service → **Environment** → add `COURTSIDE_AI_PROVIDER` = `gemini` (or `groq`) and `COURTSIDE_AI_API_KEY` = your key → **Save and deploy**.
+- **Locally**: put the same two lines in a `.env` file next to where you start the API (it is git-ignored), or set them in your shell.
+
+The app asks the server whether AI is on and shows the AI recap card, the **Ask** button on player and team pages, and **Ask Courtside** in the menu only when it is.
+
+How it stays inside a free quota:
+
+- The model only receives a compact fact sheet built from Courtside's own data (box score, standings, league leaders, recent games) and is told to use nothing else, so prompts are small and answers stick to real numbers.
+- Stories are cached on the server: a finished game's recap is written once and kept for a week, a preview for 6 hours, a live take for 3 minutes. Everyone sees the same copy.
+- Questions are limited to 6 per minute per visitor and 200 per day for the whole server (`COURTSIDE_AI_ASK_PER_MINUTE`, `COURTSIDE_AI_ASK_PER_DAY`). If the provider's free quota runs out, the app says so and the rest of Courtside keeps working.
+
+Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free models), `ollama` for a model running on your own computer (no key), or any OpenAI-compatible service with `COURTSIDE_AI_BASE_URL` and `COURTSIDE_AI_MODEL`. On free tiers, providers may use requests to improve their models; Courtside only sends public game data and the question that was typed.
+
+## How the simulations work
+
+- **Team strength** (`backend/app/sim/season.py`): each team's average point margin, adjusted for the opponents it has played and for home court (a "simple rating system"), then pulled toward average while there are few games to go on (as if every team had also played 10 average games). Ratings read as "points per game better than an average team".
+- **Playoff odds** (`frontend/src/sim/season.ts`, in a Web Worker): every simulated season first draws each team's true strength around its rating, then plays every remaining game: expected margin = strength gap + home court, with 12 points of game-to-game spread. Tied records are broken by a coin flip, not the NBA's tiebreak rules. The same random numbers are reused for your "what if" picks, so only your picks move the odds.
+- **Lottery** (`frontend/src/sim/lottery.ts`): seeds 9-15 in each conference, worst record first, with the 2019 odds (14%, 14%, 14%, 12.5% …). Pick probabilities are computed exactly, not sampled.
+- **Matchup sim** (`frontend/src/sim/game.ts`): each possession is a turnover, a free-throw trip or a shot (with blocks, offensive rebounds and assists). Every rate starts from the offense's season number and is scaled by what the defense allows relative to the league; shots go to players by their own attempts and percentages, and players listed as out sit. Two league-average teams score 112 per game on 101 possessions, matching the league.
+- **Past seasons**: ESPN's league-wide stats feed for a season (one ~7 MB response, cached for a week) lists every player with the team they finished that season with, so a player traded mid-season appears on the roster of the last team they played for. Team records come from ESPN's "core" API.
+- **Data**: the remaining schedule is read from ESPN's monthly scoreboards (about 20 MB, cached for an hour); team and player season stats come from ESPN's league-wide stats feeds (cached for 6 hours).
 
 ## Architecture
 
@@ -143,7 +182,9 @@ npm run dev
 
 Open <http://localhost:5173>. The service worker only runs in production builds: `npm run build && npm run preview` (port 4173).
 
-**Fixture mode**: start the API with `COURTSIDE_FIXTURES_DIR=tests/fixtures` and it serves recorded ESPN responses instead of calling ESPN (used by the end-to-end tests and screenshots).
+**Fixture mode**: start the API with `COURTSIDE_FIXTURES_DIR=tests/fixtures` and it serves recorded ESPN responses instead of calling ESPN (used by the end-to-end tests and screenshots). `python scripts/record_sim_fixtures.py` re-records the season, stats and win-probability fixtures.
+
+**AI without a key**: `COURTSIDE_AI_PROVIDER=fake` turns the AI features on with a stand-in that echoes the facts it was given instead of calling a model (used by the tests).
 
 ## Tests and checks
 
@@ -163,7 +204,7 @@ npm run test:e2e                        # Playwright on desktop (1440×900) and 
 npm run screenshots                     # regenerate docs/screenshots
 ```
 
-The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode. They cover every screen, favorites, keyboard search, the phone and desktop layouts, the manifest, and offline use of already-visited pages.
+The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the lottery draw, win probability, the matchup sim, the phone and desktop layouts, the manifest, and offline use of already-visited pages.
 
 GitHub Actions runs all of the above (backend, frontend, end-to-end) and builds both Docker images on every push to `main` and on pull requests.
 
@@ -178,9 +219,17 @@ Backend settings come from environment variables prefixed `COURTSIDE_` (see `bac
 | `COURTSIDE_TTL_LIVE` | `30` | Live data TTL (seconds) |
 | `COURTSIDE_TTL_FINAL` | `86400` | Finished game TTL |
 | `COURTSIDE_TTL_STANDINGS` | `21600` | Standings TTL |
+| `COURTSIDE_TTL_SIM` | `3600` | Season simulation inputs (the whole remaining schedule) |
+| `COURTSIDE_TTL_HISTORY` | `604800` | Finished seasons (player stats and records) |
 | `COURTSIDE_STALE_GRACE` | `86400` | How long stale data may be served if ESPN is down |
 | `COURTSIDE_FIXTURES_DIR` | unset | Serve recorded responses from this folder instead of ESPN |
 | `COURTSIDE_STATIC_DIR` | unset | Serve the built web app from this folder (single-container deploys) |
+| `COURTSIDE_AI_PROVIDER` | unset (AI off) | `gemini`, `groq`, `openrouter`, `ollama`, `custom` or `fake` |
+| `COURTSIDE_AI_API_KEY` | unset | The provider's API key (stays on the server) |
+| `COURTSIDE_AI_MODEL` | provider default | Model name, e.g. `gemini-3.5-flash` |
+| `COURTSIDE_AI_BASE_URL` | provider default | OpenAI-compatible address, for `custom` |
+| `COURTSIDE_AI_ASK_PER_MINUTE` | `6` | Questions per visitor per minute |
+| `COURTSIDE_AI_ASK_PER_DAY` | `200` | Questions per day for the whole server |
 
 Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origin.
 
@@ -190,13 +239,20 @@ Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origi
 | --- | --- |
 | `GET /api/scoreboard?date=YYYYMMDD` | Games for a league day (defaults to today) |
 | `GET /api/calendar` | Days of the season that have games |
-| `GET /api/games/{id}` | Line score, box score for both teams, team stats, leaders (season averages before tip-off) |
+| `GET /api/games/{id}` | Line score, box score for both teams, team stats, leaders (season averages before tip-off), win probability |
 | `GET /api/players/{id}` | Bio, season and career averages, this season's games (newest first) |
+| `GET /api/players/{id}/seasons` | Per-game averages for every season, regular season and playoffs, plus career lines |
 | `GET /api/teams` | All 30 teams (used for instant team search) |
 | `GET /api/teams/{id}` | Record, roster, last 5 and next 5 games |
+| `GET /api/teams/{id}/seasons/{year}` | Everyone who played for the team that season (the year it ends: 2026 = 2025-26), with per-game averages, and its record |
 | `GET /api/standings` | East/West tables; win % and games behind are computed, not copied |
 | `GET /api/leaders` | League leaders by category, top 10 each (percentages normalised to 0-100) |
 | `GET /api/search?q=` | Players whose name starts with `q` (2+ characters) |
+| `GET /api/sim/season` | Records, team ratings and every remaining game, for the playoff odds |
+| `GET /api/sim/matchup?away=&home=` | Both teams' season stats (own and allowed) and rotations, for the matchup sim |
+| `GET /api/ai` | Whether AI is on, and which provider and model |
+| `GET /api/games/{id}/story` | AI recap (final), live take or preview for a game |
+| `POST /api/ask` | `{"question", "gameId"?, "playerId"?, "teamId"?}` → AI answer and the data it used |
 | `GET /api/health` | Liveness, provider, cache size |
 
 Interactive docs: <http://localhost:8765/docs> while the API runs.

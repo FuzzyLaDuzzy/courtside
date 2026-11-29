@@ -13,6 +13,9 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import JSONResponse
 
+from app.ai.client import AIError, AIUnavailable, RateLimited, build_chat
+from app.ai.limits import AskLimiter
+from app.ai.service import AIService
 from app.api import router
 from app.cache import TTLCache
 from app.config import Settings, get_settings
@@ -44,6 +47,11 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 provider = EspnProvider(EspnClient(http, settings))
             cache = TTLCache(max_entries=settings.cache_max_entries, stale_grace=settings.stale_grace)
             app.state.service = StatsService(provider, cache, settings)
+            chat = build_chat(settings, http)
+            if chat:
+                logging.getLogger(__name__).info("AI enabled: %s / %s", chat.provider, chat.model)
+            limiter = AskLimiter(settings.ai_ask_per_minute, settings.ai_ask_per_day)
+            app.state.ai = AIService(app.state.service, chat, cache, limiter)
             yield
 
     app = FastAPI(title="Courtside API", version="0.1.0", lifespan=lifespan)
@@ -51,7 +59,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origins,
-        allow_methods=["GET"],
+        allow_methods=["GET", "POST"],
         allow_headers=["*"],
     )
 
@@ -62,6 +70,20 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(UpstreamUnavailable)
     async def upstream_down(_: Request, exc: UpstreamUnavailable) -> JSONResponse:
         return JSONResponse({"detail": "The data provider is unavailable right now"}, status_code=502)
+
+    @app.exception_handler(AIUnavailable)
+    async def ai_off(_: Request, exc: AIUnavailable) -> JSONResponse:
+        return JSONResponse({"detail": "AI is not set up on this server"}, status_code=503)
+
+    @app.exception_handler(AIError)
+    async def ai_failed(_: Request, exc: AIError) -> JSONResponse:
+        return JSONResponse({"detail": str(exc)}, status_code=502)
+
+    @app.exception_handler(RateLimited)
+    async def too_many(_: Request, exc: RateLimited) -> JSONResponse:
+        return JSONResponse(
+            {"detail": str(exc)}, status_code=429, headers={"Retry-After": str(exc.retry_after)}
+        )
 
     app.include_router(router)
     if settings.static_dir:

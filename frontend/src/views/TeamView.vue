@@ -1,10 +1,11 @@
 <script setup lang="ts">
 import { RefreshCw, SearchX, TriangleAlert, WifiOff } from '@lucide/vue'
-import { computed, watch, watchEffect } from 'vue'
-import { useRoute } from 'vue-router'
+import { computed, nextTick, ref, watch, watchEffect } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
 import RosterGrid from '@/components/team/RosterGrid.vue'
 import TeamGames from '@/components/team/TeamGames.vue'
 import TeamHero from '@/components/team/TeamHero.vue'
+import TeamStatsTable from '@/components/team/TeamStatsTable.vue'
 import BackButton from '@/components/ui/BackButton.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
 import StateMessage from '@/components/ui/StateMessage.vue'
@@ -12,8 +13,11 @@ import UiButton from '@/components/ui/UiButton.vue'
 import { usePolling } from '@/composables/usePolling'
 import { usePullToRefresh } from '@/composables/usePullToRefresh'
 import { teamAccent } from '@/lib/colors'
+import { leagueToday } from '@/lib/dates'
 import { pollInterval } from '@/lib/games'
+import { currentSeason, seasonLabel } from '@/lib/sim'
 import { useTeamStore } from '@/stores/details'
+import { useHistoryStore } from '@/stores/history'
 import { useSettingsStore } from '@/stores/settings'
 
 const route = useRoute()
@@ -26,6 +30,34 @@ watch(id, (value) => void store.load(value), { immediate: true })
 const entry = computed(() => store.get(id.value))
 const detail = computed(() => entry.value.data)
 const accent = computed(() => (detail.value ? teamAccent(detail.value.team, settings.theme) : 'var(--c-accent)'))
+
+// ------------------------------------------------------------ past seasons
+
+const router = useRouter()
+const history = useHistoryStore()
+const thisSeason = currentSeason(leagueToday())
+const PAST_SEASONS = 20
+const seasonOptions = Array.from({ length: PAST_SEASONS + 1 }, (_, i) => thisSeason - i)
+const season = computed(() => {
+  const value = Number(route.query.season)
+  return Number.isInteger(value) && value < thisSeason && value >= thisSeason - PAST_SEASONS ? value : thisSeason
+})
+const pastSeason = computed(() => season.value < thisSeason)
+watch([id, season], ([teamId, year]) => void history.loadTeamSeason(teamId, year), { immediate: true })
+/** Everyone's per-game averages in the chosen season (this one by default). */
+const stats = computed(() => history.teamSeason(id.value, season.value))
+const pickSeason = (value: number) => void router.replace({ query: value === thisSeason ? {} : { season: String(value) } })
+// Arriving from a player's career row: bring the roster into view once the page is there.
+const scrolled = ref(false)
+watch(
+  () => !!detail.value && pastSeason.value,
+  (ready) => {
+    if (!ready || scrolled.value) return
+    scrolled.value = true
+    void nextTick(() => document.getElementById('player-stats')?.scrollIntoView({ behavior: 'smooth', block: 'start' }))
+  },
+  { immediate: true },
+)
 
 const refresh = () => store.load(id.value, { fresh: true })
 const pull = usePullToRefresh(refresh)
@@ -104,6 +136,46 @@ const errorCopy = computed(() => {
           <RosterGrid :roster="detail.roster" :accent="accent" />
         </SectionCard>
       </div>
+
+      <SectionCard
+        id="player-stats"
+        :title="pastSeason ? `${seasonLabel(season)} player stats` : 'Player stats'"
+        class="mt-6 scroll-mt-20"
+        solid
+      >
+        <template #aside>
+          <label class="sr-only" for="stats-season">Season</label>
+          <select
+            id="stats-season"
+            :value="season"
+            class="rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold"
+            data-testid="stats-season"
+            @change="pickSeason(Number(($event.target as HTMLSelectElement).value))"
+          >
+            <option v-for="year in seasonOptions" :key="year" :value="year">
+              {{ year === thisSeason ? `${seasonLabel(year)} (now)` : seasonLabel(year) }}
+            </option>
+          </select>
+        </template>
+        <p class="-mt-1 mb-3 text-sm text-ink-muted" data-testid="season-note">
+          <template v-if="pastSeason && stats.data?.record">
+            Finished <b class="text-ink">{{ stats.data.record }}</b> in {{ stats.data.label }}. Players are listed with the
+            team they finished that season with.
+          </template>
+          <template v-else-if="pastSeason">Players are listed with the team they finished that season with.</template>
+          <template v-else>Per-game averages this season.</template>
+          Tap a column to sort.
+        </p>
+        <div v-if="!stats.data && stats.status !== 'error'" class="space-y-2" aria-busy="true" aria-label="Loading player stats">
+          <div v-for="n in 8" :key="n" class="skeleton h-9" />
+        </div>
+        <p v-else-if="!stats.data" class="text-sm text-ink-muted">
+          Couldn't load player stats.
+          <button type="button" class="ml-1 font-semibold text-accent" @click="history.loadTeamSeason(id, season)">Try again</button>
+        </p>
+        <p v-else-if="!stats.data.players.length" class="text-sm text-ink-muted">No player stats for that season.</p>
+        <TeamStatsTable v-else :players="stats.data.players" :accent="accent" />
+      </SectionCard>
     </template>
   </div>
 </template>

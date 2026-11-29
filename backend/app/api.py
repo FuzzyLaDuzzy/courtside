@@ -6,17 +6,26 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, Path, Query, Request, Response
 
+from app.ai.service import AIService
 from app.cache import CacheResult
 from app.models import (
+    AIStatus,
+    AskAnswer,
+    AskRequest,
     Calendar,
     GameDetail,
+    GameStory,
     LeagueLeaders,
+    Matchup,
     PlayerDetail,
+    PlayerSeasons,
     Scoreboard,
     SearchResults,
+    SeasonSimInput,
     Standings,
     TeamDetail,
     TeamList,
+    TeamSeason,
 )
 from app.service import StatsService
 from app.timeutil import is_valid_day, league_today
@@ -109,3 +118,65 @@ async def search(
     if len(q.strip()) < 2:
         raise HTTPException(status_code=422, detail="q must have at least 2 non-space characters")
     return _send(response, await _service(request).search(q))
+
+
+# ---------------------------------------------------------------------- AI
+
+
+def _ai(request: Request) -> AIService:
+    return request.app.state.ai
+
+
+@router.get("/ai", response_model=AIStatus)
+async def ai_status(request: Request) -> Any:
+    return _ai(request).status()
+
+
+@router.get("/games/{game_id}/story", response_model=GameStory)
+async def game_story(request: Request, response: Response, game_id: EspnId) -> Any:
+    return _send(response, await _ai(request).game_story(game_id))
+
+
+@router.post("/ask", response_model=AskAnswer)
+async def ask(request: Request, response: Response, body: AskRequest) -> Any:
+    response.headers["Cache-Control"] = "no-store"
+    visitor = request.client.host if request.client else "unknown"
+    return await _ai(request).ask(body, visitor)
+
+
+# ------------------------------------------------------------------ simulations
+
+
+@router.get("/sim/season", response_model=SeasonSimInput)
+async def season_sim(request: Request, response: Response) -> Any:
+    """Records, team ratings and every remaining game, for the playoff-odds simulation."""
+    return _send(response, await _service(request).season_sim())
+
+
+TeamId = Annotated[str, Query(pattern=r"^\d{1,12}$")]
+
+
+@router.get("/sim/matchup", response_model=Matchup)
+async def matchup(request: Request, response: Response, away: TeamId, home: TeamId) -> Any:
+    """Season stats and rotations of two teams, for the head-to-head game simulation."""
+    if away == home:
+        raise HTTPException(status_code=422, detail="Pick two different teams")
+    return _send(response, await _service(request).matchup(away, home))
+
+
+# ---------------------------------------------------------------------- history
+
+
+@router.get("/players/{player_id}/seasons", response_model=PlayerSeasons)
+async def player_seasons(request: Request, response: Response, player_id: EspnId) -> Any:
+    """Per-game averages for every season of a career, regular season and playoffs."""
+    return _send(response, await _service(request).player_seasons(player_id))
+
+
+SeasonYear = Annotated[int, Path(ge=2002, le=2100, description="The year the season ends: 2026 = 2025-26")]
+
+
+@router.get("/teams/{team_id}/seasons/{season}", response_model=TeamSeason)
+async def team_season(request: Request, response: Response, team_id: EspnId, season: SeasonYear) -> Any:
+    """Who played for a team in a past season, with their averages, and the team's record."""
+    return _send(response, await _service(request).team_season(team_id, season))

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { RefreshCw, TriangleAlert, WifiOff } from '@lucide/vue'
 import { computed, onMounted, ref } from 'vue'
+import StandingsNav from '@/components/standings/StandingsNav.vue'
 import StandingsTable from '@/components/standings/StandingsTable.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
 import SegmentedControl from '@/components/ui/SegmentedControl.vue'
@@ -51,8 +52,9 @@ const errorCopy = computed(() =>
         <p class="eyebrow text-accent">{{ entry.data?.season ? `${entry.data.season} season` : 'Season' }}</p>
         <h1 class="mt-1 font-display text-4xl leading-none font-extrabold tracking-tight uppercase sm:text-5xl">Standings</h1>
       </div>
-      <SegmentedControl v-if="!wide && options.length > 1" v-model="active" :options="options" label="Conference" />
+      <StandingsNav />
     </header>
+    <SegmentedControl v-if="!wide && options.length > 1" v-model="active" class="mt-4" :options="options" label="Conference" />
 
     <div v-if="!entry.data && entry.status !== 'error'" class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-2" aria-busy="true" aria-label="Loading standings">
       <div v-for="n in 2" :key="n" class="rounded-2xl border border-line bg-canvas-raised p-5">
