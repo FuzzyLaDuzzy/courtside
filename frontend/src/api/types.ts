@@ -385,6 +385,11 @@ export interface SimTeam {
   /** Standard deviation of that rating. */
   uncertainty: number
   gamesLeft: number
+  /** Games not on the schedule yet (NBA Cup knockout dates); played against an average opponent. */
+  unscheduled?: number
+  division?: string | null
+  /** Season points scored minus allowed. */
+  pointDiff?: number
 }
 
 export interface SimGame {
@@ -401,6 +406,8 @@ export interface SeasonSimInput {
   gameSd: number
   teams: SimTeam[]
   remaining: SimGame[]
+  /** headToHead[i][j]: wins by teams[i] over teams[j] so far. */
+  headToHead?: number[][]
 }
 
 /** Per-game averages for a team, or for its opponents. */
@@ -442,6 +449,10 @@ export interface SimPlayer {
   blk: number
   tov: number
   injury: string | null
+  /** Played for more than one team that season (numbers are for this team). */
+  traded?: boolean
+  /** Finished the season with another team. */
+  left?: boolean
 }
 
 export interface MatchupTeam {

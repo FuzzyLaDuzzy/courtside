@@ -104,11 +104,22 @@ class EspnProvider:
         # The playoff schedule is empty (or missing) most of the year; never fail on it.
         return teams.map_schedule(regular, {} if isinstance(playoffs, BaseException) else playoffs)
 
-    async def standings(self) -> Standings:
-        season, conferences = teams.map_standings(await self._client.get_json(self._urls.standings))
+    async def standings(self, season: int | None = None) -> Standings:
+        params = {"season": season} if season else None
+        season_label, conferences = teams.map_standings(
+            await self._client.get_json(self._urls.standings, params)
+        )
         if not conferences:
             raise UpstreamUnavailable("ESPN standings had no conferences")
-        return Standings(season=season, conferences=conferences)
+        return Standings(season=season_label, conferences=conferences)
+
+    async def divisions(self) -> dict[str, str]:
+        """Team id -> division name ("Atlantic", ...)."""
+        raw = await self._client.get_json(self._urls.standings, {"level": 3})
+        result = teams.map_divisions(raw)
+        if not result:
+            raise UpstreamUnavailable("ESPN standings had no divisions")
+        return result
 
     async def search_players(self, query: str, limit: int = 12) -> list[PlayerHit]:
         params = {

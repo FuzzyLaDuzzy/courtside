@@ -159,11 +159,11 @@ const errorCopy = computed(() => {
         </template>
         <p class="-mt-1 mb-3 text-sm text-ink-muted" data-testid="season-note">
           <template v-if="pastSeason && stats.data?.record">
-            Finished <b class="text-ink">{{ stats.data.record }}</b> in {{ stats.data.label }}. Players are listed with the
-            team they finished that season with.
+            Finished <b class="text-ink">{{ stats.data.record }}</b> in {{ stats.data.label }}. Everyone who played for
+            the team that season; traded players show their numbers here only.
           </template>
-          <template v-else-if="pastSeason">Players are listed with the team they finished that season with.</template>
-          <template v-else>Per-game averages this season.</template>
+          <template v-else-if="pastSeason">Everyone who played for the team that season; traded players show their numbers here only.</template>
+          <template v-else>Per-game averages this season, including anyone traded in or out.</template>
           Tap a column to sort.
         </p>
         <div v-if="!stats.data && stats.status !== 'error'" class="space-y-2" aria-busy="true" aria-label="Loading player stats">

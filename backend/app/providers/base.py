@@ -75,8 +75,8 @@ class StatsProvider(Protocol):
         """The team's games this season (regular season and playoffs), oldest first."""
         ...
 
-    async def standings(self) -> Standings:
-        """Conference standings."""
+    async def standings(self, season: int | None = None) -> Standings:
+        """Conference standings (a past season when given: the year it ends)."""
         ...
 
     async def search_players(self, query: str, limit: int = 12) -> list[PlayerHit]:
@@ -109,4 +109,8 @@ class StatsProvider(Protocol):
 
     async def team_record(self, season: int, team_id: str) -> str | None:
         """A team's overall record in a season, e.g. "53-29"."""
+        ...
+
+    async def divisions(self) -> dict[str, str]:
+        """Team id -> division name."""
         ...

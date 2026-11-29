@@ -117,7 +117,9 @@ def test_season_input_from_fixtures():
     ids = {t.team.id for t in sim.teams}
     assert all(g.home in ids and g.away in ids for g in sim.remaining)
     for team in sim.teams:
-        assert team.wins + team.losses + team.games_left <= 82
+        # Every team plays 82: games not on the schedule yet are counted as unscheduled.
+        assert team.wins + team.losses + team.games_left + team.unscheduled == 82
+    assert any(team.unscheduled for team in sim.teams)  # the fixture is from before the NBA Cup knockouts
     assert 0 < sim.home_court < 5
     assert max(t.rating for t in sim.teams) > 3 > -3 > min(t.rating for t in sim.teams)
 
@@ -232,3 +234,49 @@ def test_matchup_errors(api, params, status):
 def test_game_detail_includes_win_probability(api):
     body = api.get("/api/games/401909326").json()
     assert len(body["winProbability"]["points"]) > 100
+
+
+def test_priors_carry_over_part_of_last_season():
+    from app.sim.season import CARRYOVER, priors_from
+
+    priors = priors_from({"A": 10.0, "B": -10.0, "C": 0.0})
+    assert priors == pytest.approx({"A": 10 * CARRYOVER, "B": -10 * CARRYOVER, "C": 0.0})
+    assert sum(priors_from({"A": 5.0, "B": 3.0}).values()) == pytest.approx(0)  # centred
+    # Before any games, ratings are the priors; games then pull them toward this season.
+    assert fit_ratings([game("1", "A", "B")], {"A", "B"}, {"A": 4.0, "B": -4.0}).rating == {
+        "A": 4.0,
+        "B": -4.0,
+    }
+    games = [game(str(i), "B", "A", 120, 100) for i in range(30)]
+    later = fit_ratings(games, {"A", "B"}, {"A": 4.0, "B": -4.0}).rating
+    assert later["B"] > later["A"]  # 30 blowouts outweigh last season
+
+
+def test_last_season_margins_feed_the_ratings(api):
+    margins = api.app.state.service
+    # The fixture's last season: Detroit had the best margin in the East.
+    import asyncio
+
+    result = asyncio.run(margins.last_season_margins())
+    assert len(result.value) == 30
+    best = max(result.value, key=result.value.get)
+    assert result.value[best] > 5
+
+
+def test_tiebreaker_inputs(api):
+    body = api.get("/api/sim/season").json()
+    teams = body["teams"]
+    h2h = body["headToHead"]
+    assert len(h2h) == 30 and all(len(row) == 30 for row in h2h)
+    # Every win in the matrix is a win on a team's record, and nobody beats itself.
+    assert [sum(row) for row in h2h] == [t["wins"] for t in teams]
+    assert all(h2h[i][i] == 0 for i in range(30))
+    assert {t["division"] for t in teams} == {
+        "Atlantic",
+        "Central",
+        "Southeast",
+        "Northwest",
+        "Pacific",
+        "Southwest",
+    }
+    assert sum(t["pointDiff"] for t in teams) == 0

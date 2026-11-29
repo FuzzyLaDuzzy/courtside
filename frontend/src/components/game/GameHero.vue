@@ -4,7 +4,7 @@ import type { GameSummary } from '@/api/types'
 import ScoreNumber from '@/components/ui/ScoreNumber.vue'
 import StatusPill from '@/components/ui/StatusPill.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
-import { formatTipoff, localTimeZone } from '@/lib/dates'
+import { dateFormatter, formatTipoff, localTimeZone } from '@/lib/dates'
 import { gameStatusView } from '@/lib/gameStatus'
 
 const props = defineProps<{
@@ -31,7 +31,7 @@ const wash = computed(
 const when = computed(() => {
   if (!props.game.date) return null
   const date = new Date(props.game.date)
-  return new Intl.DateTimeFormat(undefined, {
+  return dateFormatter(undefined, {
     weekday: 'short',
     month: 'short',
     day: 'numeric',

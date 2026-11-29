@@ -198,11 +198,11 @@ const errorCopy = computed(() => {
           </UiButton>
         </StateMessage>
 
+        <!-- Cards rise in with plain CSS (.rise); the group only animates re-ordering. -->
         <TransitionGroup
           v-else
           tag="div"
           name="cards"
-          appear
           class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:gap-4"
           :class="showPrior ? '2xl:grid-cols-3' : 'xl:grid-cols-3 2xl:grid-cols-4'"
         >
@@ -212,6 +212,7 @@ const errorCopy = computed(() => {
             :game="game"
             :league-day="selected"
             :favorite="isFavorite(game)"
+            class="rise"
             :style="{ '--i': i }"
           />
         </TransitionGroup>
@@ -225,7 +226,7 @@ const errorCopy = computed(() => {
         <div v-if="!prior?.data" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <GameCardSkeleton v-for="n in 3" :key="n" compact />
         </div>
-        <TransitionGroup v-else tag="div" name="cards" appear class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
+        <TransitionGroup v-else tag="div" name="cards" class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-1">
           <GameCard
             v-for="(game, i) in priorGames"
             :key="game.id"
@@ -233,6 +234,7 @@ const errorCopy = computed(() => {
             :league-day="yesterday"
             compact
             :favorite="isFavorite(game)"
+            class="rise"
             :style="{ '--i': i + games.length }"
           />
         </TransitionGroup>

@@ -25,6 +25,12 @@ _FIELDS = {
     "freeThrowPct": "ft_pct",
 }
 _INT_FIELDS = {"games", "starts"}
+# "7.1-14.7": made and attempted per game.
+_PAIRS = {
+    "avgFieldGoalsMade-avgFieldGoalsAttempted": ("fgm", "fga"),
+    "avgThreePointFieldGoalsMade-avgThreePointFieldGoalsAttempted": ("tpm", "tpa"),
+    "avgFreeThrowsMade-avgFreeThrowsAttempted": ("ftm", "fta"),
+}
 
 
 def _line(names: list[str], values: list[Any], **fixed: Any) -> SeasonLine:
@@ -33,6 +39,10 @@ def _line(names: list[str], values: list[Any], **fixed: Any) -> SeasonLine:
         field = _FIELDS.get(name)
         if field:
             fields[field] = to_int(value) if field in _INT_FIELDS else to_float(value)
+        elif name in _PAIRS and isinstance(value, str) and "-" in value:
+            made, attempted = value.split("-", 1)
+            fields[_PAIRS[name][0]] = to_float(made)
+            fields[_PAIRS[name][1]] = to_float(attempted)
     fields["games"] = fields.get("games") or 0
     return SeasonLine(**fixed, **fields)
 

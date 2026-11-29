@@ -424,6 +424,12 @@ class SimTeam(ApiModel):
     rating: float  # points per game better than an average team, on a neutral floor
     uncertainty: float  # standard deviation of that rating
     games_left: int
+    division: str | None = None
+    #: Season points scored minus allowed (a tiebreaker).
+    point_diff: int = 0
+    #: Games still to be put on the schedule (the NBA Cup knockout rounds leave
+    #: dates to be set in December); simulated against an average opponent.
+    unscheduled: int = 0
 
 
 class SimGame(ApiModel):
@@ -442,6 +448,8 @@ class SeasonSimInput(ApiModel):
     game_sd: float  # spread of single-game margins around the expected margin
     teams: list[SimTeam]
     remaining: list[SimGame]
+    #: head_to_head[i][j]: wins by teams[i] over teams[j] so far (the first tiebreaker).
+    head_to_head: list[list[int]] = []
 
 
 class TeamRates(ApiModel):
@@ -486,6 +494,10 @@ class SimPlayer(ApiModel):
     blk: float = 0
     tov: float = 0
     injury: str | None = None
+    #: Played for more than one team that season.
+    traded: bool = False
+    #: Finished the season with another team (still listed: they played here).
+    left: bool = False
 
 
 class MatchupTeam(ApiModel):
@@ -526,6 +538,13 @@ class SeasonLine(ApiModel):
     fg_pct: float | None = None
     tp_pct: float | None = None
     ft_pct: float | None = None
+    # Made and attempted per game.
+    fgm: float | None = None
+    fga: float | None = None
+    tpm: float | None = None
+    tpa: float | None = None
+    ftm: float | None = None
+    fta: float | None = None
 
 
 class CareerSplit(ApiModel):

@@ -91,6 +91,17 @@ class FixtureEspnClient:
                 return self._load(name)
         raise NotFound(f"No fixture for game {event}")
 
+    def _standings(self, params: dict[str, Any]) -> Any:
+        if str(params.get("level")) == "3":
+            return self._load("standings_divisions")
+        season = params.get("season")
+        if season:
+            try:
+                return self._load(f"standings_{int(season)}")
+            except NotFound:
+                pass
+        return self._load("standings")
+
     def _athlete_stats(self, athlete_id: str, params: dict[str, Any]) -> Any:
         playoffs = str(params.get("seasontype")) == "3"
         return self._athlete(athlete_id, "athlete_stats_playoffs" if playoffs else "athlete_stats")
@@ -124,7 +135,7 @@ class FixtureEspnClient:
             self.urls.summary: self._summary,
             self.urls.search: self._search,
             self.urls.teams: lambda _p: self._load("teams"),
-            self.urls.standings: lambda _p: self._load("standings"),
+            self.urls.standings: self._standings,
             self.urls.leaders: lambda _p: self._load("leaders"),
             self.urls.team_stats: lambda _p: self._load("team_stats"),
             self.urls.player_stats: self._player_stats,

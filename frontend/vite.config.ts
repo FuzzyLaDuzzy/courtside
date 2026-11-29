@@ -18,6 +18,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       injectRegister: false, // registered in src/pwa.ts
       includeAssets: ['favicon.svg', 'apple-touch-icon-180x180.png', 'pwa-64x64.png'],
+      // The browser fetches install icons itself when it needs them; don't download them up front.
+      includeManifestIcons: false,
       manifest: {
         id: '/',
         name: 'Courtside',
@@ -45,7 +47,13 @@ export default defineConfig({
       },
       workbox: {
         // App shell: every built file, so screens open offline once visited.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // Fonts: only the Latin subsets up front (the others load if a name ever needs them).
+        globPatterns: [
+          '**/*.{js,css,html,svg,png}',
+          '**/inter-latin-wght-*.woff2',
+          '**/barlow-condensed-latin-[0-9]*.woff2',
+        ],
+        globIgnores: ['**/pwa-192x192.png', '**/pwa-512x512.png', '**/maskable-icon-512x512.png'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,
@@ -60,6 +68,12 @@ export default defineConfig({
               expiration: { maxEntries: 300, maxAgeSeconds: 7 * DAY },
               cacheableResponse: { statuses: [200] },
             },
+          },
+          {
+            // Any other font subset, cached the first time a page needs it.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.endsWith('.woff2'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'courtside-fonts', expiration: { maxEntries: 40, maxAgeSeconds: 365 * DAY } },
           },
           {
             // Logos and headshots (requested with CORS, so cached at their real size).

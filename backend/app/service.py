@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import asyncio
+import logging
+import time
 from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any
@@ -31,6 +33,7 @@ from app.models import (
 )
 from app.providers.base import NotFound, StatsProvider
 from app.sim.matchup import build_matchup
+from app.sim.roster import team_split
 from app.sim.season import build_season_input
 from app.timeutil import league_today
 from app.ttl import game_ttl, scoreboard_ttl
@@ -151,12 +154,51 @@ class StatsService:
         """Records, team ratings and the remaining schedule (the browser runs the simulation)."""
 
         async def load() -> tuple[SeasonSimInput, int]:
-            calendar, standings = await asyncio.gather(self.calendar(), self.standings())
+            calendar, standings, margins, divisions = await asyncio.gather(
+                self.calendar(),
+                self.standings(),
+                self.last_season_margins(),
+                self.divisions(),
+                return_exceptions=True,
+            )
+            if isinstance(calendar, BaseException):
+                raise calendar
+            if isinstance(standings, BaseException):
+                raise standings
             months = sorted({day[:6] for day in calendar.value.dates})
             games = await self.provider.season_games(months)
-            return build_season_input(standings.value, games, self._now()), self.settings.ttl_sim
+            # Last season only sharpens early-season ratings; never fail without it.
+            last = {} if isinstance(margins, BaseException) else margins.value
+            # Without divisions the tiebreakers simply skip the division steps.
+            groups = {} if isinstance(divisions, BaseException) else divisions.value
+            value = build_season_input(standings.value, games, self._now(), last, groups)
+            return value, self.settings.ttl_sim
 
         return await self.cache.get_or_load(self._key("season-sim"), load)
+
+    async def divisions(self) -> CacheResult[dict[str, str]]:
+        async def load() -> tuple[dict[str, str], int]:
+            return await self.provider.divisions(), self.settings.ttl_teams
+
+        return await self.cache.get_or_load(self._key("divisions"), load)
+
+    async def last_season_margins(self) -> CacheResult[dict[str, float]]:
+        """Each team's average point margin last season (team id -> points per game)."""
+        season = self.current_season() - 1
+
+        async def load() -> tuple[dict[str, float], int]:
+            standings = await self.provider.standings(season)
+            margins: dict[str, float] = {}
+            for conference in standings.conferences:
+                for entry in conference.entries:
+                    margin = entry.differential
+                    if margin is None and entry.points_for is not None and entry.points_against is not None:
+                        margin = entry.points_for - entry.points_against
+                    if margin is not None:
+                        margins[entry.team.id] = margin
+            return margins, self.settings.ttl_history
+
+        return await self.cache.get_or_load(self._key("margins", str(season)), load)
 
     async def matchup(self, away_id: str, home_id: str) -> CacheResult[Matchup]:
         async def load_team_stats() -> tuple[Any, int]:
@@ -217,6 +259,18 @@ class StatsService:
 
         return await self.cache.get_or_load(self._key("season-players", str(season)), load_past)
 
+    async def _with_team_splits(self, players: list[SimPlayer], season: int, team_id: str) -> list[SimPlayer]:
+        """Swap traded players' combined lines for their numbers with this team (from their
+        career pages, which are cached and shared with the player screen)."""
+        traded = [p for p in players if p.traded]
+        careers = await asyncio.gather(*(self.player_seasons(p.id) for p in traded), return_exceptions=True)
+        splits = {
+            p.id: team_split(p, career.value.regular, season, team_id)
+            for p, career in zip(traded, careers, strict=True)
+            if isinstance(career, CacheResult)
+        }
+        return [splits.get(p.id, p) for p in players]
+
     async def team_season(self, team_id: str, season: int) -> CacheResult[TeamSeason]:
         current = self.current_season()
         if season > current:
@@ -234,10 +288,30 @@ class StatsService:
         team = next((t for t in teams.value.teams if t.id == team_id), None)
         if team is None:
             raise NotFound(f"No team {team_id}")
-        roster = sorted(players.value.get(team_id, []), key=lambda p: p.games * p.minutes, reverse=True)
+        roster = await self._with_team_splits(players.value.get(team_id, []), season, team_id)
+        roster.sort(key=lambda p: p.games * p.minutes, reverse=True)
         label = f"{season - 1}-{season % 100:02d}"
         value = TeamSeason(season=season, label=label, team=team, record=record.value, players=roster)
         return _merge(value, players, record, teams)
+
+    async def warm(self) -> None:
+        """Fill the cache with the slow, shared data (one item at a time, to keep memory low)."""
+        await asyncio.sleep(self.settings.warm_delay)
+        log = logging.getLogger(__name__)
+        steps = {
+            "season schedule": self.season_sim,
+            "player stats": self.players_by_team,
+            "team list": self.teams,
+            "standings": self.standings,
+        }
+        for name, load in steps.items():
+            started = time.perf_counter()
+            try:
+                await load()
+            except Exception as exc:  # a failed warm-up only means the first visitor waits
+                log.warning("Cache warm-up: %s failed (%s)", name, exc.__class__.__name__)
+            else:
+                log.info("Cache warm-up: %s ready in %.1fs", name, time.perf_counter() - started)
 
 
 def _merge[T](value: T, *parts: CacheResult[Any]) -> CacheResult[T]:

@@ -9,6 +9,7 @@ import SegmentedControl from '@/components/ui/SegmentedControl.vue'
 import StateMessage from '@/components/ui/StateMessage.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { SEASON_SIMS, useSeasonOdds } from '@/composables/useSeasonOdds'
+import { dateFormatter } from '@/lib/dates'
 import { useFavoritesStore } from '@/stores/favorites'
 import { useSimStore } from '@/stores/sim'
 
@@ -51,7 +52,7 @@ function selectTeam(id: string) {
 
 const updated = computed(() => {
   const iso = input.value?.updated
-  return iso ? new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(iso)) : ''
+  return iso ? dateFormatter(undefined, { hour: 'numeric', minute: '2-digit' }).format(new Date(iso)) : ''
 })
 const refresh = () => sim.loadSeason({ fresh: true })
 const errorCopy = computed(() =>
@@ -116,14 +117,19 @@ const errorCopy = computed(() =>
           <div class="mt-2 space-y-2">
             <p>
               Each team gets a strength rating from its point margin this season, adjusted for the opponents it has
-              played and for home court, and pulled toward average while there are few games to go on.
+              played and for home court. Early on it leans on last season (60% of last season's margin) and shifts to
+              this season's games as they add up.
             </p>
             <p>
               Every remaining game is then played {{ SEASON_SIMS.toLocaleString() }} times with realistic game-to-game
-              swings, followed by the play-in and four rounds of best-of-7 series. A team's odds are how often each
-              outcome happened.
+              swings, followed by the play-in and four rounds of best-of-7 series. Games not on the schedule yet (NBA Cup
+              dates still to be set) are played against an average team, so everyone reaches 82. A team's odds are how
+              often each outcome happened.
             </p>
-            <p>Tied records are broken by a coin flip rather than the NBA's tiebreak rules. Updated {{ updated }}.</p>
+            <p>
+              Ties use the NBA's rules: head-to-head, division leader, division and conference records, record against
+              playoff teams, then point differential. Updated {{ updated }}.
+            </p>
           </div>
         </details>
       </div>

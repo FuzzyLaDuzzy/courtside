@@ -219,6 +219,76 @@ def history(http: httpx.Client) -> None:
     save(f"team_record_{HISTORY_SEASON}", {"items": items})
 
 
+STANDINGS_STATS = {
+    "playoffSeed",
+    "wins",
+    "losses",
+    "streak",
+    "Home",
+    "Road",
+    "Last Ten Games",
+    "avgPointsFor",
+    "avgPointsAgainst",
+    "differential",
+    "clincher",
+}
+
+
+def _trim_standing_entry(entry: dict[str, Any]) -> dict[str, Any]:
+    return {
+        "team": {k: entry["team"].get(k) for k in TEAM_KEYS},
+        "stats": [
+            {k: s.get(k) for k in ("name", "type", "displayValue", "value", "summary")}
+            for s in entry.get("stats", [])
+            if s.get("name") in STANDINGS_STATS or s.get("type") in STANDINGS_STATS
+        ],
+    }
+
+
+def priors(http: httpx.Client) -> None:
+    """Last season's standings (team priors) and the division lists (tiebreakers)."""
+    url = "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+    raw = http.get(url, params={"season": HISTORY_SEASON}).json()
+    save(
+        f"standings_{HISTORY_SEASON}",
+        {
+            "name": raw.get("name"),
+            "seasons": raw.get("seasons", [])[-1:],
+            "children": [
+                {
+                    **{k: c.get(k) for k in ("id", "name", "abbreviation")},
+                    "standings": {"entries": [_trim_standing_entry(e) for e in c["standings"]["entries"]]},
+                }
+                for c in raw.get("children", [])
+            ],
+        },
+    )
+    raw = http.get(url, params={"level": 3}).json()
+    save(
+        "standings_divisions",
+        {
+            "children": [
+                {
+                    **{k: c.get(k) for k in ("id", "name", "abbreviation")},
+                    "children": [
+                        {
+                            **{k: d.get(k) for k in ("id", "name", "abbreviation")},
+                            "standings": {
+                                "entries": [
+                                    {"team": {k: e["team"].get(k) for k in ("id", "abbreviation")}}
+                                    for e in d.get("standings", {}).get("entries", [])
+                                ]
+                            },
+                        }
+                        for d in c.get("children", [])
+                    ],
+                }
+                for c in raw.get("children", [])
+            ]
+        },
+    )
+
+
 def main() -> None:
     steps = {
         "season": season,
@@ -226,6 +296,7 @@ def main() -> None:
         "players": player_stats,
         "winprob": win_probability,
         "history": history,
+        "priors": priors,
     }
     chosen = sys.argv[1:] or list(steps)
     with httpx.Client(timeout=60, headers={"User-Agent": "Courtside fixture recorder"}) as http:

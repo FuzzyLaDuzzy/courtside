@@ -59,8 +59,11 @@ export function webServers({
 
 export default defineConfig({
   testDir: './e2e',
+  globalSetup: './e2e/global-setup.ts',
   testIgnore: ['**/screenshots.spec.ts'],
   fullyParallel: true,
+  // Several tests run 10,000-season simulations in the browser: leave the machine some headroom.
+  workers: CI ? undefined : 4,
   forbidOnly: CI,
   retries: CI ? 1 : 0,
   reporter: CI ? [['github'], ['html', { open: 'never' }]] : [['list']],

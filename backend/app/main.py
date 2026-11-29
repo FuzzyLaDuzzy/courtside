@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -52,7 +54,12 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 logging.getLogger(__name__).info("AI enabled: %s / %s", chat.provider, chat.model)
             limiter = AskLimiter(settings.ai_ask_per_minute, settings.ai_ask_per_day)
             app.state.ai = AIService(app.state.service, chat, cache, limiter)
+            warm = asyncio.create_task(app.state.service.warm()) if settings.warm_cache else None
             yield
+            if warm:
+                warm.cancel()
+                with contextlib.suppress(asyncio.CancelledError):
+                    await warm
 
     app = FastAPI(title="Courtside API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(GZipMiddleware, minimum_size=1024)

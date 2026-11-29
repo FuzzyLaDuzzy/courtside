@@ -83,3 +83,13 @@ describe('formatTipoff', () => {
     expect(formatTipoff('nope', '20261128')).toBe('TBD')
   })
 })
+
+describe('dateFormatter', () => {
+  it('reuses one formatter per locale and options', async () => {
+    const { dateFormatter } = await import('./dates')
+    const a = dateFormatter('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })
+    expect(dateFormatter('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' })).toBe(a)
+    expect(dateFormatter('en-GB', { month: 'short', day: 'numeric', timeZone: 'UTC' })).not.toBe(a)
+    expect(a.format(new Date(Date.UTC(2026, 10, 29)))).toBe('Nov 29')
+  })
+})

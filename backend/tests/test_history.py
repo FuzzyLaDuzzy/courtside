@@ -146,3 +146,67 @@ def test_current_season_stats_share_the_matchup_feed(api):
     assert body["label"] == f"{current - 1}-{current % 100:02d}"
     assert any(p["name"] == "Jalen Brunson" for p in body["players"])
     assert api.get("/api/sim/matchup", params={"away": "14", "home": "18"}).status_code == 200
+
+
+def test_made_and_attempted_per_game_are_parsed():
+    latest = map_career(load_fixture("athlete_stats")).seasons[0]
+    assert (latest.fgm, latest.fga) == (pytest.approx(8.9), pytest.approx(20.8))
+    assert latest.tpa is not None and latest.fta is not None
+
+
+def test_traded_players_are_listed_with_every_team():
+    from app.providers.espn.sim import map_player_season_stats
+
+    raw = {
+        "categories": [{"name": "general", "names": ["gamesPlayed", "avgMinutes"]}],
+        "athletes": [
+            {
+                "athlete": {
+                    "id": "1",
+                    "displayName": "Moved Twice",
+                    "teamId": "20",
+                    "teams": [{"id": "17"}, {"id": "20"}],
+                },
+                "categories": [{"name": "general", "values": [65, 37.2]}],
+            },
+            {
+                "athlete": {"id": "2", "displayName": "Stayed Put", "teamId": "20", "teams": [{"id": "20"}]},
+                "categories": [{"name": "general", "values": [80, 30.0]}],
+            },
+        ],
+    }
+    by_team = map_player_season_stats(raw)
+    finished = {p.id: p for p in by_team["20"]}
+    assert finished["1"].traded and not finished["1"].left
+    assert not finished["2"].traded
+    earlier = by_team["17"]
+    assert [p.id for p in earlier] == ["1"] and earlier[0].left
+
+
+def test_team_split_uses_the_row_for_that_team():
+    from app.models import CareerSplit, SeasonLine, SimPlayer, TeamRef
+    from app.sim.matchup import rotation
+    from app.sim.roster import team_split
+
+    def team(team_id: str) -> TeamRef:
+        return TeamRef(id=team_id, abbreviation=team_id, name=team_id, display_name=team_id)
+
+    career = CareerSplit(
+        seasons=[
+            SeasonLine(
+                season=2022, label="2021-22", team=team("17"), games=44, points=22.5, fgm=7.0, fga=17.0
+            ),
+            SeasonLine(
+                season=2022, label="2021-22", team=team("20"), games=21, points=21.0, fgm=6.0, fga=15.0
+            ),
+            SeasonLine(season=2022, label="2021-22", total=True, games=65, points=22.0),
+        ]
+    )
+    combined = SimPlayer(id="1", name="P", short_name="P", games=65, minutes=37, points=22.0, traded=True)
+    with_nets = team_split(combined, career, 2022, "17")
+    assert (with_nets.games, with_nets.points, with_nets.fga) == (44, 22.5, 17.0)
+    assert team_split(combined, career, 2022, "99") is combined  # no row: unchanged
+    assert team_split(combined, career, 2023, "17") is combined
+
+    gone = combined.model_copy(update={"left": True})
+    assert rotation([gone, combined], None) == [combined]  # the matchup sim uses today's roster

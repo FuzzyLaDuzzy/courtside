@@ -208,3 +208,16 @@ def map_player_search(raw: Any) -> list[PlayerHit]:
             )
         )
     return hits
+
+
+def map_divisions(raw: Any) -> dict[str, str]:
+    """Team id -> division name, from standings requested with ``level=3``."""
+    result: dict[str, str] = {}
+    for conference in dicts(dig(raw, "children")):
+        for division in dicts(conference.get("children")):
+            name = to_str(division.get("name"))
+            for entry in dicts(dig(division, "standings", "entries")):
+                team_id = to_str(dig(entry, "team", "id"))
+                if name and team_id:
+                    result[team_id] = name
+    return result

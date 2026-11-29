@@ -1,3 +1,21 @@
+# Text files are stored and checked out with LF line endings on every OS.
 * text=auto eol=lf
+
+# Windows scripts need CRLF.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binaries: never touch.
 *.png binary
 *.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.gif binary
+*.jar binary
+*.apk binary
+*.aab binary
+*.keystore binary
+*.jks binary
+*.woff binary
+*.woff2 binary

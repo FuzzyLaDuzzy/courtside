@@ -146,17 +146,22 @@ def map_player_season_stats(raw: Any) -> dict[str, list[SimPlayer]]:
                 if value is not None and field not in fields:
                     fields[field] = value
         games = int(fields.pop("games", 0))
-        by_team.setdefault(team_id, []).append(
-            SimPlayer(
-                id=player_id,
-                name=name,
-                short_name=to_str(athlete.get("shortName")) or name,
-                position=to_str(dig(athlete, "position", "abbreviation")),
-                headshot=sized_image(athlete_headshot(athlete), *HEADSHOT_SMALL),
-                games=games,
-                **fields,
-            )
+        # Every team the player suited up for that season; the stats are the combined line.
+        teams = [t for t in (to_str(dig(team, "id")) for team in dicts(athlete.get("teams"))) if t]
+        played_for = list(dict.fromkeys([*teams, team_id]))
+        player = SimPlayer(
+            id=player_id,
+            name=name,
+            short_name=to_str(athlete.get("shortName")) or name,
+            position=to_str(dig(athlete, "position", "abbreviation")),
+            headshot=sized_image(athlete_headshot(athlete), *HEADSHOT_SMALL),
+            games=games,
+            traded=len(played_for) > 1,
+            **fields,
         )
+        for team in played_for:
+            entry = player if team == team_id else player.model_copy(update={"left": True})
+            by_team.setdefault(team, []).append(entry)
     for players in by_team.values():
         players.sort(key=lambda p: p.minutes, reverse=True)
     return by_team

@@ -34,6 +34,12 @@ class Settings(BaseSettings):
     ttl_sim: int = 3_600  # season simulation inputs (the whole schedule: ~20 MB from ESPN)
     ttl_history: int = 604_800  # finished seasons don't change
 
+    # Load the season schedule and league-wide stats in the background right after
+    # startup, so the first visitor after a cold start doesn't wait for ~25 MB from ESPN.
+    # On in the Docker images (production); off for tests and local development.
+    warm_cache: bool = False
+    warm_delay: float = 3.0  # seconds: let the request that woke the server go first
+
     # How long an expired entry may still be served when the upstream is failing
     stale_grace: int = 86_400
     cache_max_entries: int = 2_048

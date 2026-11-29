@@ -4,6 +4,7 @@ import { expect, FIXTURES, test } from './fixtures'
 
 test.describe('Simulations', () => {
   test('playoff odds: a table per conference, and "what if" picks move them', async ({ page }) => {
+    test.slow() // 10,000 simulated seasons, twice
     await page.goto('/standings/odds')
     const east = page.getByTestId('odds-east')
     // 10,000 simulated seasons in the browser: allow for a busy test machine.
@@ -12,7 +13,7 @@ test.describe('Simulations', () => {
 
     await page.getByTestId('what-if-team').selectOption({ label: 'New York Knicks' })
     await page.getByRole('button', { name: 'Lose them all' }).click()
-    await expect(page.getByText(/With your \d+ picks/)).toBeVisible({ timeout: 15_000 })
+    await expect(page.getByText(/With your \d+ picks/)).toBeVisible({ timeout: 30_000 }) // another 10,000 seasons
     await expect(page.getByRole('button', { name: /Reset \d+/ })).toBeVisible()
     const knicks = east.getByTestId('odds-row').filter({ hasText: /Knicks|NY/ })
     await expect(knicks).toContainText('–') // can't make it from there
@@ -45,6 +46,7 @@ test.describe('Simulations', () => {
   })
 
   test('head-to-head: play a game to the end and simulate a thousand', async ({ page }) => {
+    test.slow() // a thousand simulated games
     await page.goto('/matchup?away=14&home=18')
     await expect(page.getByTestId('sim-scoreboard')).toContainText('MIA', { timeout: 15_000 })
     await page.getByTestId('sim-play').click()

@@ -9,19 +9,31 @@ export const LEAGUE_TZ = 'America/New_York'
 const ROLLOVER_MS = 6 * 60 * 60 * 1000
 const DAY_RE = /^(\d{4})(\d{2})(\d{2})$/
 
-const zoneFormatters = new Map<string, Intl.DateTimeFormat>()
+/**
+ * Building an Intl.DateTimeFormat costs ~16x more than using one (about 0.8 ms each on a
+ * mid-range phone), and screens format dozens of dates, so every formatter is made once.
+ */
+const formatters = new Map<string, Intl.DateTimeFormat>()
 
-function zoneFormatter(timeZone: string): Intl.DateTimeFormat {
-  let formatter = zoneFormatters.get(timeZone)
+export function dateFormatter(locale: string | undefined, options: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
+  const key = `${locale ?? ''}|${JSON.stringify(options)}`
+  let formatter = formatters.get(key)
   if (!formatter) {
-    formatter = new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
-    zoneFormatters.set(timeZone, formatter)
+    formatter = new Intl.DateTimeFormat(locale, options)
+    formatters.set(key, formatter)
   }
   return formatter
 }
 
+function zoneFormatter(timeZone: string): Intl.DateTimeFormat {
+  return dateFormatter('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' })
+}
+
+let localZone: string | undefined
+
 export function localTimeZone(): string {
-  return Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+  localZone ??= Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC'
+  return localZone
 }
 
 /** Calendar day of an instant in a time zone, as YYYYMMDD. */
@@ -71,7 +83,7 @@ export function dayDiff(a: string, b: string): number {
 }
 
 export function formatDay(day: string, options: Intl.DateTimeFormatOptions, locale?: string): string {
-  return new Intl.DateTimeFormat(locale, { ...options, timeZone: 'UTC' }).format(parseDay(day))
+  return dateFormatter(locale, { ...options, timeZone: 'UTC' }).format(parseDay(day))
 }
 
 export function relativeDay(day: string, today: string): 'Today' | 'Yesterday' | 'Tomorrow' | null {
@@ -104,8 +116,8 @@ export function formatTipoff(
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return 'TBD'
   const zone = timeZone ?? localTimeZone()
-  const time = new Intl.DateTimeFormat(locale, { hour: 'numeric', minute: '2-digit', timeZone: zone }).format(date)
+  const time = dateFormatter(locale, { hour: 'numeric', minute: '2-digit', timeZone: zone }).format(date)
   if (dayInZone(date, zone) === leagueDay) return time
-  const weekday = new Intl.DateTimeFormat(locale, { weekday: 'short', timeZone: zone }).format(date)
+  const weekday = dateFormatter(locale, { weekday: 'short', timeZone: zone }).format(date)
   return `${weekday} ${time}`
 }

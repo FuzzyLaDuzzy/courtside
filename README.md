@@ -109,12 +109,12 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 
 ## How the simulations work
 
-- **Team strength** (`backend/app/sim/season.py`): each team's average point margin, adjusted for the opponents it has played and for home court (a "simple rating system"), then pulled toward average while there are few games to go on (as if every team had also played 10 average games). Ratings read as "points per game better than an average team".
-- **Playoff odds** (`frontend/src/sim/season.ts`, in a Web Worker): every simulated season first draws each team's true strength around its rating, then plays every remaining game: expected margin = strength gap + home court, with 12 points of game-to-game spread. Tied records are broken by a coin flip, not the NBA's tiebreak rules. The same random numbers are reused for your "what if" picks, so only your picks move the odds.
+- **Team strength** (`backend/app/sim/season.py`): each team's average point margin, adjusted for the opponents it has played and for home court (a "simple rating system"), then pulled toward where the team started: 60% of last season's per-game margin, weighted like 10 games, so November odds aren't built on a handful of results. Ratings read as "points per game better than an average team".
+- **Playoff odds** (`frontend/src/sim/season.ts`, in a Web Worker): every simulated season first draws each team's true strength around its rating, then plays every remaining game: expected margin = strength gap + home court, with 12 points of game-to-game spread. Games not on the schedule yet (NBA Cup knockout dates set in December) are played against an average team, so every team reaches 82. Ties are broken with the NBA's rules (`frontend/src/sim/tiebreak.ts`): head-to-head, division leader, division and conference records, record against playoff-eligible teams, then point differential, with the multi-team versions for three or more. The same random numbers are reused for your "what if" picks, so only your picks move the odds.
 - **Lottery** (`frontend/src/sim/lottery.ts`): seeds 9-15 in each conference, worst record first, with the 2019 odds (14%, 14%, 14%, 12.5% …). Pick probabilities are computed exactly, not sampled.
 - **Matchup sim** (`frontend/src/sim/game.ts`): each possession is a turnover, a free-throw trip or a shot (with blocks, offensive rebounds and assists). Every rate starts from the offense's season number and is scaled by what the defense allows relative to the league; shots go to players by their own attempts and percentages, and players listed as out sit. Two league-average teams score 112 per game on 101 possessions, matching the league.
-- **Past seasons**: ESPN's league-wide stats feed for a season (one ~7 MB response, cached for a week) lists every player with the team they finished that season with, so a player traded mid-season appears on the roster of the last team they played for. Team records come from ESPN's "core" API.
-- **Data**: the remaining schedule is read from ESPN's monthly scoreboards (about 20 MB, cached for an hour); team and player season stats come from ESPN's league-wide stats feeds (cached for 6 hours).
+- **Past seasons**: ESPN's league-wide stats feed for a season (one ~7 MB response, cached for a week) lists every player with every team they played for that season. For traded players it only has the combined line, so their numbers with each team come from their career page (a few small extra requests, cached). Team records come from ESPN's "core" API.
+- **Data**: the remaining schedule is read from ESPN's monthly scoreboards (about 20 MB, cached for an hour). In the Docker image the server loads it, and the league-wide stats, in the background right after starting, so the first visitor after Render wakes the service doesn't wait for it; team and player season stats come from ESPN's league-wide stats feeds (cached for 6 hours).
 
 ## Architecture
 
@@ -221,6 +221,7 @@ Backend settings come from environment variables prefixed `COURTSIDE_` (see `bac
 | `COURTSIDE_TTL_STANDINGS` | `21600` | Standings TTL |
 | `COURTSIDE_TTL_SIM` | `3600` | Season simulation inputs (the whole remaining schedule) |
 | `COURTSIDE_TTL_HISTORY` | `604800` | Finished seasons (player stats and records) |
+| `COURTSIDE_WARM_CACHE` | `false` (`true` in Docker) | Load the season schedule and league stats in the background at startup |
 | `COURTSIDE_STALE_GRACE` | `86400` | How long stale data may be served if ESPN is down |
 | `COURTSIDE_FIXTURES_DIR` | unset | Serve recorded responses from this folder instead of ESPN |
 | `COURTSIDE_STATIC_DIR` | unset | Serve the built web app from this folder (single-container deploys) |

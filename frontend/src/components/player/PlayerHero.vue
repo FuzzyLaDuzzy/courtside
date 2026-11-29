@@ -67,6 +67,7 @@ const facts = computed(() =>
           :alt="profile.name"
           width="520"
           height="378"
+          fetchpriority="high"
           class="size-full object-contain object-bottom drop-shadow-[0_12px_24px_rgb(0_0_0/0.35)]"
           decoding="async"
           referrerpolicy="no-referrer"

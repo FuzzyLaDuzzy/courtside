@@ -102,6 +102,18 @@ const rows = computed(() => {
               <Headshot :src="player.headshot" :name="player.name" :size="24" :color="accent" />
               <span class="truncate">{{ player.shortName }}</span>
               <span v-if="player.position" class="hidden text-xs font-normal text-ink-dim @sm:inline">{{ player.position }}</span>
+              <span
+                v-if="player.traded"
+                class="rounded-full border border-line px-1.5 text-[10px] font-semibold text-ink-muted"
+                :title="
+                  player.left
+                    ? 'Traded away during the season: these are the numbers with this team'
+                    : 'Joined during the season: these are the numbers with this team'
+                "
+                data-testid="traded-tag"
+              >
+                {{ player.left ? 'left' : 'joined' }}
+              </span>
             </RouterLink>
           </th>
           <td

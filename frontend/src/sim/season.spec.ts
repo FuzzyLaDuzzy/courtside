@@ -104,3 +104,14 @@ describe('single-game chances', () => {
     expect(homeWinChance(input, '1', '15')).toBeGreaterThan(0.85)
   })
 })
+
+describe('unscheduled games', () => {
+  it('counts toward the projected record', () => {
+    const input = league()
+    input.teams[0]!.unscheduled = 2
+    const odds = simulateSeason(input, { sims: 200, seed: 4 })
+    const team = odds.teams.find((t) => t.id === input.teams[0]!.team.id)!
+    expect(team.projectedWins + team.projectedLosses).toBeCloseTo(20 + input.teams[0]!.gamesLeft + 2, 6)
+    expect(team.projectedWins).toBeGreaterThan(10 + input.teams[0]!.gamesLeft * 0.5) // the best team wins most of them
+  })
+})

@@ -23,7 +23,7 @@ def league_average(stats: dict[str, tuple[TeamRates, TeamRates]]) -> TeamRates:
 def rotation(players: list[SimPlayer], roster: list[RosterPlayer] | None) -> list[SimPlayer]:
     """Players who have actually played, most minutes first, with today's injury status."""
     injuries = {p.id: p.injury for p in roster or [] if p.injury}
-    active = [p for p in players if p.games > 0 and p.minutes > 0]
+    active = [p for p in players if p.games > 0 and p.minutes > 0 and not p.left]
     active.sort(key=lambda p: p.minutes, reverse=True)
     return [p.model_copy(update={"injury": injuries.get(p.id)}) for p in active[:ROTATION]]
 

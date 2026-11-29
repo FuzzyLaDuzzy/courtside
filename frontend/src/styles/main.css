@@ -224,6 +224,16 @@
   animation: drift-b 46s ease-in-out infinite alternate;
 }
 
+/* Phones and tablets: a still glow. Each drifting layer is ~20 MB of GPU memory on a
+   high-density screen, recomposited every frame for as long as the app is open. */
+@media (max-width: 1023px), (pointer: coarse) {
+  .app-backdrop::before,
+  .app-backdrop::after {
+    animation: none;
+    will-change: auto;
+  }
+}
+
 @keyframes drift-a {
   to {
     transform: translate(14rem, 6rem) scale(1.12);

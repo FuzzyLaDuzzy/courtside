@@ -226,3 +226,23 @@ def test_search_normalizes_and_caches(client):
 @pytest.mark.parametrize("q", ["", "a", "  ", "x" * 51])
 def test_search_rejects_short_or_long_queries(client, q):
     assert client.get("/api/search", params={"q": q}).status_code == 422
+
+
+def test_cache_warm_up_fills_the_slow_data():
+    from pathlib import Path
+
+    from fastapi.testclient import TestClient
+
+    from app.config import Settings
+    from app.main import create_app
+
+    fixtures = str(Path(__file__).parent / "fixtures")
+    settings = Settings(_env_file=None, fixtures_dir=fixtures, warm_cache=True, warm_delay=0)
+    app = create_app(settings)
+    with TestClient(app) as client:
+        import time
+
+        deadline = time.monotonic() + 10
+        while time.monotonic() < deadline and len(app.state.service.cache) < 4:
+            time.sleep(0.05)
+        assert client.get("/api/sim/season").headers["x-cache"] == "HIT"
