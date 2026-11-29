@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { Search, SearchX, X } from '@lucide/vue'
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
-import { type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
+import { onBeforeRouteLeave, type RouteLocationRaw, useRoute, useRouter } from 'vue-router'
 import Headshot from '@/components/ui/Headshot.vue'
 import StateMessage from '@/components/ui/StateMessage.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
@@ -31,6 +31,8 @@ watch(query, (value) => {
   }, 300)
 })
 onBeforeUnmount(() => clearTimeout(urlTimer))
+// A pending URL update must never fire mid-navigation: router.replace() would cancel it.
+onBeforeRouteLeave(() => clearTimeout(urlTimer))
 
 onMounted(() => {
   void league.loadTeams()
@@ -75,7 +77,10 @@ function onKeydown(event: KeyboardEvent) {
     move(-1)
   } else if (event.key === 'Enter') {
     const option = options.value[activeIndex.value]
-    if (option) void router.push(option.to)
+    if (option) {
+      clearTimeout(urlTimer)
+      void router.push(option.to)
+    }
   } else if (event.key === 'Escape') {
     query.value = ''
   }

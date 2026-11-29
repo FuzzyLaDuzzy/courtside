@@ -18,7 +18,8 @@
     "build:android": "vite build --mode android && cap sync android",
     "test:e2e": "playwright test",
     "screenshots": "playwright test -c playwright.screenshots.config.ts",
-    "icons": "node scripts/generate-icons.mjs"
+    "icons": "node scripts/generate-icons.mjs",
+    "android:assets": "node scripts/generate-android-assets.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^7.6.11",

@@ -1,0 +1,16 @@
+# Render Blueprint: New > Blueprint > pick this repository > Apply.
+# One free web service serving the app and the API from the root Dockerfile.
+services:
+  - type: web
+    name: courtside
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      # Origins of the Android app (Capacitor WebView).
+      - key: COURTSIDE_CORS_ORIGINS
+        value: '["https://localhost", "http://localhost", "capacitor://localhost"]'

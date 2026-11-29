@@ -45,23 +45,32 @@ The app must be served over **HTTPS** to be installable (or from `localhost` on 
 
 Once installed, every screen you have visited opens offline with the last data it loaded.
 
-### Try it on a phone on your Wi-Fi
+### Put it online (free, on Render)
 
-Run the app on your computer (see below), then open `http://<your-computer's-IP>:5173` on the phone. This works in the browser but cannot be installed (no HTTPS); for that, host it (the Docker setup behind any HTTPS proxy or tunnel).
+The repository includes a [Render](https://render.com) Blueprint (`render.yaml`) and a single-container `Dockerfile` in which FastAPI serves both the API and the built web app from one address.
 
-### Android APK (local network build)
+1. Sign in to Render with GitHub and allow it to access this repository.
+2. **New → Blueprint**, pick the repository, **Apply**.
+3. When the deploy finishes, open the `https://<service>.onrender.com` address it shows. Install it from there on any phone or computer.
 
-`frontend/android` is a [Capacitor](https://capacitorjs.com) wrapper. The current build talks to the backend on your computer, so the phone must be on the same Wi-Fi with the API running:
+On the free plan the service sleeps after ~15 minutes without visitors; the next visit wakes it in up to a minute (the app shows a "waking up the server" notice and installed copies open instantly from the offline cache meanwhile).
+
+### Android APK
+
+`frontend/android` is a [Capacitor](https://capacitorjs.com) project that bundles the web app. Point it at your deployed API and build:
 
 ```sh
 cd frontend
-echo VITE_API_BASE=http://<your-computer's-IP>:8765/api > .env.android
+echo VITE_API_BASE=https://<service>.onrender.com/api > .env.android
 npm run build:android                      # web build + copy into the Android project
+npm run android:assets                     # Courtside launcher icon and splash
 cd android && ./gradlew assembleDebug       # needs Android Studio's JDK and SDK
 # -> android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Start the API on the network with `uvicorn app.main:app --host 0.0.0.0 --port 8765`. A standalone APK needs a hosted backend.
+For a quick local-network test instead, use `VITE_API_BASE=http://<your-computer's-IP>:8765/api` and run the API with `uvicorn app.main:app --host 0.0.0.0 --port 8765`; the phone must then be on the same Wi-Fi.
+
+You can also try the app on a phone on your Wi-Fi without building anything: run it on your computer and open `http://<your-computer's-IP>:5173` on the phone (browser only; installing needs HTTPS).
 
 ## Architecture
 
@@ -102,6 +111,8 @@ docker compose up --build
 ```
 
 Open <http://localhost:8080>. Set `COURTSIDE_PORT` to use a different port.
+
+Single container (what Render runs): `docker build -t courtside . && docker run -p 8000:8000 courtside`, then open <http://localhost:8000>.
 
 ## Local development
 
@@ -164,6 +175,7 @@ Backend settings come from environment variables prefixed `COURTSIDE_` (see `bac
 | `COURTSIDE_TTL_STANDINGS` | `21600` | Standings TTL |
 | `COURTSIDE_STALE_GRACE` | `86400` | How long stale data may be served if ESPN is down |
 | `COURTSIDE_FIXTURES_DIR` | unset | Serve recorded responses from this folder instead of ESPN |
+| `COURTSIDE_STATIC_DIR` | unset | Serve the built web app from this folder (single-container deploys) |
 
 Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origin.
 

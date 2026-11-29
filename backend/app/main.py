@@ -20,6 +20,7 @@ from app.providers.base import NotFound, UpstreamUnavailable
 from app.providers.espn import EspnClient, EspnProvider
 from app.providers.espn.fixtures import FixtureEspnClient
 from app.service import StatsService
+from app.static import mount_frontend
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
 
@@ -63,6 +64,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return JSONResponse({"detail": "The data provider is unavailable right now"}, status_code=502)
 
     app.include_router(router)
+    if settings.static_dir:
+        mount_frontend(app, Path(settings.static_dir))  # after the API routes
     return app
 
 

@@ -39,6 +39,9 @@ class Settings(BaseSettings):
     # (end-to-end tests, screenshots, offline demos).
     fixtures_dir: str | None = None
 
+    # Serve the built web app (frontend/dist) from this folder: single-container deploys.
+    static_dir: str | None = None
+
 
 @lru_cache
 def get_settings() -> Settings:

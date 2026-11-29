@@ -1,3 +1,5 @@
+import { trackSlow } from './activity'
+
 export type ApiErrorKind = 'offline' | 'timeout' | 'network' | 'not_found' | 'server'
 
 export class ApiError extends Error {
@@ -37,7 +39,8 @@ function isOffline(): boolean {
 }
 
 export async function getJSON<T>(path: string, params?: Params, options: RequestOptions = {}): Promise<T> {
-  const { signal, fresh = false, timeoutMs = 12_000 } = options
+  // Generous: a sleeping free-tier server can take most of a minute to wake up.
+  const { signal, fresh = false, timeoutMs = 45_000 } = options
   const controller = new AbortController()
   let timedOut = false
   const timer = setTimeout(() => {
@@ -49,11 +52,13 @@ export async function getJSON<T>(path: string, params?: Params, options: Request
 
   let response: Response
   try {
-    response = await fetch(buildUrl(path, params), {
-      signal: controller.signal,
-      cache: fresh ? 'no-cache' : 'default',
-      headers: { Accept: 'application/json' },
-    })
+    response = await trackSlow(
+      fetch(buildUrl(path, params), {
+        signal: controller.signal,
+        cache: fresh ? 'no-cache' : 'default',
+        headers: { Accept: 'application/json' },
+      }),
+    )
   } catch (error) {
     if (signal?.aborted) throw error
     if (timedOut) throw new ApiError('timeout', 'The request took too long')
