@@ -2,17 +2,21 @@
 
 A fast, installable basketball stats app: live scores, box scores, standings and player stats. One codebase runs in the browser, installs as an app on Windows, macOS, Android and iOS, and keeps working offline for pages you have already opened.
 
-> Not affiliated with the NBA. Data and images from ESPN's public endpoints.
+> Not affiliated with the NBA or ESPN. Data and images come from ESPN's unofficial public endpoints; team names, logos and player photos belong to their owners. A non-commercial portfolio project.
 
 | Home (desktop) | Game (phone) |
 | --- | --- |
 | ![Home with live games and yesterday's results](docs/screenshots/desktop-home.png) | ![Game page on a phone](docs/screenshots/phone-game.png) |
+| ![Playoff odds from 10,000 simulated seasons](docs/screenshots/desktop-odds.png) | ![Matchup sim on a phone](docs/screenshots/phone-matchup.png) |
 
 <details>
 <summary>More screenshots</summary>
 
 | | |
 | --- | --- |
+| ![Matchup sim: a game played out possession by possession, and 1,000 more](docs/screenshots/desktop-matchup.png) | ![Draft lottery with an animated draw](docs/screenshots/desktop-lottery.png) |
+| ![Win probability through a game](docs/screenshots/desktop-win-probability.png) | ![Team player stats, sortable by any column](docs/screenshots/desktop-team-stats.png) |
+| ![Career averages by season](docs/screenshots/desktop-career.png) | ![Playoff odds on a phone](docs/screenshots/phone-odds.png) |
 | ![Box score and team comparison](docs/screenshots/desktop-game.png) | ![Player page with points trend](docs/screenshots/desktop-player.png) |
 | ![Team page](docs/screenshots/desktop-team.png) | ![Standings](docs/screenshots/desktop-standings.png) |
 | ![League leaders](docs/screenshots/desktop-players.png) | ![All teams](docs/screenshots/desktop-teams.png) |
@@ -42,6 +46,21 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 - **AI (optional, free)**: a short recap of every finished game, a running take during live games and a preview before tip-off, plus **Ask Courtside** for questions like "who leads the league in assists?" or "how has Brunson played lately?". Runs on a free model (Gemini or Groq) and only uses Courtside's own data. Hidden until you add a key; see [Turn on AI](#turn-on-ai-free).
 - Violet, dark-first design with a light mode (the theme spreads in a circle from the toggle), skeleton loaders, pull-to-refresh on phones, clear empty, error and offline states.
 - Motion: pages slide in, a game card grows into its game page, the active tab slides, lists rise in and re-order smoothly, live scores pop when they change, stats count up and charts draw in. Everything respects the system's "reduce motion" setting.
+
+## How it was built
+
+Courtside was built with **[Claude Code](https://claude.com/claude-code)**, Anthropic's agentic coding tool, working as a pair programmer; the commits credit it as co-author.
+
+- **My part: product, direction and review.** I wrote the spec (screens, stack, design direction and quality bar), split the work into phases and reviewed each one running in the browser at phone and desktop sizes before moving on. The product and design calls were mine: the violet redesign, frameless player photos sized to the image, a free AI model instead of a paid one, which simulations to build, which fixes came first and when to ship. I set up the GitHub repository, the Render deployment and the Android build on my phone.
+- **Claude Code's part: implementation across the stack**: the FastAPI service and ESPN mapping, the Vue screens, the simulation engines, the tests, the deploy setup, and investigations such as probing ESPN's undocumented endpoints and profiling the app on a throttled phone.
+- **How the output was checked, not just trusted**: every change came with tests (pytest, Vitest, and Playwright on desktop and phone), and claims were measured. The game simulator was calibrated against league scoring (two average teams score 112 points on 101 possessions, against the league's 112.9); performance changes were A/B-tested on recorded data with a 4x-throttled phone profile before shipping; and each deploy was checked on the live site, which is how a service-worker update bug was caught and fixed.
+
+**LLM engineering inside the app** (see [Turn on AI](#turn-on-ai-free) and `backend/app/ai/`):
+
+- One OpenAI-compatible client serves Gemini, Groq, OpenRouter, Ollama or any compatible API, so switching provider is configuration, not code.
+- Prompts are grounded: the model only gets a fact sheet built from the app's own data and is told to use nothing else, which keeps answers accurate and prompts small.
+- Recaps are cached once per game, questions are rate-limited per visitor and per day, provider failures and quota limits degrade gracefully, and the key never leaves the server.
+- A deterministic stand-in model makes the AI features testable end to end without a key.
 
 ## Install it as an app
 
@@ -261,3 +280,7 @@ Interactive docs: <http://localhost:8765/docs> while the API runs.
 ## Data source
 
 ESPN's site APIs are public but **unofficial and undocumented**: they can change without notice. Every field is parsed defensively and covered by tests built from real responses (`backend/tests/fixtures`). If an endpoint moves, the fix lives in `backend/app/providers/espn/`.
+
+## License
+
+The code is released under the [MIT License](LICENSE). That covers Courtside's own code and design only: game data, team and player names, team logos and player photos belong to the NBA, its teams and ESPN, and are shown for non-commercial, informational use. Fonts (Inter, Barlow Condensed) are under the SIL Open Font License; icons are from Lucide (ISC).

@@ -1,6 +1,6 @@
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
-import type { Page } from '@playwright/test'
+import type { Locator, Page } from '@playwright/test'
 import { expect, FIXTURES, test } from './fixtures'
 
 // Logos and headshots are blocked (see fixtures.ts), so the screenshots show the
@@ -11,6 +11,14 @@ async function shot(page: Page, name: string, project: string, fullPage = false)
   await page.waitForLoadState('networkidle')
   await page.waitForTimeout(500) // let page transitions settle
   await page.screenshot({ path: path.join(OUT, `${project}-${name}.png`), fullPage, animations: 'disabled' })
+}
+
+/** Just one card of a page (a chart or a table), for close-ups in the README. */
+async function shotOf(locator: Locator, name: string, project: string) {
+  await locator.scrollIntoViewIfNeeded()
+  await locator.page().waitForLoadState('networkidle')
+  await locator.page().waitForTimeout(500)
+  await locator.screenshot({ path: path.join(OUT, `${project}-${name}.png`), animations: 'disabled' })
 }
 
 test('capture README screenshots', async ({ page }, testInfo) => {
@@ -43,10 +51,36 @@ test('capture README screenshots', async ({ page }, testInfo) => {
   await expect(page.getByTestId('teams-east')).toBeVisible()
   await shot(page, 'teams', project)
 
+  // Simulations (motion is reduced while capturing, so games and draws finish at once).
+  await page.goto('/standings/odds')
+  await expect(page.getByTestId('odds-row').first()).toBeVisible({ timeout: 60_000 })
+  await shot(page, 'odds', project)
+
+  await page.goto('/matchup?away=14&home=18')
+  await page.getByTestId('sim-play').click()
+  await expect(page.getByTestId('sim-status')).toHaveText(/^Final/)
+  await page.getByTestId('sim-many').click()
+  await expect(page.getByTestId('sim-many-result')).toBeVisible({ timeout: 60_000 })
+  await shot(page, 'matchup', project)
+
   if (project === 'desktop') {
+    await page.goto('/standings/lottery')
+    await page.getByTestId('lottery-draw').click()
+    await expect(page.getByTestId('lottery-pick')).toHaveCount(14)
+    await shot(page, 'lottery', project)
+
+    await page.goto(`/game/${FIXTURES.finalGame}`)
+    await shotOf(page.getByTestId('win-probability'), 'win-probability', project)
+
     await page.goto(`/team/${FIXTURES.team}`)
     await expect(page.getByTestId('roster')).toBeVisible()
     await shot(page, 'team', project)
+    await expect(page.getByTestId('stats-player').first()).toBeVisible()
+    await shotOf(page.locator('#player-stats'), 'team-stats', project)
+
+    await page.goto(`/player/${FIXTURES.player}`)
+    await expect(page.getByTestId('career-row').first()).toBeVisible()
+    await shotOf(page.getByTestId('career'), 'career', project)
 
     await page.goto('/search?q=le')
     await expect(page.getByTestId('player-hit').first()).toBeVisible()
