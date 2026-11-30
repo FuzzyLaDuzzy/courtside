@@ -7,6 +7,7 @@ the full stack runs exactly as in production (mapping, caching, routes) but ever
 
 from __future__ import annotations
 
+import contextlib
 import json
 import re
 from collections.abc import Callable
@@ -77,9 +78,12 @@ class FixtureEspnClient:
 
     def _scoreboard(self, params: dict[str, Any]) -> Any:
         dates = str(params.get("dates") or "")
-        if len(dates) == 6:  # a whole month (YYYYMM): the season simulation's schedule
+        if len(dates) == 6:  # a whole month (YYYYMM): this season's schedule, or last season's replay
             month = f"{dates[:4]}-{dates[4:]}"
-            events = self._load("scoreboard_season").get("events", [])
+            events = []
+            for name in ("scoreboard_season", "scoreboard_season_2026"):
+                with contextlib.suppress(NotFound):  # no recording of that season
+                    events += self._load(name).get("events", [])
             return {"events": [e for e in events if str(e.get("date", "")).startswith(month)]}
         # Today's slate has a live game; any other day shows finished games.
         return self._load("scoreboard_live" if dates == self._today() else "scoreboard_final")

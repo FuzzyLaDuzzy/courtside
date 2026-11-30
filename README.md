@@ -14,13 +14,14 @@ A fast, installable basketball stats app: live scores, box scores, standings and
 
 | | |
 | --- | --- |
-| ![Matchup sim: a game played out possession by possession, and 1,000 more](docs/screenshots/desktop-matchup.png) | ![Draft lottery with an animated draw](docs/screenshots/desktop-lottery.png) |
-| ![Win probability through a game](docs/screenshots/desktop-win-probability.png) | ![Team player stats, sortable by any column](docs/screenshots/desktop-team-stats.png) |
-| ![Career averages by season](docs/screenshots/desktop-career.png) | ![Playoff odds on a phone](docs/screenshots/phone-odds.png) |
+| ![Matchup sim: a game played out possession by possession, and 1,000 more](docs/screenshots/desktop-matchup.png) | ![Model check: last season replayed through the model](docs/screenshots/desktop-accuracy.png) |
+| ![Draft lottery with an animated draw](docs/screenshots/desktop-lottery.png) | ![Win probability through a game](docs/screenshots/desktop-win-probability.png) |
+| ![Team player stats, sortable by any column](docs/screenshots/desktop-team-stats.png) | ![Career averages by season](docs/screenshots/desktop-career.png) |
 | ![Box score and team comparison](docs/screenshots/desktop-game.png) | ![Player page with points trend](docs/screenshots/desktop-player.png) |
 | ![Team page](docs/screenshots/desktop-team.png) | ![Standings](docs/screenshots/desktop-standings.png) |
 | ![League leaders](docs/screenshots/desktop-players.png) | ![All teams](docs/screenshots/desktop-teams.png) |
 | ![Search](docs/screenshots/desktop-search.png) | ![Light mode](docs/screenshots/desktop-game-light.png) |
+| ![Playoff odds on a phone](docs/screenshots/phone-odds.png) | ![Player page on a phone](docs/screenshots/phone-player.png) |
 | ![Home on a phone](docs/screenshots/phone-home.png) | ![Standings on a phone](docs/screenshots/phone-standings.png) |
 | ![Leaders on a phone](docs/screenshots/phone-players.png) | ![Teams on a phone](docs/screenshots/phone-teams.png) |
 
@@ -40,6 +41,7 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 - **Favorites**: follow teams and players; saved on the device.
 - **Simulations** (run on your own device, no AI needed):
   - **Playoff odds** (Standings → Playoff odds): the rest of the season simulated 10,000 times, then the play-in and four best-of-7 rounds. Each team's chances of a top-6 seed, the playoffs, the Finals and the title, plus a seed-by-seed breakdown. **What if** lets you decide any remaining game (or a team's whole schedule) and watch every team's odds move.
+  - **Model check** (Playoff odds → *How accurate is this?*): last season replayed through the same model, using only what was known on each day. Every game is predicted the day before it was played and scored (accuracy, Brier score, a calibration chart), and the playoff odds as they stood on Dec 1, Jan 1, Feb 1 and Mar 1 are set against what actually happened.
   - **Draft lottery** (Standings → Lottery): the official odds for the 14 lottery teams "if the season ended today", with ties split the NBA way, and an animated draw you can rerun.
   - **Win probability** on every game page: how each team's chances moved through the game (ESPN's model), or the pre-game prediction.
   - **Matchup sim** (sidebar, Teams page, or any game page): play any two teams possession by possession from their season stats, with a live play-by-play, a scoring-margin chart and a box score, or play the matchup 1,000 times for win odds and the spread of final margins.
@@ -130,6 +132,7 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 
 - **Team strength** (`backend/app/sim/season.py`): each team's average point margin, adjusted for the opponents it has played and for home court (a "simple rating system"), then pulled toward where the team started: 60% of last season's per-game margin, weighted like 10 games, so November odds aren't built on a handful of results. Ratings read as "points per game better than an average team".
 - **Playoff odds** (`frontend/src/sim/season.ts`, in a Web Worker): every simulated season first draws each team's true strength around its rating, then plays every remaining game: expected margin = strength gap + home court, with 12 points of game-to-game spread. Games not on the schedule yet (NBA Cup knockout dates set in December) are played against an average team, so every team reaches 82. Ties are broken with the NBA's rules (`frontend/src/sim/tiebreak.ts`): head-to-head, division leader, division and conference records, record against playoff-eligible teams, then point differential, with the multi-team versions for three or more. The same random numbers are reused for your "what if" picks, so only your picks move the odds.
+- **Model check** (`backend/app/sim/backtest.py`): last season is replayed game day by game day. Ratings are refitted after each day (warm-started from the day before, so the whole season takes under a second), every game is predicted with the same formula the app uses, and the season-simulation inputs are rebuilt as of four dates for the browser to simulate. On 2025-26 the favourite won **69%** of 1,230 games (67% for "the better record wins", 55% for "the home team wins"), with a Brier score of **0.205** against 0.250 for a coin flip; the model was slightly cautious (favourites won a little more often than it said). On March 1, 12 of the 13 teams it gave 80% or more made the playoffs, and none of the 10 it gave 20% or less did.
 - **Lottery** (`frontend/src/sim/lottery.ts`): seeds 9-15 in each conference, worst record first, with the 2019 odds (14%, 14%, 14%, 12.5% …). Pick probabilities are computed exactly, not sampled.
 - **Matchup sim** (`frontend/src/sim/game.ts`): each possession is a turnover, a free-throw trip or a shot (with blocks, offensive rebounds and assists). Every rate starts from the offense's season number and is scaled by what the defense allows relative to the league; shots go to players by their own attempts and percentages, and players listed as out sit. Two league-average teams score 112 per game on 101 possessions, matching the league.
 - **Past seasons**: ESPN's league-wide stats feed for a season (one ~7 MB response, cached for a week) lists every player with every team they played for that season. For traded players it only has the combined line, so their numbers with each team come from their career page (a few small extra requests, cached). Team records come from ESPN's "core" API.
@@ -223,7 +226,7 @@ npm run test:e2e                        # Playwright on desktop (1440×900) and 
 npm run screenshots                     # regenerate docs/screenshots
 ```
 
-The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the lottery draw, win probability, the matchup sim, the phone and desktop layouts, the manifest, and offline use of already-visited pages.
+The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the model check, the lottery draw, win probability, the matchup sim, the phone and desktop layouts, the manifest, and offline use of already-visited pages.
 
 GitHub Actions runs all of the above (backend, frontend, end-to-end) and builds both Docker images on every push to `main` and on pull requests.
 
@@ -269,6 +272,7 @@ Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origi
 | `GET /api/leaders` | League leaders by category, top 10 each (percentages normalised to 0-100) |
 | `GET /api/search?q=` | Players whose name starts with `q` (2+ characters) |
 | `GET /api/sim/season` | Records, team ratings and every remaining game, for the playoff odds |
+| `GET /api/sim/backtest` | Last season replayed: every game's prediction scored, plus the season-simulation inputs as of Dec 1, Jan 1, Feb 1 and Mar 1 |
 | `GET /api/sim/matchup?away=&home=` | Both teams' season stats (own and allowed) and rotations, for the matchup sim |
 | `GET /api/ai` | Whether AI is on, and which provider and model |
 | `GET /api/games/{id}/story` | AI recap (final), live take or preview for a game |

@@ -61,6 +61,12 @@ export const router = createRouter({
       meta: { title: 'Playoff odds', tab: 'standings' },
     },
     {
+      path: '/standings/accuracy',
+      name: 'accuracy',
+      component: () => import('@/views/AccuracyView.vue'),
+      meta: { title: 'Model check', tab: 'standings' },
+    },
+    {
       path: '/standings/lottery',
       name: 'lottery',
       component: () => import('@/views/LotteryView.vue'),

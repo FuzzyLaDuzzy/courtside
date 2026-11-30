@@ -515,3 +515,71 @@ export interface TeamSeason {
   record: string | null
   players: SimPlayer[]
 }
+
+// -------------------------------------------------------------------- backtest
+
+/** Games whose favourite had a chance in [low, high): how often the favourite won. */
+export interface CalibrationBin {
+  low: number
+  high: number
+  predicted: number
+  actual: number
+  games: number
+}
+
+export interface MonthScore {
+  /** YYYY-MM */
+  month: string
+  games: number
+  accuracy: number
+  brier: number
+}
+
+export interface Upset {
+  gameId: string
+  date: string | null
+  favorite: TeamRef
+  underdog: TeamRef
+  chance: number
+  favoriteScore: number
+  underdogScore: number
+}
+
+/** Every game of a season, predicted the day before it was played. */
+export interface GameBacktest {
+  games: number
+  /** How often the favourite won. */
+  accuracy: number
+  /** Mean squared error of the probabilities; a coin flip scores 0.25. */
+  brier: number
+  logLoss: number
+  homeAccuracy: number
+  homeBrier: number
+  recordAccuracy: number
+  calibration: CalibrationBin[]
+  byMonth: MonthScore[]
+  upsets: Upset[]
+}
+
+export interface Checkpoint {
+  /** YYYY-MM-DD */
+  date: string
+  label: string
+  input: SeasonSimInput
+}
+
+export interface SeasonOutcome {
+  wins: Record<string, number>
+  losses: Record<string, number>
+  playoffs: string[]
+  finalists: string[]
+  champion: string | null
+}
+
+export interface Backtest {
+  season: string
+  generated: string
+  games: GameBacktest
+  checkpoints: Checkpoint[]
+  outcome: SeasonOutcome
+}

@@ -16,11 +16,16 @@ _CUP_FINAL = re.compile(r"\bcup\b.*\b(championship|final)\b", re.IGNORECASE)
 # ------------------------------------------------------------------- schedule
 
 
-def map_season_games(raw: Any) -> list[SeasonGame]:
-    """Regular-season games from a scoreboard response (any date range)."""
+def map_season_games(
+    raw: Any, season_types: tuple[int, ...] = (2,), season: int | None = None
+) -> list[SeasonGame]:
+    """Games of the given kinds (2 regular season, 3 playoffs) from a scoreboard response,
+    optionally only those of one season (the year it ends)."""
     games: list[SeasonGame] = []
     for event in dicts(dig(raw, "events")):
-        if to_int(dig(event, "season", "type")) != 2:
+        if to_int(dig(event, "season", "type")) not in season_types:
+            continue
+        if season is not None and to_int(dig(event, "season", "year")) != season:
             continue
         competition = as_dict(dig(event, "competitions", 0))
         note = " ".join(to_str(n.get("headline")) or "" for n in dicts(competition.get("notes")))

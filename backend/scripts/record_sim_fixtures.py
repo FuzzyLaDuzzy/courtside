@@ -47,36 +47,67 @@ def save(name: str, data: Any, *, compact: bool = True) -> None:
     print(f"{path.name}: {path.stat().st_size // 1024} KB")
 
 
-def season(http: httpx.Client) -> None:
-    calendar = http.get(f"{SITE}/scoreboard").json()["leagues"][0]["calendar"]
-    months = sorted({day[:7].replace("-", "") for day in calendar})
+def _trim_event(event: dict[str, Any]) -> dict[str, Any]:
+    competition = event["competitions"][0]
+    return {
+        "id": event["id"],
+        "date": event["date"],
+        "season": event["season"],
+        "status": {"type": {k: event["status"]["type"].get(k) for k in ("name", "state")}},
+        "competitions": [
+            {
+                "notes": competition.get("notes", []),
+                "competitors": [
+                    {
+                        "homeAway": c["homeAway"],
+                        "score": c.get("score"),
+                        "winner": c.get("winner"),
+                        "team": {k: c["team"].get(k) for k in ("id", "abbreviation")},
+                    }
+                    for c in competition["competitors"]
+                ],
+            }
+        ],
+    }
+
+
+def _months_events(http: httpx.Client, months: list[str], keep) -> list[dict[str, Any]]:
     events: dict[str, Any] = {}
     for month in months:
         for event in http.get(f"{SITE}/scoreboard", params={"dates": month, "limit": 1000}).json()["events"]:
-            if event["season"]["type"] != 2:
-                continue
-            competition = event["competitions"][0]
-            events[event["id"]] = {
-                "id": event["id"],
-                "date": event["date"],
-                "season": event["season"],
-                "status": {"type": {k: event["status"]["type"].get(k) for k in ("name", "state")}},
-                "competitions": [
-                    {
-                        "notes": competition.get("notes", []),
-                        "competitors": [
-                            {
-                                "homeAway": c["homeAway"],
-                                "score": c.get("score"),
-                                "winner": c.get("winner"),
-                                "team": {k: c["team"].get(k) for k in ("id", "abbreviation")},
-                            }
-                            for c in competition["competitors"]
-                        ],
-                    }
-                ],
-            }
-    save("scoreboard_season", {"events": sorted(events.values(), key=lambda e: e["date"])})
+            if keep(event):
+                events[event["id"]] = _trim_event(event)
+    return sorted(events.values(), key=lambda e: e["date"])
+
+
+def season(http: httpx.Client) -> None:
+    calendar = http.get(f"{SITE}/scoreboard").json()["leagues"][0]["calendar"]
+    months = sorted({day[:7].replace("-", "") for day in calendar})
+    events = _months_events(http, months, lambda e: e["season"]["type"] == 2)
+    save("scoreboard_season", {"events": events})
+
+
+def last_season(http: httpx.Client) -> None:
+    """Every regular-season, play-in and playoff game of last season (the model replay)."""
+    year = HISTORY_SEASON
+    months = [f"{year - 1}{m:02d}" for m in (10, 11, 12)] + [f"{year}{m:02d}" for m in range(1, 7)]
+    keep = lambda e: e["season"]["year"] == year and e["season"]["type"] in (2, 3, 5)  # noqa: E731
+    save(f"scoreboard_season_{year}", {"events": _months_events(http, months, keep)})
+    url = "https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings"
+    raw = http.get(url, params={"season": year - 1}).json()
+    save(
+        f"standings_{year - 1}",
+        {
+            "name": raw.get("name"),
+            "children": [
+                {
+                    **{k: c.get(k) for k in ("id", "name", "abbreviation")},
+                    "standings": {"entries": [_trim_standing_entry(e) for e in c["standings"]["entries"]]},
+                }
+                for c in raw.get("children", [])
+            ],
+        },
+    )
 
 
 def team_stats(http: httpx.Client) -> None:
@@ -297,6 +328,7 @@ def main() -> None:
         "winprob": win_probability,
         "history": history,
         "priors": priors,
+        "backtest": last_season,
     }
     chosen = sys.argv[1:] or list(steps)
     with httpx.Client(timeout=60, headers={"User-Agent": "Courtside fixture recorder"}) as http:

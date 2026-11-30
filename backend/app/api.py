@@ -12,6 +12,7 @@ from app.models import (
     AIStatus,
     AskAnswer,
     AskRequest,
+    Backtest,
     Calendar,
     GameDetail,
     GameStory,
@@ -151,6 +152,12 @@ async def ask(request: Request, response: Response, body: AskRequest) -> Any:
 async def season_sim(request: Request, response: Response) -> Any:
     """Records, team ratings and every remaining game, for the playoff-odds simulation."""
     return _send(response, await _service(request).season_sim())
+
+
+@router.get("/sim/backtest", response_model=Backtest)
+async def backtest(request: Request, response: Response) -> Any:
+    """Last season replayed through the model: game predictions and playoff-odds checkpoints."""
+    return _send(response, await _service(request).backtest())
 
 
 TeamId = Annotated[str, Query(pattern=r"^\d{1,12}$")]

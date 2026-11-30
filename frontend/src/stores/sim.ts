@@ -34,6 +34,10 @@ export const useSimStore = defineStore('sim', () => {
     overrides.value = {}
   }
 
+  const backtestCache = createEntryCache((_key, { fresh }) => api.backtest({ fresh }))
+  const backtest = computed(() => backtestCache.get('last'))
+  const loadBacktest = ({ fresh = false } = {}) => backtestCache.load('last', { fresh })
+
   const matchupCache = createEntryCache((key, { fresh }) => {
     const [away = '', home = ''] = key.split('-')
     return api.matchup(away, home, { fresh })
@@ -49,6 +53,9 @@ export const useSimStore = defineStore('sim', () => {
     setWinner,
     setWinners,
     clearOverrides,
+    backtestEntries: backtestCache.entries,
+    backtest,
+    loadBacktest,
     matchupEntries: matchupCache.entries,
     matchup: (away: string, home: string) => matchupCache.get(matchupKey(away, home)),
     loadMatchup: (away: string, home: string, options?: { fresh?: boolean }) =>

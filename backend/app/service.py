@@ -12,6 +12,7 @@ from typing import Any
 from app.cache import CacheResult, TTLCache
 from app.config import Settings
 from app.models import (
+    Backtest,
     Calendar,
     GameDetail,
     GameSummary,
@@ -32,6 +33,7 @@ from app.models import (
     TeamSeason,
 )
 from app.providers.base import NotFound, StatsProvider
+from app.sim.backtest import build_backtest
 from app.sim.matchup import build_matchup
 from app.sim.roster import team_split
 from app.sim.season import build_season_input
@@ -184,7 +186,10 @@ class StatsService:
 
     async def last_season_margins(self) -> CacheResult[dict[str, float]]:
         """Each team's average point margin last season (team id -> points per game)."""
-        season = self.current_season() - 1
+        return await self.season_margins(self.current_season() - 1)
+
+    async def season_margins(self, season: int) -> CacheResult[dict[str, float]]:
+        """Each team's average point margin in a finished season (team id -> points per game)."""
 
         async def load() -> tuple[dict[str, float], int]:
             standings = await self.provider.standings(season)
@@ -199,6 +204,32 @@ class StatsService:
             return margins, self.settings.ttl_history
 
         return await self.cache.get_or_load(self._key("margins", str(season)), load)
+
+    async def backtest(self) -> CacheResult[Backtest]:
+        """Last season replayed through the model (cached for a week: it doesn't change)."""
+        season = self.current_season() - 1
+
+        async def load() -> tuple[Backtest, int]:
+            (regular, postseason), standings, margins, divisions = await asyncio.gather(
+                self.provider.past_season_games(season),
+                self.standings(),
+                self.season_margins(season - 1),
+                self.divisions(),
+            )
+            # Several seconds of pure computation: keep it off the event loop.
+            value = await asyncio.to_thread(
+                build_backtest,
+                season,
+                regular,
+                postseason,
+                standings.value,
+                margins.value,
+                divisions.value,
+                self._now(),
+            )
+            return value, self.settings.ttl_history
+
+        return await self.cache.get_or_load(self._key("backtest", str(season)), load)
 
     async def matchup(self, away_id: str, home_id: str) -> CacheResult[Matchup]:
         async def load_team_stats() -> tuple[Any, int]:

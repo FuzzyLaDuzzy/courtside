@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Dices, RefreshCw, TriangleAlert, WifiOff } from '@lucide/vue'
+import { Dices, Microscope, RefreshCw, TriangleAlert, WifiOff } from '@lucide/vue'
 import { computed, onMounted, ref, watch } from 'vue'
 import OddsTable from '@/components/sim/OddsTable.vue'
 import WhatIfPanel from '@/components/sim/WhatIfPanel.vue'
@@ -112,6 +112,17 @@ const errorCopy = computed(() =>
           @set="sim.setWinners"
           @reset="sim.clearOverrides"
         />
+        <RouterLink
+          to="/standings/accuracy"
+          class="glass lift flex items-center gap-3 rounded-2xl p-4"
+          data-testid="odds-accuracy-link"
+        >
+          <Microscope class="size-5 shrink-0 text-accent" aria-hidden="true" />
+          <span class="min-w-0">
+            <b class="block">How accurate is this?</b>
+            <span class="text-sm text-ink-muted">Last season, replayed through the same model</span>
+          </span>
+        </RouterLink>
         <details class="rounded-2xl border border-line px-4 py-3 text-sm text-ink-muted">
           <summary class="cursor-pointer font-semibold text-ink select-none">How this works</summary>
           <div class="mt-2 space-y-2">

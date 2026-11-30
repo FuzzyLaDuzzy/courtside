@@ -154,6 +154,25 @@ class EspnProvider:
             raise UpstreamUnavailable("ESPN returned no games for the season")
         return list(games.values())
 
+    async def past_season_games(self, season: int) -> tuple[list[SeasonGame], list[SeasonGame]]:
+        """A finished season's regular-season and playoff games (October to June)."""
+        months = [f"{season - 1}{m:02d}" for m in (10, 11, 12)] + [f"{season}{m:02d}" for m in range(1, 7)]
+        gate = asyncio.Semaphore(2)
+
+        async def month(value: str) -> tuple[list[SeasonGame], list[SeasonGame]]:
+            async with gate:
+                raw = await self._client.get_json(self._urls.scoreboard, {"dates": value, "limit": 1000})
+                return sim.map_season_games(raw, season=season), sim.map_season_games(raw, (3,), season)
+
+        regular: dict[str, SeasonGame] = {}
+        playoffs: dict[str, SeasonGame] = {}
+        for games, postseason in await asyncio.gather(*(month(m) for m in months)):
+            regular.update((g.id, g) for g in games)
+            playoffs.update((g.id, g) for g in postseason)
+        if not regular:
+            raise NotFound(f"No games for the {season} season")
+        return list(regular.values()), list(playoffs.values())
+
     async def team_season_stats(self) -> dict[str, tuple[TeamRates, TeamRates]]:
         raw = await self._client.get_json(self._urls.team_stats, {"limit": 50, "seasontype": 2})
         stats = sim.map_team_season_stats(raw)

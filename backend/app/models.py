@@ -565,3 +565,70 @@ class TeamSeason(ApiModel):
     team: TeamRef
     record: str | None = None
     players: list[SimPlayer] = []
+
+
+# ------------------------------------------------------------------ backtest
+
+
+class CalibrationBin(ApiModel):
+    """Games whose favourite had a chance in [low, high): how often the favourite won."""
+
+    low: float
+    high: float
+    predicted: float
+    actual: float
+    games: int
+
+
+class MonthScore(ApiModel):
+    month: str  # YYYY-MM
+    games: int
+    accuracy: float
+    brier: float
+
+
+class Upset(ApiModel):
+    game_id: str
+    date: datetime | None = None
+    favorite: TeamRef
+    underdog: TeamRef
+    chance: float
+    favorite_score: int
+    underdog_score: int
+
+
+class GameBacktest(ApiModel):
+    """Every game of a season, predicted the day before it was played."""
+
+    games: int
+    accuracy: float  # how often the favourite won
+    brier: float  # mean squared error of the probabilities (coin flip: 0.25)
+    log_loss: float
+    home_accuracy: float  # "the home team wins"
+    home_brier: float  # the home-win rate so far, as a forecast
+    record_accuracy: float  # "the better record wins"
+    calibration: list[CalibrationBin] = []
+    by_month: list[MonthScore] = []
+    upsets: list[Upset] = []
+
+
+class Checkpoint(ApiModel):
+    date: str  # YYYY-MM-DD
+    label: str
+    input: SeasonSimInput
+
+
+class SeasonOutcome(ApiModel):
+    wins: dict[str, int]
+    losses: dict[str, int]
+    playoffs: list[str]
+    finalists: list[str]
+    champion: str | None = None
+
+
+class Backtest(ApiModel):
+    season: str
+    generated: datetime
+    games: GameBacktest
+    checkpoints: list[Checkpoint]
+    outcome: SeasonOutcome

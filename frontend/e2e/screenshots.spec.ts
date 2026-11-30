@@ -69,6 +69,10 @@ test('capture README screenshots', async ({ page }, testInfo) => {
     await expect(page.getByTestId('lottery-pick')).toHaveCount(14)
     await shot(page, 'lottery', project)
 
+    await page.goto('/standings/accuracy')
+    await expect(page.getByTestId('checkpoint-row')).toHaveCount(30, { timeout: 120_000 })
+    await shot(page, 'accuracy', project)
+
     await page.goto(`/game/${FIXTURES.finalGame}`)
     await shotOf(page.getByTestId('win-probability'), 'win-probability', project)
 

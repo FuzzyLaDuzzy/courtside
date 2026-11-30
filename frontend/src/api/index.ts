@@ -3,6 +3,7 @@ import type {
   AIStatus,
   AskAnswer,
   AskRequest,
+  Backtest,
   GameStory,
   Calendar,
   GameDetail,
@@ -37,6 +38,8 @@ export const api = {
     getJSON<GameStory>(`${path('/games', id)}/story`, undefined, { timeoutMs: 60_000, ...options }),
   ask: (body: AskRequest, options?: RequestOptions) => postJSON<AskAnswer>('/ask', body, { timeoutMs: 60_000, ...options }),
   seasonSim: (options?: RequestOptions) => getJSON<SeasonSimInput>('/sim/season', undefined, options),
+  // Replaying a season means fetching it from ESPN and refitting every day: allow time on a cold server.
+  backtest: (options?: RequestOptions) => getJSON<Backtest>('/sim/backtest', undefined, { timeoutMs: 90_000, ...options }),
   playerSeasons: (id: string, options?: RequestOptions) =>
     getJSON<PlayerSeasons>(`${path('/players', id)}/seasons`, undefined, options),
   teamSeason: (id: string, season: number, options?: RequestOptions) =>

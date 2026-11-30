@@ -22,6 +22,21 @@ test.describe('Simulations', () => {
     await expect(page.getByText(/With your \d+ picks/)).toHaveCount(0)
   })
 
+  test('model check: last season replayed, opened from the odds page', async ({ page }) => {
+    test.slow() // replays a season, then 4 x 5,000 simulated seasons
+    await page.goto('/standings/odds')
+    await page.getByTestId('odds-accuracy-link').click()
+    await expect(page).toHaveURL(/\/standings\/accuracy$/)
+    const tiles = page.getByTestId('backtest-tiles')
+    await expect(tiles).toContainText('1,230', { timeout: 30_000 })
+    await expect(tiles).toContainText('69%')
+    await expect(page.getByTestId('calibration-chart')).toBeVisible()
+    await expect(page.getByTestId('checkpoint-row')).toHaveCount(30, { timeout: 60_000 })
+    await expect(page.getByTestId('checkpoint-summary')).toContainText('made the playoffs')
+    await page.getByRole('radio', { name: 'Dec 1' }).click()
+    await expect(page.getByTestId('checkpoint-row')).toHaveCount(30, { timeout: 60_000 })
+  })
+
   test('standings, odds and lottery share one sub-navigation', async ({ page }) => {
     await page.goto('/standings')
     const nav = page.getByTestId('standings-nav')

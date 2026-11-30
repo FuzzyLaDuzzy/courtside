@@ -114,3 +114,7 @@ class StatsProvider(Protocol):
     async def divisions(self) -> dict[str, str]:
         """Team id -> division name."""
         ...
+
+    async def past_season_games(self, season: int) -> tuple[list[SeasonGame], list[SeasonGame]]:
+        """A finished season's regular-season and playoff games."""
+        ...
