@@ -46,6 +46,10 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Take over as soon as a new version is installed (the page then reloads once),
+        // instead of waiting until every tab and the installed app have been closed.
+        skipWaiting: true,
+        clientsClaim: true,
         // App shell: every built file, so screens open offline once visited.
         // Fonts: only the Latin subsets up front (the others load if a name ever needs them).
         globPatterns: [
