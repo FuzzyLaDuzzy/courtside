@@ -45,6 +45,34 @@ export function buildUrl(path: string, params?: Params, base = BASE): string {
   return url.toString()
 }
 
+declare global {
+  interface Window {
+    /** Requests index.html started before the app's code arrived, by URL (see vite.config.ts). */
+    __courtsideEarly?: Record<string, Promise<unknown>>
+  }
+}
+
+/** Take over a request index.html already started for this URL, if any (each one is used once). */
+function takeEarly(url: string): Promise<unknown> | undefined {
+  const early = typeof window === 'undefined' ? undefined : window.__courtsideEarly
+  const promise = early?.[url]
+  if (promise) delete early[url]
+  return promise
+}
+
+/** Wait for an early request, with the same timeout and cancelling as any other. */
+function awaitEarly(early: Promise<unknown>, timeoutMs: number, signal?: AbortSignal): Promise<unknown> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new ApiError('timeout', 'The request took too long')), timeoutMs)
+    const onAbort = () => reject(signal?.reason ?? new DOMException('Aborted', 'AbortError'))
+    signal?.addEventListener('abort', onAbort, { once: true })
+    early.then(resolve, reject).finally(() => {
+      clearTimeout(timer)
+      signal?.removeEventListener('abort', onAbort)
+    })
+  })
+}
+
 function isOffline(): boolean {
   return typeof navigator !== 'undefined' && navigator.onLine === false
 }
@@ -76,6 +104,18 @@ async function request<T>(
 ): Promise<T> {
   // Generous: a sleeping free-tier server can take most of a minute to wake up.
   const { signal, fresh = false, timeoutMs = 45_000 } = options
+  const url = buildUrl(path, params)
+
+  const early = method === 'GET' && !fresh ? takeEarly(url) : undefined
+  if (early) {
+    try {
+      return (await trackSlow(awaitEarly(early, timeoutMs, signal))) as T
+    } catch (error) {
+      if (signal?.aborted || error instanceof ApiError) throw error
+      // It failed (network or server error): ask again below, which reports the error properly.
+    }
+  }
+
   const controller = new AbortController()
   let timedOut = false
   const timer = setTimeout(() => {
@@ -88,7 +128,7 @@ async function request<T>(
   let response: Response
   try {
     response = await trackSlow(
-      fetch(buildUrl(path, params), {
+      fetch(url, {
         method,
         signal: controller.signal,
         cache: fresh || method !== 'GET' ? 'no-cache' : 'default',

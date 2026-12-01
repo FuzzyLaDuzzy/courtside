@@ -2,7 +2,7 @@
 import { fileURLToPath, URL } from 'node:url'
 import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
-import { defineConfig } from 'vite'
+import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
 
 const apiTarget = process.env.COURTSIDE_API ?? 'http://127.0.0.1:8765'
@@ -10,9 +10,81 @@ const proxy = { '/api': { target: apiTarget, changeOrigin: true } }
 
 const DAY = 24 * 60 * 60
 
+/**
+ * Two head tags that make the first screen arrive sooner:
+ * - a script that asks for the home screen's data (today's and yesterday's games, the calendar)
+ *   while the app's code is still downloading; the API client takes those requests over;
+ * - a preload for the main text font, which the browser would otherwise find only after the CSS.
+ */
+function fasterFirstScreen(): Plugin {
+  let apiBase = '/api'
+  let base = '/'
+  return {
+    name: 'courtside-faster-first-screen',
+    configResolved(config) {
+      apiBase = String(config.env.VITE_API_BASE ?? '/api').replace(/\/+$/, '')
+      base = config.base
+    },
+    transformIndexHtml: {
+      order: 'post',
+      handler(html, ctx) {
+        const font = Object.keys(ctx.bundle ?? {}).find((file) => /inter-latin-wght-normal-[\w-]+\.woff2$/.test(file))
+        return {
+          // In place of the marker: ahead of the stylesheet, which would otherwise hold the script back.
+          html: html.replace(/<!-- early-data:[^>]*-->/, `<script>${earlyDataScript(apiBase)}</script>`),
+          tags: font
+            ? [
+                {
+                  tag: 'link',
+                  attrs: { rel: 'preload', href: `${base}${font}`, as: 'font', type: 'font/woff2', crossorigin: '' },
+                  injectTo: 'head',
+                },
+              ]
+            : [],
+        }
+      },
+    },
+  }
+}
+
+/** League day (YYYYMMDD, US Eastern, rolling over at 6am) as src/lib/dates.ts computes it. */
+function earlyDataScript(apiBase: string): string {
+  return `
+      (function () {
+        try {
+          if (location.pathname !== '/' || /[?&]d=/.test(location.search)) return;
+          var parts = {};
+          new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+            .formatToParts(new Date(Date.now() - 6 * 3600 * 1000))
+            .forEach(function (p) { parts[p.type] = p.value; });
+          var today = parts.year + parts.month + parts.day;
+          var yesterday = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day - 1)).toISOString().slice(0, 10).replace(/-/g, '');
+          var early = (window.__courtsideEarly = {});
+          var get = function (path) {
+            var url = new URL(${JSON.stringify(apiBase)} + path, location.origin).toString();
+            var request = fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
+              if (!r.ok) throw new Error(String(r.status));
+              return r.json();
+            });
+            request.catch(function () {});
+            early[url] = request;
+          };
+          get('/scoreboard?date=' + today);
+          get('/scoreboard?date=' + yesterday);
+          get('/calendar');
+        } catch (e) {}
+      })();
+    `
+}
+
 export default defineConfig({
+  define: {
+    // Copies of data saved on the device belong to the build that saved them (src/lib/savedData.ts).
+    'import.meta.env.VITE_BUILD_ID': JSON.stringify(Date.now().toString(36)),
+  },
   plugins: [
     vue(),
+    fasterFirstScreen(),
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',

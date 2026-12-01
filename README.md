@@ -85,7 +85,10 @@ The repository includes a [Render](https://render.com) Blueprint (`render.yaml`)
 2. **New → Blueprint**, pick the repository, **Apply**.
 3. When the deploy finishes, open the `https://<service>.onrender.com` address it shows. Install it from there on any phone or computer.
 
-On the free plan the service sleeps after ~15 minutes without visitors; the next visit wakes it in up to a minute (the app shows a "waking up the server" notice and installed copies open instantly from the offline cache meanwhile).
+On the free plan the service sleeps after ~15 minutes without visitors, and the next visit waits up to a minute while it starts again. Two things keep that out of the way:
+
+- **A scheduled ping** (`.github/workflows/keep-awake.yml`) calls `/api/health` every 10 minutes so the server stays awake. Running all month uses about 744 of the 750 free hours a Render workspace gets, so it fits if this is the workspace's only free web service. GitHub sometimes starts scheduled runs late, and turns schedules off after 60 days without a commit (turn it back on in the Actions tab). For another deploy, set the repository variable `KEEP_AWAKE_URL`.
+- **Data saved on the device**: each screen keeps its last data (scores for recent days, standings, leaders, teams, recent games and players) and shows it at once on the next visit, then swaps in fresh data when the server answers. If that takes long, the app says it is waking the server and how old the saved data is. Home also saves tomorrow's schedule, so the first visit of the day has the day's games straight away.
 
 ### Android APK
 
@@ -166,6 +169,8 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 
 The API sends `Cache-Control` with the remaining TTL (capped at 1 h). In the installed app, data requests go network-first with the last response kept for offline use; logos and headshots are cached for 30 days.
 
+The first screen: a small script in the page asks for the home screen's data (today's and yesterday's games, the calendar) while the app's code is still downloading, and the API client takes those requests over; the main font is preloaded. Each screen's last data is also kept in `localStorage` (`src/lib/savedData.ts`, a few recent copies per kind, cleared when a new version of the app ships) and shown at once while fresh data loads.
+
 ### League days
 
 Games are grouped by **US Eastern date**, the way the league schedules them. "Today" rolls over at 6 am Eastern, so late West Coast games stay on today's slate. Tip-off times are shown in your own time zone, with the weekday added when that falls on a different calendar day (for example "Sun 1:00 AM" in Europe).
@@ -226,7 +231,7 @@ npm run test:e2e                        # Playwright on desktop (1440×900) and 
 npm run screenshots                     # regenerate docs/screenshots
 ```
 
-The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the model check, the lottery draw, win probability, the matchup sim, the phone and desktop layouts, the manifest, and offline use of already-visited pages.
+The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the model check, the lottery draw, win probability, the matchup sim, the phone and desktop layouts, the manifest, offline use of already-visited pages, and saved data showing at once while the server is slow.
 
 GitHub Actions runs all of the above (backend, frontend, end-to-end) and builds both Docker images on every push to `main` and on pull requests.
 

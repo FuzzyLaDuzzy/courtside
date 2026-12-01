@@ -5,9 +5,9 @@ import { createEntryCache } from './entryCache'
 
 /** League-wide data that every screen can share: the team list and standings. */
 export const useLeagueStore = defineStore('league', () => {
-  const teamsCache = createEntryCache((_key, { fresh }) => api.teams({ fresh }))
-  const standingsCache = createEntryCache((_key, { fresh }) => api.standings({ fresh }))
-  const leadersCache = createEntryCache((_key, { fresh }) => api.leaders({ fresh }))
+  const teamsCache = createEntryCache((_key, { fresh }) => api.teams({ fresh }), { kind: 'teams', limit: 1 })
+  const standingsCache = createEntryCache((_key, { fresh }) => api.standings({ fresh }), { kind: 'standings', limit: 1 })
+  const leadersCache = createEntryCache((_key, { fresh }) => api.leaders({ fresh }), { kind: 'leaders', limit: 1 })
 
   const teams = computed(() => teamsCache.get('all'))
   const standings = computed(() => standingsCache.get('current'))

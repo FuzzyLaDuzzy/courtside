@@ -1,0 +1,32 @@
+name: Keep the server awake
+
+# Render's free plan puts the server to sleep after 15 minutes without a visitor, and the
+# next visit waits up to a minute while it starts again ("Waking up the server" in the app).
+# A request every 10 minutes keeps it awake.
+#
+# - Running all month uses about 744 of the 750 free hours a Render workspace gets, so this
+#   only fits if it is the workspace's one free web service.
+# - GitHub can start scheduled runs late when it is busy, so the server may still fall asleep
+#   now and then; the app shows the data saved on the device while it wakes.
+# - GitHub turns schedules off after 60 days without a commit; re-enable it in the Actions tab.
+# - To ping another deploy, set the repository variable KEEP_AWAKE_URL.
+
+on:
+  schedule:
+    - cron: "4-59/10 * * * *" # off the top of the hour, when GitHub is busiest
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    name: Ping the API
+    if: github.repository == 'FuzzyLaDuzzy/courtside' || vars.KEEP_AWAKE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping
+        env:
+          URL: ${{ vars.KEEP_AWAKE_URL || 'https://courtside-ik18.onrender.com/api/health' }}
+        # A sleeping server takes up to a minute to answer: wait for it, and retry once or twice.
+        run: curl --fail --silent --show-error --retry 2 --retry-delay 10 --retry-all-errors --max-time 90 "$URL"

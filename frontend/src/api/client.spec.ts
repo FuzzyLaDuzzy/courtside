@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { ApiError, buildUrl, getJSON } from './client'
 
 afterEach(() => {
+  delete window.__courtsideEarly
   vi.unstubAllGlobals()
   vi.useRealTimers()
 })
@@ -58,5 +59,37 @@ describe('getJSON', () => {
   it('rejects unreadable bodies', async () => {
     vi.stubGlobal('fetch', vi.fn().mockResolvedValue(new Response('<html>', { status: 200 })))
     await expect(getJSON('/x')).rejects.toMatchObject({ kind: 'server' })
+  })
+})
+
+describe('requests the page started early', () => {
+  it('takes over a request index.html already made, once', async () => {
+    const fetchMock = vi.fn().mockResolvedValue(new Response('{"from":"network"}', { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+    window.__courtsideEarly = { [buildUrl('/scoreboard', { date: '20261130' })]: Promise.resolve({ from: 'early' }) }
+    expect(await getJSON('/scoreboard', { date: '20261130' })).toEqual({ from: 'early' })
+    expect(fetchMock).not.toHaveBeenCalled()
+    expect(await getJSON('/scoreboard', { date: '20261130' })).toEqual({ from: 'network' })
+  })
+
+  it('asks again when the early request failed, and skips it for fresh loads', async () => {
+    const fetchMock = vi.fn().mockImplementation(async () => new Response('{"from":"network"}', { status: 200 }))
+    vi.stubGlobal('fetch', fetchMock)
+    const url = buildUrl('/calendar')
+    const failed = Promise.reject(new Error('503'))
+    failed.catch(() => {})
+    window.__courtsideEarly = { [url]: failed }
+    expect(await getJSON('/calendar')).toEqual({ from: 'network' })
+    window.__courtsideEarly = { [url]: Promise.resolve({ from: 'early' }) }
+    expect(await getJSON('/calendar', undefined, { fresh: true })).toEqual({ from: 'network' })
+  })
+
+  it('times out like any other request', async () => {
+    vi.useFakeTimers()
+    vi.stubGlobal('fetch', vi.fn())
+    window.__courtsideEarly = { [buildUrl('/slow')]: new Promise(() => {}) }
+    const pending = getJSON('/slow', undefined, { timeoutMs: 1000 }).catch((e: unknown) => e)
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(await pending).toMatchObject({ kind: 'timeout' })
   })
 })

@@ -1,5 +1,8 @@
-import { describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ApiError } from '@/api'
+import { oldestSavedCopy } from '@/api/activity'
+import { readSaved, writeSaved } from '@/lib/savedData'
+import { useMemoryStorage } from '@/testing/memoryStorage'
 import { createEntryCache } from './entryCache'
 
 describe('createEntryCache', () => {
@@ -38,5 +41,41 @@ describe('createEntryCache', () => {
     const cache = createEntryCache(fetcher)
     await cache.load('k', { fresh: true })
     expect(fetcher).toHaveBeenCalledWith('k', { fresh: true })
+  })
+
+  describe('with saved copies', () => {
+    beforeEach(() => void useMemoryStorage())
+    afterEach(() => vi.unstubAllGlobals())
+
+    it('shows the copy saved last time at once, then replaces and saves the fresh data', async () => {
+      writeSaved('test', 'k', 'saved', 3, 1_000)
+      let finish!: (value: string) => void
+      const cache = createEntryCache(() => new Promise<string>((resolve) => (finish = resolve)), { kind: 'test', limit: 3 })
+      const pending = cache.load('k')
+      expect(cache.get('k')).toMatchObject({ data: 'saved', status: 'loading', saved: true, updatedAt: 1_000 })
+      expect(oldestSavedCopy.value).toBe(1_000)
+      finish('fresh')
+      await pending
+      expect(cache.get('k')).toMatchObject({ data: 'fresh', status: 'ready', saved: false })
+      expect(oldestSavedCopy.value).toBeNull()
+      expect(readSaved('test', 'k')?.data).toBe('fresh')
+    })
+
+    it('keeps showing the saved copy when the server cannot be reached', async () => {
+      writeSaved('test', 'k', 'saved', 3, 1_000)
+      const cache = createEntryCache(
+        async () => {
+          throw new ApiError('timeout', 'The request took too long')
+        },
+        { kind: 'test', limit: 3 },
+      )
+      await cache.load('k')
+      expect(cache.get('k')).toMatchObject({ data: 'saved', status: 'error', saved: true })
+    })
+
+    it('saves nothing without the option', async () => {
+      await createEntryCache(async () => 'value').load('k')
+      expect(readSaved('test', 'k')).toBeNull()
+    })
   })
 })

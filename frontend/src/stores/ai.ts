@@ -2,6 +2,7 @@ import { defineStore } from 'pinia'
 import { computed, ref } from 'vue'
 import { type AIStatus, api, type AskRequest, toApiError } from '@/api'
 import type { ApiError } from '@/api'
+import { readSaved, writeSaved } from '@/lib/savedData'
 import { createEntryCache } from './entryCache'
 
 export interface AskContext {
@@ -24,7 +25,8 @@ export interface Exchange {
 }
 
 export const useAiStore = defineStore('ai', () => {
-  const status = ref<AIStatus | null>(null)
+  // What the server said last time, so AI features show at once; the server's answer replaces it.
+  const status = ref<AIStatus | null>(readSaved<AIStatus>('ai', 'status')?.data ?? null)
   const enabled = computed(() => status.value?.enabled === true)
   let statusRequest: Promise<void> | null = null
 
@@ -32,7 +34,10 @@ export const useAiStore = defineStore('ai', () => {
   function loadStatus(): Promise<void> {
     statusRequest ??= api
       .aiStatus()
-      .then((value) => void (status.value = value))
+      .then((value) => {
+        status.value = value
+        writeSaved('ai', 'status', value, 1)
+      })
       .catch(() => {
         statusRequest = null // try again next time
       })

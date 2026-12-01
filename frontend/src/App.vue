@@ -4,7 +4,8 @@ import AppSidebar from '@/components/layout/AppSidebar.vue'
 import BottomTabs from '@/components/layout/BottomTabs.vue'
 import MobileTopBar from '@/components/layout/MobileTopBar.vue'
 import { Hourglass, WifiOff } from '@lucide/vue'
-import { slowRequests } from '@/api/activity'
+import { computed } from 'vue'
+import { oldestSavedCopy, slowRequests } from '@/api/activity'
 import { supportsViewTransitions } from '@/lib/motion'
 import { usePwa } from '@/pwa'
 import { useAiStore } from '@/stores/ai'
@@ -13,6 +14,15 @@ import { useSettingsStore } from '@/stores/settings'
 useSettingsStore() // applies the saved theme
 void useAiStore().loadStatus() // AI features appear once the server says they're on
 const { online } = usePwa()
+
+const savedAgo = computed(() => {
+  const at = oldestSavedCopy.value
+  if (at === null) return null
+  const minutes = Math.max(1, Math.round((Date.now() - at) / 60_000))
+  if (minutes < 60) return `${minutes} min ago`
+  const hours = Math.round(minutes / 60)
+  return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} days ago`
+})
 </script>
 
 <template>
@@ -43,7 +53,9 @@ const { online } = usePwa()
         role="status"
         data-testid="slow-banner"
       >
-        <Hourglass class="size-3.5 animate-pulse" /> Waking up the server · the first load can take up to a minute
+        <Hourglass class="size-3.5 shrink-0 animate-pulse" />
+        <span v-if="savedAgo">Waking up the server · showing what was saved {{ savedAgo }}</span>
+        <span v-else>Waking up the server · the first load can take up to a minute</span>
       </div>
     </Transition>
     <main id="main" class="mx-auto w-full max-w-[1680px] flex-1 px-4 pt-5 sm:px-6 lg:px-10 lg:pt-10">

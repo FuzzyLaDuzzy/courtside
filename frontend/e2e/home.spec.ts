@@ -12,6 +12,21 @@ test.describe('Home', () => {
     await expect(page.getByText('Not affiliated with the NBA. Data and images from ESPN.')).toBeVisible()
   })
 
+  test('while the server is slow, shows the games saved on the last visit', async ({ page }) => {
+    test.slow()
+    await page.goto('/')
+    await expect(page.getByTestId('game-card').first()).toBeVisible()
+
+    // Every API request now takes 8 seconds, like a sleeping free-tier server waking up.
+    await page.route('**/api/**', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 8_000))
+      await route.continue().catch(() => {}) // the page may be gone by then
+    })
+    await page.reload()
+    await expect(page.getByTestId('game-card').first()).toBeVisible({ timeout: 2_000 })
+    await expect(page.getByTestId('slow-banner')).toContainText('showing what was saved', { timeout: 10_000 })
+  })
+
   test('falls back to team initials when logos cannot load', async ({ page }) => {
     await page.goto(`/?d=${FIXTURES.finalDay}`)
     const card = page.getByTestId('game-card').filter({ hasText: 'Knicks' })

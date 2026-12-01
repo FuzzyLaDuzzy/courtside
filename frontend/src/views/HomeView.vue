@@ -47,6 +47,19 @@ watch(
 )
 onMounted(() => void store.loadCalendar())
 
+// Fetch (and so save on the device) tomorrow's schedule too: the first visit tomorrow then shows
+// its games at once, even while a sleeping server wakes up.
+let tomorrowTimer: ReturnType<typeof setTimeout> | undefined
+watch(
+  () => isToday.value && store.get(today.value).status === 'ready',
+  (ready) => {
+    const tomorrow = shiftDay(today.value, 1)
+    if (ready && store.get(tomorrow).status === 'idle') tomorrowTimer = setTimeout(() => void store.load(tomorrow), 3_000)
+  },
+  { immediate: true },
+)
+onBeforeUnmount(() => clearTimeout(tomorrowTimer))
+
 const main = computed(() => store.get(selected.value))
 const games = computed(() => sortGames(main.value.data?.games ?? [], favorites.followedTeams))
 const liveCount = computed(() => games.value.filter(isLive).length)
