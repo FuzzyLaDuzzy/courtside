@@ -17,6 +17,7 @@ import { leagueToday } from '@/lib/dates'
 import { currentSeason } from '@/lib/sim'
 import type { FavoritePlayer } from '@/lib/favorites'
 import { usePlayerStore } from '@/stores/details'
+import { flyingImage } from '@/lib/morph'
 import { useHistoryStore } from '@/stores/history'
 import { useFavoritesStore } from '@/stores/favorites'
 import { useSettingsStore } from '@/stores/settings'
@@ -27,6 +28,7 @@ const settings = useSettingsStore()
 const favorites = useFavoritesStore()
 
 const id = computed(() => String(route.params.id))
+const flyingPhoto = flyingImage(`player:${id.value}`)
 watch(id, (value) => void store.load(value), { immediate: true })
 
 const history = useHistoryStore()
@@ -82,7 +84,21 @@ const errorCopy = computed(() => {
     <!-- loading -->
     <div v-if="!player && entry.status !== 'error'" aria-busy="true" aria-label="Loading player" data-testid="player-skeleton">
       <div class="glass flex flex-col gap-5 rounded-3xl p-5 sm:flex-row sm:items-end sm:p-8">
-        <div class="skeleton aspect-[520/378] w-44 self-center rounded-2xl sm:w-60" />
+        <!-- The tapped photo lands here while the page loads (lib/morph.ts). -->
+        <img
+          v-if="flyingPhoto"
+          :src="flyingPhoto"
+          alt=""
+          class="aspect-[520/378] w-44 self-center object-contain object-bottom sm:w-60"
+          :data-morph="`player:${id}`"
+          data-morph-hero
+        />
+        <div
+          v-else
+          class="skeleton aspect-[520/378] w-44 self-center rounded-2xl sm:w-60"
+          :data-morph="`player:${id}`"
+          data-morph-hero
+        />
         <div class="flex-1 space-y-3">
           <div class="skeleton h-7 w-40 rounded-full" />
           <div class="skeleton h-14 w-64" />

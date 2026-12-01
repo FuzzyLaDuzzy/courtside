@@ -13,7 +13,7 @@ test.describe('Game', () => {
       // One team at a time, switched with the toggle.
       await expect(tables).toHaveCount(1)
       await expect(page.getByText('Miami Heat box score')).toBeAttached()
-      await page.getByRole('radio', { name: 'NY' }).click()
+      await page.getByRole('radiogroup', { name: 'Team', exact: true }).getByRole('radio', { name: 'NY' }).click()
       await expect(page.getByText('New York Knicks box score')).toBeAttached()
     } else {
       await expect(tables).toHaveCount(2)

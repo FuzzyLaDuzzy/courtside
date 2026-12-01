@@ -17,6 +17,7 @@ import { leagueToday } from '@/lib/dates'
 import { pollInterval } from '@/lib/games'
 import { currentSeason, seasonLabel } from '@/lib/sim'
 import { useTeamStore } from '@/stores/details'
+import { flyingImage, teamMorph } from '@/lib/morph'
 import { useHistoryStore } from '@/stores/history'
 import { useSettingsStore } from '@/stores/settings'
 
@@ -25,6 +26,7 @@ const store = useTeamStore()
 const settings = useSettingsStore()
 
 const id = computed(() => String(route.params.id))
+const flyingLogo = flyingImage(teamMorph(id.value))
 watch(id, (value) => void store.load(value), { immediate: true })
 
 const entry = computed(() => store.get(id.value))
@@ -94,11 +96,20 @@ const errorCopy = computed(() => {
       </span>
     </div>
 
-    <div class="mb-4 hidden lg:block"><BackButton fallback="/standings" /></div>
+    <div class="mb-4 hidden lg:block"><BackButton /></div>
 
     <div v-if="!detail && entry.status !== 'error'" aria-busy="true" aria-label="Loading team" data-testid="team-skeleton">
       <div class="glass flex items-center gap-6 rounded-3xl p-5 sm:p-8">
-        <div class="skeleton size-20 rounded-full sm:size-28" />
+        <!-- The tapped logo lands here while the page loads (lib/morph.ts). -->
+        <img
+          v-if="flyingLogo"
+          :src="flyingLogo"
+          alt=""
+          class="size-20 shrink-0 object-contain sm:size-28"
+          :data-morph="teamMorph(id)"
+          data-morph-hero
+        />
+        <div v-else class="skeleton size-20 shrink-0 rounded-full sm:size-28" :data-morph="teamMorph(id)" data-morph-hero />
         <div class="flex-1 space-y-3">
           <div class="skeleton h-4 w-24" />
           <div class="skeleton h-12 w-56" />

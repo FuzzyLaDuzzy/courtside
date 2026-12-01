@@ -171,12 +171,29 @@ class WinProbability(ApiModel):
     points: list[WinProbPoint] = []
 
 
+class Shot(ApiModel):
+    """A field-goal attempt and where on the half court it was taken from."""
+
+    id: str  # the play's id
+    team_id: str
+    player_id: str | None = None
+    player: str | None = None
+    x: float  # feet across the court, 0-50 (the basket is at 25)
+    y: float  # feet from the baseline (the basket is at 5.25)
+    made: bool
+    points: int  # 2 or 3
+    period: int
+    clock: str
+    description: str | None = None
+
+
 class GameDetail(ApiModel):
     game: GameSummary
     attendance: int | None = None
     teams: list[TeamBox] = []
     leaders: list[TeamLeaders] = []
     win_probability: WinProbability | None = None
+    shots: list[Shot] = []
 
 
 # --------------------------------------------------------------------- players

@@ -104,7 +104,7 @@ function onPick(event: Event) {
       <input
         ref="picker"
         type="date"
-        class="pointer-events-none absolute inset-0 opacity-0"
+        class="pointer-events-none absolute inset-0 size-full opacity-0"
         tabindex="-1"
         aria-hidden="true"
         :value="dayToInput(selected)"

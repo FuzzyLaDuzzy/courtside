@@ -152,6 +152,25 @@ export interface WinProbability {
   points: WinProbPoint[]
 }
 
+/** A field-goal attempt and where on the half court it was taken from. */
+export interface Shot {
+  /** The play's id. */
+  id: string
+  teamId: string
+  playerId: string | null
+  player: string | null
+  /** Feet across the court, 0-50 (the basket is at 25). */
+  x: number
+  /** Feet from the baseline (the basket is at 5.25). */
+  y: number
+  made: boolean
+  /** 2 or 3. */
+  points: number
+  period: number
+  clock: string
+  description: string | null
+}
+
 export interface GameDetail {
   game: GameSummary
   attendance: number | null
@@ -159,6 +178,8 @@ export interface GameDetail {
   teams: TeamBox[]
   leaders: TeamLeaders[]
   winProbability: WinProbability | null
+  /** Every field-goal attempt so far, in play order (free throws have no spot on the court). */
+  shots?: Shot[]
 }
 
 // --------------------------------------------------------------------- players

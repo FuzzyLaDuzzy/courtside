@@ -34,6 +34,8 @@ test('capture README screenshots', async ({ page }, testInfo) => {
   await page.goto(`/game/${FIXTURES.finalGame}`)
   await expect(page.getByTestId('hero-score')).toBeVisible()
   await shot(page, 'game', project)
+  await expect(page.getByTestId('shot-court').first()).toBeVisible()
+  await shotOf(page.getByTestId('shot-chart'), 'shot-chart', project)
 
   await page.goto(`/player/${FIXTURES.player}`)
   await expect(page.getByTestId('points-chart')).toBeVisible()

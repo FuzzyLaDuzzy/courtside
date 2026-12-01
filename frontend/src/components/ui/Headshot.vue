@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
 import { initials, parseHex } from '@/lib/colors'
+import { playerMorph } from '@/lib/morph'
 
 /**
  * Player headshot as the provider's transparent cut-out, with no frame. The box has
@@ -20,6 +21,8 @@ watch(
   () => (failed.value = false),
 )
 
+// Lets the photo fly between pages (lib/morph.ts).
+const morphKey = computed(() => playerMorph(props.src))
 const box = computed(() => ({ width: `${Math.round(props.size * ASPECT)}px`, height: `${props.size}px` }))
 // No photo: a light team-coloured tint with initials, never a heavy solid block.
 const fallback = computed(() => {
@@ -34,7 +37,7 @@ const fallback = computed(() => {
 </script>
 
 <template>
-  <span class="relative block shrink-0" :style="box">
+  <span class="relative block shrink-0" :style="box" :data-morph="morphKey">
     <img
       v-if="src && !failed"
       :src="src"

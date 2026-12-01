@@ -15,6 +15,7 @@ A fast, installable basketball stats app: live scores, box scores, standings and
 | | |
 | --- | --- |
 | ![Matchup sim: a game played out possession by possession, and 1,000 more](docs/screenshots/desktop-matchup.png) | ![Model check: last season replayed through the model](docs/screenshots/desktop-accuracy.png) |
+| ![Shot chart: every shot of the game on the court, by quarter and player](docs/screenshots/desktop-shot-chart.png) | ![Shot chart on a phone](docs/screenshots/phone-shot-chart.png) |
 | ![Draft lottery with an animated draw](docs/screenshots/desktop-lottery.png) | ![Win probability through a game](docs/screenshots/desktop-win-probability.png) |
 | ![Team player stats, sortable by any column](docs/screenshots/desktop-team-stats.png) | ![Career averages by season](docs/screenshots/desktop-career.png) |
 | ![Box score and team comparison](docs/screenshots/desktop-game.png) | ![Player page with points trend](docs/screenshots/desktop-player.png) |
@@ -32,6 +33,7 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 
 - **Home**: today's games with live score, quarter and clock (refreshing every 30 s), tip-off in your time zone, yesterday's results, a date strip and calendar picker. Your favorite teams' games come first.
 - **Game**: score by quarter (with overtime), full box score for both teams, team comparison bars (FG%, 3P%, REB, AST, TOV), top performers. Before tip-off: season averages and team leaders.
+- **Shot chart** on every game page: each team's field-goal attempts on a half court drawn to scale (made shots filled, misses as rings), filterable by quarter and player, with the play on hover or tap and makes by zone (at the rim, paint, mid-range, corner 3, above the break). In live games new shots pop in as they happen.
 - **Player**: bio, season averages with career comparison, last 10 games, points-per-game trend chart with a 5-game average, and a **career table**: per-game averages for every season (regular season or playoffs), one row per team in traded seasons, the best scoring year highlighted. Each past team opens that team's roster from that season.
 - **Team**: record (home/road), standing, roster with headshots and injuries, last and next 5 games, and **player stats** for the whole roster, sortable by any column (points, rebounds, assists, steals, blocks, shooting…). Pick any of the last 20 seasons to see who played for the team that year and its record.
 - **Teams**: all 30 teams by conference with record, seed and streak; follow any of them in one tap.
@@ -47,6 +49,7 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
   - **Matchup sim** (sidebar, Teams page, or any game page): play any two teams possession by possession from their season stats, with a live play-by-play, a scoring-margin chart and a box score, or play the matchup 1,000 times for win odds and the spread of final margins.
 - **AI (optional, free)**: a short recap of every finished game, a running take during live games and a preview before tip-off, plus **Ask Courtside** for questions like "who leads the league in assists?" or "how has Brunson played lately?". Runs on a free model (Gemini or Groq) and only uses Courtside's own data. Hidden until you add a key; see [Turn on AI](#turn-on-ai-free).
 - Violet, dark-first design with a light mode (the theme spreads in a circle from the toggle), skeleton loaders, pull-to-refresh on phones, clear empty, error and offline states.
+- Motion: live scores tick like an odometer (each digit rolls forward and the points scored float up); a tapped team logo or player photo flies into the page it opens and back into the list when you return; going back runs the page animation in reverse. Everything respects "reduce motion".
 - Motion: pages slide in, a game card grows into its game page, the active tab slides, lists rise in and re-order smoothly, live scores pop when they change, stats count up and charts draw in. Everything respects the system's "reduce motion" setting.
 
 ## How it was built
@@ -102,6 +105,12 @@ npm run android:assets                     # Courtside launcher icon and splash
 cd android && ./gradlew assembleDebug       # needs Android Studio's JDK and SDK
 # -> android/app/build/outputs/apk/debug/app-debug.apk
 ```
+
+How it behaves like an Android app:
+
+- **Back button and back gesture** (`MainActivity.java` hands each press to `src/back.ts`): back closes anything open on top of the page, then goes back a page; from the first screen of a tab it goes to Scores (on Scores showing another day, back to today), and from Scores the app moves to the background. A page opened directly (no page before it in the app) goes back to its tab's first screen. Going back runs the page animation in reverse and returns to where you had scrolled. The back arrow on detail pages follows the same rules.
+- **Back swipe preview** (Android 14+): while the back gesture is in progress the page shrinks and slides with the finger (Android passes the gesture's progress to the page); letting go goes back, swiping away springs it back. On Scores, where back leaves the app, the app tells Android so (`BackPlugin.java`, an app-local Capacitor plugin) and Android plays its own back-to-home animation.
+- **Android 15 and later** draw apps under the status and navigation bars, and the WebView doesn't tell the page how big they are, so Capacitor keeps the page between the bars (`adjustMarginsForEdgeToEdge`), which show the app's dark background.
 
 For a quick local-network test instead, use `VITE_API_BASE=http://<your-computer's-IP>:8765/api` and run the API with `uvicorn app.main:app --host 0.0.0.0 --port 8765`; the phone must then be on the same Wi-Fi.
 
@@ -231,7 +240,7 @@ npm run test:e2e                        # Playwright on desktop (1440×900) and 
 npm run screenshots                     # regenerate docs/screenshots
 ```
 
-The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the model check, the lottery draw, win probability, the matchup sim, the phone and desktop layouts, the manifest, offline use of already-visited pages, and saved data showing at once while the server is slow.
+The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the model check, the lottery draw, win probability, the matchup sim, the shot chart, the phone and desktop layouts, the manifest, offline use of already-visited pages, saved data showing at once while the server is slow, and the Android back rules.
 
 GitHub Actions runs all of the above (backend, frontend, end-to-end) and builds both Docker images on every push to `main` and on pull requests.
 
@@ -267,7 +276,7 @@ Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origi
 | --- | --- |
 | `GET /api/scoreboard?date=YYYYMMDD` | Games for a league day (defaults to today) |
 | `GET /api/calendar` | Days of the season that have games |
-| `GET /api/games/{id}` | Line score, box score for both teams, team stats, leaders (season averages before tip-off), win probability |
+| `GET /api/games/{id}` | Line score, box score for both teams, team stats, leaders (season averages before tip-off), win probability, every shot with its spot on the court |
 | `GET /api/players/{id}` | Bio, season and career averages, this season's games (newest first) |
 | `GET /api/players/{id}/seasons` | Per-game averages for every season, regular season and playoffs, plus career lines |
 | `GET /api/teams` | All 30 teams (used for instant team search) |

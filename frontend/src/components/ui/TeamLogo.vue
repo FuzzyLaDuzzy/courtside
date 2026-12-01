@@ -2,13 +2,14 @@
 import { computed, ref, watch } from 'vue'
 import type { TeamRef } from '@/api/types'
 import { parseHex, readableOn } from '@/lib/colors'
+import { teamMorph } from '@/lib/morph'
 import { useSettingsStore } from '@/stores/settings'
 
 /** `fluid`: size comes from the caller's classes (responsive); `size` then only sets the image's intrinsic size. */
-const props = withDefaults(defineProps<{ team: TeamRef; size?: number; decorative?: boolean; fluid?: boolean }>(), {
-  size: 40,
-  decorative: true,
-})
+const props = withDefaults(
+  defineProps<{ team: TeamRef; size?: number; decorative?: boolean; fluid?: boolean; morph?: boolean }>(),
+  { size: 40, decorative: true, morph: true },
+)
 
 const settings = useSettingsStore()
 const failed = ref(false)
@@ -24,6 +25,8 @@ const badge = computed(() => {
 })
 const box = computed(() => (props.fluid ? {} : { width: `${props.size}px`, height: `${props.size}px` }))
 const label = computed(() => (props.decorative ? undefined : `${props.team.displayName} logo`))
+// Lets the logo fly between pages (lib/morph.ts).
+const morphKey = computed(() => (props.morph ? teamMorph(props.team.id) : undefined))
 </script>
 
 <template>
@@ -34,6 +37,7 @@ const label = computed(() => (props.decorative ? undefined : `${props.team.displ
     :width="size"
     :height="size"
     :style="box"
+    :data-morph="morphKey"
     class="shrink-0 object-contain"
     loading="lazy"
     decoding="async"
@@ -46,6 +50,7 @@ const label = computed(() => (props.decorative ? undefined : `${props.team.displ
     :role="label ? 'img' : undefined"
     :aria-label="label"
     :aria-hidden="label ? undefined : 'true'"
+    :data-morph="morphKey"
     class="grid shrink-0 place-items-center rounded-full font-display font-extrabold tracking-tight"
     :style="{ ...box, ...badge, fontSize: `${Math.round(size * (fluid ? 0.28 : 0.36))}px` }"
   >

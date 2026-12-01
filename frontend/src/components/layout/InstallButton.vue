@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { Download, Share, X } from '@lucide/vue'
+import { useBackLayer } from '@/back'
 import { usePwa } from '@/pwa'
 
 defineProps<{ withLabel?: boolean }>()
 const { canInstall, install, iosHelp } = usePwa()
+useBackLayer(iosHelp)
 </script>
 
 <template>

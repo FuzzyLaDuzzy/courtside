@@ -2208,7 +2208,26 @@
     "displayValue": "11:37"
    },
    "homeScore": 0,
-   "awayScore": 0
+   "awayScore": 0,
+   "text": "Karl-Anthony Towns misses 26-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 11,
+    "y": 22
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "4019093268",
@@ -2241,7 +2260,26 @@
     "displayValue": "11:23"
    },
    "homeScore": 0,
-   "awayScore": 3
+   "awayScore": 3,
+   "text": "Klay Thompson makes 25-foot three point jumper (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 12,
+    "y": 21
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "40190932612",
@@ -2263,7 +2301,26 @@
     "displayValue": "10:56"
    },
    "homeScore": 3,
-   "awayScore": 3
+   "awayScore": 3,
+   "text": "Landry Shamet makes 23-foot three point jumper (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "40190932615",
@@ -2274,7 +2331,26 @@
     "displayValue": "10:31"
    },
    "homeScore": 3,
-   "awayScore": 6
+   "awayScore": 6,
+   "text": "Bam Adebayo makes 23-foot three point jumper (Giannis Antetokounmpo assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": 3
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "40190932617",
@@ -2296,7 +2372,26 @@
     "displayValue": "10:06"
    },
    "homeScore": 3,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Bam Adebayo makes layup (Klay Thompson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "40190932621",
@@ -2307,7 +2402,26 @@
     "displayValue": "9:52"
    },
    "homeScore": 5,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Karl-Anthony Towns makes two point shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "40190932622",
@@ -2318,7 +2432,26 @@
     "displayValue": "9:41"
    },
    "homeScore": 5,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Giannis Antetokounmpo misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 12,
+    "y": 21
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "40190932623",
@@ -2340,7 +2473,26 @@
     "displayValue": "9:31"
    },
    "homeScore": 5,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Mikal Bridges misses 11-foot fade away jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 20,
+    "y": 10
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "40190932625",
@@ -2373,7 +2525,26 @@
     "displayValue": "9:17"
    },
    "homeScore": 5,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Davion Mitchell misses 7-foot floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 32,
+    "y": 3
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "40190932629",
@@ -2395,7 +2566,26 @@
     "displayValue": "9:03"
    },
    "homeScore": 7,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Landry Shamet makes 1-foot layup (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 0
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "40190932632",
@@ -2406,7 +2596,26 @@
     "displayValue": "8:50"
    },
    "homeScore": 7,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Klay Thompson misses 25-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 35,
+    "y": 23
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "40190932633",
@@ -2428,7 +2637,26 @@
     "displayValue": "8:46"
    },
    "homeScore": 7,
-   "awayScore": 8
+   "awayScore": 8,
+   "text": "Pelle Larsson misses 2-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "40190932635",
@@ -2450,7 +2678,26 @@
     "displayValue": "8:44"
    },
    "homeScore": 7,
-   "awayScore": 10
+   "awayScore": 10,
+   "text": "Bam Adebayo makes tip in dunk",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "40190932637",
@@ -2472,7 +2719,26 @@
     "displayValue": "8:24"
    },
    "homeScore": 7,
-   "awayScore": 10
+   "awayScore": 10,
+   "text": "Jalen Brunson misses driving floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 22,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "40190932640",
@@ -2494,7 +2760,26 @@
     "displayValue": "8:15"
    },
    "homeScore": 7,
-   "awayScore": 13
+   "awayScore": 13,
+   "text": "Klay Thompson makes 25-foot running jump shot (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 48,
+    "y": 12
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "40190932643",
@@ -2505,7 +2790,26 @@
     "displayValue": "8:00"
    },
    "homeScore": 7,
-   "awayScore": 13
+   "awayScore": 13,
+   "text": "Josh Hart misses layup",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 27,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "40190932644",
@@ -2527,7 +2831,26 @@
     "displayValue": "7:46"
    },
    "homeScore": 7,
-   "awayScore": 13
+   "awayScore": 13,
+   "text": "Bam Adebayo misses 8-foot fade away jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 8
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "40190932646",
@@ -2560,7 +2883,26 @@
     "displayValue": "7:36"
    },
    "homeScore": 7,
-   "awayScore": 13
+   "awayScore": 13,
+   "text": "Klay Thompson misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 40,
+    "y": 21
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "40190932650",
@@ -2582,7 +2924,26 @@
     "displayValue": "7:22"
    },
    "homeScore": 7,
-   "awayScore": 13
+   "awayScore": 13,
+   "text": "Karl-Anthony Towns misses 29-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 13,
+    "y": 27
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "40190932652",
@@ -2604,7 +2965,26 @@
     "displayValue": "7:05"
    },
    "homeScore": 7,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Giannis Antetokounmpo makes driving layup (Klay Thompson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 23,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "40190932655",
@@ -2637,7 +3017,26 @@
     "displayValue": "6:46"
    },
    "homeScore": 9,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Jalen Brunson makes 19-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 16,
+    "y": 17
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "40190932659",
@@ -2648,7 +3047,26 @@
     "displayValue": "6:25"
    },
    "homeScore": 9,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Bam Adebayo misses 8-foot jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 17,
+    "y": 3
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "40190932660",
@@ -2670,7 +3088,26 @@
     "displayValue": "6:16"
    },
    "homeScore": 9,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Landry Shamet misses 22-foot jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 43,
+    "y": 15
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "40190932662",
@@ -2692,7 +3129,26 @@
     "displayValue": "6:08"
    },
    "homeScore": 9,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Giannis Antetokounmpo misses running layup",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "40190932664",
@@ -2736,7 +3192,26 @@
     "displayValue": "5:34"
    },
    "homeScore": 11,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Mikal Bridges makes running layup (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": -1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "40190932671",
@@ -2813,7 +3288,26 @@
     "displayValue": "5:10"
    },
    "homeScore": 11,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Pelle Larsson misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": -1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "40190932683",
@@ -2835,7 +3329,26 @@
     "displayValue": "5:04"
    },
    "homeScore": 13,
-   "awayScore": 15
+   "awayScore": 15,
+   "text": "Pacome Dadiet makes 1-foot running dunk (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 0
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5211983"
+     }
+    }
+   ]
   },
   {
    "id": "40190932686",
@@ -2846,7 +3359,26 @@
     "displayValue": "4:52"
    },
    "homeScore": 13,
-   "awayScore": 18
+   "awayScore": 18,
+   "text": "Ryan Conwell makes 25-foot three point jumper (Pelle Larsson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 42,
+    "y": 20
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "40190932688",
@@ -2857,7 +3389,26 @@
     "displayValue": "4:33"
    },
    "homeScore": 13,
-   "awayScore": 18
+   "awayScore": 18,
+   "text": "Pacome Dadiet misses 26-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 8,
+    "y": 20
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5211983"
+     }
+    }
+   ]
   },
   {
    "id": "40190932689",
@@ -2879,7 +3430,26 @@
     "displayValue": "4:23"
    },
    "homeScore": 13,
-   "awayScore": 20
+   "awayScore": 20,
+   "text": "Giannis Antetokounmpo makes 3-foot fade away jump shot (Klay Thompson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 28,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "40190932692",
@@ -2901,7 +3471,26 @@
     "displayValue": "4:23"
    },
    "homeScore": 13,
-   "awayScore": 21
+   "awayScore": 21,
+   "text": "Giannis Antetokounmpo makes free throw 1 of 1",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "40190932695",
@@ -2912,7 +3501,26 @@
     "displayValue": "4:08"
    },
    "homeScore": 16,
-   "awayScore": 21
+   "awayScore": 21,
+   "text": "Josh Hart makes 25-foot three point jumper (Jose Alvarado assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 6,
+    "y": 17
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "40190932697",
@@ -2934,7 +3542,26 @@
     "displayValue": "3:44"
    },
    "homeScore": 16,
-   "awayScore": 21
+   "awayScore": 21,
+   "text": "Jose Alvarado misses 22-foot running jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 48,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4277869"
+     }
+    }
+   ]
   },
   {
    "id": "401909326100",
@@ -2956,7 +3583,26 @@
     "displayValue": "3:34"
    },
    "homeScore": 16,
-   "awayScore": 21
+   "awayScore": 21,
+   "text": "Bobby Portis misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 32,
+    "y": 25
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326102",
@@ -2989,7 +3635,26 @@
     "displayValue": "3:24"
    },
    "homeScore": 16,
-   "awayScore": 23
+   "awayScore": 23,
+   "text": "Bobby Portis makes 19-foot jumper (Klay Thompson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 14,
+    "y": 16
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326107",
@@ -3044,7 +3709,26 @@
     "displayValue": "3:06"
    },
    "homeScore": 16,
-   "awayScore": 23
+   "awayScore": 23,
+   "text": "Jalen Brunson misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 4,
+    "y": 15
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326117",
@@ -3066,7 +3750,26 @@
     "displayValue": "2:54"
    },
    "homeScore": 16,
-   "awayScore": 23
+   "awayScore": 23,
+   "text": "Giannis Antetokounmpo misses two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 3
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326119",
@@ -3088,7 +3791,26 @@
     "displayValue": "2:52"
    },
    "homeScore": 16,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Giannis Antetokounmpo makes tip shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326121",
@@ -3099,7 +3821,26 @@
     "displayValue": "2:35"
    },
    "homeScore": 16,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Josh Hart misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 40,
+    "y": 20
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326122",
@@ -3143,7 +3884,26 @@
     "displayValue": "2:05"
    },
    "homeScore": 16,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Karl-Anthony Towns misses free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326128",
@@ -3165,7 +3925,26 @@
     "displayValue": "2:05"
    },
    "homeScore": 17,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Karl-Anthony Towns makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326132",
@@ -3198,7 +3977,26 @@
     "displayValue": "1:48"
    },
    "homeScore": 17,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Ryan Conwell misses 11-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 16,
+    "y": 7
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326135",
@@ -3220,7 +4018,26 @@
     "displayValue": "1:40"
    },
    "homeScore": 17,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Andrew Wiggins blocks Pacome Dadiet 's 4-foot running layup",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 23,
+    "y": 3
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5211983"
+     }
+    }
+   ]
   },
   {
    "id": "401909326140",
@@ -3253,7 +4070,26 @@
     "displayValue": "1:37"
    },
    "homeScore": 17,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Landry Shamet misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 3
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326144",
@@ -3275,7 +4111,26 @@
     "displayValue": "1:31"
    },
    "homeScore": 17,
-   "awayScore": 25
+   "awayScore": 25,
+   "text": "Jalen Brunson misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 41,
+    "y": 19
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326149",
@@ -3297,7 +4152,26 @@
     "displayValue": "1:21"
    },
    "homeScore": 17,
-   "awayScore": 28
+   "awayScore": 28,
+   "text": "Bobby Portis makes 25-foot three point jumper (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 35,
+    "y": 23
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326152",
@@ -3308,7 +4182,26 @@
     "displayValue": "57.4"
    },
    "homeScore": 19,
-   "awayScore": 28
+   "awayScore": 28,
+   "text": "Karl-Anthony Towns makes 15-foot fade away jump shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 22,
+    "y": 15
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326154",
@@ -3319,7 +4212,26 @@
     "displayValue": "36.6"
    },
    "homeScore": 19,
-   "awayScore": 28
+   "awayScore": 28,
+   "text": "Andrew Wiggins misses 10-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 35,
+    "y": 5
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326155",
@@ -3341,7 +4253,26 @@
     "displayValue": "28.8"
    },
    "homeScore": 21,
-   "awayScore": 28
+   "awayScore": 28,
+   "text": "Karl-Anthony Towns makes 1-foot two point shot (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326158",
@@ -3352,7 +4283,26 @@
     "displayValue": "7.3"
    },
    "homeScore": 21,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Ryan Conwell makes 22-foot three point jumper (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": -1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326160",
@@ -3363,7 +4313,26 @@
     "displayValue": "1.9"
    },
    "homeScore": 21,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Josh Hart misses 25-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 18,
+    "y": 25
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326161",
@@ -3429,7 +4398,26 @@
     "displayValue": "11:50"
    },
    "homeScore": 21,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Bobby Portis misses 26-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 16,
+    "y": 25
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326173",
@@ -3462,7 +4450,26 @@
     "displayValue": "11:33"
    },
    "homeScore": 23,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Karl-Anthony Towns makes 19-foot fade away jump shot (Mikal Bridges assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 23,
+    "y": 20
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326178",
@@ -3484,7 +4491,26 @@
     "displayValue": "11:07"
    },
    "homeScore": 23,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Karl-Anthony Towns misses 25-foot three point step back jumpshot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 30,
+    "y": 25
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326180",
@@ -3506,7 +4532,26 @@
     "displayValue": "10:44"
    },
    "homeScore": 23,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Karl-Anthony Towns blocks Bam Adebayo's driving layup",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 23,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326182",
@@ -3528,7 +4573,26 @@
     "displayValue": "10:27"
    },
    "homeScore": 25,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Karl-Anthony Towns makes 4-foot hook shot (Mohamed Diawara assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 22,
+    "y": 4
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326186",
@@ -3539,7 +4603,26 @@
     "displayValue": "10:14"
    },
    "homeScore": 25,
-   "awayScore": 31
+   "awayScore": 31,
+   "text": "Andrew Wiggins misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 14,
+    "y": 22
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326187",
@@ -3561,7 +4644,26 @@
     "displayValue": "10:01"
    },
    "homeScore": 25,
-   "awayScore": 33
+   "awayScore": 33,
+   "text": "Bobby Portis makes two point shot (Andrew Wiggins assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326190",
@@ -3572,7 +4674,26 @@
     "displayValue": "9:48"
    },
    "homeScore": 25,
-   "awayScore": 33
+   "awayScore": 33,
+   "text": "Mohamed Diawara misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 32,
+    "y": 24
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5289900"
+     }
+    }
+   ]
   },
   {
    "id": "401909326191",
@@ -3594,7 +4715,26 @@
     "displayValue": "9:38"
    },
    "homeScore": 25,
-   "awayScore": 33
+   "awayScore": 33,
+   "text": "Mohamed Diawara misses dunk",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 27,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5289900"
+     }
+    }
+   ]
   },
   {
    "id": "401909326193",
@@ -3616,7 +4756,26 @@
     "displayValue": "9:33"
    },
    "homeScore": 25,
-   "awayScore": 33
+   "awayScore": 33,
+   "text": "Tyler Kolek misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 8,
+    "y": 19
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4433225"
+     }
+    }
+   ]
   },
   {
    "id": "401909326195",
@@ -3660,7 +4819,26 @@
     "displayValue": "9:09"
    },
    "homeScore": 25,
-   "awayScore": 34
+   "awayScore": 34,
+   "text": "Bobby Portis makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326201",
@@ -3671,7 +4849,26 @@
     "displayValue": "9:09"
    },
    "homeScore": 25,
-   "awayScore": 35
+   "awayScore": 35,
+   "text": "Bobby Portis makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326203",
@@ -3737,7 +4934,26 @@
     "displayValue": "8:45"
    },
    "homeScore": 25,
-   "awayScore": 35
+   "awayScore": 35,
+   "text": "Andrew Wiggins misses 22-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326212",
@@ -3759,7 +4975,26 @@
     "displayValue": "8:36"
    },
    "homeScore": 25,
-   "awayScore": 35
+   "awayScore": 35,
+   "text": "Tyler Kolek misses driving layup",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4433225"
+     }
+    }
+   ]
   },
   {
    "id": "401909326214",
@@ -3781,7 +5016,26 @@
     "displayValue": "8:29"
    },
    "homeScore": 25,
-   "awayScore": 38
+   "awayScore": 38,
+   "text": "Myron Gardner makes 23-foot running jump shot (Tim Hardaway Jr. assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": -2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4431772"
+     }
+    }
+   ]
   },
   {
    "id": "401909326217",
@@ -3792,7 +5046,26 @@
     "displayValue": "8:09"
    },
    "homeScore": 25,
-   "awayScore": 38
+   "awayScore": 38,
+   "text": "Tyler Nickel misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 36,
+    "y": 22
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4838721"
+     }
+    }
+   ]
   },
   {
    "id": "401909326218",
@@ -3814,7 +5087,26 @@
     "displayValue": "7:57"
    },
    "homeScore": 25,
-   "awayScore": 41
+   "awayScore": 41,
+   "text": "Tim Hardaway Jr. makes 25-foot three point jumper (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 12,
+    "y": 22
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "2528210"
+     }
+    }
+   ]
   },
   {
    "id": "401909326221",
@@ -3847,7 +5139,26 @@
     "displayValue": "7:32"
    },
    "homeScore": 25,
-   "awayScore": 42
+   "awayScore": 42,
+   "text": "Andrew Wiggins makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326226",
@@ -3858,7 +5169,26 @@
     "displayValue": "7:32"
    },
    "homeScore": 25,
-   "awayScore": 43
+   "awayScore": 43,
+   "text": "Andrew Wiggins makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326230",
@@ -3902,7 +5232,26 @@
     "displayValue": "7:14"
    },
    "homeScore": 25,
-   "awayScore": 43
+   "awayScore": 43,
+   "text": "Landry Shamet misses 14-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 14,
+    "y": 10
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326234",
@@ -3935,7 +5284,26 @@
     "displayValue": "6:58"
    },
    "homeScore": 25,
-   "awayScore": 46
+   "awayScore": 46,
+   "text": "Andrew Wiggins makes 23-foot three point jumper (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 5
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326239",
@@ -3946,7 +5314,26 @@
     "displayValue": "6:45"
    },
    "homeScore": 27,
-   "awayScore": 46
+   "awayScore": 46,
+   "text": "James Wiseman makes layup (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326241",
@@ -3957,7 +5344,26 @@
     "displayValue": "6:39"
    },
    "homeScore": 27,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Davion Mitchell makes driving dunk",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326242",
@@ -4012,7 +5418,26 @@
     "displayValue": "6:23"
    },
    "homeScore": 27,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Mikal Bridges misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 3
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326250",
@@ -4034,7 +5459,26 @@
     "displayValue": "6:19"
    },
    "homeScore": 27,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Josh Hart misses 17-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 15,
+    "y": 15
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326252",
@@ -4056,7 +5500,26 @@
     "displayValue": "6:07"
    },
    "homeScore": 27,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Ryan Conwell misses 24-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 13,
+    "y": 22
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326254",
@@ -4078,7 +5541,26 @@
     "displayValue": "5:54"
    },
    "homeScore": 29,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Jalen Brunson makes 15-foot pullup jump shot (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 14,
+    "y": 11
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326258",
@@ -4089,7 +5571,26 @@
     "displayValue": "5:27"
    },
    "homeScore": 29,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Giannis Antetokounmpo misses 12-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 13,
+    "y": 3
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326259",
@@ -4133,7 +5634,26 @@
     "displayValue": "5:05"
    },
    "homeScore": 29,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Jalen Brunson misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 1,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326265",
@@ -4155,7 +5675,26 @@
     "displayValue": "4:52"
    },
    "homeScore": 29,
-   "awayScore": 48
+   "awayScore": 48,
+   "text": "Ryan Conwell misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326267",
@@ -4188,7 +5727,26 @@
     "displayValue": "4:47"
    },
    "homeScore": 29,
-   "awayScore": 50
+   "awayScore": 50,
+   "text": "Andrew Wiggins makes layup",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 5
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326271",
@@ -4210,7 +5768,26 @@
     "displayValue": "4:43"
    },
    "homeScore": 29,
-   "awayScore": 50
+   "awayScore": 50,
+   "text": "Ryan Conwell misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 22,
+    "y": 26
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326308",
@@ -4232,7 +5809,26 @@
     "displayValue": "4:33"
    },
    "homeScore": 31,
-   "awayScore": 50
+   "awayScore": 50,
+   "text": "Jalen Brunson makes running layup (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": -1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326275",
@@ -4243,7 +5839,26 @@
     "displayValue": "4:25"
    },
    "homeScore": 31,
-   "awayScore": 50
+   "awayScore": 50,
+   "text": "Tim Hardaway Jr. misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 22,
+    "y": 25
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "2528210"
+     }
+    }
+   ]
   },
   {
    "id": "401909326276",
@@ -4265,7 +5880,26 @@
     "displayValue": "4:18"
    },
    "homeScore": 31,
-   "awayScore": 52
+   "awayScore": 52,
+   "text": "Giannis Antetokounmpo makes two point shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": -1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326278",
@@ -4287,7 +5921,26 @@
     "displayValue": "4:18"
    },
    "homeScore": 31,
-   "awayScore": 52
+   "awayScore": 52,
+   "text": "Giannis Antetokounmpo misses free throw 1 of 1",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326282",
@@ -4342,7 +5995,26 @@
     "displayValue": "4:01"
    },
    "homeScore": 31,
-   "awayScore": 52
+   "awayScore": 52,
+   "text": "Karl-Anthony Towns misses driving floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 18,
+    "y": 6
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326290",
@@ -4375,7 +6047,26 @@
     "displayValue": "3:47"
    },
    "homeScore": 31,
-   "awayScore": 53
+   "awayScore": 53,
+   "text": "Myron Gardner makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4431772"
+     }
+    }
+   ]
   },
   {
    "id": "401909326294",
@@ -4386,7 +6077,26 @@
     "displayValue": "3:47"
    },
    "homeScore": 31,
-   "awayScore": 54
+   "awayScore": 54,
+   "text": "Myron Gardner makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4431772"
+     }
+    }
+   ]
   },
   {
    "id": "401909326295",
@@ -4397,7 +6107,26 @@
     "displayValue": "3:23"
    },
    "homeScore": 34,
-   "awayScore": 54
+   "awayScore": 54,
+   "text": "Jalen Brunson makes 25-foot three point jumper (Karl-Anthony Towns assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 23,
+    "y": 26
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326297",
@@ -4408,7 +6137,26 @@
     "displayValue": "3:08"
    },
    "homeScore": 34,
-   "awayScore": 54
+   "awayScore": 54,
+   "text": "Klay Thompson misses 20-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 21
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "401909326298",
@@ -4430,7 +6178,26 @@
     "displayValue": "2:55"
    },
    "homeScore": 34,
-   "awayScore": 54
+   "awayScore": 54,
+   "text": "Jalen Brunson misses driving floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 27,
+    "y": 0
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326300",
@@ -4452,7 +6219,26 @@
     "displayValue": "2:46"
    },
    "homeScore": 34,
-   "awayScore": 56
+   "awayScore": 56,
+   "text": "Giannis Antetokounmpo makes 2-foot dunk (Klay Thompson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326303",
@@ -4474,7 +6260,26 @@
     "displayValue": "2:22"
    },
    "homeScore": 34,
-   "awayScore": 56
+   "awayScore": 56,
+   "text": "Karl-Anthony Towns misses free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326306",
@@ -4551,7 +6356,26 @@
     "displayValue": "2:22"
    },
    "homeScore": 35,
-   "awayScore": 56
+   "awayScore": 56,
+   "text": "Karl-Anthony Towns makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326319",
@@ -4562,7 +6386,26 @@
     "displayValue": "2:07"
    },
    "homeScore": 35,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Bam Adebayo makes 8-foot fade away jump shot (Klay Thompson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 16,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326321",
@@ -4584,7 +6427,26 @@
     "displayValue": "1:50"
    },
    "homeScore": 36,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Karl-Anthony Towns makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326324",
@@ -4595,7 +6457,26 @@
     "displayValue": "1:50"
    },
    "homeScore": 37,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Karl-Anthony Towns makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326326",
@@ -4617,7 +6498,26 @@
     "displayValue": "1:31"
    },
    "homeScore": 37,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Andrew Wiggins misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": 7
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326328",
@@ -4639,7 +6539,26 @@
     "displayValue": "1:20"
    },
    "homeScore": 40,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Mikal Bridges makes 23-foot three point jumper (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 1,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326331",
@@ -4650,7 +6569,26 @@
     "displayValue": "1:04"
    },
    "homeScore": 40,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Pelle Larsson misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 20,
+    "y": 25
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326332",
@@ -4683,7 +6621,26 @@
     "displayValue": "58.3"
    },
    "homeScore": 41,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Jalen Brunson makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326336",
@@ -4694,7 +6651,26 @@
     "displayValue": "58.3"
    },
    "homeScore": 42,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Jalen Brunson makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326337",
@@ -4705,7 +6681,26 @@
     "displayValue": "43.0"
    },
    "homeScore": 42,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Klay Thompson misses 25-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 42,
+    "y": 19
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "401909326338",
@@ -4727,7 +6722,26 @@
     "displayValue": "36.6"
    },
    "homeScore": 44,
-   "awayScore": 58
+   "awayScore": 58,
+   "text": "Josh Hart makes running layup",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": -1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326340",
@@ -4738,7 +6752,26 @@
     "displayValue": "28.0"
    },
    "homeScore": 44,
-   "awayScore": 60
+   "awayScore": 60,
+   "text": "Pelle Larsson makes 1-foot reverse layup (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326342",
@@ -4760,7 +6793,26 @@
     "displayValue": "0.8"
    },
    "homeScore": 44,
-   "awayScore": 60
+   "awayScore": 60,
+   "text": "Bam Adebayo misses 28-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 32,
+    "y": 27
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326345",
@@ -4804,7 +6856,26 @@
     "displayValue": "11:45"
    },
    "homeScore": 44,
-   "awayScore": 60
+   "awayScore": 60,
+   "text": "Klay Thompson misses 23-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "401909326351",
@@ -4837,7 +6908,26 @@
     "displayValue": "11:41"
    },
    "homeScore": 44,
-   "awayScore": 60
+   "awayScore": 60,
+   "text": "Bam Adebayo misses free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326355",
@@ -4859,7 +6949,26 @@
     "displayValue": "11:41"
    },
    "homeScore": 44,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Bam Adebayo makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326357",
@@ -4870,7 +6979,26 @@
     "displayValue": "11:31"
    },
    "homeScore": 47,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Karl-Anthony Towns makes 25-foot three point jumper (Mikal Bridges assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 28,
+    "y": 25
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326359",
@@ -4881,7 +7009,26 @@
     "displayValue": "11:15"
    },
    "homeScore": 47,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Klay Thompson misses 11-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 27,
+    "y": 11
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "401909326360",
@@ -4903,7 +7050,26 @@
     "displayValue": "10:59"
    },
    "homeScore": 49,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Mikal Bridges makes 11-foot two point shot (Karl-Anthony Towns assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 12
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326363",
@@ -4936,7 +7102,26 @@
     "displayValue": "10:32"
    },
    "homeScore": 49,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Davion Mitchell misses 24-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 13,
+    "y": 22
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326368",
@@ -4958,7 +7143,26 @@
     "displayValue": "10:18"
    },
    "homeScore": 51,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Landry Shamet makes 1-foot layup (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326371",
@@ -4969,7 +7173,26 @@
     "displayValue": "10:07"
    },
    "homeScore": 51,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Giannis Antetokounmpo misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 24,
+    "y": 26
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326372",
@@ -5013,7 +7236,26 @@
     "displayValue": "9:55"
    },
    "homeScore": 51,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Landry Shamet misses 23-foot running jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": 3
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326378",
@@ -5035,7 +7277,26 @@
     "displayValue": "9:41"
    },
    "homeScore": 51,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Bam Adebayo misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 43,
+    "y": 18
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326380",
@@ -5057,7 +7318,26 @@
     "displayValue": "9:15"
    },
    "homeScore": 53,
-   "awayScore": 61
+   "awayScore": 61,
+   "text": "Mikal Bridges makes 14-foot two point shot (Landry Shamet assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 38,
+    "y": 7
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326383",
@@ -5079,7 +7359,26 @@
     "displayValue": "9:04"
    },
    "homeScore": 53,
-   "awayScore": 63
+   "awayScore": 63,
+   "text": "Giannis Antetokounmpo makes alley oop dunk (Pelle Larsson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326524",
@@ -5112,7 +7411,26 @@
     "displayValue": "8:27"
    },
    "homeScore": 55,
-   "awayScore": 63
+   "awayScore": 63,
+   "text": "Jalen Brunson makes driving layup",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 23,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326392",
@@ -5134,7 +7452,26 @@
     "displayValue": "8:27"
    },
    "homeScore": 56,
-   "awayScore": 63
+   "awayScore": 63,
+   "text": "Jalen Brunson makes free throw 1 of 1",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326395",
@@ -5145,7 +7482,26 @@
     "displayValue": "8:12"
    },
    "homeScore": 56,
-   "awayScore": 63
+   "awayScore": 63,
+   "text": "Pelle Larsson misses driving layup",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326396",
@@ -5167,7 +7523,26 @@
     "displayValue": "8:08"
    },
    "homeScore": 56,
-   "awayScore": 65
+   "awayScore": 65,
+   "text": "Bam Adebayo makes dunk",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326398",
@@ -5178,7 +7553,26 @@
     "displayValue": "7:46"
    },
    "homeScore": 58,
-   "awayScore": 65
+   "awayScore": 65,
+   "text": "Landry Shamet makes 15-foot step back jumpshot (Karl-Anthony Towns assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 16
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326400",
@@ -5189,7 +7583,26 @@
     "displayValue": "7:36"
    },
    "homeScore": 58,
-   "awayScore": 65
+   "awayScore": 65,
+   "text": "Davion Mitchell misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 9,
+    "y": 20
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326401",
@@ -5211,7 +7624,26 @@
     "displayValue": "7:27"
    },
    "homeScore": 58,
-   "awayScore": 65
+   "awayScore": 65,
+   "text": "Jalen Brunson misses two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 36,
+    "y": 5
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326403",
@@ -5244,7 +7676,26 @@
     "displayValue": "7:24"
    },
    "homeScore": 58,
-   "awayScore": 66
+   "awayScore": 66,
+   "text": "Giannis Antetokounmpo makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326407",
@@ -5255,7 +7706,26 @@
     "displayValue": "7:24"
    },
    "homeScore": 58,
-   "awayScore": 66
+   "awayScore": 66,
+   "text": "Giannis Antetokounmpo misses free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326408",
@@ -5288,7 +7758,26 @@
     "displayValue": "7:04"
    },
    "homeScore": 58,
-   "awayScore": 68
+   "awayScore": 68,
+   "text": "Davion Mitchell makes two point shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326412",
@@ -5299,7 +7788,26 @@
     "displayValue": "6:49"
    },
    "homeScore": 61,
-   "awayScore": 68
+   "awayScore": 68,
+   "text": "Mikal Bridges makes 23-foot three point jumper (Landry Shamet assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": -2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326414",
@@ -5310,7 +7818,26 @@
     "displayValue": "6:39"
    },
    "homeScore": 61,
-   "awayScore": 70
+   "awayScore": 70,
+   "text": "Pelle Larsson makes layup (Klay Thompson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326416",
@@ -5332,7 +7859,26 @@
     "displayValue": "6:23"
    },
    "homeScore": 63,
-   "awayScore": 70
+   "awayScore": 70,
+   "text": "Mikal Bridges makes 16-foot pullup jump shot (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 34,
+    "y": 14
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326419",
@@ -5343,7 +7889,26 @@
     "displayValue": "6:01"
    },
    "homeScore": 63,
-   "awayScore": 70
+   "awayScore": 70,
+   "text": "Davion Mitchell misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 6
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326420",
@@ -5365,7 +7930,26 @@
     "displayValue": "5:50"
    },
    "homeScore": 65,
-   "awayScore": 70
+   "awayScore": 70,
+   "text": "Karl-Anthony Towns makes layup (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326423",
@@ -5376,7 +7960,26 @@
     "displayValue": "5:34"
    },
    "homeScore": 65,
-   "awayScore": 70
+   "awayScore": 70,
+   "text": "Klay Thompson misses 29-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 25,
+    "y": 30
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "6475"
+     }
+    }
+   ]
   },
   {
    "id": "401909326424",
@@ -5409,7 +8012,26 @@
     "displayValue": "5:12"
    },
    "homeScore": 65,
-   "awayScore": 72
+   "awayScore": 72,
+   "text": "Bam Adebayo makes layup",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326428",
@@ -5431,7 +8053,26 @@
     "displayValue": "5:12"
    },
    "homeScore": 65,
-   "awayScore": 73
+   "awayScore": 73,
+   "text": "Bam Adebayo makes free throw 1 of 1",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326433",
@@ -5475,7 +8116,26 @@
     "displayValue": "4:49"
    },
    "homeScore": 65,
-   "awayScore": 75
+   "awayScore": 75,
+   "text": "Giannis Antetokounmpo makes two point shot (Andrew Wiggins assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326439",
@@ -5497,7 +8157,26 @@
     "displayValue": "4:31"
    },
    "homeScore": 65,
-   "awayScore": 75
+   "awayScore": 75,
+   "text": "Giannis Antetokounmpo misses running pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 20,
+    "y": 10
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326442",
@@ -5519,7 +8198,26 @@
     "displayValue": "4:11"
    },
    "homeScore": 68,
-   "awayScore": 75
+   "awayScore": 75,
+   "text": "Jalen Brunson makes 23-foot three point jumper (Josh Hart assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326445",
@@ -5530,7 +8228,26 @@
     "displayValue": "3:55"
    },
    "homeScore": 68,
-   "awayScore": 77
+   "awayScore": 77,
+   "text": "Giannis Antetokounmpo makes 1-foot dunk (Pelle Larsson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326447",
@@ -5541,7 +8258,26 @@
     "displayValue": "3:39"
    },
    "homeScore": 68,
-   "awayScore": 77
+   "awayScore": 77,
+   "text": "Jalen Brunson misses 26-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 21,
+    "y": 27
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326448",
@@ -5563,7 +8299,26 @@
     "displayValue": "3:27"
    },
    "homeScore": 68,
-   "awayScore": 79
+   "awayScore": 79,
+   "text": "Bam Adebayo makes 9-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 10
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326450",
@@ -5629,7 +8384,26 @@
     "displayValue": "3:06"
    },
    "homeScore": 70,
-   "awayScore": 79
+   "awayScore": 79,
+   "text": "James Wiseman makes layup (Pacome Dadiet assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 0
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326461",
@@ -5651,7 +8425,26 @@
     "displayValue": "2:48"
    },
    "homeScore": 70,
-   "awayScore": 80
+   "awayScore": 80,
+   "text": "Ryan Conwell makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326464",
@@ -5662,7 +8455,26 @@
     "displayValue": "2:48"
    },
    "homeScore": 70,
-   "awayScore": 81
+   "awayScore": 81,
+   "text": "Ryan Conwell makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326465",
@@ -5706,7 +8518,26 @@
     "displayValue": "2:26"
    },
    "homeScore": 71,
-   "awayScore": 81
+   "awayScore": 81,
+   "text": "Jalen Brunson makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326472",
@@ -5717,7 +8548,26 @@
     "displayValue": "2:26"
    },
    "homeScore": 72,
-   "awayScore": 81
+   "awayScore": 81,
+   "text": "Jalen Brunson makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326473",
@@ -5728,7 +8578,26 @@
     "displayValue": "2:07"
    },
    "homeScore": 72,
-   "awayScore": 83
+   "awayScore": 83,
+   "text": "Giannis Antetokounmpo makes 1-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326474",
@@ -5750,7 +8619,26 @@
     "displayValue": "1:37"
    },
    "homeScore": 72,
-   "awayScore": 83
+   "awayScore": 83,
+   "text": "Landry Shamet misses two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326477",
@@ -5772,7 +8660,26 @@
     "displayValue": "1:25"
    },
    "homeScore": 72,
-   "awayScore": 83
+   "awayScore": 83,
+   "text": "Bobby Portis misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": -2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326479",
@@ -5794,7 +8701,26 @@
     "displayValue": "1:17"
    },
    "homeScore": 74,
-   "awayScore": 83
+   "awayScore": 83,
+   "text": "James Wiseman makes running layup (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326482",
@@ -5816,7 +8742,26 @@
     "displayValue": "1:17"
    },
    "homeScore": 75,
-   "awayScore": 83
+   "awayScore": 83,
+   "text": "James Wiseman makes free throw 1 of 1",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326485",
@@ -5827,7 +8772,26 @@
     "displayValue": "1:04"
    },
    "homeScore": 75,
-   "awayScore": 86
+   "awayScore": 86,
+   "text": "Pelle Larsson makes 25-foot three point jumper (Giannis Antetokounmpo assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 4,
+    "y": 14
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326487",
@@ -5838,7 +8802,26 @@
     "displayValue": "43.8"
    },
    "homeScore": 77,
-   "awayScore": 86
+   "awayScore": 86,
+   "text": "James Wiseman makes 10-foot fade away jump shot (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 10
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326489",
@@ -5882,7 +8865,26 @@
     "displayValue": "32.2"
    },
    "homeScore": 79,
-   "awayScore": 86
+   "awayScore": 86,
+   "text": "Jalen Brunson makes 11-foot driving floating jump shot (Jose Alvarado assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 32,
+    "y": 9
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326496",
@@ -5893,7 +8895,26 @@
     "displayValue": "8.5"
    },
    "homeScore": 79,
-   "awayScore": 86
+   "awayScore": 86,
+   "text": "Giannis Antetokounmpo misses 5-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 20,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326497",
@@ -5959,7 +8980,26 @@
     "displayValue": "0.0"
    },
    "homeScore": 79,
-   "awayScore": 86
+   "awayScore": 86,
+   "text": "Giannis Antetokounmpo misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 5,
+    "y": 16
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326505",
@@ -6025,7 +9065,26 @@
     "displayValue": "11:37"
    },
    "homeScore": 79,
-   "awayScore": 86
+   "awayScore": 86,
+   "text": "Mikal Bridges misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": -2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326515",
@@ -6047,7 +9106,26 @@
     "displayValue": "11:20"
    },
    "homeScore": 79,
-   "awayScore": 86
+   "awayScore": 86,
+   "text": "Bam Adebayo blocks Landry Shamet 's 5-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 23,
+    "y": 5
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326518",
@@ -6069,7 +9147,26 @@
     "displayValue": "11:10"
    },
    "homeScore": 79,
-   "awayScore": 88
+   "awayScore": 88,
+   "text": "Bam Adebayo makes 13-foot jumper (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 34,
+    "y": 10
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326522",
@@ -6091,7 +9188,26 @@
     "displayValue": "10:45"
    },
    "homeScore": 81,
-   "awayScore": 88
+   "awayScore": 88,
+   "text": "Landry Shamet makes 1-foot reverse layup (Karl-Anthony Towns assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 0
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326528",
@@ -6113,7 +9229,26 @@
     "displayValue": "10:17"
    },
    "homeScore": 81,
-   "awayScore": 88
+   "awayScore": 88,
+   "text": "Davion Mitchell misses free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326531",
@@ -6135,7 +9270,26 @@
     "displayValue": "10:17"
    },
    "homeScore": 81,
-   "awayScore": 89
+   "awayScore": 89,
+   "text": "Davion Mitchell makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326533",
@@ -6168,7 +9322,26 @@
     "displayValue": "10:04"
    },
    "homeScore": 81,
-   "awayScore": 89
+   "awayScore": 89,
+   "text": "Mikal Bridges misses driving floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 35,
+    "y": 8
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326538",
@@ -6190,7 +9363,26 @@
     "displayValue": "9:53"
    },
    "homeScore": 81,
-   "awayScore": 89
+   "awayScore": 89,
+   "text": "Tim Hardaway Jr. misses 25-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 44,
+    "y": 17
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "2528210"
+     }
+    }
+   ]
   },
   {
    "id": "401909326540",
@@ -6212,7 +9404,26 @@
     "displayValue": "9:35"
    },
    "homeScore": 83,
-   "awayScore": 89
+   "awayScore": 89,
+   "text": "Mikal Bridges makes 1-foot two point shot (Landry Shamet assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 1
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3147657"
+     }
+    }
+   ]
   },
   {
    "id": "401909326543",
@@ -6223,7 +9434,26 @@
     "displayValue": "9:27"
    },
    "homeScore": 83,
-   "awayScore": 89
+   "awayScore": 89,
+   "text": "Bobby Portis misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 0
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3064482"
+     }
+    }
+   ]
   },
   {
    "id": "401909326544",
@@ -6256,7 +9486,26 @@
     "displayValue": "9:09"
    },
    "homeScore": 85,
-   "awayScore": 89
+   "awayScore": 89,
+   "text": "Tyler Kolek makes 1-foot two point shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4433225"
+     }
+    }
+   ]
   },
   {
    "id": "401909326547",
@@ -6300,7 +9549,26 @@
     "displayValue": "8:54"
    },
    "homeScore": 85,
-   "awayScore": 89
+   "awayScore": 89,
+   "text": "Bam Adebayo misses free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326553",
@@ -6322,7 +9590,26 @@
     "displayValue": "8:54"
    },
    "homeScore": 85,
-   "awayScore": 90
+   "awayScore": 90,
+   "text": "Bam Adebayo makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326555",
@@ -6333,7 +9620,26 @@
     "displayValue": "8:38"
    },
    "homeScore": 85,
-   "awayScore": 90
+   "awayScore": 90,
+   "text": "Bam Adebayo blocks Tyler Kolek 's 8-foot driving floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 30,
+    "y": 6
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4433225"
+     }
+    }
+   ]
   },
   {
    "id": "401909326556",
@@ -6355,7 +9661,26 @@
     "displayValue": "8:36"
    },
    "homeScore": 85,
-   "awayScore": 90
+   "awayScore": 90,
+   "text": "Karl-Anthony Towns misses tip shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 0
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3136195"
+     }
+    }
+   ]
   },
   {
    "id": "401909326558",
@@ -6388,7 +9713,26 @@
     "displayValue": "8:27"
    },
    "homeScore": 85,
-   "awayScore": 90
+   "awayScore": 90,
+   "text": "Bam Adebayo misses free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326564",
@@ -6410,7 +9754,26 @@
     "displayValue": "8:27"
    },
    "homeScore": 85,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Bam Adebayo makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326568",
@@ -6465,7 +9828,26 @@
     "displayValue": "8:08"
    },
    "homeScore": 85,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Jose Alvarado misses free throw 1 of 3",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4277869"
+     }
+    }
+   ]
   },
   {
    "id": "401909326575",
@@ -6509,7 +9891,26 @@
     "displayValue": "8:08"
    },
    "homeScore": 86,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Jose Alvarado makes free throw 2 of 3",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4277869"
+     }
+    }
+   ]
   },
   {
    "id": "401909326579",
@@ -6520,7 +9921,26 @@
     "displayValue": "8:08"
    },
    "homeScore": 87,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Jose Alvarado makes free throw 3 of 3",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4277869"
+     }
+    }
+   ]
   },
   {
    "id": "401909326580",
@@ -6531,7 +9951,26 @@
     "displayValue": "7:53"
    },
    "homeScore": 87,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Tim Hardaway Jr. misses 16-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 15,
+    "y": 13
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "2528210"
+     }
+    }
+   ]
   },
   {
    "id": "401909326581",
@@ -6553,7 +9992,26 @@
     "displayValue": "7:41"
    },
    "homeScore": 87,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Pacome Dadiet misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 9,
+    "y": 18
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5211983"
+     }
+    }
+   ]
   },
   {
    "id": "401909326583",
@@ -6586,7 +10044,26 @@
     "displayValue": "7:17"
    },
    "homeScore": 87,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Jalen Brunson misses 9-foot step back jumpshot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 15,
+    "y": 2
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326587",
@@ -6608,7 +10085,26 @@
     "displayValue": "7:02"
    },
    "homeScore": 90,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Jose Alvarado makes 25-foot three pointer",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 35,
+    "y": 24
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4277869"
+     }
+    }
+   ]
   },
   {
    "id": "401909326589",
@@ -6619,7 +10115,26 @@
     "displayValue": "6:44"
    },
    "homeScore": 90,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Andrew Wiggins misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3059319"
+     }
+    }
+   ]
   },
   {
    "id": "401909326590",
@@ -6641,7 +10156,26 @@
     "displayValue": "6:23"
    },
    "homeScore": 92,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Pacome Dadiet makes 1-foot reverse layup (Jalen Brunson assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 26,
+    "y": 0
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5211983"
+     }
+    }
+   ]
   },
   {
    "id": "401909326593",
@@ -6652,7 +10186,26 @@
     "displayValue": "6:04"
    },
    "homeScore": 92,
-   "awayScore": 91
+   "awayScore": 91,
+   "text": "Davion Mitchell misses two point shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 27,
+    "y": 1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326594",
@@ -6674,7 +10227,26 @@
     "displayValue": "6:00"
    },
    "homeScore": 92,
-   "awayScore": 93
+   "awayScore": 93,
+   "text": "Davion Mitchell makes 2-foot floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 24,
+    "y": 2
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326596",
@@ -6696,7 +10268,26 @@
     "displayValue": "5:43"
    },
    "homeScore": 93,
-   "awayScore": 93
+   "awayScore": 93,
+   "text": "Jose Alvarado makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4277869"
+     }
+    }
+   ]
   },
   {
    "id": "401909326599",
@@ -6707,7 +10298,26 @@
     "displayValue": "5:43"
    },
    "homeScore": 94,
-   "awayScore": 93
+   "awayScore": 93,
+   "text": "Jose Alvarado makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4277869"
+     }
+    }
+   ]
   },
   {
    "id": "401909326601",
@@ -6762,7 +10372,26 @@
     "displayValue": "5:26"
    },
    "homeScore": 94,
-   "awayScore": 93
+   "awayScore": 93,
+   "text": "Ryan Conwell misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 8
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326611",
@@ -6795,7 +10424,26 @@
     "displayValue": "4:59"
    },
    "homeScore": 94,
-   "awayScore": 95
+   "awayScore": 95,
+   "text": "Giannis Antetokounmpo makes 19-foot pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 19
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326614",
@@ -6817,7 +10465,26 @@
     "displayValue": "4:37"
    },
    "homeScore": 95,
-   "awayScore": 95
+   "awayScore": 95,
+   "text": "James Wiseman makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326617",
@@ -6828,7 +10495,26 @@
     "displayValue": "4:37"
    },
    "homeScore": 95,
-   "awayScore": 95
+   "awayScore": 95,
+   "text": "James Wiseman misses free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326619",
@@ -6872,7 +10558,26 @@
     "displayValue": "4:15"
    },
    "homeScore": 95,
-   "awayScore": 95
+   "awayScore": 95,
+   "text": "Bam Adebayo misses 23-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 48,
+    "y": 6
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326624",
@@ -6894,7 +10599,26 @@
     "displayValue": "4:02"
    },
    "homeScore": 95,
-   "awayScore": 97
+   "awayScore": 97,
+   "text": "Bam Adebayo makes 7-foot floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 23,
+    "y": 8
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326628",
@@ -6905,7 +10629,26 @@
     "displayValue": "3:35"
    },
    "homeScore": 95,
-   "awayScore": 97
+   "awayScore": 97,
+   "text": "Josh Hart misses 25-foot three point step back jumpshot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 32,
+    "y": 25
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326629",
@@ -6927,7 +10670,26 @@
     "displayValue": "3:26"
    },
    "homeScore": 95,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Davion Mitchell makes 24-foot three point jumper (Giannis Antetokounmpo assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 3,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 38,
+    "y": 21
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326632",
@@ -6971,7 +10733,26 @@
     "displayValue": "3:10"
    },
    "homeScore": 95,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Jalen Brunson misses 25-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 34,
+    "y": 24
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326638",
@@ -6993,7 +10774,26 @@
     "displayValue": "2:48"
    },
    "homeScore": 95,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Davion Mitchell misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 3,
+    "y": 12
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326640",
@@ -7015,7 +10815,26 @@
     "displayValue": "2:29"
    },
    "homeScore": 95,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Josh Hart misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 49,
+    "y": 4
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326643",
@@ -7037,7 +10856,26 @@
     "displayValue": "2:19"
    },
    "homeScore": 95,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Ryan Conwell misses 26-foot three point step back jumpshot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 4,
+    "y": 16
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326645",
@@ -7059,7 +10897,26 @@
     "displayValue": "2:14"
    },
    "homeScore": 95,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Ryan Conwell misses 24-foot three point jumper",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 2,
+    "y": 8
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "5107157"
+     }
+    }
+   ]
   },
   {
    "id": "401909326647",
@@ -7092,7 +10949,26 @@
     "displayValue": "2:08"
    },
    "homeScore": 96,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Landry Shamet makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326651",
@@ -7103,7 +10979,26 @@
     "displayValue": "2:08"
    },
    "homeScore": 97,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Landry Shamet makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3914044"
+     }
+    }
+   ]
   },
   {
    "id": "401909326652",
@@ -7114,7 +11009,26 @@
     "displayValue": "1:49"
    },
    "homeScore": 97,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Giannis Antetokounmpo misses 25-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 38,
+    "y": 22
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326653",
@@ -7147,7 +11061,26 @@
     "displayValue": "1:41"
    },
    "homeScore": 98,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Jalen Brunson makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326657",
@@ -7158,7 +11091,26 @@
     "displayValue": "1:41"
    },
    "homeScore": 99,
-   "awayScore": 100
+   "awayScore": 100,
+   "text": "Jalen Brunson makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326658",
@@ -7180,7 +11132,26 @@
     "displayValue": "1:19"
    },
    "homeScore": 99,
-   "awayScore": 101
+   "awayScore": 101,
+   "text": "Pelle Larsson makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326661",
@@ -7191,7 +11162,26 @@
     "displayValue": "1:19"
    },
    "homeScore": 99,
-   "awayScore": 102
+   "awayScore": 102,
+   "text": "Pelle Larsson makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326662",
@@ -7202,7 +11192,26 @@
     "displayValue": "1:07"
    },
    "homeScore": 99,
-   "awayScore": 102
+   "awayScore": 102,
+   "text": "Jalen Brunson misses 24-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 39,
+    "y": 21
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326663",
@@ -7235,7 +11244,26 @@
     "displayValue": "1:05"
    },
    "homeScore": 100,
-   "awayScore": 102
+   "awayScore": 102,
+   "text": "Josh Hart makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326667",
@@ -7246,7 +11274,26 @@
     "displayValue": "1:05"
    },
    "homeScore": 100,
-   "awayScore": 102
+   "awayScore": 102,
+   "text": "Josh Hart misses free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3062679"
+     }
+    }
+   ]
   },
   {
    "id": "401909326668",
@@ -7268,7 +11315,26 @@
     "displayValue": "43.7"
    },
    "homeScore": 100,
-   "awayScore": 104
+   "awayScore": 104,
+   "text": "Bam Adebayo makes 13-foot two point shot (Ryan Conwell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 13,
+    "y": 6
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4066261"
+     }
+    }
+   ]
   },
   {
    "id": "401909326671",
@@ -7279,7 +11345,26 @@
     "displayValue": "36.9"
    },
    "homeScore": 102,
-   "awayScore": 104
+   "awayScore": 104,
+   "text": "Jalen Brunson makes 16-foot driving floating jump shot",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 34,
+    "y": 14
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326672",
@@ -7301,7 +11386,26 @@
     "displayValue": "13.9"
    },
    "homeScore": 102,
-   "awayScore": 104
+   "awayScore": 104,
+   "text": "Giannis Antetokounmpo misses free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326675",
@@ -7323,7 +11427,26 @@
     "displayValue": "13.9"
    },
    "homeScore": 102,
-   "awayScore": 104
+   "awayScore": 104,
+   "text": "Giannis Antetokounmpo misses free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3032977"
+     }
+    }
+   ]
   },
   {
    "id": "401909326678",
@@ -7367,7 +11490,26 @@
     "displayValue": "12.8"
    },
    "homeScore": 103,
-   "awayScore": 104
+   "awayScore": 104,
+   "text": "James Wiseman makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326683",
@@ -7378,7 +11520,26 @@
     "displayValue": "12.8"
    },
    "homeScore": 103,
-   "awayScore": 104
+   "awayScore": 104,
+   "text": "James Wiseman misses free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4432808"
+     }
+    }
+   ]
   },
   {
    "id": "401909326685",
@@ -7444,7 +11605,26 @@
     "displayValue": "11.7"
    },
    "homeScore": 103,
-   "awayScore": 105
+   "awayScore": 105,
+   "text": "Davion Mitchell makes free throw 1 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326693",
@@ -7455,7 +11635,26 @@
     "displayValue": "11.7"
    },
    "homeScore": 103,
-   "awayScore": 106
+   "awayScore": 106,
+   "text": "Davion Mitchell makes free throw 2 of 2",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4278053"
+     }
+    }
+   ]
   },
   {
    "id": "401909326695",
@@ -7510,7 +11709,26 @@
     "displayValue": "9.8"
    },
    "homeScore": 103,
-   "awayScore": 106
+   "awayScore": 106,
+   "text": "Jalen Brunson misses free throw 1 of 3",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326702",
@@ -7554,7 +11772,26 @@
     "displayValue": "9.8"
    },
    "homeScore": 104,
-   "awayScore": 106
+   "awayScore": 106,
+   "text": "Jalen Brunson makes free throw 2 of 3",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326707",
@@ -7565,7 +11802,26 @@
     "displayValue": "9.8"
    },
    "homeScore": 105,
-   "awayScore": 106
+   "awayScore": 106,
+   "text": "Jalen Brunson makes free throw 3 of 3",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 1,
+   "pointsAttempted": 1,
+   "coordinate": {
+    "x": -214748340,
+    "y": -214748365
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326708",
@@ -7598,7 +11854,26 @@
     "displayValue": "7.2"
    },
    "homeScore": 105,
-   "awayScore": 108
+   "awayScore": 108,
+   "text": "Pelle Larsson makes dunk (Davion Mitchell assists)",
+   "shootingPlay": true,
+   "scoringPlay": true,
+   "scoreValue": 2,
+   "pointsAttempted": 2,
+   "coordinate": {
+    "x": 25,
+    "y": 1
+   },
+   "team": {
+    "id": "14"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "4601025"
+     }
+    }
+   ]
   },
   {
    "id": "401909326713",
@@ -7609,7 +11884,26 @@
     "displayValue": "0.1"
    },
    "homeScore": 105,
-   "awayScore": 108
+   "awayScore": 108,
+   "text": "Jalen Brunson misses 25-foot three point pullup jump shot",
+   "shootingPlay": true,
+   "scoringPlay": false,
+   "scoreValue": 0,
+   "pointsAttempted": 3,
+   "coordinate": {
+    "x": 36,
+    "y": 23
+   },
+   "team": {
+    "id": "18"
+   },
+   "participants": [
+    {
+     "athlete": {
+      "id": "3934672"
+     }
+    }
+   ]
   },
   {
    "id": "401909326714",

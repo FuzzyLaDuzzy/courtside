@@ -20,7 +20,12 @@ const config: CapacitorConfig = {
   appName: 'Courtside',
   webDir: 'dist',
   server: localNetwork ? { androidScheme: 'http', cleartext: true } : { androidScheme: 'https' },
-  android: { backgroundColor: '#07080f' },
+  android: {
+    backgroundColor: '#07080f',
+    // Android 15+ draws apps under the status and navigation bars, and the WebView doesn't tell the
+    // page how big they are: keep the page between them (the bars show the theme's dark background).
+    adjustMarginsForEdgeToEdge: 'auto',
+  },
 }
 
 export default config

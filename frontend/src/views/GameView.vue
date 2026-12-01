@@ -8,6 +8,7 @@ import GameHero from '@/components/game/GameHero.vue'
 import GameSkeleton from '@/components/game/GameSkeleton.vue'
 import LineScore from '@/components/game/LineScore.vue'
 import SeasonLeaders from '@/components/game/SeasonLeaders.vue'
+import ShotChart from '@/components/game/ShotChart.vue'
 import StoryCard from '@/components/game/StoryCard.vue'
 import WinProbabilityCard from '@/components/game/WinProbabilityCard.vue'
 import TeamComparison from '@/components/game/TeamComparison.vue'
@@ -191,6 +192,10 @@ const errorCopy = computed(() => {
           <p v-else class="text-sm text-ink-muted">Player stats aren't available for this game yet.</p>
         </SectionCard>
       </div>
+
+      <SectionCard v-if="!isPre && detail.shots?.length" title="Shot chart" class="mt-6" data-testid="shot-chart">
+        <ShotChart :shots="detail.shots" :sides="sides" />
+      </SectionCard>
     </template>
   </div>
 </template>

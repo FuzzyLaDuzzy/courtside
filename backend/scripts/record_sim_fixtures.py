@@ -7,7 +7,7 @@ Writes (trimmed to the fields Courtside reads, so they stay small):
 - tests/fixtures/scoreboard_season.json  every regular-season game of the season
 - tests/fixtures/team_stats.json         per-game stats for all 30 teams, own and opponent
 - tests/fixtures/player_stats.json       per-game stats for the players of the fixture teams
-- win probability and play-by-play added to summary_final.json and summary_live.json
+- win probability and play-by-play (with every shot's spot) added to summary_final.json and summary_live.json
 - tests/fixtures/athlete_stats*.json      the fixture player's season-by-season averages
 - tests/fixtures/player_stats_2026.json  last season's per-game stats for the fixture teams
 - tests/fixtures/team_record_2026.json   the fixture team's record last season
@@ -43,7 +43,7 @@ def save(name: str, data: Any, *, compact: bool = True) -> None:
         text = json.dumps(data, ensure_ascii=False, separators=(",", ":"))
     else:
         text = json.dumps(data, indent=1)
-    path.write_text(text, encoding="utf-8")
+    path.write_bytes(text.encode("utf-8"))  # LF line endings on every OS (write_text gives CRLF on Windows)
     print(f"{path.name}: {path.stat().st_size // 1024} KB")
 
 
@@ -159,20 +159,34 @@ def _clock_seconds(text: str) -> float:
     return float(text or 0)
 
 
+def _trim_play(play: dict[str, Any]) -> dict[str, Any]:
+    kept = {
+        "id": play["id"],
+        "period": {"number": play["period"]["number"]},
+        "clock": {"displayValue": play["clock"]["displayValue"]},
+        "homeScore": play.get("homeScore"),
+        "awayScore": play.get("awayScore"),
+    }
+    if play.get("shootingPlay"):
+        participants = play.get("participants") or []
+        kept |= {
+            "text": play.get("text"),
+            "shootingPlay": True,
+            "scoringPlay": play.get("scoringPlay"),
+            "scoreValue": play.get("scoreValue"),
+            "pointsAttempted": play.get("pointsAttempted"),
+            "coordinate": play.get("coordinate"),
+            "team": {"id": (play.get("team") or {}).get("id")},
+            "participants": [{"athlete": {"id": participants[0]["athlete"]["id"]}}] if participants else [],
+        }
+    return kept
+
+
 def win_probability(http: httpx.Client) -> None:
     for name in ("summary_final", "summary_live"):
         fixture = load(name)
         live = http.get(f"{SITE}/summary", params={"event": fixture["header"]["id"]}).json()
-        plays = [
-            {
-                "id": p["id"],
-                "period": {"number": p["period"]["number"]},
-                "clock": {"displayValue": p["clock"]["displayValue"]},
-                "homeScore": p.get("homeScore"),
-                "awayScore": p.get("awayScore"),
-            }
-            for p in live.get("plays", [])
-        ]
+        plays = [_trim_play(p) for p in live.get("plays", [])]
         if name == "summary_live":
             # The fixture is frozen in the 1st quarter: keep only what had happened by then.
             status = fixture["header"]["competitions"][0]["status"]

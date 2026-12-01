@@ -59,6 +59,8 @@ const facts = computed(() =>
          band's bottom-right corner; on larger screens it sits on the left. -->
     <div class="relative flex min-h-[14.5rem] items-end sm:min-h-0 sm:flex-row-reverse sm:justify-end sm:gap-8 sm:px-8 sm:pt-8">
       <div
+        :data-morph="`player:${profile.id}`"
+        data-morph-hero
         class="pointer-events-none absolute right-0 bottom-0 aspect-[520/378] w-[62%] max-w-[19rem] sm:static sm:w-64 sm:max-w-none sm:shrink-0 lg:w-80"
       >
         <img

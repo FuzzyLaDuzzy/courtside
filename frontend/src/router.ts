@@ -1,6 +1,8 @@
 import { nextTick } from 'vue'
 import { createRouter, createWebHistory } from 'vue-router'
 import type { Tab } from '@/components/layout/nav'
+import { takeGoingBack } from '@/back'
+import { prepareMorph } from '@/lib/morph'
 import { viewTransitions } from '@/lib/motion'
 import HomeView from '@/views/HomeView.vue'
 
@@ -99,16 +101,30 @@ export const router = createRouter({
   },
 })
 
+/** Position in the browser history of the page on screen (Vue Router keeps it in history.state). */
+let position = 0
+const historyPosition = (): number | undefined => {
+  const value: unknown = window.history.state?.position
+  return typeof value === 'number' ? value : undefined
+}
+
 /*
  * Page changes run inside a View Transition when the browser supports it: the old
  * page is captured, the navigation finishes, and the new page animates in (see
- * main.css). Query-only changes (date strip, search box) don't animate.
+ * main.css), in reverse when going back. Query-only changes (date strip, search box)
+ * don't animate.
  */
 router.beforeResolve((to, from) => {
+  const back = takeGoingBack() || (historyPosition() ?? position) < position
+  document.documentElement.dataset.nav = back ? 'back' : 'forward'
   const start = viewTransitions()
   if (!start || !from.matched.length || to.path === from.path) return
+  const morph = prepareMorph(to, back)
   return new Promise<void>((resolve) => {
-    start(async () => {
+    // The browser starts the transition on its next frame; a page that isn't drawing frames
+    // (in the background) would never get there, so never hold the navigation for long.
+    setTimeout(resolve, 1000)
+    const transition = start(async () => {
       const rendered = new Promise<void>((done) => {
         const stop = router.afterEach(() => {
           stop()
@@ -118,10 +134,13 @@ router.beforeResolve((to, from) => {
       })
       resolve()
       await rendered
+      await morph?.attach()
     })
+    void transition.finished.catch(() => {}).finally(() => morph?.done())
   })
 })
 
 router.afterEach((to) => {
+  position = historyPosition() ?? position
   document.title = to.meta.title ? `${to.meta.title} · Courtside` : 'Courtside'
 })

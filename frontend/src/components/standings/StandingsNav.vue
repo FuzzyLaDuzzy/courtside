@@ -16,6 +16,7 @@ const links = [
       v-for="link in links"
       :key="link.name"
       :to="{ name: link.name }"
+      replace
       class="rounded-full px-3.5 py-1 text-sm font-semibold whitespace-nowrap transition"
       :class="route.name === link.name ? 'bg-surface-2 text-ink shadow-sm' : 'text-ink-muted hover:text-ink'"
       :aria-current="route.name === link.name ? 'page' : undefined"

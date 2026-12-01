@@ -32,11 +32,12 @@ const facts = computed(() =>
       :team="detail.team"
       :size="320"
       fluid
+      :morph="false"
       class="pointer-events-none absolute -top-10 -right-12 size-64 opacity-[0.07] sm:size-80"
     />
 
     <div class="relative flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-8">
-      <TeamLogo :team="detail.team" :size="112" fluid decorative class="size-20 sm:size-28" />
+      <TeamLogo :team="detail.team" :size="112" fluid decorative data-morph-hero class="size-20 sm:size-28" />
       <div class="min-w-0">
         <p class="eyebrow text-ink-muted">{{ detail.team.location }}</p>
         <h1 class="font-display text-5xl leading-[0.9] font-extrabold tracking-tight uppercase sm:text-6xl">
