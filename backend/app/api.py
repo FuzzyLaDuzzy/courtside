@@ -14,6 +14,7 @@ from app.models import (
     AskRequest,
     Backtest,
     Calendar,
+    DayRatings,
     GameDetail,
     GameStory,
     LeagueLeaders,
@@ -73,6 +74,19 @@ async def scoreboard(
     if not is_valid_day(day):
         raise HTTPException(status_code=422, detail="date must be a real calendar day (YYYYMMDD)")
     return _send(response, await _service(request).scoreboard(day))
+
+
+@router.get("/ratings", response_model=DayRatings)
+async def ratings(
+    request: Request,
+    response: Response,
+    date: Annotated[str | None, Query(pattern=r"^\d{8}$", description="League day, YYYYMMDD")] = None,
+) -> Any:
+    """How exciting each started game of the day is: a 0-10 rating once it's over, runs while live."""
+    day = date or league_today()
+    if not is_valid_day(day):
+        raise HTTPException(status_code=422, detail="date must be a real calendar day (YYYYMMDD)")
+    return _send(response, await _service(request).ratings(day))
 
 
 @router.get("/calendar", response_model=Calendar)

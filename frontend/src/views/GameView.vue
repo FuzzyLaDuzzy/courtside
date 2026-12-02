@@ -144,6 +144,8 @@ const errorCopy = computed(() => {
         :game="game"
         :win-probability="detail.winProbability"
         :accents="accents"
+        :rating="detail.rating"
+        :runs="detail.runs"
       />
 
       <!-- before tip-off: season comparison and leaders -->

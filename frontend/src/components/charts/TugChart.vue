@@ -29,8 +29,10 @@ const props = withDefaults(
     height?: number
     /** Hold each value until the next point (scores), instead of joining them. */
     step?: boolean
+    /** Stretches of game time to shade (scoring runs), in seconds. */
+    bands?: { from: number; to: number; color: string }[]
   }>(),
-  { height: 200, step: false },
+  { height: 200, step: false, bands: () => [] },
 )
 defineSlots<{ tooltip(props: { point: TugPoint; index: number }): unknown }>()
 
@@ -157,6 +159,19 @@ const last = computed(() => props.points.at(-1) ?? null)
       <text v-for="p in periodLabels" :key="p.period" :x="p.x" :y="height - 6" text-anchor="middle" class="fill-ink-dim text-[10px]">
         {{ p.text }}
       </text>
+
+      <!-- scoring runs, behind everything else -->
+      <rect
+        v-for="(b, i) in bands"
+        :key="`band-${i}`"
+        :x="x(b.from)"
+        :y="M.top"
+        :width="Math.max(3, x(b.to) - x(b.from))"
+        :height="innerH"
+        :fill="b.color"
+        fill-opacity="0.13"
+        data-testid="chart-band"
+      />
 
       <!-- shading: whoever is ahead -->
       <path :d="areaPath" :fill="topColor" fill-opacity="0.32" :clip-path="`url(#${clipId}-top)`" />

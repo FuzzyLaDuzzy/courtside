@@ -1,16 +1,24 @@
 <script setup lang="ts">
-import { Star } from '@lucide/vue'
+import { Flame, Star, Zap } from '@lucide/vue'
 import { computed } from 'vue'
-import type { GameSummary, GameTeam } from '@/api/types'
+import type { GameRating, GameSummary, GameTeam } from '@/api/types'
 import Headshot from '@/components/ui/Headshot.vue'
 import ScoreNumber from '@/components/ui/ScoreNumber.vue'
 import StatusPill from '@/components/ui/StatusPill.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
 import { matchupAccents } from '@/lib/colors'
+import { cardFlair } from '@/lib/flow'
 import { gameStatusView } from '@/lib/gameStatus'
 import { useSettingsStore } from '@/stores/settings'
 
-const props = defineProps<{ game: GameSummary; leagueDay: string; compact?: boolean; favorite?: boolean }>()
+const props = defineProps<{
+  game: GameSummary
+  leagueDay: string
+  compact?: boolean
+  favorite?: boolean
+  /** How exciting it is: a badge for a great finished game, a run or a close finish while live. */
+  rating?: GameRating | null
+}>()
 
 const settings = useSettingsStore()
 
@@ -23,6 +31,7 @@ const wash = computed(
     `linear-gradient(100deg, ${accents.value.away}2e 0%, transparent 38%, transparent 62%, ${accents.value.home}2e 100%)`,
 )
 const leaders = computed(() => (started.value ? sides.value.filter((s) => s.leader) : []))
+const flair = computed(() => cardFlair(props.game, props.rating))
 const footerInfo = computed(() => [props.game.broadcast, props.game.venue].filter(Boolean).join(' · '))
 
 const isLoser = (side: GameTeam) => side.winner === false
@@ -31,7 +40,8 @@ const ariaLabel = computed(() => {
   const scoreline = started.value
     ? `${away.team.displayName} ${away.score ?? 0}, ${home.team.displayName} ${home.score ?? 0}`
     : `${away.team.displayName} at ${home.team.displayName}`
-  return `${scoreline}. ${status.value.label}`
+  const extra = flair.value ? ` ${flair.value.label}${flair.value.kind === 'rating' ? `, rated ${flair.value.score.toFixed(1)} out of 10` : ''}.` : ''
+  return `${scoreline}. ${status.value.label}.${extra}`
 })
 </script>
 
@@ -51,7 +61,17 @@ const ariaLabel = computed(() => {
           <StatusPill :status="status" />
           <Star v-if="favorite" class="size-4 fill-accent text-accent" aria-label="Favorite" data-testid="favorite-marker" />
         </span>
-        <span v-if="game.note" class="truncate text-[11px] font-medium text-ink-muted">{{ game.note }}</span>
+        <span
+          v-if="flair"
+          class="inline-flex shrink-0 items-center gap-1 rounded-full bg-hot/12 px-2 py-0.5 text-[11px] font-semibold text-hot"
+          data-testid="game-flair"
+        >
+          <Zap v-if="flair.kind === 'run'" class="size-3.5" aria-hidden="true" />
+          <Flame v-else class="size-3.5" aria-hidden="true" />
+          {{ flair.label }}
+          <span v-if="flair.kind === 'rating'" class="tabular">{{ flair.score.toFixed(1) }}</span>
+        </span>
+        <span v-else-if="game.note" class="truncate text-[11px] font-medium text-ink-muted">{{ game.note }}</span>
       </div>
 
       <ul class="space-y-2" :class="compact ? 'mt-2.5' : 'mt-3.5'">

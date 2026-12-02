@@ -14,6 +14,7 @@ from app.config import Settings
 from app.models import (
     Backtest,
     Calendar,
+    DayRatings,
     GameDetail,
     GameSummary,
     LeagueLeaders,
@@ -63,6 +64,15 @@ class StatsService:
             return board, scoreboard_ttl(board.games, self._now(), self.settings)
 
         return await self.cache.get_or_load(self._key("scoreboard", date), load)
+
+    async def ratings(self, date: str) -> CacheResult[DayRatings]:
+        """How exciting each started game of a day is, from each game's play-by-play (cached per game)."""
+        board = await self.scoreboard(date)
+        started = [g for g in board.value.games if g.status.state in ("in", "post")]
+        results = await asyncio.gather(*(self.game(g.id) for g in started), return_exceptions=True)
+        loaded = [r for r in results if not isinstance(r, BaseException)]
+        ratings = [r.value.rating for r in loaded if r.value.rating]
+        return _merge(DayRatings(date=date, games=ratings), board, *loaded)
 
     async def calendar(self) -> CacheResult[Calendar]:
         async def load() -> tuple[Calendar, int]:

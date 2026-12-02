@@ -8,6 +8,8 @@ export type { Entry as DayEntry, LoadStatus } from './entryCache'
 
 export const useScoreboardStore = defineStore('scoreboard', () => {
   const days = createEntryCache((date, { fresh }) => api.scoreboard(date, { fresh }), { kind: 'scoreboard', limit: 10 })
+  // How exciting each game of a day is (badges on Scores), loaded after the scores themselves.
+  const ratings = createEntryCache((date, { fresh }) => api.ratings(date, { fresh }), { kind: 'ratings', limit: 10 })
   const gameDays = ref<ReadonlySet<string> | null>(null)
   let calendar: Promise<void> | null = null
 
@@ -29,5 +31,14 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
     return calendar
   }
 
-  return { days: days.entries, get: days.get, load: days.load, gameDays, loadCalendar }
+  return {
+    days: days.entries,
+    get: days.get,
+    load: days.load,
+    ratings: ratings.entries,
+    getRatings: ratings.get,
+    loadRatings: ratings.load,
+    gameDays,
+    loadCalendar,
+  }
 })

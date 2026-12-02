@@ -72,6 +72,28 @@ const liveCount = computed(() => games.value.filter(isLive).length)
 const showSkeleton = computed(() => !main.value.data && main.value.status !== 'error')
 
 const prior = computed(() => (isToday.value ? store.get(yesterday.value) : null))
+
+// How exciting each game is (badges on the cards): loaded once a day's scores are in, and again
+// whenever they change (live games).
+const ratingsFor = (day: string) => new Map((store.getRatings(day).data?.games ?? []).map((r) => [r.gameId, r]))
+const mainRatings = computed(() => ratingsFor(selected.value))
+const priorRatings = computed(() => (isToday.value ? ratingsFor(yesterday.value) : new Map()))
+const anyStarted = (day: { data: { games: { status: { state: string } }[] } | null } | null | undefined) =>
+  day?.data?.games.some((g) => g.status.state === 'in' || g.status.state === 'post') ?? false
+watch(
+  () => [selected.value, main.value.updatedAt] as const,
+  ([day]) => {
+    if (anyStarted(main.value)) void store.loadRatings(day)
+  },
+  { immediate: true },
+)
+watch(
+  () => [yesterday.value, prior.value?.updatedAt] as const,
+  ([day]) => {
+    if (isToday.value && anyStarted(prior.value)) void store.loadRatings(day)
+  },
+  { immediate: true },
+)
 const priorGames = computed(() => sortGames(prior.value?.data?.games ?? [], favorites.followedTeams))
 const isFavorite = (game: Parameters<typeof involvesTeam>[0]) => involvesTeam(game, favorites.followedTeams)
 const showPrior = computed(
@@ -231,6 +253,7 @@ const errorCopy = computed(() => {
             :game="game"
             :league-day="selected"
             :favorite="isFavorite(game)"
+            :rating="mainRatings.get(game.id)"
             class="rise"
             :style="{ '--i': i }"
           />
@@ -253,6 +276,7 @@ const errorCopy = computed(() => {
             :league-day="yesterday"
             compact
             :favorite="isFavorite(game)"
+            :rating="priorRatings.get(game.id)"
             class="rise"
             :style="{ '--i': i + games.length }"
           />

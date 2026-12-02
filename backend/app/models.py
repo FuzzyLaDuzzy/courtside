@@ -171,6 +171,44 @@ class WinProbability(ApiModel):
     points: list[WinProbPoint] = []
 
 
+class Run(ApiModel):
+    """A scoring run: one team outscoring the other by 8 or more (10-0, 12-2, 16-5)."""
+
+    team_id: str
+    points: int  # scored by the team on the run
+    allowed: int  # scored by the other team meanwhile
+    start_elapsed: int  # seconds of game time
+    end_elapsed: int
+    start_period: int
+    start_clock: str
+    end_period: int
+    end_clock: str
+    home_before: int
+    away_before: int
+    home_after: int
+    away_after: int
+    ongoing: bool = False  # a live game, and nobody has stopped it yet
+
+
+class GameRating(ApiModel):
+    """How exciting a game was: a 0-10 rating once it's over; close late and runs while it's live."""
+
+    game_id: str
+    final: bool
+    score: float | None = None
+    label: str | None = None  # "Instant classic", "Thriller", "Good game", "Comfortable", ...
+    tags: list[str] = []  # "Overtime", "Comeback", "Down to the wire", "12 lead changes"
+    lead_changes: int = 0
+    winner_lowest: float | None = None  # the winner's lowest chance of winning along the way
+    close_late: bool = False  # live: within 5 points with 5 minutes or less left (or overtime)
+    current_run: Run | None = None  # live: a run still going
+
+
+class DayRatings(ApiModel):
+    date: str
+    games: list[GameRating] = []
+
+
 class Shot(ApiModel):
     """A field-goal attempt and where on the half court it was taken from."""
 
@@ -194,6 +232,8 @@ class GameDetail(ApiModel):
     leaders: list[TeamLeaders] = []
     win_probability: WinProbability | None = None
     shots: list[Shot] = []
+    rating: GameRating | None = None
+    runs: list[Run] = []
 
 
 # --------------------------------------------------------------------- players

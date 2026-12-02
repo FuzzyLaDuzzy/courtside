@@ -6,6 +6,7 @@ import type {
   Backtest,
   GameStory,
   Calendar,
+  DayRatings,
   GameDetail,
   LeagueLeaders,
   Matchup,
@@ -26,6 +27,7 @@ const path = (base: string, id: string) => `${base}/${encodeURIComponent(id)}`
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) => getJSON<Scoreboard>('/scoreboard', { date }, options),
   calendar: (options?: RequestOptions) => getJSON<Calendar>('/calendar', undefined, options),
+  ratings: (date: string, options?: RequestOptions) => getJSON<DayRatings>('/ratings', { date }, options),
   game: (id: string, options?: RequestOptions) => getJSON<GameDetail>(path('/games', id), undefined, options),
   player: (id: string, options?: RequestOptions) => getJSON<PlayerDetail>(path('/players', id), undefined, options),
   teams: (options?: RequestOptions) => getJSON<TeamList>('/teams', undefined, options),

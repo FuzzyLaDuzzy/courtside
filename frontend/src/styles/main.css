@@ -20,6 +20,7 @@
   --c-accent-ink: #13092b;
   --c-live: #ff4757;
   --c-win: #3ddc97;
+  --c-hot: #ffb454;
   --c-bar: rgb(10 9 20 / 0.72);
   /* chart series (validated: categorical slots 1-2, dark steps) */
   --c-series-1: #3987e5;
@@ -46,6 +47,7 @@
   --c-accent-ink: #ffffff;
   --c-live: #e11d38;
   --c-win: #0c9a5f;
+  --c-hot: #c2410c;
   --c-bar: rgb(249 248 253 / 0.8);
   --c-series-1: #2a78d6;
   --c-series-2: #eb6834;
@@ -71,6 +73,7 @@
   --color-ink-muted: var(--c-ink-muted);
   --color-ink-dim: var(--c-ink-dim);
   --color-accent: var(--c-accent);
+  --color-hot: var(--c-hot);
   --color-accent-strong: var(--c-accent-strong);
   --color-accent-ink: var(--c-accent-ink);
   --color-live: var(--c-live);

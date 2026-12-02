@@ -152,6 +152,50 @@ export interface WinProbability {
   points: WinProbPoint[]
 }
 
+/** A scoring run: one team outscoring the other by 8 or more (10-0, 12-2, 16-5). */
+export interface Run {
+  teamId: string
+  /** Scored by the team on the run, and by the other team meanwhile. */
+  points: number
+  allowed: number
+  /** Seconds of game time. */
+  startElapsed: number
+  endElapsed: number
+  startPeriod: number
+  startClock: string
+  endPeriod: number
+  endClock: string
+  homeBefore: number
+  awayBefore: number
+  homeAfter: number
+  awayAfter: number
+  /** A live game, and nobody has stopped it yet. */
+  ongoing: boolean
+}
+
+/** How exciting a game was: a 0-10 rating once it's over; close late and runs while it's live. */
+export interface GameRating {
+  gameId: string
+  final: boolean
+  score: number | null
+  /** "Instant classic", "Thriller", "Good game", "Comfortable", "Close at the end", "Never in doubt", "Blowout" */
+  label: string | null
+  /** "Overtime", "Comeback", "Down to the wire", "12 lead changes" */
+  tags: string[]
+  leadChanges: number
+  /** The winner's lowest chance of winning along the way. */
+  winnerLowest: number | null
+  /** Live: within 5 points with 5 minutes or less left (or in overtime). */
+  closeLate: boolean
+  /** Live: a run still going. */
+  currentRun: Run | null
+}
+
+export interface DayRatings {
+  date: string
+  games: GameRating[]
+}
+
 /** A field-goal attempt and where on the half court it was taken from. */
 export interface Shot {
   /** The play's id. */
@@ -180,6 +224,10 @@ export interface GameDetail {
   winProbability: WinProbability | null
   /** Every field-goal attempt so far, in play order (free throws have no spot on the court). */
   shots?: Shot[]
+  /** How exciting it was (or is): see GameRating. */
+  rating?: GameRating | null
+  /** The biggest scoring runs, in game order. */
+  runs?: Run[]
 }
 
 // --------------------------------------------------------------------- players

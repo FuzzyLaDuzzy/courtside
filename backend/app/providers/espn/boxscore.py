@@ -6,6 +6,7 @@ from typing import Any
 
 from app.models import BoxPlayer, GameDetail, TeamBox, TeamGameStats, TeamLeaders, TeamSeasonStats
 from app.parse import as_dict, as_list, dicts, dig, to_bool, to_float, to_int, to_str
+from app.providers.espn.flow import map_flow
 from app.providers.espn.mappers import (
     HEADSHOT_SMALL,
     athlete_headshot,
@@ -122,6 +123,7 @@ def map_game_detail(raw: Any) -> GameDetail | None:
         found = [leader for leader in (map_leader(c) for c in dicts(entry.get("leaders"))) if leader]
         leaders.append(TeamLeaders(team_id=team_id, leaders=found))
 
+    rating, runs = map_flow(data, game)
     order = [game.away.team.id, game.home.team.id]
     rank = {team_id: i for i, team_id in enumerate(order)}
     return GameDetail(
@@ -131,4 +133,6 @@ def map_game_detail(raw: Any) -> GameDetail | None:
         leaders=sorted((t for t in leaders if t.team_id in rank), key=lambda t: rank[t.team_id]),
         win_probability=map_win_probability(data),
         shots=map_shots(data),
+        rating=rating,
+        runs=runs,
     )
