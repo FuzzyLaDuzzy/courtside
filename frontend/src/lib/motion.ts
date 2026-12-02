@@ -12,7 +12,7 @@ export function tween(from: number, to: number, t: number): number {
 }
 
 type ViewTransitionDocument = Document & {
-  startViewTransition?: (update: () => Promise<void> | void) => { finished: Promise<void> }
+  startViewTransition?: (update: () => Promise<void> | void) => { finished: Promise<void>; skipTransition?: () => void }
 }
 
 /** The View Transitions API, when available and motion is allowed. */

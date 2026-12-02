@@ -4,8 +4,8 @@ import type { RouteLocationNormalized } from 'vue-router'
  * Shared-element page transitions: a tapped team logo or player photo flies into the header of
  * the page it opens, and back into the list when you go back.
  *
- * Elements opt in with `data-morph="team:18"` or `data-morph="player:3112335"` (TeamLogo and
- * Headshot do it themselves); page headers add `data-morph-hero`. Only one pair is named per
+ * Elements opt in with `data-morph="team:18"`, `"player:3112335"` or `"game:401910054"` (TeamLogo,
+ * Headshot and GameCard do it themselves); page headers add `data-morph-hero`. Only one pair is named per
  * navigation, and only for that transition, because a view-transition-name must be unique.
  */
 
@@ -25,6 +25,7 @@ export function morphKeyFor(route: Pick<RouteLocationNormalized, 'name' | 'param
   if (typeof id !== 'string') return null
   if (route.name === 'team') return teamMorph(id)
   if (route.name === 'player') return `player:${id}`
+  if (route.name === 'game') return `game:${id}`
   return null
 }
 
@@ -75,7 +76,8 @@ export function prepareMorph(to: RouteLocationNormalized, back: boolean): Morph 
     key = source?.dataset.morph ?? null
   } else {
     key = morphKeyFor(to)
-    source = key && click ? withKey(click.link, key)[0] : undefined
+    // The tapped link itself (a game card) or a logo or photo inside it.
+    source = key && click ? (click.link.matches(`[data-morph="${CSS.escape(key)}"]`) ? (click.link as HTMLElement) : withKey(click.link, key)[0]) : undefined
   }
   flying = null
   if (!key || !source || !inView(source)) return null

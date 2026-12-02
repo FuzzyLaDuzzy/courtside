@@ -33,7 +33,8 @@ describe('morph keys', () => {
   it('knows which pages have a header to fly into', () => {
     expect(morphKeyFor(route('team', '18'))).toBe('team:18')
     expect(morphKeyFor(route('player', '42'))).toBe('player:42')
-    expect(morphKeyFor(route('game', '401'))).toBeNull()
+    expect(morphKeyFor(route('game', '401'))).toBe('game:401')
+    expect(morphKeyFor(route('standings', ''))).toBeNull()
   })
 })
 
@@ -54,10 +55,18 @@ describe('prepareMorph', () => {
     expect(document.getElementById('header')!.style.viewTransitionName).toBe('')
   })
 
-  it('does nothing for links to pages without a header (a game card)', () => {
-    document.body.innerHTML = '<a href="/game/401"><img id="logo" data-morph="team:18"></a>'
+  it('grows a tapped game card itself into the game page, not a logo inside it', () => {
+    document.body.innerHTML = '<a id="card" href="/game/401" data-morph="game:401"><img id="logo" data-morph="team:18"></a>'
     document.getElementById('logo')!.click()
-    expect(prepareMorph(route('game', '401'), false)).toBeNull()
+    expect(prepareMorph(route('game', '401'), false)).not.toBeNull()
+    expect(document.getElementById('card')!.style.viewTransitionName).toBe('morph')
+    expect(document.getElementById('logo')!.style.viewTransitionName).toBe('')
+  })
+
+  it('does nothing for links to pages without a header', () => {
+    document.body.innerHTML = '<a href="/standings"><img id="logo" data-morph="team:18"></a>'
+    document.getElementById('logo')!.click()
+    expect(prepareMorph(route('standings', ''), false)).toBeNull()
     expect(document.getElementById('logo')!.style.viewTransitionName).toBe('')
   })
 

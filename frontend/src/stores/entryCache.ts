@@ -20,6 +20,12 @@ export interface SaveOptions {
   limit: number
 }
 
+/** Later, when the browser has nothing else to do (saving a copy is a big JSON write). */
+function whenIdle(fn: () => void): void {
+  if (typeof requestIdleCallback === 'function') requestIdleCallback(fn, { timeout: 2000 })
+  else setTimeout(fn, 200)
+}
+
 const EMPTY: Readonly<Entry<never>> = Object.freeze({ data: null, status: 'idle', error: null, updatedAt: null, saved: false })
 
 /**
@@ -55,7 +61,8 @@ export function createEntryCache<T>(fetcher: (key: string, options: { fresh: boo
         entry.updatedAt = Date.now()
         if (save) {
           if (entry.saved) showingSavedCopy(`${save.kind}:${key}`, null)
-          writeSaved(save.kind, key, data, save.limit, entry.updatedAt)
+          const savedAt = entry.updatedAt
+          whenIdle(() => writeSaved(save.kind, key, data, save.limit, savedAt))
         }
         entry.saved = false
       })

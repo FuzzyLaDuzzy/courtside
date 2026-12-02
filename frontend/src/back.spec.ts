@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { defineComponent, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import type { Router } from 'vue-router'
@@ -76,23 +76,34 @@ describe('handleBack', () => {
 })
 
 describe('back gesture preview', () => {
-  it('follows the finger, springs back when cancelled, and ends when the page changes', async () => {
-    const root = document.documentElement
+  const frame = () => new Promise((resolve) => requestAnimationFrame(resolve))
+  let main: HTMLElement
+  beforeEach(() => {
+    main = document.createElement('main')
+    main.id = 'main'
+    document.body.append(main)
+  })
+  afterEach(() => {
+    endSwipe()
+    main.remove()
+  })
+
+  it('moves the page itself with the finger, springs back when cancelled, and ends when the page changes', async () => {
     startSwipe('right')
-    expect(root.classList.contains('back-swiping')).toBe(true)
-    expect(root.style.getPropertyValue('--back-dir')).toBe('-1')
+    expect(main.classList.contains('is-swiping')).toBe(true)
     swipeProgress(0.4)
-    await new Promise((resolve) => requestAnimationFrame(resolve))
-    expect(root.style.getPropertyValue('--back-progress')).toBe('0.4')
+    await frame()
+    expect(main.style.transform).toBe('translateX(-8.0px) scale(0.9600)') // away from the right edge
+    expect(document.documentElement.getAttribute('style') ?? '').not.toContain('--back') // nothing page-wide
 
     settleSwipe()
-    expect(root.classList.contains('back-settling')).toBe(true)
-    expect(root.style.getPropertyValue('--back-progress')).toBe('0')
+    expect(main.classList.contains('is-settling')).toBe(true)
+    expect(main.style.transform).toBe('')
     endSwipe()
-    expect(root.classList.contains('back-swiping')).toBe(false)
+    expect(main.classList.contains('is-swiping')).toBe(false)
     swipeProgress(0.9) // no gesture running: ignored
-    await new Promise((resolve) => requestAnimationFrame(resolve))
-    expect(root.style.getPropertyValue('--back-progress')).toBe('0')
+    await frame()
+    expect(main.style.transform).toBe('')
   })
 
   it('back that closes a dialog springs the page back instead of leaving it shrunk', () => {
@@ -105,9 +116,9 @@ describe('back gesture preview', () => {
         },
       }),
     )
-    document.documentElement.classList.add('back-swiping')
+    startSwipe('left')
     expect(handleBack(fakeRouter('/teams/18'))).toBe(true)
-    expect(document.documentElement.classList.contains('back-settling')).toBe(true)
+    expect(main.classList.contains('is-settling')).toBe(true)
     wrapper.unmount()
   })
 })

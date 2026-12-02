@@ -58,6 +58,7 @@ describe('createEntryCache', () => {
       await pending
       expect(cache.get('k')).toMatchObject({ data: 'fresh', status: 'ready', saved: false })
       expect(oldestSavedCopy.value).toBeNull()
+      await new Promise((resolve) => setTimeout(resolve, 250)) // saved once the browser is idle
       expect(readSaved('test', 'k')?.data).toBe('fresh')
     })
 

@@ -120,7 +120,7 @@ const errorCopy = computed(() => {
 
     <div class="mb-4 hidden lg:block"><BackButton /></div>
 
-    <GameSkeleton v-if="!detail && entry.status !== 'error'" :transition-name="`game-${id}`" />
+    <GameSkeleton v-if="!detail && entry.status !== 'error'" :morph="`game:${id}`" />
 
     <StateMessage
       v-else-if="!detail"

@@ -1,4 +1,4 @@
-import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onActivated, onBeforeUnmount, onDeactivated, onMounted, ref } from 'vue'
 
 interface Options {
   /** Pull distance (px, after resistance) that triggers a refresh. */
@@ -49,18 +49,28 @@ export function usePullToRefresh(onRefresh: () => Promise<unknown>, { threshold 
     }
   }
 
-  onMounted(() => {
+  // Listening only while the page is on screen (a kept-alive page is built but hidden).
+  let listening = false
+  const listen = () => {
+    if (listening) return
+    listening = true
     window.addEventListener('touchstart', onStart, { passive: true })
     window.addEventListener('touchmove', onMove, { passive: false })
     window.addEventListener('touchend', onEnd)
     window.addEventListener('touchcancel', onEnd)
-  })
-  onBeforeUnmount(() => {
+  }
+  const stop = () => {
+    if (!listening) return
+    listening = false
     window.removeEventListener('touchstart', onStart)
     window.removeEventListener('touchmove', onMove)
     window.removeEventListener('touchend', onEnd)
     window.removeEventListener('touchcancel', onEnd)
-  })
+  }
+  onMounted(listen)
+  onActivated(listen)
+  onDeactivated(stop)
+  onBeforeUnmount(stop)
 
   const progress = computed(() => Math.min(1, distance.value / threshold))
   return { distance, refreshing, progress, threshold }

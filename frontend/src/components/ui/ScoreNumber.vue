@@ -1,28 +1,37 @@
 <script setup lang="ts">
 import { ref, watch } from 'vue'
 import { prefersReducedMotion } from '@/lib/motion'
-import { rollTo } from '@/lib/scoreRoll'
 
 /**
- * A score that ticks when it changes (live games): each digit rolls forward like an odometer
- * (…8, 9, 0, 1 rather than back down) and the points just scored float up above it.
- * The digits stay real text, so screen readers, copy and tests get the plain number.
+ * A score that ticks when it changes (live games): each digit that changes slides out as the new
+ * one slides in (upward when the score rises), and the points just scored float up above it.
+ *
+ * Every digit is plain text in its own box and moves by its own height (percentages, not em), so it
+ * lines up at any text size: Android scales the app's text with the phone's font-size setting.
  */
 const props = defineProps<{ value: number | null }>()
 
 interface Column {
-  /** 0 for ones, 1 for tens… (the key, so a column keeps its element while it rolls). */
+  /** 0 for ones, 1 for tens… (the key, so a column keeps its box while it changes). */
   place: number
-  digit: number
-  /** Where the strip (0-9 three times over) sits: `digit` when settled, further along while rolling past 9. */
-  pos: number
-  /** Jump without animating (back to the strip's first cycle). */
-  snap: boolean
+  digit: string
+  /** The digit sliding out, while it does. */
+  old: string | null
+  up: boolean
+  /** Bumped on every change, to restart the slide. */
+  turn: number
 }
 
-function columnsFor(value: number): Column[] {
-  const digits = String(value).split('').map(Number)
-  return digits.map((digit, i) => ({ place: digits.length - 1 - i, digit, pos: digit, snap: false }))
+function columnsFor(value: number, previous?: Map<number, Column>, up = true): Column[] {
+  const digits = String(value).split('')
+  return digits.map((digit, i) => {
+    const place = digits.length - 1 - i
+    const before = previous?.get(place)
+    if (!previous) return { place, digit, old: null, up, turn: 0 }
+    if (!before) return { place, digit, old: '', up, turn: 1 } // a new column (99 -> 101) slides in
+    if (before.digit === digit) return before
+    return { place, digit, old: before.digit, up, turn: before.turn + 1 }
+  })
 }
 
 const columns = ref<Column[]>(props.value == null ? [] : columnsFor(props.value))
@@ -34,42 +43,29 @@ watch(
   (now, before) => {
     if (now == null) return void (columns.value = [])
     if (before == null || now === before || prefersReducedMotion()) return void (columns.value = columnsFor(now))
-    const forward = now > before
-    const previous = new Map(columns.value.map((c) => [c.place, c]))
-    columns.value = columnsFor(now).map((column) => {
-      const old = previous.get(column.place)
-      if (!old) return column
-      if (old.digit === column.digit) return { ...column, pos: old.pos }
-      return { ...column, pos: rollTo(old.pos, column.digit, forward) }
-    })
-    if (forward) {
+    columns.value = columnsFor(now, new Map(columns.value.map((c) => [c.place, c])), now > before)
+    if (now > before) {
       gained.value = now - before
       gainKey.value++
     }
   },
 )
-
-/** After rolling past 9, move the strip back to its first cycle without animating. */
-function settle(column: Column) {
-  if (column.pos < 10) return
-  column.snap = true
-  column.pos = column.digit
-  requestAnimationFrame(() => requestAnimationFrame(() => (column.snap = false)))
-}
 </script>
 
 <template>
   <span class="score-roll" :class="gained ? 'is-gaining' : ''" data-testid="score">
     <template v-if="value == null">–</template>
-    <span
-      v-for="column in columns"
-      :key="column.place"
-      class="score-digit"
-      :class="column.snap ? 'score-digit-snap' : ''"
-      :style="{ '--pos': column.pos }"
-      @transitionend="settle(column)"
-      >{{ column.digit }}</span
-    >
+    <span v-for="column in columns" :key="column.place" class="score-digit" :class="column.up ? '' : 'is-down'">
+      <span :key="column.turn" class="score-digit-now" :class="column.turn ? 'is-new' : ''">{{ column.digit }}</span>
+      <span
+        v-if="column.old !== null"
+        :key="`old-${column.turn}`"
+        class="score-digit-old"
+        :data-digit="column.old"
+        aria-hidden="true"
+        @animationend="column.old = null"
+      />
+    </span>
     <span v-if="gained" :key="gainKey" class="score-gain" :data-gain="`+${gained}`" aria-hidden="true" @animationend="gained = 0" />
   </span>
 </template>

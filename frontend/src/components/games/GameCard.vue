@@ -39,7 +39,7 @@ const ariaLabel = computed(() => {
   <RouterLink
     :to="{ name: 'game', params: { id: game.id } }"
     class="glass lift group relative block overflow-hidden rounded-2xl"
-    :style="{ viewTransitionName: `game-${game.id}` }"
+    :data-morph="`game:${game.id}`"
     :aria-label="ariaLabel"
     data-testid="game-card"
   >

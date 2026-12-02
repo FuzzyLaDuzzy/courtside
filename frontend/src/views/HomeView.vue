@@ -7,6 +7,7 @@ import GameCard from '@/components/games/GameCard.vue'
 import GameCardSkeleton from '@/components/games/GameCardSkeleton.vue'
 import StateMessage from '@/components/ui/StateMessage.vue'
 import UiButton from '@/components/ui/UiButton.vue'
+import { useOnReturn } from '@/composables/useOnReturn'
 import { usePolling } from '@/composables/usePolling'
 import { usePullToRefresh } from '@/composables/usePullToRefresh'
 import { formatDay, isDay, leagueToday, localTimeZone, relativeDay, shiftDay } from '@/lib/dates'
@@ -46,6 +47,11 @@ watch(
   { immediate: true },
 )
 onMounted(() => void store.loadCalendar())
+// Kept built between visits: shown again, catch up with the day and its scores.
+useOnReturn(() => {
+  refreshToday()
+  return store.load(selected.value)
+})
 
 // Fetch (and so save on the device) tomorrow's schedule too: the first visit tomorrow then shows
 // its games at once, even while a sleeping server wakes up.

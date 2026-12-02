@@ -78,35 +78,44 @@ export function goBack(router: Router): boolean {
 
 // ------------------------------------------------------------- back gesture preview
 
-const root = () => document.documentElement
+// The page itself is moved (a transform on #main), not a style variable on the document: a
+// variable on <html> would make the browser restyle the whole page on every frame of the swipe.
+const page = () => document.getElementById('main')
+let swiping = false
+let direction = 1
 let swipeFrame = 0
 let settleTimer: ReturnType<typeof setTimeout> | undefined
 
-/** The finger leaves the edge: the page starts to shrink toward it. */
+/** The finger leaves the edge: the page starts to shrink away from it. */
 export function startSwipe(edge: 'left' | 'right'): void {
-  if (prefersReducedMotion()) return
+  const main = page()
+  if (!main || prefersReducedMotion()) return
   clearTimeout(settleTimer)
-  const style = root().style
-  style.setProperty('--back-dir', edge === 'right' ? '-1' : '1')
-  style.setProperty('--back-progress', '0')
+  swiping = true
+  direction = edge === 'right' ? -1 : 1
   // Shrink around the middle of what's on screen, wherever the page is scrolled.
-  style.setProperty('--back-origin-y', `${Math.round(window.scrollY + window.innerHeight / 2)}px`)
-  root().classList.remove('back-settling')
-  root().classList.add('back-swiping')
+  main.style.transformOrigin = `50% ${Math.round(window.scrollY + window.innerHeight / 2)}px`
+  main.classList.remove('is-settling')
+  main.classList.add('is-swiping')
 }
 
 export function swipeProgress(progress: number): void {
-  if (!root().classList.contains('back-swiping')) return
+  if (!swiping) return
+  const amount = Math.min(1, Math.max(0, progress))
   cancelAnimationFrame(swipeFrame)
-  swipeFrame = requestAnimationFrame(() => root().style.setProperty('--back-progress', String(Math.min(1, Math.max(0, progress)))))
+  swipeFrame = requestAnimationFrame(() => {
+    const main = page()
+    if (main) main.style.transform = `translateX(${(direction * amount * 20).toFixed(1)}px) scale(${(1 - amount * 0.1).toFixed(4)})`
+  })
 }
 
 /** Let go without going back (or back closed a dialog): the page springs back. */
 export function settleSwipe(): void {
-  if (!root().classList.contains('back-swiping')) return
+  const main = page()
+  if (!swiping || !main) return
   cancelAnimationFrame(swipeFrame)
-  root().classList.add('back-settling')
-  root().style.setProperty('--back-progress', '0')
+  main.classList.add('is-settling')
+  main.style.transform = ''
   settleTimer = setTimeout(endSwipe, 260)
 }
 
@@ -114,7 +123,13 @@ export function settleSwipe(): void {
 export function endSwipe(): void {
   cancelAnimationFrame(swipeFrame)
   clearTimeout(settleTimer)
-  root().classList.remove('back-swiping', 'back-settling')
+  if (!swiping) return
+  swiping = false
+  const main = page()
+  if (!main) return
+  main.classList.remove('is-swiping', 'is-settling')
+  main.style.transform = ''
+  main.style.transformOrigin = ''
 }
 
 // ---------------------------------------------------------------------- Android

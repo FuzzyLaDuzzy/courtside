@@ -6,7 +6,7 @@ const route = useRoute()
 </script>
 
 <template>
-  <nav class="glass-bar pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line" aria-label="Main">
+  <nav class="glass-bar pb-safe fixed inset-x-0 bottom-0 z-30 border-t border-line" style="view-transition-name: tab-bar" aria-label="Main">
     <ul class="mx-auto grid max-w-lg grid-cols-5">
       <li v-for="item in MOBILE_TABS" :key="item.tab">
         <RouterLink

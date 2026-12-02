@@ -13,7 +13,7 @@ const ai = useAiStore()
 </script>
 
 <template>
-  <header class="glass-bar pt-safe sticky top-0 z-20 border-b border-line">
+  <header class="glass-bar pt-safe sticky top-0 z-20 border-b border-line" style="view-transition-name: top-bar">
     <div class="flex h-14 items-center justify-between gap-3 px-4 sm:px-6">
       <div class="flex min-w-0 items-center gap-2.5">
         <BackButton v-if="route.meta.detail" icon-only />

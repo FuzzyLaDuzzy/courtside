@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useOnReturn } from '@/composables/useOnReturn'
 import { RefreshCw, TriangleAlert, WifiOff } from '@lucide/vue'
 import { computed, onMounted, ref } from 'vue'
 import StandingsNav from '@/components/standings/StandingsNav.vue'
@@ -13,6 +14,7 @@ import { useLeagueStore } from '@/stores/league'
 
 const league = useLeagueStore()
 onMounted(() => void league.loadStandings())
+useOnReturn(() => league.loadStandings())
 
 const entry = computed(() => league.standings)
 const conferences = computed(() => entry.value.data?.conferences ?? [])

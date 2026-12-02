@@ -15,6 +15,9 @@ useSettingsStore() // applies the saved theme
 void useAiStore().loadStatus() // AI features appear once the server says they're on
 const { online } = usePwa()
 
+/** The tab pages, kept built between visits (each one pauses its live updates while hidden). */
+const KEPT = ['HomeView', 'TeamsView', 'PlayersView', 'StandingsView', 'FavoritesView']
+
 const savedAgo = computed(() => {
   const at = oldestSavedCopy.value
   if (at === null) return null
@@ -59,10 +62,15 @@ const savedAgo = computed(() => {
       </div>
     </Transition>
     <main id="main" class="mx-auto w-full max-w-[1680px] flex-1 px-4 pt-5 sm:px-6 lg:px-10 lg:pt-10">
+      <!-- Tab pages stay built between visits, so switching tabs only reattaches them. -->
       <RouterView v-slot="{ Component, route }">
-        <component :is="Component" v-if="supportsViewTransitions" :key="route.path" />
-        <Transition v-else name="page" mode="out-in">
+        <KeepAlive v-if="supportsViewTransitions" :include="KEPT" :max="KEPT.length">
           <component :is="Component" :key="route.path" />
+        </KeepAlive>
+        <Transition v-else name="page" mode="out-in">
+          <KeepAlive :include="KEPT" :max="KEPT.length">
+            <component :is="Component" :key="route.path" />
+          </KeepAlive>
         </Transition>
       </RouterView>
     </main>

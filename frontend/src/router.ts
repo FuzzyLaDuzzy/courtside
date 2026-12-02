@@ -108,6 +108,9 @@ const historyPosition = (): number | undefined => {
   return typeof value === 'number' ? value : undefined
 }
 
+/** The page transition still running, if any. */
+let running: { skipTransition?: () => void } | null = null
+
 /*
  * Page changes run inside a View Transition when the browser supports it: the old
  * page is captured, the navigation finishes, and the new page animates in (see
@@ -117,9 +120,16 @@ const historyPosition = (): number | undefined => {
 router.beforeResolve((to, from) => {
   const back = takeGoingBack() || (historyPosition() ?? position) < position
   document.documentElement.dataset.nav = back ? 'back' : 'forward'
+  // Tapped again before the last page finished animating in: finish it now rather than wait.
+  running?.skipTransition?.()
+  // After the first page, the page transition is the entrance: items stop rising in one by one
+  // (main.css), which would otherwise keep the browser restyling the page through each change.
+  if (from.matched.length) document.documentElement.classList.add('settled')
   const start = viewTransitions()
   if (!start || !from.matched.length || to.path === from.path) return
   const morph = prepareMorph(to, back)
+  const main = document.getElementById('main')
+  main?.classList.add('is-changing')
   return new Promise<void>((resolve) => {
     // The browser starts the transition on its next frame; a page that isn't drawing frames
     // (in the background) would never get there, so never hold the navigation for long.
@@ -136,7 +146,16 @@ router.beforeResolve((to, from) => {
       await rendered
       await morph?.attach()
     })
-    void transition.finished.catch(() => {}).finally(() => morph?.done())
+    running = transition
+    void transition.finished
+      .catch(() => {})
+      .finally(() => {
+        if (running === transition) {
+          running = null
+          main?.classList.remove('is-changing')
+        }
+        morph?.done()
+      })
   })
 })
 

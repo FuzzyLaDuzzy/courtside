@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useOnReturn } from '@/composables/useOnReturn'
 import { RefreshCw, Search, TriangleAlert } from '@lucide/vue'
 import { computed, onMounted } from 'vue'
 import LeaderCard from '@/components/player/LeaderCard.vue'
@@ -15,6 +16,7 @@ const league = useLeagueStore()
 const favorites = useFavoritesStore()
 const settings = useSettingsStore()
 onMounted(() => void league.loadLeaders())
+useOnReturn(() => league.loadLeaders())
 
 const entry = computed(() => league.leaders)
 const categories = computed(() => entry.value.data?.categories ?? [])

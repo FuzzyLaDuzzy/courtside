@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useOnReturn } from '@/composables/useOnReturn'
 import { RefreshCw, Swords, TriangleAlert } from '@lucide/vue'
 import { computed, onMounted } from 'vue'
 import type { StandingsEntry } from '@/api/types'
@@ -17,6 +18,7 @@ const league = useLeagueStore()
 const favorites = useFavoritesStore()
 const settings = useSettingsStore()
 onMounted(() => void league.loadStandings())
+useOnReturn(() => league.loadStandings())
 
 const entry = computed(() => league.standings)
 /** Conferences, teams in alphabetical order (standings has the ranked view). */

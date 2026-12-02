@@ -56,7 +56,8 @@ const facts = computed(() =>
   <section
     class="glass relative overflow-hidden rounded-3xl"
     aria-label="Scoreboard"
-    :style="{ viewTransitionName: `game-${game.id}` }"
+    :data-morph="`game:${game.id}`"
+    data-morph-hero
   >
     <div class="pointer-events-none absolute inset-0" :style="{ background: wash }" aria-hidden="true" />
     <div class="relative px-3 pt-5 pb-5 sm:px-8 sm:pt-7 sm:pb-6">

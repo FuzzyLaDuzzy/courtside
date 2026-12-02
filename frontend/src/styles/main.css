@@ -248,9 +248,36 @@
 
 /* ---------------------------------------------------------- page transitions */
 
-/* Browsers with View Transitions: the page content slides, everything else stays. */
+/* Browsers with View Transitions: the page content slides, everything else stays.
+   Only the page and the bars are captured, not a full-screen image of the whole app
+   (except for the theme switch, which reveals the whole screen). */
+:root:not(.theme-switching) {
+  view-transition-name: none;
+}
+
 #main {
   view-transition-name: page;
+}
+
+/* The bars stay on top of the page while it moves, as they are on screen. */
+::view-transition-group(top-bar),
+::view-transition-group(tab-bar) {
+  z-index: 2;
+  animation: none;
+}
+
+::view-transition-group(tab-pill) {
+  z-index: 3;
+}
+
+::view-transition-old(top-bar),
+::view-transition-old(tab-bar) {
+  display: none;
+}
+
+::view-transition-new(top-bar),
+::view-transition-new(tab-bar) {
+  animation: none;
 }
 
 ::view-transition-old(page) {
@@ -270,25 +297,20 @@
   animation-name: page-in-back;
 }
 
-/* Android back gesture (src/back.ts): while the finger moves, the page shrinks and slides
-   away from the edge it started at; letting go goes back, swiping away springs it back. */
-.back-swiping #main {
+/* Android back gesture (src/back.ts): while the finger moves, the page (moved by a transform
+   set straight on #main) shrinks and slides away from the edge; letting go goes back,
+   swiping away springs it back. Only the transform changes per frame: no repaints. */
+#main.is-swiping {
   overflow: clip;
   background: var(--c-canvas);
-  box-shadow:
-    0 0 0 1px var(--c-line),
-    0 1.5rem 4rem rgb(0 0 0 / 0.35);
-  border-radius: calc(var(--back-progress, 0) * 2rem);
-  transform-origin: 50% var(--back-origin-y, 50vh);
-  transform: translateX(calc(var(--back-dir, 1) * var(--back-progress, 0) * 1.25rem))
-    scale(calc(1 - var(--back-progress, 0) * 0.1));
+  border-radius: 1.5rem;
+  box-shadow: 0 0 0 1px var(--c-line);
   will-change: transform;
+  transition: border-radius 0.15s ease-out;
 }
 
-.back-settling #main {
-  transition:
-    transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1),
-    border-radius 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
+#main.is-settling {
+  transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
 /* A team logo or player photo flying into the page it opens, and back (lib/morph.ts). */
@@ -389,6 +411,18 @@
   animation-delay: calc(min(var(--i, 0), 12) * 40ms);
 }
 
+/* Only on the first page the app shows. After that the page transition is the entrance
+   (router.ts adds .settled): items rising one by one on every page change kept the browser
+   restyling and repainting the page through each transition, which made it stutter on phones. */
+.settled .rise {
+  animation: none;
+}
+
+/* Pulsing live dots hold still while a page changes, for the same reason. */
+#main.is-changing .animate-ping {
+  animation-play-state: paused;
+}
+
 /* Game grids: enter staggered, leave fading, slide when the order changes. */
 .cards-enter-active {
   animation: rise 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -431,8 +465,9 @@
 
 /* ------------------------------------------------------------ data motion */
 
-/* Live score tick (ScoreNumber.vue): each digit is real text kept invisible for its width and
-   baseline, with a strip of digits (0-9 three times) drawn over it that rolls to the new digit. */
+/* Live score tick (ScoreNumber.vue): a digit that changes slides out as the new one slides in.
+   Both are plain text in the digit's own box and move by their own height (%, not em), so they
+   line up at any text size (Android scales text with the phone's font-size setting). */
 .score-roll {
   position: relative;
   display: inline-block;
@@ -446,26 +481,58 @@
 .score-digit {
   position: relative;
   display: inline-block;
-  line-height: 1;
-  -webkit-text-fill-color: transparent;
-  clip-path: inset(0 -0.1em);
+  clip-path: inset(0 -0.15em);
 }
 
-.score-digit::before {
-  content: '0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 0\A 1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9';
+.score-digit-now {
+  display: inline-block;
+}
+
+.score-digit-now.is-new {
+  animation: digit-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.score-digit-old {
   position: absolute;
-  inset-inline: 0;
-  top: 0;
-  line-height: 1;
+  inset: 0;
   text-align: center;
-  white-space: pre;
-  -webkit-text-fill-color: currentColor;
-  transform: translateY(calc(var(--pos, 0) * -1em));
-  transition: transform 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: digit-out 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) forwards;
 }
 
-.score-digit-snap::before {
-  transition: none;
+.score-digit-old::before {
+  content: attr(data-digit);
+}
+
+.is-down > .score-digit-now.is-new {
+  animation-name: digit-in-down;
+}
+
+.is-down > .score-digit-old {
+  animation-name: digit-out-down;
+}
+
+@keyframes digit-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes digit-out {
+  to {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes digit-in-down {
+  from {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes digit-out-down {
+  to {
+    transform: translateY(100%);
+  }
 }
 
 /* The points just scored, floating up above the score. */

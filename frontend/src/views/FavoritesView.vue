@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useOnReturn } from '@/composables/useOnReturn'
 import { Star } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import GameCard from '@/components/games/GameCard.vue'
@@ -19,12 +20,16 @@ const favorites = useFavoritesStore()
 const scoreboard = useScoreboardStore()
 const settings = useSettingsStore()
 
-const today = leagueToday()
+const today = ref(leagueToday())
 onMounted(() => {
-  if (favorites.count) void scoreboard.load(today)
+  if (favorites.count) void scoreboard.load(today.value)
+})
+useOnReturn(() => {
+  today.value = leagueToday()
+  if (favorites.count) void scoreboard.load(today.value)
 })
 
-const todayEntry = computed(() => scoreboard.get(today))
+const todayEntry = computed(() => scoreboard.get(today.value))
 const todaysGames = computed(() =>
   sortGames(todayEntry.value.data?.games ?? []).filter((g) => involvesTeam(g, favorites.followedTeams)),
 )
