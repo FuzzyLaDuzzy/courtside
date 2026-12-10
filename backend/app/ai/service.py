@@ -31,12 +31,14 @@ class AIService:
         chat: Chat | None,
         cache: TTLCache,
         limiter: AskLimiter,
+        story_limiter: AskLimiter,
         now: Callable[[], datetime] = lambda: datetime.now(UTC),
     ) -> None:
         self.stats = stats
         self.chat = chat
         self.cache = cache
         self.limiter = limiter
+        self.story_limiter = story_limiter
         self._now = now
 
     def status(self) -> AIStatus:
@@ -51,7 +53,7 @@ class AIService:
 
     # ------------------------------------------------------------------ stories
 
-    async def game_story(self, game_id: str) -> CacheResult[GameStory]:
+    async def game_story(self, game_id: str, visitor: str) -> CacheResult[GameStory]:
         chat = self._require()
         detail = (await self.stats.game(game_id)).value
         state = detail.game.status.state
@@ -60,6 +62,9 @@ class AIService:
         kind: StoryKind = "recap" if state == "post" else "live" if state == "in" else "preview"
 
         async def load() -> tuple[GameStory, int]:
+            # Only writing counts: a cached story is free. When the limit is hit, the
+            # cache serves the last story it had (a live take a few minutes old).
+            self.story_limiter.check(visitor)
             text = await chat.complete(prompts.STORY_SYSTEM[kind], prompts.game_facts(detail))
             story = GameStory(
                 game_id=game_id, kind=kind, text=text, model=chat.model, generated_at=self._now()
@@ -73,12 +78,12 @@ class AIService:
     async def ask(self, request: AskRequest, visitor: str) -> AskAnswer:
         chat = self._require()
         question = " ".join(request.question.split())
-        self.limiter.check(visitor)
 
         ids = f"{request.game_id}|{request.player_id}|{request.team_id}"
         key = "ai:ask:" + hashlib.sha1(f"{question.lower()}|{ids}".encode()).hexdigest()
 
         async def load() -> tuple[AskAnswer, int]:
+            self.limiter.check(visitor)  # only questions the model answers count
             context, sources = await self._context(request)
             user = "\n\n".join(context) + f"\n\nQuestion: {question}"
             answer = await chat.complete(prompts.ASK_SYSTEM, user, max_tokens=400, temperature=0.3)

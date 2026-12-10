@@ -53,7 +53,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             if chat:
                 logging.getLogger(__name__).info("AI enabled: %s / %s", chat.provider, chat.model)
             limiter = AskLimiter(settings.ai_ask_per_minute, settings.ai_ask_per_day)
-            app.state.ai = AIService(app.state.service, chat, cache, limiter)
+            story_limiter = AskLimiter(settings.ai_story_per_minute, settings.ai_story_per_day)
+            app.state.ai = AIService(app.state.service, chat, cache, limiter, story_limiter)
             warm = asyncio.create_task(app.state.service.warm()) if settings.warm_cache else None
             yield
             if warm:

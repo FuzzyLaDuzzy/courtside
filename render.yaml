@@ -14,3 +14,7 @@ services:
       # Origins of the Android app (Capacitor WebView).
       - key: COURTSIDE_CORS_ORIGINS
         value: '["https://localhost", "http://localhost", "capacitor://localhost"]'
+      # The visitor's real IP, for AI rate limits. Cloudflare (in front of every Render web
+      # service) writes this header itself; X-Forwarded-For starts with whatever the visitor sent.
+      - key: COURTSIDE_CLIENT_IP_HEADER
+        value: CF-Connecting-IP

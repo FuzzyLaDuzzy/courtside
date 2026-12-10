@@ -131,6 +131,15 @@ def test_daily_cap_resets_next_day():
     limiter.check("c")
 
 
+def test_one_visitor_gets_a_fifth_of_the_day():
+    limiter = AskLimiter(per_minute=100, per_day=10)
+    limiter.check("a")
+    limiter.check("a")
+    with pytest.raises(RateLimited):
+        limiter.check("a")
+    limiter.check("b")  # the rest of the day is still there for everyone else
+
+
 # --------------------------------------------------------------- fact sheets
 
 
@@ -235,6 +244,35 @@ def test_ask_rate_limit(ai_client):
     blocked = ai_client.post("/api/ask", json={"question": "One more?"})
     assert blocked.status_code == 429
     assert int(blocked.headers["retry-after"]) >= 1
+
+
+def test_repeated_question_is_free(ai_client):
+    for _ in range(5):  # answered once, then from the cache: only the first counts
+        assert ai_client.post("/api/ask", json={"question": "Who leads the East?"}).status_code == 200
+
+
+def test_story_writing_is_limited():
+    app = create_app(settings(fixtures_dir=FIXTURES, ai_provider="fake", ai_story_per_minute=1))
+    with TestClient(app) as client:
+        assert client.get("/api/games/401909326/story").status_code == 200
+        assert client.get("/api/games/401910046/story").status_code == 429
+        assert client.get("/api/games/401909326/story").status_code == 200  # already written: free
+
+
+@pytest.mark.parametrize(("header", "separate"), [(None, False), ("CF-Connecting-IP", True)])
+def test_visitor_ip_header_is_trusted_only_when_configured(header, separate):
+    app = create_app(
+        settings(fixtures_dir=FIXTURES, ai_provider="fake", ai_ask_per_minute=1, client_ip_header=header)
+    )
+    with TestClient(app) as client:
+
+        def ask(question: str, ip: str) -> int:
+            return client.post(
+                "/api/ask", json={"question": question}, headers={"CF-Connecting-IP": ip}
+            ).status_code
+
+        assert ask("First question?", "1.1.1.1") == 200
+        assert ask("Second question?", "2.2.2.2") == (200 if separate else 429)
 
 
 def test_ai_off():
