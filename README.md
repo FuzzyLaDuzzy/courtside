@@ -97,7 +97,17 @@ On the free plan the service sleeps after ~15 minutes without visitors, and the 
 
 ### Android APK
 
-`frontend/android` is a [Capacitor](https://capacitorjs.com) project that bundles the web app. Point it at your deployed API and build:
+`frontend/android` is a [Capacitor](https://capacitorjs.com) project that bundles the web app.
+
+**Get a build from GitHub Actions** (no Android Studio needed): in the repository's **Actions** tab pick **Android APK** → **Run workflow**. When it finishes, the run's page has an `app-debug` artifact (a zip with `app-debug.apk`); copy the APK to the phone and open it to install (allow installs from that app when Android asks). Pushing a tag such as `v1.2.0` also builds it and attaches the APK to a GitHub Release for that tag. Builds talk to `https://courtside-ik18.onrender.com/api`; set the repository variable `ANDROID_API_BASE` (e.g. `https://<service>.onrender.com/api`) to use another deploy.
+
+Android installs a new build over the old one (keeping the app's saved data) only if both are signed with the same key. Each build's version code is its run number, but without a saved key every run signs with a new one, and the old app has to be uninstalled first. To sign every build the same way, save a debug key as the repository secret `ANDROID_DEBUG_KEYSTORE` (Settings → Secrets and variables → Actions). Using the key Android Studio made on your computer also lets Actions builds install over the ones you built yourself. This PowerShell line copies it, base64-encoded, for pasting as the secret's value:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\.android\debug.keystore")) | Set-Clipboard
+```
+
+**Or build it yourself**: point it at your deployed API and build:
 
 ```sh
 cd frontend
