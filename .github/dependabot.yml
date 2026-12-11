@@ -1,0 +1,32 @@
+# Weekly update PRs. Minor and patch bumps come grouped in one PR per ecosystem;
+# each major bump gets its own PR, since those can need code changes.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    ignore:
+      # Capacitor majors change the Android project (Gradle, SDK levels): upgrade by hand
+      # with an Android build to test on.
+      - dependency-name: "@capacitor/*"
+        update-types: [version-update:semver-major]
+
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]
