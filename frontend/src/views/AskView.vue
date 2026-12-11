@@ -69,7 +69,6 @@ const suggestions = computed(() => {
 // ---------------------------------------------------------------- asking
 
 const draft = ref('')
-const input = ref<HTMLTextAreaElement | null>(null)
 const list = ref<HTMLElement | null>(null)
 const thinking = computed(() => ai.conversation.some((e) => e.status === 'thinking'))
 const canSend = computed(() => draft.value.trim().length >= 3 && !thinking.value)
@@ -194,7 +193,6 @@ function failure(exchange: Exchange): string {
               </button>
             </span>
             <textarea
-              ref="input"
               v-model="draft"
               rows="1"
               maxlength="300"

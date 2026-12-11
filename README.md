@@ -199,7 +199,7 @@ Single container (what Render runs): `docker build -t courtside . && docker run 
 
 ## Local development
 
-Requirements: Python 3.12+, Node 20.13+ (Node 22 LTS recommended).
+Requirements: Python 3.12+, Node 22.22+ or 24.15+.
 
 **API** (port 8765):
 
