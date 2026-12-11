@@ -1,5 +1,6 @@
-# Weekly update PRs. Minor and patch bumps come grouped in one PR per ecosystem;
-# each major bump gets its own PR, since those can need code changes.
+# Weekly update PRs. Frontend: minor and patch bumps come grouped in one PR, and each
+# major bump gets its own PR, since those can need code changes. Backend and Actions:
+# one PR each for everything.
 version: 2
 updates:
   - package-ecosystem: npm
@@ -14,14 +15,22 @@ updates:
       # with an Android build to test on.
       - dependency-name: "@capacitor/*"
         update-types: [version-update:semver-major]
+      # typescript-eslint supports TypeScript below 6.1 only. Remove this once it supports 7.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+      # Node's types follow the Node version the app runs on (22, as in CI and Docker).
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
 
   - package-ecosystem: pip
     directory: /backend
     schedule:
       interval: weekly
     groups:
-      minor-and-patch:
-        update-types: [minor, patch]
+      # All in one PR: only a handful of packages, and CI tests the lot. (Grouping by
+      # update type left 0.x and calendar-versioned packages like tzdata in separate PRs.)
+      backend:
+        patterns: ["*"]
 
   - package-ecosystem: github-actions
     directory: /
