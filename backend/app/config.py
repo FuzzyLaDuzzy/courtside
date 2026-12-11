@@ -60,7 +60,15 @@ class Settings(BaseSettings):
     ai_model: str | None = None
     ai_timeout: float = 30.0
     ai_ask_per_minute: int = 6  # per visitor
-    ai_ask_per_day: int = 200  # whole server: protects a free quota
+    ai_ask_per_day: int = 200  # whole server: protects a free quota (one visitor: a fifth of it)
+    # Game stories the model writes (a story already written is served from the cache for free).
+    ai_story_per_minute: int = 10  # per visitor
+    ai_story_per_day: int = 500  # whole server
+
+    # Request header holding the visitor's real IP, set by the proxy in front of the app and
+    # never passed through from the visitor (Render: "CF-Connecting-IP"). Unset = the
+    # connecting address. Used to rate-limit AI calls per visitor.
+    client_ip_header: str | None = None
 
 
 @lru_cache

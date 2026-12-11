@@ -92,7 +92,8 @@ The repository includes a [Render](https://render.com) Blueprint (`render.yaml`)
 
 On the free plan the service sleeps after ~15 minutes without visitors, and the next visit waits up to a minute while it starts again. Two things keep that out of the way:
 
-- **A scheduled ping** (`.github/workflows/keep-awake.yml`) calls `/api/health` every 10 minutes so the server stays awake. Running all month uses about 744 of the 750 free hours a Render workspace gets, so it fits if this is the workspace's only free web service. GitHub sometimes starts scheduled runs late, and turns schedules off after 60 days without a commit (turn it back on in the Actions tab). For another deploy, set the repository variable `KEEP_AWAKE_URL`.
+- **A ping every 10 minutes** keeps the server awake. Use a free uptime service for it: [cron-job.org](https://cron-job.org) or [UptimeRobot](https://uptimerobot.com) → new job/monitor → `https://<service>.onrender.com/api/health`, every 10 minutes. Running all month uses about 744 of the 750 free hours a Render workspace gets, so it fits if this is the workspace's only free web service.
+  The repository also has a GitHub Actions ping (`.github/workflows/keep-awake.yml`), but only as a backup: GitHub treats scheduled runs as low priority and skips most of them (in December 2026 it ran 1 to 4 times a day instead of 144), so on its own the server is asleep for most visits. GitHub also turns schedules off after 60 days without a commit (turn it back on in the Actions tab). For another deploy, set the repository variable `KEEP_AWAKE_URL`.
 - **Data saved on the device**: each screen keeps its last data (scores for recent days, standings, leaders, teams, recent games and players) and shows it at once on the next visit, then swaps in fresh data when the server answers. If that takes long, the app says it is waking the server and how old the saved data is. Home also saves tomorrow's schedule, so the first visit of the day has the day's games straight away.
 
 ### Android APK
@@ -138,7 +139,8 @@ How it stays inside a free quota:
 
 - The model only receives a compact fact sheet built from Courtside's own data (box score, standings, league leaders, recent games) and is told to use nothing else, so prompts are small and answers stick to real numbers.
 - Stories are cached on the server: a finished game's recap is written once and kept for a week, a preview for 6 hours, a live take for 3 minutes. Everyone sees the same copy.
-- Questions are limited to 6 per minute per visitor and 200 per day for the whole server (`COURTSIDE_AI_ASK_PER_MINUTE`, `COURTSIDE_AI_ASK_PER_DAY`). If the provider's free quota runs out, the app says so and the rest of Courtside keeps working.
+- Questions are limited to 6 per minute per visitor and 200 per day for the whole server, of which one visitor can use at most a fifth (`COURTSIDE_AI_ASK_PER_MINUTE`, `COURTSIDE_AI_ASK_PER_DAY`). Game stories have their own limits: 10 written per minute per visitor and 500 per day (`COURTSIDE_AI_STORY_PER_MINUTE`, `COURTSIDE_AI_STORY_PER_DAY`). Only calls to the model count: a question asked again or a story already written comes from the cache. If the provider's free quota runs out, the app says so and the rest of Courtside keeps working.
+- Visitors are told apart by IP. On Render that comes from the `CF-Connecting-IP` header (`COURTSIDE_CLIENT_IP_HEADER`, set in `render.yaml`), which Cloudflare writes itself; `X-Forwarded-For` starts with whatever the visitor sent, so it can't be trusted for limits.
 
 Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free models), `ollama` for a model running on your own computer (no key), or any OpenAI-compatible service with `COURTSIDE_AI_BASE_URL` and `COURTSIDE_AI_MODEL`. On free tiers, providers may use requests to improve their models; Courtside only sends public game data and the question that was typed.
 
@@ -269,7 +271,10 @@ Backend settings come from environment variables prefixed `COURTSIDE_` (see `bac
 | `COURTSIDE_AI_MODEL` | provider default | Model name, e.g. `gemini-3.5-flash` |
 | `COURTSIDE_AI_BASE_URL` | provider default | OpenAI-compatible address, for `custom` |
 | `COURTSIDE_AI_ASK_PER_MINUTE` | `6` | Questions per visitor per minute |
-| `COURTSIDE_AI_ASK_PER_DAY` | `200` | Questions per day for the whole server |
+| `COURTSIDE_AI_ASK_PER_DAY` | `200` | Questions per day for the whole server (one visitor: at most a fifth) |
+| `COURTSIDE_AI_STORY_PER_MINUTE` | `10` | Game stories written per visitor per minute (cached stories are free) |
+| `COURTSIDE_AI_STORY_PER_DAY` | `500` | Game stories written per day for the whole server (one visitor: at most a fifth) |
+| `COURTSIDE_CLIENT_IP_HEADER` | unset (`CF-Connecting-IP` on Render) | Header with the visitor's real IP, set by the proxy in front of the app; used for the AI limits |
 
 Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origin.
 

@@ -4,10 +4,13 @@ name: Keep the server awake
 # next visit waits up to a minute while it starts again ("Waking up the server" in the app).
 # A request every 10 minutes keeps it awake.
 #
+# BACKUP ONLY: GitHub treats scheduled runs as low priority and skips most of them (in
+# December 2026 this ran 1 to 4 times a day, not 144), so on its own the server sleeps
+# through most visits. The main ping should come from a free uptime service such as
+# cron-job.org or UptimeRobot calling /api/health every 10 minutes (see the README).
+#
 # - Running all month uses about 744 of the 750 free hours a Render workspace gets, so this
 #   only fits if it is the workspace's one free web service.
-# - GitHub can start scheduled runs late when it is busy, so the server may still fall asleep
-#   now and then; the app shows the data saved on the device while it wakes.
 # - GitHub turns schedules off after 60 days without a commit; re-enable it in the Actions tab.
 # - To ping another deploy, set the repository variable KEEP_AWAKE_URL.
 

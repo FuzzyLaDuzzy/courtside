@@ -142,6 +142,15 @@ def _ai(request: Request) -> AIService:
     return request.app.state.ai
 
 
+def _visitor(request: Request) -> str:
+    """The visitor's IP, for rate limits: from the proxy's header when one is configured, since
+    X-Forwarded-For (behind --forwarded-allow-ips '*') starts with whatever the visitor sent."""
+    header = _service(request).settings.client_ip_header
+    if header and (ip := request.headers.get(header, "").strip()):
+        return ip
+    return request.client.host if request.client else "unknown"
+
+
 @router.get("/ai", response_model=AIStatus)
 async def ai_status(request: Request) -> Any:
     return _ai(request).status()
@@ -149,14 +158,13 @@ async def ai_status(request: Request) -> Any:
 
 @router.get("/games/{game_id}/story", response_model=GameStory)
 async def game_story(request: Request, response: Response, game_id: EspnId) -> Any:
-    return _send(response, await _ai(request).game_story(game_id))
+    return _send(response, await _ai(request).game_story(game_id, _visitor(request)))
 
 
 @router.post("/ask", response_model=AskAnswer)
 async def ask(request: Request, response: Response, body: AskRequest) -> Any:
     response.headers["Cache-Control"] = "no-store"
-    visitor = request.client.host if request.client else "unknown"
-    return await _ai(request).ask(body, visitor)
+    return await _ai(request).ask(body, _visitor(request))
 
 
 # ------------------------------------------------------------------ simulations
