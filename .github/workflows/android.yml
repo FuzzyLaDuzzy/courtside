@@ -1,0 +1,96 @@
+name: Android APK
+
+# Builds a debug APK of the Android app (frontend/android), so no Android Studio is needed.
+#
+# - Run it from the Actions tab (Android APK → Run workflow); the APK is in the run's artifacts.
+# - Push a tag like v1.2.0 to also attach the APK to a GitHub Release for that tag.
+# - The app talks to https://courtside-ik18.onrender.com/api; set the repository variable
+#   ANDROID_API_BASE to build against another deploy.
+# - versionCode is the run number and versionName the tag without its "v" (0.0.<run number>
+#   without a tag). A build installs over an older one only when both are signed with the same
+#   key: set the secret ANDROID_DEBUG_KEYSTORE (see the README's "Android APK" section).
+# - Maven Central sometimes answers GitHub's runners with "429 Too Many Requests": re-run the job.
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      # Capacitor 7 compiles for Java 21 (android/app/capacitor.build.gradle).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
+      - run: npm ci
+      - name: Point the app at the API
+        env:
+          API_BASE: ${{ vars.ANDROID_API_BASE || 'https://courtside-ik18.onrender.com/api' }}
+        run: echo "VITE_API_BASE=$API_BASE" > .env.android
+      # Android installs a build over an older one only if both are signed with the same key. Without
+      # this secret every run signs with a new debug key, so updating means uninstalling first.
+      - name: Use the saved debug key
+        env:
+          DEBUG_KEYSTORE: ${{ secrets.ANDROID_DEBUG_KEYSTORE }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE" ]; then
+            mkdir -p ~/.android && echo "$DEBUG_KEYSTORE" | base64 -d > ~/.android/debug.keystore
+            # The Android Gradle Plugin would otherwise use ~/.config/.android (the runner sets XDG_CONFIG_HOME).
+            echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
+          fi
+      # The launcher icon and splash images are committed, so `npm run android:assets` isn't needed.
+      - run: npm run build:android
+      - name: Build the APK
+        working-directory: frontend/android
+        env:
+          VERSION_CODE: ${{ github.run_number }}
+          VERSION_NAME: ${{ github.ref_type == 'tag' && github.ref_name || format('0.0.{0}', github.run_number) }}
+        run: ./gradlew assembleDebug -PappVersionCode="$VERSION_CODE" -PappVersionName="${VERSION_NAME#v}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: frontend/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+
+  release:
+    name: Attach to the release
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-debug
+      - name: Upload app-debug.apk
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          TAG: ${{ github.ref_name }}
+        # Adds to a release made on GitHub for this tag, or makes one.
+        run: |
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release upload "$TAG" app-debug.apk --clobber
+          else
+            gh release create "$TAG" app-debug.apk --title "$TAG" --generate-notes
+          fi
