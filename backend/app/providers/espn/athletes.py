@@ -4,7 +4,15 @@ from __future__ import annotations
 
 from typing import Any
 
-from app.models import PlayerGame, PlayerOverview, PlayerProfile, SeasonAverages, SeasonType
+from app.models import (
+    InjuredPlayer,
+    PlayerGame,
+    PlayerOverview,
+    PlayerProfile,
+    SeasonAverages,
+    SeasonType,
+    TeamInjuries,
+)
 from app.parse import as_dict, as_list, dicts, dig, to_datetime, to_float, to_int, to_str
 from app.providers.espn.mappers import athlete_headshot, map_team, position_abbr, sized_image
 from app.providers.espn.stats import stat_line
@@ -31,13 +39,36 @@ _AVERAGE_FIELDS = {
 # ------------------------------------------------------------------------ profile
 
 
-def _injury(athlete: dict[str, Any]) -> str | None:
-    injury = as_dict(dig(athlete, "injuries", 0))
+def injury_label(injury: dict[str, Any]) -> str | None:
+    """ "Out (Groin)", or the status alone when ESPN gives no detail."""
     status = to_str(injury.get("status"))
     detail = to_str(dig(injury, "details", "type")) or to_str(injury.get("type"))
     if not status:
         return None
     return f"{status} ({detail})" if detail else status
+
+
+def _injury(athlete: dict[str, Any]) -> str | None:
+    return injury_label(as_dict(dig(athlete, "injuries", 0)))
+
+
+def map_injuries(raw: Any) -> list[TeamInjuries]:
+    """Each team's injury report from a game summary (ESPN's report of today, not of game day)."""
+    report: list[TeamInjuries] = []
+    for entry in dicts(as_dict(raw).get("injuries")):
+        team_id = to_str(dig(entry, "team", "id"))
+        if not team_id:
+            continue
+        players: list[InjuredPlayer] = []
+        for injury in dicts(entry.get("injuries")):
+            athlete = as_dict(injury.get("athlete"))
+            player_id = to_str(athlete.get("id"))
+            label = injury_label(injury)
+            if player_id and label:
+                name = to_str(athlete.get("shortName")) or to_str(athlete.get("displayName")) or ""
+                players.append(InjuredPlayer(id=player_id, name=name, injury=label))
+        report.append(TeamInjuries(team_id=team_id, players=players))
+    return report
 
 
 def map_profile(raw: Any) -> PlayerProfile | None:

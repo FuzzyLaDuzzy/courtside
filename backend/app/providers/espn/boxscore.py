@@ -6,6 +6,7 @@ from typing import Any
 
 from app.models import BoxPlayer, GameDetail, TeamBox, TeamGameStats, TeamLeaders, TeamSeasonStats
 from app.parse import as_dict, as_list, dicts, dig, to_bool, to_float, to_int, to_str
+from app.providers.espn.athletes import map_injuries
 from app.providers.espn.flow import map_flow
 from app.providers.espn.mappers import (
     HEADSHOT_SMALL,
@@ -16,6 +17,7 @@ from app.providers.espn.mappers import (
     sized_image,
 )
 from app.providers.espn.plays import map_plays
+from app.providers.espn.series import map_season_series
 from app.providers.espn.shots import map_shots
 from app.providers.espn.sim import map_win_probability
 from app.providers.espn.stats import stat_fields, stat_line
@@ -137,4 +139,6 @@ def map_game_detail(raw: Any) -> GameDetail | None:
         rating=rating,
         runs=runs,
         plays=map_plays(data),
+        injuries=sorted((t for t in map_injuries(data) if t.team_id in rank), key=lambda t: rank[t.team_id]),
+        series=map_season_series(data),
     )
