@@ -1,6 +1,28 @@
-import { expect, FIXTURES, test } from './fixtures'
+import { expect, FIXTURES, test, watchLayoutShift } from './fixtures'
 
 test.describe('Home', () => {
+  test('the bars the page scrolls under are frosted, not just see-through', async ({ page }) => {
+    await page.goto('/')
+    const bars = page.locator('.glass-bar').filter({ visible: true })
+    await expect(bars.first()).toBeVisible()
+    // The built CSS once kept only Safari's -webkit- blur: Chrome showed the page crisp through the bars.
+    for (const bar of await bars.all()) await expect(bar).toHaveCSS('backdrop-filter', /blur/)
+  })
+
+  test('the footer stays out of sight while a page is still loading', async ({ page }) => {
+    // Hold each page's code back, as a slow phone network does: the app's frame shows first.
+    await page.route(/\/assets\/\w+View-[\w-]+\.js$/, async (route) => {
+      await new Promise((r) => setTimeout(r, 800))
+      await route.continue()
+    })
+    const shifted = await watchLayoutShift(page)
+    await page.goto('/players')
+    await expect(page.getByRole('heading', { name: 'Players', level: 1 })).toBeVisible()
+    await page.waitForTimeout(500) // let the frame that showed the page report its shifts
+    // The footer used to sit in view on the empty page, then jump away when the page arrived.
+    expect(await shifted()).toBeLessThan(0.02)
+  })
+
   test("shows today's live games and yesterday's results", async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { name: "Today's games" })).toBeVisible()

@@ -128,8 +128,9 @@
 
 @utility glass-bar {
   background-color: var(--c-bar);
+  /* No hand-written -webkit- copy: the minifier took it for a duplicate and kept only that one,
+     which Chrome ignores. The build adds the prefix for the Safari versions that need it. */
   backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
 /* Interactive cards: lift and a soft violet edge on hover/focus. */

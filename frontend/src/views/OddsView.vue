@@ -29,6 +29,7 @@ const active = computed({
 })
 const refs = computed(() => new Map(input.value?.teams.map((t) => [t.team.id, t.team]) ?? []))
 const teamsHere = computed(() => odds.value?.teams.filter((t) => t.conference === active.value) ?? [])
+const rowsHere = computed(() => input.value?.teams.filter((t) => t.conference === active.value).length ?? 15)
 const baselineMap = computed(() => (scenario.value && baseline.value ? new Map(baseline.value.teams.map((t) => [t.id, t])) : null))
 
 // The "what if" team: one you follow, else the conference's best.
@@ -88,7 +89,13 @@ const errorCopy = computed(() =>
         <template #aside>
           <SegmentedControl v-if="conferences.length > 1" v-model="active" :options="conferences.map((c) => ({ value: c, label: c }))" label="Conference" />
         </template>
-        <div v-if="!odds" class="py-16 text-center text-sm text-ink-muted" aria-busy="true">Simulating the season…</div>
+        <!-- The table's own shape (a 2rem header, then 41px rows) so nothing moves when it arrives. -->
+        <div v-if="!odds" aria-busy="true" data-testid="odds-placeholder">
+          <p class="flex h-8 items-center text-xs text-ink-muted">Simulating the season…</p>
+          <div v-for="r in rowsHere" :key="r" class="flex h-[2.5625rem] items-center border-t border-line">
+            <div class="skeleton h-4 w-full" />
+          </div>
+        </div>
         <OddsTable
           v-else
           :conference="active"
