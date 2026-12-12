@@ -165,6 +165,41 @@ export interface Play {
   homeScore: number
 }
 
+export interface InjuredPlayer {
+  id: string
+  name: string
+  /** "Out (Groin)", like a player's profile. */
+  injury: string
+}
+
+/** A team's injury report as ESPN has it today (not as it was on game day). */
+export interface TeamInjuries {
+  teamId: string
+  players: InjuredPlayer[]
+}
+
+export interface SeriesGame {
+  id: string
+  date: string
+  state: GameState
+  /** ESPN's short status: "Final", "Final/OT", "Postponed", a tip-off time. */
+  status: string
+  awayId: string
+  homeId: string
+  /** Null before tip-off. */
+  awayScore: number | null
+  homeScore: number | null
+  winnerId: string | null
+}
+
+/** Every meeting of the two teams in a season (or a playoff round). */
+export interface SeasonSeries {
+  title: string
+  /** "MIA leads series 1-0". */
+  summary: string | null
+  games: SeriesGame[]
+}
+
 /** A scoring run: one team outscoring the other by 8 or more (10-0, 12-2, 16-5). */
 export interface Run {
   teamId: string
@@ -243,6 +278,9 @@ export interface GameDetail {
   runs?: Run[]
   /** Every play so far, in game order. */
   plays?: Play[]
+  /** Today's injury report, away then home: only meaningful before tip-off. */
+  injuries?: TeamInjuries[]
+  series?: SeasonSeries[]
 }
 
 // --------------------------------------------------------------------- players

@@ -238,6 +238,39 @@ class Play(ApiModel):
     home_score: int
 
 
+class InjuredPlayer(ApiModel):
+    id: str
+    name: str
+    injury: str  # "Out (Groin)", like PlayerProfile.injury
+
+
+class TeamInjuries(ApiModel):
+    """A team's injury report as ESPN has it today (not as it was on game day)."""
+
+    team_id: str
+    players: list[InjuredPlayer] = []
+
+
+class SeriesGame(ApiModel):
+    id: str
+    date: str
+    state: str  # "pre", "in" or "post"
+    status: str  # ESPN's short status: "Final", "Final/OT", "Postponed", a tip-off time
+    away_id: str
+    home_id: str
+    away_score: int | None = None  # none before tip-off
+    home_score: int | None = None
+    winner_id: str | None = None
+
+
+class SeasonSeries(ApiModel):
+    """Every meeting of the two teams in a season (or a playoff round), with ESPN's summary."""
+
+    title: str
+    summary: str | None = None  # "MIA leads series 1-0"
+    games: list[SeriesGame] = []
+
+
 class GameDetail(ApiModel):
     game: GameSummary
     attendance: int | None = None
@@ -248,6 +281,8 @@ class GameDetail(ApiModel):
     rating: GameRating | None = None
     runs: list[Run] = []
     plays: list[Play] = []
+    injuries: list[TeamInjuries] = []  # away, then home
+    series: list[SeasonSeries] = []
 
 
 # --------------------------------------------------------------------- players
