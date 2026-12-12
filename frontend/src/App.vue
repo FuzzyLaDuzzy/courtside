@@ -61,7 +61,8 @@ const savedAgo = computed(() => {
         <span v-else>Waking up the server · the first load can take up to a minute</span>
       </div>
     </Transition>
-    <main id="main" class="mx-auto w-full max-w-[1680px] flex-1 px-4 pt-5 sm:px-6 lg:px-10 lg:pt-10">
+    <!-- At least a screen tall, so the footer starts below the fold and doesn't jump away when a page arrives. -->
+    <main id="main" class="mx-auto min-h-dvh w-full max-w-[1680px] px-4 pt-5 sm:px-6 lg:px-10 lg:pt-10">
       <!-- Tab pages stay built between visits, so switching tabs only reattaches them. -->
       <RouterView v-slot="{ Component, route }">
         <KeepAlive v-if="supportsViewTransitions" :include="KEPT" :max="KEPT.length">

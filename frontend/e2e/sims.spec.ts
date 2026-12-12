@@ -1,4 +1,4 @@
-import { expect, FIXTURES, test } from './fixtures'
+import { expect, FIXTURES, test, watchLayoutShift } from './fixtures'
 
 // The season, team and player stats come from the recorded fixtures (backend/tests/fixtures).
 
@@ -20,6 +20,16 @@ test.describe('Simulations', () => {
 
     await page.getByRole('button', { name: /Reset \d+/ }).click()
     await expect(page.getByText(/With your \d+ picks/)).toHaveCount(0)
+  })
+
+  test('playoff odds: the page holds still while the season simulates', async ({ page }) => {
+    test.slow() // 10,000 simulated seasons
+    const shifted = await watchLayoutShift(page)
+    await page.goto('/standings/odds')
+    await expect(page.getByTestId('odds-east').getByTestId('odds-row')).toHaveCount(15, { timeout: 30_000 })
+    await page.waitForTimeout(500) // let the frame that swapped the table in report its shifts
+    // Layout shift score: under 0.1 is "good"; the table arriving used to push the page 0.27.
+    expect(await shifted()).toBeLessThan(0.02)
   })
 
   test('model check: last season replayed, opened from the odds page', async ({ page }) => {
