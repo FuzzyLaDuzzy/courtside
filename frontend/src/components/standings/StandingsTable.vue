@@ -24,7 +24,7 @@ const ZONE_BAR = { playoff: 'bg-accent', playin: 'bg-ink-dim', out: 'bg-transpar
 </script>
 
 <template>
-  <div class="@container -mx-4 overflow-x-auto sm:mx-0">
+  <div class="@container -mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
     <table class="w-full text-sm tabular" :data-testid="`standings-${conference.shortName.toLowerCase()}`">
       <caption class="sr-only">{{ conference.name }} standings</caption>
       <thead>

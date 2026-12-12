@@ -20,6 +20,17 @@ test.describe('Game', () => {
     }
   })
 
+  test('a table wider than the phone fades at the right edge until scrolled to the end', async ({ page, isPhone }) => {
+    test.skip(!isPhone, 'the box score fits on a desktop')
+    await page.goto(`/game/${FIXTURES.finalGame}`)
+    const scroller = page.getByTestId('box-score').locator('..')
+    await expect(scroller).toHaveCSS('mask-image', /gradient/)
+    const fade = () => scroller.evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--fade-end')))
+    await expect.poll(fade).toBeGreaterThan(20) // more columns off to the right
+    await scroller.evaluate((el) => el.scrollTo({ left: el.scrollWidth }))
+    await expect.poll(fade).toBe(0) // the last column is in view: nothing left to hint at
+  })
+
   test('live: clock and quarter', async ({ page }) => {
     await page.goto(`/game/${FIXTURES.liveGame}`)
     await expect(page.getByTestId('game-status').first()).toHaveText(/Q1 11:03/)
@@ -48,6 +59,15 @@ test.describe('Team', () => {
     await expect(page.getByText('12-7').first()).toBeVisible()
     await expect(page.getByTestId('team-game')).toHaveCount(10)
     await expect(page.getByTestId('roster').getByRole('link')).toHaveCount(6)
+  })
+
+  test('the players are listed once: the roster, or a tap away, their stats', async ({ page }) => {
+    await page.goto(`/team/${FIXTURES.team}`)
+    await expect(page.getByTestId('roster').getByRole('link')).toHaveCount(6)
+    await expect(page.getByTestId('stats-player')).toHaveCount(0)
+    await page.getByRole('radio', { name: 'Stats' }).click()
+    await expect(page.getByTestId('stats-player').first()).toContainText('Brunson')
+    await expect(page.getByTestId('roster')).toHaveCount(0)
   })
 })
 

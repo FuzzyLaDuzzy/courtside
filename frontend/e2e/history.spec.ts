@@ -30,6 +30,7 @@ test.describe('Past seasons and player stats', () => {
 
   test('team player stats: sort by any column, and switch seasons', async ({ page }) => {
     await page.goto(`/team/${FIXTURES.team}`)
+    await page.getByRole('radio', { name: 'Stats' }).click()
     await expect(page.getByRole('heading', { name: 'Player stats', exact: true })).toBeVisible()
     await expect(page.getByTestId('stats-player').first()).toContainText('Brunson') // points by default
 
@@ -50,6 +51,7 @@ test.describe('Past seasons and player stats', () => {
     await picker.selectOption({ index: 0 })
     await expect(page).toHaveURL(new RegExp(`/team/${FIXTURES.team}$`))
     await expect(page.getByRole('heading', { name: 'Player stats', exact: true })).toBeVisible()
-    await expect(page.getByTestId('roster').getByRole('link')).toHaveCount(6) // today's roster card is unchanged
+    await page.getByRole('radio', { name: 'Roster' }).click()
+    await expect(page.getByTestId('roster').getByRole('link')).toHaveCount(6) // today's roster is unchanged
   })
 })

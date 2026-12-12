@@ -195,7 +195,7 @@ const errorCopy = computed(() =>
               {{ i ? ' → ' : '' }}{{ step.label }} <b class="text-ink">{{ step.title == null ? '…' : fmtChance(step.title) }}</b>
             </template>
           </p>
-          <div class="@container -mx-4 overflow-x-auto sm:mx-0">
+          <div class="@container -mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
             <table class="w-full text-sm whitespace-nowrap tabular" data-testid="checkpoint-table">
               <caption class="sr-only">Playoff odds on {{ checkpoint?.label }} and what happened</caption>
               <thead>

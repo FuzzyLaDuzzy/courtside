@@ -81,6 +81,7 @@ test('capture README screenshots', async ({ page }, testInfo) => {
     await page.goto(`/team/${FIXTURES.team}`)
     await expect(page.getByTestId('roster')).toBeVisible()
     await shot(page, 'team', project)
+    await page.getByRole('radio', { name: 'Stats' }).click()
     await expect(page.getByTestId('stats-player').first()).toBeVisible()
     await shotOf(page.locator('#player-stats'), 'team-stats', project)
 

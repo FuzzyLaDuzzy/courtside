@@ -19,7 +19,7 @@ const isFinal = computed(() => props.game.status.state === 'post')
 </script>
 
 <template>
-  <div class="overflow-x-auto">
+  <div class="scroll-fade-x overflow-x-auto">
     <table class="w-full text-sm tabular">
       <caption class="sr-only">Score by quarter</caption>
       <thead>

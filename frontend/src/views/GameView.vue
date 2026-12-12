@@ -169,15 +169,13 @@ const errorCopy = computed(() => {
         <SectionCard v-if="detail.series?.length" title="Season series" data-testid="season-series">
           <SeriesList :series="detail.series" :game-id="game.id" :away="game.away.team" :home="game.home.team" />
         </SectionCard>
+        <!-- Before tip-off the box score simply arrives; only a game that won't be played says so. -->
         <StateMessage
+          v-if="game.status.state !== 'pre'"
           class="lg:col-span-2"
           :icon="CalendarClock"
-          :title="game.status.state === 'pre' ? 'Box score at tip-off' : 'No box score'"
-          :body="
-            game.status.state === 'pre'
-              ? 'Player stats appear here once the game starts, updating every 30 seconds.'
-              : `This game was ${game.status.state}.`
-          "
+          title="No box score"
+          :body="`This game was ${game.status.state}.`"
         />
       </div>
 
