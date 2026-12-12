@@ -125,3 +125,17 @@ async def test_evicts_least_recently_used(clock):
     assert len(cache) == 2
     assert (await cache.get_or_load("a", make("a3"))).status == "hit"
     assert (await cache.get_or_load("b", make("b2"))).status == "miss"
+
+
+async def test_drops_entries_too_old_to_serve_even_stale(clock):
+    # A finished game's box score is useless once past its TTL and the stale grace: it shouldn't
+    # sit in memory until the cache fills up.
+    cache = TTLCache(stale_grace=60, clock=clock)
+
+    async def loader():
+        return "v", 30
+
+    await cache.get_or_load("old", loader)
+    clock.now += 30 + 60 + 1
+    await cache.get_or_load("new", loader)
+    assert len(cache) == 1

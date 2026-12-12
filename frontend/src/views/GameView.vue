@@ -7,6 +7,7 @@ import BoxScoreTable from '@/components/game/BoxScoreTable.vue'
 import GameHero from '@/components/game/GameHero.vue'
 import GameSkeleton from '@/components/game/GameSkeleton.vue'
 import LineScore from '@/components/game/LineScore.vue'
+import PlayByPlay from '@/components/game/PlayByPlay.vue'
 import SeasonLeaders from '@/components/game/SeasonLeaders.vue'
 import ShotChart from '@/components/game/ShotChart.vue'
 import StoryCard from '@/components/game/StoryCard.vue'
@@ -197,6 +198,10 @@ const errorCopy = computed(() => {
 
       <SectionCard v-if="!isPre && detail.shots?.length" title="Shot chart" class="mt-6" data-testid="shot-chart">
         <ShotChart :shots="detail.shots" :sides="sides" />
+      </SectionCard>
+
+      <SectionCard v-if="!isPre && detail.plays?.length" title="Play-by-play" class="mt-6" data-testid="play-by-play">
+        <PlayByPlay :plays="detail.plays" :sides="sides" />
       </SectionCard>
     </template>
   </div>
