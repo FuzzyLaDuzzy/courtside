@@ -225,6 +225,19 @@ class Shot(ApiModel):
     description: str | None = None
 
 
+class Play(ApiModel):
+    """One line of the play-by-play, with the score after it."""
+
+    id: str
+    period: int
+    clock: str
+    team_id: str | None = None  # none for end of period, official timeouts, reviews
+    text: str
+    scoring: bool = False
+    away_score: int
+    home_score: int
+
+
 class GameDetail(ApiModel):
     game: GameSummary
     attendance: int | None = None
@@ -234,6 +247,7 @@ class GameDetail(ApiModel):
     shots: list[Shot] = []
     rating: GameRating | None = None
     runs: list[Run] = []
+    plays: list[Play] = []
 
 
 # --------------------------------------------------------------------- players

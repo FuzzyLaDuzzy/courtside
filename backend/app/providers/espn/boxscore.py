@@ -15,6 +15,7 @@ from app.providers.espn.mappers import (
     position_abbr,
     sized_image,
 )
+from app.providers.espn.plays import map_plays
 from app.providers.espn.shots import map_shots
 from app.providers.espn.sim import map_win_probability
 from app.providers.espn.stats import stat_fields, stat_line
@@ -135,4 +136,5 @@ def map_game_detail(raw: Any) -> GameDetail | None:
         shots=map_shots(data),
         rating=rating,
         runs=runs,
+        plays=map_plays(data),
     )

@@ -82,7 +82,11 @@ class TTLCache:
     async def _load(self, key: str, loader: Loader[Any]) -> tuple[Any, int]:
         value, ttl = await loader()
         ttl = max(0, int(ttl))
-        self._data[key] = _Entry(value, self._clock() + ttl)
+        now = self._clock()
+        # Past the stale grace an entry can never be served again: free it now, not when the cache is full.
+        for old in [k for k, e in self._data.items() if e.expires_at + self._grace < now]:
+            del self._data[old]
+        self._data[key] = _Entry(value, now + ttl)
         self._data.move_to_end(key)
         while len(self._data) > self._max:
             self._data.popitem(last=False)

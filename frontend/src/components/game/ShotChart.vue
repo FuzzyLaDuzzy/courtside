@@ -4,7 +4,7 @@ import type { Shot, TeamRef } from '@/api/types'
 import ShotCourt from '@/components/game/ShotCourt.vue'
 import SegmentedControl from '@/components/ui/SegmentedControl.vue'
 import { useMediaQuery } from '@/composables/useMediaQuery'
-import { periodLabel } from '@/lib/shots'
+import { periodOptions } from '@/lib/shots'
 
 /** Both teams' shot charts: side by side when there's room, one at a time on phones. */
 const props = defineProps<{ shots: Shot[]; sides: { side: 'away' | 'home'; team: TeamRef; accent: string }[] }>()
@@ -12,13 +12,7 @@ const props = defineProps<{ shots: Shot[]; sides: { side: 'away' | 'home'; team:
 const twoUp = useMediaQuery('(min-width: 768px)')
 
 const period = ref('all')
-const periodOptions = computed(() => {
-  const last = Math.max(4, ...props.shots.map((s) => s.period))
-  return [
-    { value: 'all', label: 'All' },
-    ...Array.from({ length: last }, (_, i) => ({ value: String(i + 1), label: periodLabel(i + 1) })),
-  ]
-})
+const periods = computed(() => periodOptions(props.shots.map((s) => s.period)))
 const periodNumber = computed(() => (period.value === 'all' ? null : Number(period.value)))
 
 const side = ref<'away' | 'home'>('away')
@@ -30,7 +24,7 @@ const shotsFor = (teamId: string) => props.shots.filter((s) => s.teamId === team
 <template>
   <div>
     <div class="mb-4 flex flex-wrap items-center gap-x-4 gap-y-3">
-      <SegmentedControl v-model="period" :options="periodOptions" label="Shot chart quarter" data-testid="shot-period" />
+      <SegmentedControl v-model="period" :options="periods" label="Shot chart quarter" data-testid="shot-period" />
       <SegmentedControl v-if="!twoUp" v-model="side" :options="sideOptions" label="Shot chart team" />
       <ul class="flex items-center gap-4 text-xs text-ink-muted" aria-label="Legend">
         <li class="flex items-center gap-1.5">

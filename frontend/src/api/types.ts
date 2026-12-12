@@ -152,6 +152,19 @@ export interface WinProbability {
   points: WinProbPoint[]
 }
 
+/** One line of the play-by-play, with the score after it. */
+export interface Play {
+  id: string
+  period: number
+  clock: string
+  /** None for end of period, official timeouts and reviews. */
+  teamId: string | null
+  text: string
+  scoring: boolean
+  awayScore: number
+  homeScore: number
+}
+
 /** A scoring run: one team outscoring the other by 8 or more (10-0, 12-2, 16-5). */
 export interface Run {
   teamId: string
@@ -228,6 +241,8 @@ export interface GameDetail {
   rating?: GameRating | null
   /** The biggest scoring runs, in game order. */
   runs?: Run[]
+  /** Every play so far, in game order. */
+  plays?: Play[]
 }
 
 // --------------------------------------------------------------------- players
