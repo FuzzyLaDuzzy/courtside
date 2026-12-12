@@ -44,7 +44,7 @@ const cellStyle = (p: number) => ({
 </script>
 
 <template>
-  <div class="@container -mx-4 overflow-x-auto sm:mx-0">
+  <div class="@container -mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
     <table class="w-full text-sm tabular" :data-testid="`odds-${conference.toLowerCase()}`">
       <caption class="sr-only">{{ conference }} playoff odds</caption>
       <thead>

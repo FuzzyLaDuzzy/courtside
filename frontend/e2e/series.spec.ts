@@ -23,11 +23,11 @@ test.describe('Season series and injuries', () => {
 test.describe('Injury report before tip-off', () => {
   // The recorded pre-game summary shares the live game's id, so the server never serves it:
   // turn the live game back into an upcoming one, tipping off `hoursAhead` from now.
-  const upcoming = (page: Page, hoursAhead: number) =>
+  const upcoming = (page: Page, hoursAhead: number, state = 'pre') =>
     page.route(`**/api/games/${FIXTURES.liveGame}`, async (route) => {
       const response = await route.fetch()
       const json = await response.json()
-      json.game.status.state = 'pre'
+      json.game.status.state = state
       json.game.date = new Date(Date.now() + hoursAhead * 3_600_000).toISOString()
       await route.fulfill({ response, json })
     })
@@ -47,5 +47,16 @@ test.describe('Injury report before tip-off', () => {
     await page.goto(`/game/${FIXTURES.liveGame}`)
     await expect(page.getByTestId('season-series')).toBeVisible()
     await expect(page.getByTestId('injuries')).toHaveCount(0)
+  })
+
+  test('no empty box score card waiting for tip-off; a postponed game still says why', async ({ page }) => {
+    await upcoming(page, 2)
+    await page.goto(`/game/${FIXTURES.liveGame}`)
+    await expect(page.getByTestId('season-series')).toBeVisible()
+    await expect(page.getByText('Box score at tip-off')).toHaveCount(0)
+
+    await upcoming(page, 2, 'postponed')
+    await page.reload()
+    await expect(page.getByText('This game was postponed.')).toBeVisible()
   })
 })

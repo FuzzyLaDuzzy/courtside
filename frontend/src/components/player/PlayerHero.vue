@@ -120,7 +120,7 @@ const facts = computed(() =>
     >
       <div v-for="[label, value] in facts" :key="label" class="min-w-0">
         <dt class="eyebrow text-[10px] text-ink-dim">{{ label }}</dt>
-        <dd class="truncate font-medium" :title="value ?? undefined">{{ value }}</dd>
+        <dd class="font-medium">{{ value }}</dd>
       </div>
     </dl>
   </section>

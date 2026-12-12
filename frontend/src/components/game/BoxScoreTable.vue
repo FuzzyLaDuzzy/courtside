@@ -59,7 +59,7 @@ const cell = (player: BoxPlayer, column: Column) => (player.stats ? column.value
       <h3 class="font-display text-lg font-bold uppercase">{{ team.displayName }}</h3>
     </div>
 
-    <div class="@container -mx-4 overflow-x-auto sm:mx-0">
+    <div class="@container -mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
       <table class="w-full min-w-[560px] text-sm tabular" data-testid="box-score">
         <caption class="sr-only">{{ team.displayName }} box score</caption>
         <template v-for="(group, g) in groups" :key="group.label">

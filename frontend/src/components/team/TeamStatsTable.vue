@@ -67,7 +67,7 @@ const rows = computed(() => {
 </script>
 
 <template>
-  <div class="@container -mx-4 overflow-x-auto sm:mx-0">
+  <div class="@container -mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
     <table class="w-full text-sm whitespace-nowrap tabular" data-testid="team-stats">
       <caption class="sr-only">Player per-game averages, sorted by {{ COLUMNS.find((c) => c.key === sortKey)!.title.toLowerCase() }}</caption>
       <thead>
