@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Shot } from '@/api/types'
-import { CORNER_THREE_DEPTH, distance, periodLabel, shooters, zoneOf, zoneSplits } from './shots'
+import { CORNER_THREE_DEPTH, distance, periodLabel, periodOptions, shooters, zoneOf, zoneSplits } from './shots'
 
 const shot = (x: number, y: number, points = 2, made = true, playerId = 'p1', player = 'A. Player'): Shot => ({
   id: `${x}-${y}-${points}`,
@@ -40,6 +40,11 @@ describe('shot zones', () => {
 
   it('names quarters and overtimes', () => {
     expect([1, 4, 5, 6].map(periodLabel)).toEqual(['Q1', 'Q4', 'OT', '2OT'])
+  })
+
+  it('offers every quarter, and the overtimes played', () => {
+    expect(periodOptions([1, 2]).map((o) => o.value)).toEqual(['all', '1', '2', '3', '4'])
+    expect(periodOptions([6]).map((o) => o.label)).toEqual(['All', 'Q1', 'Q2', 'Q3', 'Q4', 'OT', '2OT'])
   })
 
   it('lists shooters by attempts', () => {
