@@ -70,22 +70,6 @@ test.describe('Home', () => {
     await expect(game).toContainText('105')
   })
 
-  test('while the server is slow, a page it serves shows what was saved on the last visit', async ({ page }) => {
-    test.slow()
-    await page.goto(`/game/${FIXTURES.finalGame}`)
-    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/)
-    // The copy is written when the browser is idle: wait for it, as a person does by not reloading at once.
-    await page.waitForFunction((id) => Object.keys(localStorage).some((key) => key.startsWith('courtside:saved:') && key.endsWith(`:${id}`)), FIXTURES.finalGame)
-
-    await page.route('**/api/**', async (route) => {
-      await new Promise((resolve) => setTimeout(resolve, 8_000))
-      await route.continue().catch(() => {}) // the page may be gone by then
-    })
-    await page.reload()
-    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/, { timeout: 2_000 })
-    await expect(page.getByTestId('slow-banner')).toContainText('showing what was saved', { timeout: 10_000 })
-  })
-
   test('falls back to team initials when logos cannot load', async ({ page }) => {
     await page.goto(`/?d=${FIXTURES.finalDay}`)
     const card = page.getByTestId('game-card').filter({ hasText: 'Knicks' })

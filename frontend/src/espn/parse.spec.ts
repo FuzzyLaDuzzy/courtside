@@ -1,6 +1,6 @@
 // The cases of backend/tests/test_parse.py: the app's copy must read ESPN exactly as the server does.
 import { describe, expect, it } from 'vitest'
-import { dicts, dig, toColor, toDatetime, toFloat, toInt, toStr } from './parse'
+import { dicts, dig, pyRound, pySum, splitMadeAttempted, toColor, toDatetime, toFloat, toInt, toStr } from './parse'
 
 describe('dig', () => {
   it('walks objects and arrays', () => {
@@ -90,4 +90,23 @@ describe('toDatetime', () => {
 it('dicts drops non-object items', () => {
   expect(dicts([{ a: 1 }, null, 'x', { b: 2 }])).toEqual([{ a: 1 }, { b: 2 }])
   expect(dicts('nope')).toEqual([])
+})
+
+describe('pyRound', () => {
+  it('rounds like Python', () => {
+    const cases = [[0.25, 1], [0.35, 1], [2.675, 2], [0.125, 2], [0.375, 2], [7.25, 1], [7.35, 1], [0.0625, 3], [9.95, 1], [-0.25, 1]] as const
+    expect(cases.map(([x, d]) => pyRound(x, d))).toEqual([0.2, 0.3, 2.67, 0.12, 0.38, 7.2, 7.3, 0.062, 9.9, -0.2])
+  })
+})
+
+it('splits made-attempted pairs', () => {
+  expect(splitMadeAttempted('39-90')).toEqual([39, 90])
+  expect(splitMadeAttempted('')).toEqual([null, null])
+  expect(splitMadeAttempted(null)).toEqual([null, null])
+})
+
+it("adds floats as Python's sum() does (compensated, since 3.12)", () => {
+  expect(pySum(Array<number>(10).fill(0.1))).toBe(1) // a plain loop gives 0.9999999999999999
+  expect(pySum([0.1, 0.2, 0.3])).toBe(0.6)
+  expect(pySum([])).toBe(0)
 })

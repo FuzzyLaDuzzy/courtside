@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import { espnFixture } from '@/test/espn'
 import calendarGolden from '@/espn/golden/calendar.json'
+import gameGolden from '@/espn/golden/game_final.json'
 import finalGolden from '@/espn/golden/scoreboard_final.json'
 import { api } from '.'
 
@@ -76,4 +77,44 @@ it('gets the game-day calendar from ESPN', async () => {
   await expect(api.calendar()).resolves.toEqual(calendarGolden.output)
   expect(calls.espn).toEqual(['https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard'])
   expect(calls.server).toEqual([])
+})
+
+describe('a game', () => {
+  const GAME = '401909326'
+  const SERVER_GAME = { game: { id: 'from-server' } }
+
+  it('comes from ESPN', async () => {
+    const calls = stubFetch({ espn: [json(espnFixture('summary_final'))] })
+    await expect(api.game(GAME)).resolves.toEqual(gameGolden.output)
+    expect(calls.espn).toEqual([`https://site.api.espn.com/apis/site/v2/sports/basketball/nba/summary?event=${GAME}`])
+    expect(calls.server).toEqual([])
+  })
+
+  it('comes from the server when ESPN fails', async () => {
+    const calls = stubFetch({ espn: [json({}, 503)], server: [json(SERVER_GAME)] })
+    await expect(api.game(GAME)).resolves.toEqual(SERVER_GAME)
+    expect(calls.server).toHaveLength(1)
+    expect(calls.server[0]).toMatch(new RegExp(`/api/games/${GAME}$`))
+  })
+
+  it('is not asked of the server when ESPN does not know it', async () => {
+    const calls = stubFetch({ espn: [json({}, 404)] })
+    await expect(api.game(GAME)).rejects.toMatchObject({ kind: 'not_found' })
+    expect(calls.espn).toHaveLength(1)
+    expect(calls.server).toEqual([])
+  })
+
+  it('comes from the server when ESPN sends one it cannot read', async () => {
+    const calls = stubFetch({ espn: [json({})], server: [json(SERVER_GAME)] })
+    await expect(api.game(GAME)).resolves.toEqual(SERVER_GAME)
+    expect(calls.server).toHaveLength(1)
+  })
+
+  it('is refreshed past the HTTP cache', async () => {
+    stubFetch({ espn: [json(espnFixture('summary_live'))] })
+    await api.game(GAME, { fresh: true })
+    const [url, init] = vi.mocked(fetch).mock.calls[0]!
+    expect(String(url)).toContain('/summary?event=')
+    expect(init?.cache).toBe('no-cache')
+  })
 })

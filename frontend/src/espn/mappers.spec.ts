@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest'
 import type { GameStatus } from '@/api/types'
 import { espnFixture } from '@/test/espn'
-import { mapCalendar, mapCompetitor, mapEvent, mapScoreboard, mapStatus, mapTeam, pickLogo, sizedImage } from './mappers'
+import { mapCalendar, mapCompetitor, mapEvent, mapScoreboard, mapStatus, mapTeam, pickLogo, positionAbbr, sizedImage } from './mappers'
 
 describe('recorded scoreboards', () => {
   it('maps scores, winners and records of a final scoreboard', () => {
@@ -169,4 +169,11 @@ describe('defensive parsing', () => {
     const board = mapScoreboard({ events: [at(), 'junk', at('2026-11-28T00:30Z'), at('2026-11-28T00:00Z')] }, '20261127')
     expect(board.games.map((g) => g.date)).toEqual(['2026-11-28T00:00:00Z', '2026-11-28T00:30:00Z', null])
   })
+})
+
+it('reads a position, and nothing for the placeholders', () => {
+  expect(positionAbbr({ abbreviation: 'PG' })).toBe('PG')
+  expect(positionAbbr('NA')).toBeNull()
+  expect(positionAbbr({ abbreviation: '--' })).toBeNull()
+  expect(positionAbbr(null)).toBeNull()
 })

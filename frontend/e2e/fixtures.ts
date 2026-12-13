@@ -12,9 +12,8 @@ export const test = base.extend<{ isPhone: boolean }>({
   context: async ({ context, baseURL }, use) => {
     await context.route(/^https:\/\/a\.espncdn\.com\//, (route) => route.abort())
     await context.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, async (route) => {
-      const standIn = new URL(`/api/_fixtures/espn?url=${encodeURIComponent(route.request().url())}`, baseURL)
       try {
-        const response = await route.fetch({ url: standIn.toString() })
+        const response = await route.fetch({ url: espnStandIn(route.request().url(), baseURL) })
         await route.fulfill({
           status: response.status(),
           body: await response.body(),
@@ -31,6 +30,10 @@ export const test = base.extend<{ isPhone: boolean }>({
 })
 
 export { expect }
+
+/** The test server's stand-in for an ESPN API address: it answers from the recorded fixtures. */
+export const espnStandIn = (url: string, baseURL: string | undefined) =>
+  new URL(`/api/_fixtures/espn?url=${encodeURIComponent(url)}`, baseURL).toString()
 
 /**
  * Starts adding up how far the page jumps on its own (layout shift with no tap or key before it).
