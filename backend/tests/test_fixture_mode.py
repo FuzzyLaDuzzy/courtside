@@ -35,6 +35,7 @@ def test_today_has_a_live_game_and_other_days_are_final(client):
         ("/api/games/401910046", lambda b: b["game"]["status"]["state"] == "in"),
         ("/api/players/3934672", lambda b: b["profile"]["name"] == "Jalen Brunson" and len(b["games"]) == 19),
         ("/api/teams/18", lambda b: b["team"]["abbreviation"] == "NY" and len(b["nextGames"]) == 5),
+        ("/api/teams/18/schedule", lambda b: len(b["games"]) == 14),
         ("/api/teams", lambda b: len(b["teams"]) == 30),
         ("/api/standings", lambda b: len(b["conferences"]) == 2),
         ("/api/leaders", lambda b: b["categories"][0]["key"] == "points"),

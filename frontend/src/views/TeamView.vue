@@ -136,6 +136,14 @@ const errorCopy = computed(() => {
 
       <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <SectionCard title="Next 5">
+          <template #aside>
+            <RouterLink
+              :to="{ name: 'team-schedule', params: { id: detail.team.id } }"
+              class="text-sm font-semibold text-accent hover:underline"
+            >
+              Full schedule
+            </RouterLink>
+          </template>
           <TeamGames :games="detail.nextGames" :team-id="detail.team.id" empty="No upcoming games scheduled." />
         </SectionCard>
         <SectionCard title="Last 5">

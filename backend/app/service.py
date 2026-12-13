@@ -31,6 +31,7 @@ from app.models import (
     TeamDetail,
     TeamList,
     TeamOverview,
+    TeamSchedule,
     TeamSeason,
 )
 from app.providers.base import NotFound, StatsProvider
@@ -124,20 +125,26 @@ class StatsService:
 
         return await self.cache.get_or_load(self._key("team", team_id), load)
 
-    async def team(self, team_id: str) -> CacheResult[TeamDetail]:
-        async def load_schedule() -> tuple[list[GameSummary], int]:
+    async def _schedule(self, team_id: str) -> CacheResult[list[GameSummary]]:
+        """The team's whole season, shared by the team page and its schedule."""
+
+        async def load() -> tuple[list[GameSummary], int]:
             games = await self.provider.team_schedule(team_id)
             return games, self.schedule_ttl(games)
 
-        overview, schedule = await asyncio.gather(
-            self.team_overview(team_id),
-            self.cache.get_or_load(self._key("schedule", team_id), load_schedule),
-        )
+        return await self.cache.get_or_load(self._key("schedule", team_id), load)
+
+    async def team(self, team_id: str) -> CacheResult[TeamDetail]:
+        overview, schedule = await asyncio.gather(self.team_overview(team_id), self._schedule(team_id))
         games = schedule.value
         finished = [g for g in games if g.status.state == "post"]
         coming = [g for g in games if g.status.state in ("in", "pre", "postponed")]
         detail = TeamDetail(**dict(overview.value), last_games=finished[-5:][::-1], next_games=coming[:5])
         return _merge(detail, overview, schedule)
+
+    async def team_schedule(self, team_id: str) -> CacheResult[TeamSchedule]:
+        overview, schedule = await asyncio.gather(self.team_overview(team_id), self._schedule(team_id))
+        return _merge(TeamSchedule(team=overview.value.team, games=schedule.value), overview, schedule)
 
     async def leaders(self) -> CacheResult[LeagueLeaders]:
         async def load() -> tuple[LeagueLeaders, int]:

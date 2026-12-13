@@ -16,6 +16,12 @@ declare module 'vue-router' {
   }
 }
 
+/**
+ * Whether the router put the page on screen back where it was left (back, forward, reload)
+ * rather than at the top. Set after the page renders, before timers it starts then run.
+ */
+export let restoredScroll = false
+
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
@@ -37,6 +43,12 @@ export const router = createRouter({
       name: 'team',
       component: () => import('@/views/TeamView.vue'),
       meta: { title: 'Team', tab: 'teams', detail: true },
+    },
+    {
+      path: '/team/:id(\\d+)/schedule',
+      name: 'team-schedule',
+      component: () => import('@/views/TeamScheduleView.vue'),
+      meta: { title: 'Schedule', tab: 'teams', detail: true },
     },
     {
       path: '/teams',
@@ -96,6 +108,7 @@ export const router = createRouter({
     },
   ],
   scrollBehavior(to, from, savedPosition) {
+    restoredScroll = Boolean(savedPosition)
     if (savedPosition) return savedPosition
     if (to.path !== from.path) return { top: 0 }
   },

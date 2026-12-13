@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, Path, Query, Request, Response
 
 from app.ai.service import AIService
 from app.cache import CacheResult
+from app.ics import team_calendar
 from app.models import (
     AIStatus,
     AskAnswer,
@@ -27,6 +29,7 @@ from app.models import (
     Standings,
     TeamDetail,
     TeamList,
+    TeamSchedule,
     TeamSeason,
 )
 from app.service import StatsService
@@ -112,6 +115,22 @@ async def teams(request: Request, response: Response) -> Any:
 @router.get("/teams/{team_id}", response_model=TeamDetail)
 async def team(request: Request, response: Response, team_id: EspnId) -> Any:
     return _send(response, await _service(request).team(team_id))
+
+
+@router.get("/teams/{team_id}/schedule", response_model=TeamSchedule)
+async def team_schedule(request: Request, response: Response, team_id: EspnId) -> Any:
+    return _send(response, await _service(request).team_schedule(team_id))
+
+
+@router.get("/teams/{team_id}/calendar.ics", response_class=Response)
+async def team_calendar_feed(request: Request, team_id: EspnId) -> Response:
+    """The team's games for calendar apps to subscribe to; links point back at this site."""
+    result = await _service(request).team_schedule(team_id)
+    site = str(request.base_url).rstrip("/")
+    text = team_calendar(result.value.team, result.value.games, site, datetime.now(UTC))
+    response = Response(text, media_type="text/calendar; charset=utf-8")
+    _send(response, result)
+    return response
 
 
 @router.get("/leaders", response_model=LeagueLeaders)
