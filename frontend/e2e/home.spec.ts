@@ -34,18 +34,55 @@ test.describe('Home', () => {
     await expect(page.getByText('Not affiliated with the NBA. Data and images from ESPN.')).toBeVisible()
   })
 
-  test('while the server is slow, shows the games saved on the last visit', async ({ page }) => {
-    test.slow()
+  test('the scores come straight from ESPN, asked once each', async ({ page }) => {
+    const asked: string[] = []
+    page.on('request', (request) => asked.push(request.url()))
     await page.goto('/')
     await expect(page.getByTestId('game-card').first()).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Yesterday' })).toBeVisible()
+    await page.waitForLoadState('networkidle')
 
-    // Every API request now takes 8 seconds, like a sleeping free-tier server waking up.
+    expect(asked.filter((url) => /\/api\/(scoreboard|calendar)\b/.test(url))).toEqual([])
+    const espn = asked.filter((url) => url.startsWith('https://site.api.espn.com/'))
+    expect(espn).toHaveLength(3) // today, yesterday, the calendar: the requests index.html started, taken over
+    expect(new Set(espn).size).toBe(espn.length)
+  })
+
+  test('when ESPN cannot be reached, the scores come from the server', async ({ page }) => {
+    await page.route(/^https:\/\/site\.api\.espn\.com\//, (route) => route.abort())
+    const fromServer = page.waitForRequest(/\/api\/scoreboard\?date=/)
+    await page.goto(`/?d=${FIXTURES.finalDay}`)
+    await fromServer
+    await expect(page.getByTestId('game-card').filter({ hasText: 'MIA' })).toContainText('108')
+  })
+
+  test('while the server is slow, the scores still arrive straight away', async ({ page }) => {
+    // Every API request takes 8 seconds, like a sleeping free-tier server waking up.
+    await page.route('**/api/**', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 8_000))
+      await route.continue().catch(() => {}) // the page may be gone by then
+    })
+    // A first visit: nothing saved on the device, so the scores can only have come from ESPN.
+    await page.goto(`/?d=${FIXTURES.finalDay}`)
+    const game = page.getByTestId('game-card').filter({ hasText: 'MIA' })
+    await expect(game).toBeVisible({ timeout: 2_000 })
+    await expect(game).toContainText('108')
+    await expect(game).toContainText('105')
+  })
+
+  test('while the server is slow, a page it serves shows what was saved on the last visit', async ({ page }) => {
+    test.slow()
+    await page.goto(`/game/${FIXTURES.finalGame}`)
+    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/)
+    // The copy is written when the browser is idle: wait for it, as a person does by not reloading at once.
+    await page.waitForFunction((id) => Object.keys(localStorage).some((key) => key.startsWith('courtside:saved:') && key.endsWith(`:${id}`)), FIXTURES.finalGame)
+
     await page.route('**/api/**', async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 8_000))
       await route.continue().catch(() => {}) // the page may be gone by then
     })
     await page.reload()
-    await expect(page.getByTestId('game-card').first()).toBeVisible({ timeout: 2_000 })
+    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/, { timeout: 2_000 })
     await expect(page.getByTestId('slow-banner')).toContainText('showing what was saved', { timeout: 10_000 })
   })
 

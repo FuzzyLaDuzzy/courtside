@@ -1,15 +1,31 @@
 import { test as base, expect, type Page } from '@playwright/test'
 
 /**
- * Shared test setup. ESPN's image CDN is blocked so runs never depend on the
- * network: every logo and headshot falls back to team-coloured initials.
+ * Shared test setup. Runs never depend on the network: ESPN's image CDN is blocked, so every
+ * logo and headshot falls back to team-coloured initials, and the app's own requests to ESPN
+ * are answered from the recorded fixtures (backend/tests/fixtures) by the test server.
  */
 export const test = base.extend<{ isPhone: boolean }>({
   isPhone: async ({}, use, testInfo) => {
     await use(testInfo.project.name === 'phone')
   },
-  context: async ({ context }, use) => {
+  context: async ({ context, baseURL }, use) => {
     await context.route(/^https:\/\/a\.espncdn\.com\//, (route) => route.abort())
+    await context.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, async (route) => {
+      const standIn = new URL(`/api/_fixtures/espn?url=${encodeURIComponent(route.request().url())}`, baseURL)
+      try {
+        const response = await route.fetch({ url: standIn.toString() })
+        await route.fulfill({
+          status: response.status(),
+          body: await response.body(),
+          contentType: 'application/json',
+          headers: { 'access-control-allow-origin': '*' },
+        })
+      } catch {
+        // The test ended while this was in flight (or the stand-in failed: the app then asks the server).
+        await route.abort().catch(() => {})
+      }
+    })
     await use(context)
   },
 })

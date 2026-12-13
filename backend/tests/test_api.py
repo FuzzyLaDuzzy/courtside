@@ -273,3 +273,7 @@ def test_cache_warm_up_fills_the_slow_data():
         while time.monotonic() < deadline and len(app.state.service.cache) < 4:
             time.sleep(0.05)
         assert client.get("/api/sim/season").headers["x-cache"] == "HIT"
+
+
+def test_espn_stand_in_is_absent_outside_fixture_mode(client):
+    assert client.get("/api/_fixtures/espn", params={"url": "https://x"}).status_code == 404

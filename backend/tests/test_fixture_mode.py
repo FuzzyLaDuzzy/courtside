@@ -56,3 +56,18 @@ def test_search_filters_by_prefix(client):
 @pytest.mark.parametrize("path", ["/api/games/1", "/api/players/1", "/api/teams/2"])
 def test_unknown_ids_are_404(client, path):
     assert client.get(path).status_code == 404
+
+
+# The browser tests send the app's own ESPN requests here, so they never reach the real ESPN.
+ESPN_SITE = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba"
+
+
+def test_espn_stand_in_serves_recorded_json(client):
+    url = f"{ESPN_SITE}/scoreboard?dates=20261127"
+    body = client.get("/api/_fixtures/espn", params={"url": url}).json()
+    assert len(body["events"]) == 4  # raw ESPN shape (scoreboard_final), not the app's
+
+
+def test_espn_stand_in_404s_for_unknown_urls(client):
+    url = f"{ESPN_SITE}/teams/99999"
+    assert client.get("/api/_fixtures/espn", params={"url": url}).status_code == 404
