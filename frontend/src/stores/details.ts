@@ -16,3 +16,8 @@ export const useTeamStore = defineStore('teams', () => {
   const cache = createEntryCache((id, { fresh }) => api.team(id, { fresh }), { kind: 'team', limit: 8 })
   return { entries: cache.entries, get: cache.get, load: cache.load }
 })
+
+export const useTeamScheduleStore = defineStore('teamSchedules', () => {
+  const cache = createEntryCache((id, { fresh }) => api.teamSchedule(id, { fresh }), { kind: 'teamSchedule', limit: 4 })
+  return { entries: cache.entries, get: cache.get, load: cache.load }
+})

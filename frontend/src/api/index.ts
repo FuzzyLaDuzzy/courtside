@@ -1,4 +1,4 @@
-import { getJSON, postJSON, type RequestOptions } from './client'
+import { buildUrl, getJSON, postJSON, type RequestOptions } from './client'
 import type {
   AIStatus,
   AskAnswer,
@@ -18,6 +18,7 @@ import type {
   Standings,
   TeamDetail,
   TeamList,
+  TeamSchedule,
   TeamSeason,
 } from './types'
 
@@ -32,6 +33,10 @@ export const api = {
   player: (id: string, options?: RequestOptions) => getJSON<PlayerDetail>(path('/players', id), undefined, options),
   teams: (options?: RequestOptions) => getJSON<TeamList>('/teams', undefined, options),
   team: (id: string, options?: RequestOptions) => getJSON<TeamDetail>(path('/teams', id), undefined, options),
+  teamSchedule: (id: string, options?: RequestOptions) =>
+    getJSON<TeamSchedule>(`${path('/teams', id)}/schedule`, undefined, options),
+  /** The team's calendar feed as a full address (the API base is a full one in the Android app). */
+  teamCalendarUrl: (id: string) => buildUrl(`${path('/teams', id)}/calendar.ics`),
   standings: (options?: RequestOptions) => getJSON<Standings>('/standings', undefined, options),
   leaders: (options?: RequestOptions) => getJSON<LeagueLeaders>('/leaders', undefined, options),
   search: (q: string, options?: RequestOptions) => getJSON<SearchResults>('/search', { q }, options),

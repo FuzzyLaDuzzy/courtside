@@ -391,6 +391,13 @@ class TeamDetail(TeamOverview):
     next_games: list[GameSummary] = []
 
 
+class TeamSchedule(ApiModel):
+    """Every game of the team's season, in date order (regular season, then playoffs)."""
+
+    team: TeamRef
+    games: list[GameSummary] = []
+
+
 class TeamList(ApiModel):
     teams: list[TeamRef]
 

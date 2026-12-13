@@ -371,6 +371,12 @@ export interface RosterPlayer {
   injury: string | null
 }
 
+/** Every game of a team's season, in date order (regular season, then playoffs). */
+export interface TeamSchedule {
+  team: TeamRef
+  games: GameSummary[]
+}
+
 export interface TeamDetail {
   team: TeamRef
   record: TeamRecord
