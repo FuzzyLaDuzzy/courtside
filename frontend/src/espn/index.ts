@@ -1,24 +1,40 @@
 import { ApiError, type RequestOptions } from '@/api/client'
 import type {
   Calendar,
+  DayRatings,
   GameDetail,
+  GameRating,
   GameSummary,
   LeagueLeaders,
+  Matchup,
   PlayerDetail,
+  PlayerSeasons,
+  RosterPlayer,
   Scoreboard,
   SearchResults,
+  SimPlayer,
   Standings,
   TeamDetail,
+  TeamList,
   TeamSchedule,
+  TeamSeason,
 } from '@/api/types'
+import { leagueToday } from '@/lib/dates'
+import { currentSeason, seasonLabel } from '@/lib/sim'
 import { mapGamelog, mapOverview } from './athletes'
 import { mapGameDetail } from './boxscore'
-import { ESPN_SITE, ESPN_WEB, espnJSON } from './client'
+import { ESPN_CORE, ESPN_SITE, ESPN_WEB, espnJSON } from './client'
+import { mapCareer, mapRecord } from './history'
 import { mapLeaders } from './leaders'
 import { mapCalendar, mapScoreboard } from './mappers'
-import { mapPlayerSearch, mapSchedule, mapStandings, mapTeamOverview, type TeamOverview } from './teams'
+import { buildMatchup } from './matchup'
+import { teamSplit } from './roster'
+import { mapPlayerSeasonStats, mapTeamSeasonStats } from './sim'
+import { mapPlayerSearch, mapSchedule, mapStandings, mapTeamList, mapTeamOverview, type TeamOverview } from './teams'
 
 const ATHLETES = `${ESPN_WEB}/common/v3/sports/basketball/nba/athletes`
+const STATISTICS = `${ESPN_WEB}/common/v3/sports/basketball/nba/statistics`
+const ESPN_ID = /^\d{1,12}$/ // the ids the server accepts (api.py)
 // Same host as the site API, but the v3 path.
 const LEADERS = `${ESPN_SITE.replace('/apis/site/v2/', '/apis/site/v3/')}/leaders`
 
@@ -29,25 +45,125 @@ function settled(result: PromiseSettledResult<unknown>, missing?: unknown): unkn
   throw result.reason
 }
 
-/** The team page and its schedule share these four requests, as on the server (provider.py, service.py). */
-async function teamParts(id: string, options?: RequestOptions): Promise<[TeamOverview, GameSummary[]]> {
-  const team = `${ESPN_SITE}/teams/${encodeURIComponent(id)}`
-  const [info, roster, season, playoffs] = await Promise.allSettled([
+/**
+ * How long a day's scoreboard request is reused: Scores asks for the ratings as soon as it has
+ * scores (saved ones included, while the fresh ones are still downloading), and when they arrive.
+ */
+const BOARD_REUSE_MS = 10_000
+/** Each day's latest scoreboard request, so the ratings don't download it again (the server's cache did that). */
+const boards = new Map<string, { board: Promise<Scoreboard>; at: number }>()
+
+function scoreboard(date: string, options?: RequestOptions): Promise<Scoreboard> {
+  const board = espnJSON(`${ESPN_SITE}/scoreboard`, { dates: date }, options).then((raw) => mapScoreboard(raw, date))
+  boards.set(date, { board, at: Date.now() })
+  return board
+}
+
+async function game(id: string, options?: RequestOptions): Promise<GameDetail> {
+  const detail = mapGameDetail(await espnJSON(`${ESPN_SITE}/summary`, { event: id }, options))
+  if (detail === null) throw new ApiError('server', 'ESPN game summary had no usable header') // the server may read it better
+  return detail
+}
+
+/** How long a live game's rating is reused: Scores refreshes every 30 s, and a summary is ~50 KB. */
+const LIVE_RATING_MS = 2 * 60_000
+/** Each game's rating, kept while the app runs: for good once the game is over, as it can't change. */
+const rated = new Map<string, { rating: GameRating | null; final: boolean; at: number }>()
+
+/**
+ * How exciting each started game of a day is, from each game's play-by-play (service.ratings). A
+ * game whose summary fails is left out, or keeps its last rating, as the server's cache would.
+ */
+async function ratings(date: string, options?: RequestOptions): Promise<DayRatings> {
+  const kept = boards.get(date)
+  const board = await (kept !== undefined && Date.now() - kept.at < BOARD_REUSE_MS
+    ? kept.board.catch(() => scoreboard(date, options)) // Scores' request failed (or was cancelled): try once more
+    : scoreboard(date, options))
+  const started = board.games.filter((g) => g.status.state === 'in' || g.status.state === 'post')
+  const now = Date.now()
+  const due = started.filter((g) => {
+    const kept = rated.get(g.id)
+    return kept === undefined || (!kept.final && now - kept.at >= LIVE_RATING_MS)
+  })
+  const details = await Promise.allSettled(due.map((g) => game(g.id, options)))
+  due.forEach((g, i) => {
+    const detail = details[i]!
+    if (detail.status === 'fulfilled') {
+      rated.set(g.id, { rating: detail.value.rating ?? null, final: detail.value.game.status.state === 'post', at: now })
+    }
+  })
+  const games = started.map((g) => rated.get(g.id)?.rating).filter((rating): rating is GameRating => Boolean(rating))
+  return { date, games }
+}
+
+const teamUrl = (id: string) => `${ESPN_SITE}/teams/${encodeURIComponent(id)}`
+
+/** A team and its roster (none is fine), as the server's team_overview (provider.py). */
+async function teamOverview(id: string, options?: RequestOptions): Promise<TeamOverview> {
+  const [info, roster] = await Promise.allSettled([
     // With the slash: the same team, but only this address lets a browser read it (CORS). ESPN
     // answers a team it doesn't know with a placeholder, so a 404 here means the address is gone:
     // leave the team to the server then.
-    espnJSON(`${team}/`, undefined, options).catch((error: unknown) => {
+    espnJSON(`${teamUrl(id)}/`, undefined, options).catch((error: unknown) => {
       throw error instanceof ApiError && error.kind === 'not_found' ? new ApiError('server', 'ESPN no longer serves teams/{id}/') : error
     }),
-    espnJSON(`${team}/roster`, undefined, options),
-    espnJSON(`${team}/schedule`, undefined, options),
-    espnJSON(`${team}/schedule`, { seasontype: 3 }, options),
+    espnJSON(`${teamUrl(id)}/roster`, undefined, options),
   ])
-  // In the server's order: the team, then its roster (none is fine), then the season. The playoff
-  // schedule, empty most of the year, never fails the page.
   const overview = mapTeamOverview(settled(info), settled(roster, {}))
   if (overview === null) throw new ApiError('not_found', `ESPN has no team ${id}`)
-  return [overview, mapSchedule(settled(season), playoffs.status === 'fulfilled' ? playoffs.value : {})]
+  return overview
+}
+
+/** The team page and its schedule share these four requests, as on the server (provider.py, service.py). */
+async function teamParts(id: string, options?: RequestOptions): Promise<[TeamOverview, GameSummary[]]> {
+  const [overview, season, playoffs] = await Promise.allSettled([
+    teamOverview(id, options),
+    espnJSON(`${teamUrl(id)}/schedule`, undefined, options),
+    espnJSON(`${teamUrl(id)}/schedule`, { seasontype: 3 }, options),
+  ])
+  // In the server's order: the team, then the season. The playoff schedule, empty most of the
+  // year, never fails the page.
+  return [settled(overview) as TeamOverview, mapSchedule(settled(season), playoffs.status === 'fulfilled' ? playoffs.value : {})]
+}
+
+async function teamList(options?: RequestOptions): Promise<TeamList> {
+  // ESPN sends the header that lets a browser read its team list only when the request that filled
+  // its cache sent one, and other clients ask for the plain address without it. Nobody else asks
+  // for this address, so ESPN's copy of it is always one the app filled.
+  const teams = mapTeamList(await espnJSON(`${ESPN_SITE}/teams`, { cors: 1 }, options))
+  if (!teams.length) throw new ApiError('server', 'ESPN team list was empty') // the server may read it better
+  return { teams }
+}
+
+async function standings(options?: RequestOptions): Promise<Standings> {
+  const [season, conferences] = mapStandings(await espnJSON(`${ESPN_WEB}/v2/sports/basketball/nba/standings`, undefined, options))
+  if (!conferences.length) throw new ApiError('server', 'ESPN standings had no conferences') // the server may read them better
+  return { season, conferences }
+}
+
+/** Per-game averages for every season of a career: none yet is fine, and so are no playoffs. */
+async function playerSeasons(id: string, options?: RequestOptions): Promise<PlayerSeasons> {
+  const url = `${ATHLETES}/${encodeURIComponent(id)}/stats`
+  const [regular, playoffs] = await Promise.allSettled([espnJSON(url, { seasontype: 2 }, options), espnJSON(url, { seasontype: 3 }, options)])
+  return { regular: mapCareer(settled(regular, {})), playoffs: mapCareer(playoffs.status === 'fulfilled' ? playoffs.value : {}) }
+}
+
+/** Every player's per-game averages by team: this season (`null`) or a finished one. */
+async function playersByTeam(season: number | null, options?: RequestOptions): Promise<Map<string, SimPlayer[]>> {
+  const params = season === null ? { limit: 1000, seasontype: 2 } : { limit: 1000, seasontype: 2, season }
+  return mapPlayerSeasonStats(await espnJSON(`${STATISTICS}/byathlete`, params, options))
+}
+
+/** Traded players' combined lines swapped for their numbers with this team, from their careers. */
+async function withTeamSplits(players: SimPlayer[], season: number, teamId: string, options?: RequestOptions): Promise<SimPlayer[]> {
+  const traded = players.filter((p) => p.traded)
+  const careers = await Promise.allSettled(traded.map((p) => playerSeasons(p.id, options)))
+  const splits = new Map<string, SimPlayer>()
+  traded.forEach((player, i) => {
+    const career = careers[i]!
+    if (career.status === 'fulfilled') splits.set(player.id, teamSplit(player, career.value.regular, season, teamId))
+  })
+  return players.map((p) => splits.get(p.id) ?? p)
 }
 
 /**
@@ -55,15 +171,11 @@ async function teamParts(id: string, options?: RequestOptions): Promise<[TeamOve
  * and the same results as the server's (backend/app/providers/espn/provider.py and service.py).
  */
 export const espn = {
-  scoreboard: async (date: string, options?: RequestOptions): Promise<Scoreboard> =>
-    mapScoreboard(await espnJSON(`${ESPN_SITE}/scoreboard`, { dates: date }, options), date),
+  scoreboard,
+  ratings,
   // Any scoreboard carries the season's game days; today's is the one the browser most likely has.
   calendar: async (options?: RequestOptions): Promise<Calendar> => mapCalendar(await espnJSON(`${ESPN_SITE}/scoreboard`, undefined, options)),
-  game: async (id: string, options?: RequestOptions): Promise<GameDetail> => {
-    const detail = mapGameDetail(await espnJSON(`${ESPN_SITE}/summary`, { event: id }, options))
-    if (detail === null) throw new ApiError('server', 'ESPN game summary had no usable header') // the server may read it better
-    return detail
-  },
+  game,
   player: async (id: string, options?: RequestOptions): Promise<PlayerDetail> => {
     const athlete = `${ATHLETES}/${encodeURIComponent(id)}`
     const [bio, stats, log] = await Promise.allSettled([
@@ -87,11 +199,8 @@ export const espn = {
     const [overview, games] = await teamParts(id, options)
     return { team: overview.team, games }
   },
-  standings: async (options?: RequestOptions): Promise<Standings> => {
-    const [season, conferences] = mapStandings(await espnJSON(`${ESPN_WEB}/v2/sports/basketball/nba/standings`, undefined, options))
-    if (!conferences.length) throw new ApiError('server', 'ESPN standings had no conferences') // the server may read them better
-    return { season, conferences }
-  },
+  teams: teamList,
+  standings,
   leaders: async (options?: RequestOptions): Promise<LeagueLeaders> => {
     const leaders = mapLeaders(await espnJSON(LEADERS, undefined, options))
     if (!leaders.categories.length) throw new ApiError('server', 'ESPN leaders had no categories')
@@ -104,5 +213,50 @@ export const espn = {
     const query = q.toLowerCase().split(/\s+/).filter(Boolean).join(' ')
     const params = { query, limit: 12, mode: 'prefix', type: 'player', sport: 'basketball', league: 'nba' }
     return { query, players: mapPlayerSearch(await espnJSON(`${ESPN_WEB}/common/v3/search`, params, options)) }
+  },
+  playerSeasons,
+  /** Who played for a team in a season, with their averages there, and the team's record. */
+  teamSeason: async (id: string, season: number, options?: RequestOptions): Promise<TeamSeason> => {
+    // The server turns these away (422): leave them to it.
+    if (!ESPN_ID.test(id) || !Number.isInteger(season) || season < 2002 || season > 2100) {
+      throw new ApiError('server', 'Left to the server: a team id and a season from 2002 to 2100')
+    }
+    const current = currentSeason(leagueToday())
+    if (season > current) throw new ApiError('not_found', `The ${season} season hasn't started`)
+    const [players, record, { teams }] = await Promise.all([
+      playersByTeam(season === current ? null : season, options),
+      espnJSON(`${ESPN_CORE}/seasons/${season}/types/2/teams/${id}/record`, undefined, options).then(mapRecord, (error: unknown) => {
+        if (error instanceof ApiError && error.kind === 'not_found') return null
+        throw error
+      }),
+      teamList(options),
+    ])
+    const team = teams.find((t) => t.id === id)
+    if (team === undefined) throw new ApiError('not_found', `No team ${id}`)
+    const roster = await withTeamSplits(players.get(id) ?? [], season, id, options)
+    roster.sort((a, b) => b.games * b.minutes - a.games * a.minutes)
+    return { season, label: seasonLabel(season), team, record, players: roster }
+  },
+  /** Season stats and rotations of two teams, for the head-to-head game simulation. */
+  matchup: async (away: string, home: string, options?: RequestOptions): Promise<Matchup> => {
+    // The server turns these away (422): leave them to it.
+    if (!ESPN_ID.test(away) || !ESPN_ID.test(home) || away === home) throw new ApiError('server', 'Left to the server: two different team ids')
+    // Rosters only add today's injuries; the simulation works without them.
+    const overviews = Promise.allSettled([teamOverview(away, options), teamOverview(home, options)])
+    const [stats, players, { teams }, table] = await Promise.all([
+      espnJSON(`${STATISTICS}/byteam`, { limit: 50, seasontype: 2 }, options).then((raw) => {
+        const stats = mapTeamSeasonStats(raw)
+        if (!stats.size) throw new ApiError('server', 'ESPN team stats were empty')
+        return stats
+      }),
+      playersByTeam(null, options),
+      teamList(options),
+      standings(options),
+    ])
+    const rosters = new Map<string, RosterPlayer[]>()
+    for (const [i, overview] of (await overviews).entries()) {
+      if (overview.status === 'fulfilled') rosters.set([away, home][i]!, overview.value.roster)
+    }
+    return buildMatchup(away, home, teams, stats, players, table, rosters)
   },
 }

@@ -1,7 +1,27 @@
 // backend/tests/test_teams.py (its standings maths is in standingsCalc.spec.ts).
 import { expect, it } from 'vitest'
 import { espnFixture } from '@/test/espn'
-import { mapPlayerSearch, mapSchedule, mapStandings, mapTeamOverview } from './teams'
+import { mapPlayerSearch, mapSchedule, mapStandings, mapTeamList, mapTeamOverview } from './teams'
+
+// ------------------------------------------------------------------------ team list
+
+it('the team list has all 30 teams, sorted by name', () => {
+  const teams = mapTeamList(espnFixture('teams'))
+  expect(teams).toHaveLength(30)
+  expect(teams[0]!.displayName).toBe('Atlanta Hawks')
+  const names = teams.map((t) => t.displayName)
+  expect(names).toEqual([...names].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)))
+  expect(teams.every((t) => t.logo?.includes('combiner'))).toBe(true)
+})
+
+it('the team list leaves out All-Star and inactive teams', () => {
+  const raw = structuredClone(espnFixture('teams')) as { sports: { leagues: { teams: unknown[] }[] }[] }
+  const league = raw.sports[0]!.leagues[0]!
+  league.teams.push({ team: { id: '31', abbreviation: 'EAST', displayName: 'Team East', isAllStar: true } })
+  league.teams.push({ team: { id: '32', abbreviation: 'OLD', displayName: 'Old Team', isActive: false } })
+  expect(mapTeamList(raw)).toHaveLength(30)
+  expect(mapTeamList({})).toEqual([])
+})
 
 // -------------------------------------------------------------------- team overview
 

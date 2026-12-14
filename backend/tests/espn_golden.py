@@ -16,7 +16,7 @@ from typing import Any
 
 from pydantic_core import to_jsonable_python
 
-from app.providers.espn import athletes, boxscore, leaders, mappers, teams
+from app.providers.espn import athletes, boxscore, history, leaders, mappers, sim, teams
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GOLDEN_DIR = Path(__file__).resolve().parents[2] / "frontend" / "src" / "espn" / "golden"
@@ -41,6 +41,11 @@ MAPPERS = {
     "player_overview": athletes.map_overview,
     "gamelog": athletes.map_gamelog,
     "leaders": leaders.map_leaders,
+    "teams": teams.map_team_list,
+    "career": history.map_career,
+    "record": history.map_record,
+    "team_stats": sim.map_team_season_stats,
+    "player_stats": sim.map_player_season_stats,
 }
 
 # The dates are the league days of each fixture's games.
@@ -59,6 +64,13 @@ CASES = [
     Case("player_overview", ("athlete", "athlete_overview"), "player_overview"),
     Case("player_gamelog", ("athlete_gamelog",), "gamelog"),
     Case("leaders", ("leaders",), "leaders"),
+    Case("teams", ("teams",), "teams"),
+    Case("career", ("athlete_stats",), "career"),
+    Case("career_playoffs", ("athlete_stats_playoffs",), "career"),
+    Case("team_record", ("team_record_2026",), "record"),
+    Case("team_stats", ("team_stats",), "team_stats"),
+    Case("player_stats", ("player_stats",), "player_stats"),
+    Case("player_stats_2026", ("player_stats_2026",), "player_stats"),
 ]
 
 

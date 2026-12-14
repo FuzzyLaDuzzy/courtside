@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { expect, FIXTURES, test } from './fixtures'
 
-// The everyday screens read ESPN themselves, so none of them waits for a sleeping server.
+// The screens read ESPN themselves, so none of them waits for a sleeping server.
 // (Scores are in home.spec.ts and the game page in details.spec.ts.)
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
@@ -9,6 +9,11 @@ const WEB = 'https://site.web.api.espn.com/apis'
 const ATHLETE = `${WEB}/common/v3/sports/basketball/nba/athletes/${FIXTURES.player}`
 const TEAM = `${SITE}/teams/${FIXTURES.team}`
 const TEAM_REQUESTS = [`${TEAM}/`, `${TEAM}/roster`, `${TEAM}/schedule`, `${TEAM}/schedule?seasontype=3`]
+const CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba'
+// The team list (search and the matchup's pickers read it), at an address only the app asks for.
+const TEAMS = `${SITE}/teams?cors=1`
+const STATISTICS = `${WEB}/common/v3/sports/basketball/nba/statistics`
+const BYATHLETE = `${STATISTICS}/byathlete?limit=1000&seasontype=2`
 
 interface Screen {
   name: string
@@ -62,9 +67,39 @@ const SCREENS: Screen[] = [
       await page.goto('/search')
       await page.getByTestId('search-input').fill('leb')
     },
-    espn: [`${WEB}/common/v3/search?query=leb&limit=12&mode=prefix&type=player&sport=basketball&league=nba`],
-    server: ['/api/search'], // its list of teams comes from the server: ESPN won't let a browser read it
+    espn: [`${WEB}/common/v3/search?query=leb&limit=12&mode=prefix&type=player&sport=basketball&league=nba`, TEAMS],
+    server: ['/api/search', '/api/teams'],
     ready: (page, timeout) => expect(page.getByTestId('player-hit').first()).toContainText('LeBron James', { timeout }),
+  },
+  {
+    name: "a player's career",
+    open: (page) => page.goto(`/player/${FIXTURES.player}`),
+    espn: [`${ATHLETE}/stats?seasontype=2`, `${ATHLETE}/stats?seasontype=3`],
+    server: [`/api/players/${FIXTURES.player}/seasons`],
+    ready: (page, timeout) => expect(page.getByTestId('career').getByTestId('career-row')).toHaveCount(9, { timeout }),
+  },
+  {
+    name: 'a past season',
+    open: (page) => page.goto(`/team/${FIXTURES.team}?season=2026`),
+    espn: [`${BYATHLETE}&season=2026`, `${CORE}/seasons/2026/types/2/teams/${FIXTURES.team}/record`],
+    server: [`/api/teams/${FIXTURES.team}/seasons/2026`],
+    ready: (page, timeout) => expect(page.getByTestId('season-note')).toContainText('53-29', { timeout }),
+  },
+  {
+    // Its team pickers read the team list too, so that one isn't "asked once".
+    name: 'the matchup',
+    open: (page) => page.goto('/matchup?away=14&home=18'),
+    espn: [`${STATISTICS}/byteam?limit=50&seasontype=2`, BYATHLETE],
+    server: ['/api/sim/matchup'],
+    ready: (page, timeout) => expect(page.getByTestId('sim-scoreboard')).toContainText('MIA', { timeout }),
+  },
+  {
+    name: 'the game ratings on Scores',
+    open: (page) => page.goto(`/?d=${FIXTURES.finalDay}`),
+    espn: [`${SITE}/summary?event=${FIXTURES.finalGame}`],
+    server: ['/api/ratings'],
+    ready: (page, timeout) =>
+      expect(page.getByTestId('game-card').filter({ hasText: 'Knicks' }).getByTestId('game-flair')).toContainText('Instant classic', { timeout }),
   },
 ]
 

@@ -39,9 +39,10 @@ export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Pr
 }
 
 /**
- * The app's only door to data. The everyday screens (scores, games, players, teams and their
- * schedules, standings, leaders, player search) come straight from ESPN, with the Courtside API as
- * the fallback. Ratings, sims, careers, past seasons and AI need the server, so they go through it.
+ * The app's only door to data. Everything a screen shows comes straight from ESPN, with the
+ * Courtside API as the fallback, except the playoff odds and the model check (still the server's,
+ * until they move too), the AI (it needs the server's key) and the calendar feed (calendar apps
+ * need a web address).
  */
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) =>
@@ -56,7 +57,12 @@ export const api = {
       () => getJSON<Calendar>('/calendar', undefined, options),
       options?.signal,
     ),
-  ratings: (date: string, options?: RequestOptions) => getJSON<DayRatings>('/ratings', { date }, options),
+  ratings: (date: string, options?: RequestOptions) =>
+    direct(
+      () => espn.ratings(date, options),
+      () => getJSON<DayRatings>('/ratings', { date }, options),
+      options?.signal,
+    ),
   game: (id: string, options?: RequestOptions) =>
     direct(
       () => espn.game(id, options),
@@ -69,8 +75,12 @@ export const api = {
       () => getJSON<PlayerDetail>(path('/players', id), undefined, options),
       options?.signal,
     ),
-  // ESPN won't let a browser read its team list (no CORS header), so it comes from the server.
-  teams: (options?: RequestOptions) => getJSON<TeamList>('/teams', undefined, options),
+  teams: (options?: RequestOptions) =>
+    direct(
+      () => espn.teams(options),
+      () => getJSON<TeamList>('/teams', undefined, options),
+      options?.signal,
+    ),
   team: (id: string, options?: RequestOptions) =>
     direct(
       () => espn.team(id, options),
@@ -111,11 +121,23 @@ export const api = {
   // Replaying a season means fetching it from ESPN and refitting every day: allow time on a cold server.
   backtest: (options?: RequestOptions) => getJSON<Backtest>('/sim/backtest', undefined, { timeoutMs: 90_000, ...options }),
   playerSeasons: (id: string, options?: RequestOptions) =>
-    getJSON<PlayerSeasons>(`${path('/players', id)}/seasons`, undefined, options),
+    direct(
+      () => espn.playerSeasons(id, options),
+      () => getJSON<PlayerSeasons>(`${path('/players', id)}/seasons`, undefined, options),
+      options?.signal,
+    ),
   teamSeason: (id: string, season: number, options?: RequestOptions) =>
-    getJSON<TeamSeason>(`${path('/teams', id)}/seasons/${season}`, undefined, options),
+    direct(
+      () => espn.teamSeason(id, season, options),
+      () => getJSON<TeamSeason>(`${path('/teams', id)}/seasons/${season}`, undefined, options),
+      options?.signal,
+    ),
   matchup: (away: string, home: string, options?: RequestOptions) =>
-    getJSON<Matchup>('/sim/matchup', { away, home }, options),
+    direct(
+      () => espn.matchup(away, home, options),
+      () => getJSON<Matchup>('/sim/matchup', { away, home }, options),
+      options?.signal,
+    ),
 }
 
 export { ApiError, toApiError } from './client'

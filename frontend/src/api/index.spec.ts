@@ -8,7 +8,7 @@ import { api } from '.'
 const SERVER_DAY = { date: '20261127', games: [{ id: 'from-server' }] }
 
 type Answer = Response | Error
-const ESPN_HOST = /^https:\/\/(site|site\.web)\.api\.espn\.com\//
+const ESPN_HOST = /^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//
 
 /**
  * Stub fetch: ESPN and the server each answer in turn from their own list (the last answer
@@ -274,5 +274,284 @@ describe('the everyday screens', () => {
     await api.search('x'.repeat(51))
     expect(calls.espn).toEqual([])
     expect(calls.server).toHaveLength(1)
+  })
+})
+
+describe('the team list, careers, past seasons and the matchup', () => {
+  const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
+  const WEB = 'https://site.web.api.espn.com/apis'
+  const CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba'
+  const TEAMS = `${SITE}/teams?cors=1` // an address only the app asks for: see espn/index.ts
+  const ATHLETE = `${WEB}/common/v3/sports/basketball/nba/athletes/3934672`
+  const CAREER = { [`${ATHLETE}/stats?seasontype=2`]: 'athlete_stats', [`${ATHLETE}/stats?seasontype=3`]: 'athlete_stats_playoffs' }
+  const BYATHLETE = `${WEB}/common/v3/sports/basketball/nba/statistics/byathlete?limit=1000&seasontype=2`
+  const BYTEAM = `${WEB}/common/v3/sports/basketball/nba/statistics/byteam?limit=50&seasontype=2`
+  const SEASON_2026: Record<string, Answer | string> = {
+    [`${BYATHLETE}&season=2026`]: 'player_stats_2026',
+    [`${CORE}/seasons/2026/types/2/teams/18/record`]: 'team_record_2026',
+    [TEAMS]: 'teams',
+  }
+  const MATCHUP: Record<string, Answer | string> = {
+    [BYTEAM]: 'team_stats',
+    [BYATHLETE]: 'player_stats',
+    [TEAMS]: 'teams',
+    [`${WEB}/v2/sports/basketball/nba/standings`]: 'standings',
+    [`${SITE}/teams/18/`]: 'team',
+    [`${SITE}/teams/18/roster`]: 'team_roster',
+  }
+
+  it('gets the teams from ESPN', async () => {
+    const calls = stubFetch({ espn: espnAt({ [TEAMS]: 'teams' }) })
+    expect((await api.teams()).teams).toHaveLength(30)
+    expect(calls.espn).toEqual([TEAMS])
+    expect(calls.server).toEqual([])
+  })
+
+  it("asks the server for the teams when ESPN's list cannot be read", async () => {
+    // A missing CORS header is, to the app, a request that failed.
+    const calls = stubFetch({ espn: [new TypeError('Failed to fetch')] })
+    await api.teams()
+    expect(calls.server).toHaveLength(1)
+    expect(calls.server[0]).toMatch(/\/api\/teams$/)
+  })
+
+  it('asks the server for the teams when ESPN sends none', async () => {
+    const calls = stubFetch({ espn: espnAt({ [TEAMS]: json({}) }) })
+    await api.teams()
+    expect(calls.server).toHaveLength(1)
+  })
+
+  it('gets a career from ESPN', async () => {
+    const calls = stubFetch({ espn: espnAt(CAREER) })
+    const { regular, playoffs } = await api.playerSeasons('3934672')
+    expect(regular.seasons[0]!.label).toBe('2026-27')
+    expect(regular.seasons[0]!.fgPct).toBeCloseTo(42.7)
+    expect(regular.career!.games).toBe(580)
+    expect(playoffs.seasons.length).toBeGreaterThan(0)
+    expect(calls.server).toEqual([])
+  })
+
+  it('shows an empty career for a player without stats', async () => {
+    const calls = stubFetch({ espn: espnAt({}) })
+    const empty = { seasons: [], career: null }
+    await expect(api.playerSeasons('1')).resolves.toEqual({ regular: empty, playoffs: empty })
+    expect(calls.server).toEqual([])
+  })
+
+  it('shows the regular season when the playoffs fail', async () => {
+    const calls = stubFetch({ espn: espnAt({ ...CAREER, [`${ATHLETE}/stats?seasontype=3`]: json({}, 500) }) })
+    const { regular, playoffs } = await api.playerSeasons('3934672')
+    expect(regular.seasons.length).toBeGreaterThan(0)
+    expect(playoffs).toEqual({ seasons: [], career: null })
+    expect(calls.server).toEqual([])
+  })
+
+  it('gets a past season from ESPN', async () => {
+    const calls = stubFetch({ espn: espnAt(SEASON_2026) })
+    const season = await api.teamSeason('18', 2026)
+    expect(season.label).toBe('2025-26')
+    expect(season.record).toBe('53-29')
+    expect(season.team.abbreviation).toBe('NY')
+    const names = season.players.map((p) => p.name)
+    expect(names).toContain('Jalen Brunson')
+    expect(names).toContain('Karl-Anthony Towns')
+    expect(season.players.every((p) => p.games > 0)).toBe(true)
+    const weights = season.players.map((p) => p.games * p.minutes)
+    expect(weights).toEqual([...weights].sort((a, b) => b - a))
+    expect(calls.espn).toContain(`${BYATHLETE}&season=2026`)
+    expect(calls.server).toEqual([])
+  })
+
+  /** The 2026 season with Brunson traded in from team 17. */
+  function tradedBrunson(): Response {
+    const raw = structuredClone(espnFixture('player_stats_2026')) as { athletes: { athlete: Record<string, unknown> }[] }
+    raw.athletes.find((a) => a.athlete.displayName === 'Jalen Brunson')!.athlete.teams = [{ id: '17' }, { id: '18' }]
+    return json(raw)
+  }
+
+  it('lists a traded player with his numbers for this team', async () => {
+    const calls = stubFetch({ espn: espnAt({ ...SEASON_2026, ...CAREER, [`${BYATHLETE}&season=2026`]: tradedBrunson() }) })
+    const brunson = (await api.teamSeason('18', 2026)).players.find((p) => p.name === 'Jalen Brunson')!
+    expect([brunson.games, brunson.points]).toEqual([74, 26]) // his 2025-26 NY row, not the combined 26.04
+    expect(calls.server).toEqual([])
+  })
+
+  it("keeps a traded player's combined line when his career fails", async () => {
+    const answers = { ...SEASON_2026, [`${BYATHLETE}&season=2026`]: tradedBrunson(), [`${ATHLETE}/stats?seasontype=2`]: json({}, 500) }
+    const calls = stubFetch({ espn: espnAt(answers) })
+    const brunson = (await api.teamSeason('18', 2026)).players.find((p) => p.name === 'Jalen Brunson')!
+    expect(brunson.points).toBeCloseTo(26.04, 2)
+    expect(calls.server).toEqual([])
+  })
+
+  it('does not ask the server for a season that has not started', async () => {
+    const calls = stubFetch({ espn: espnAt(SEASON_2026) })
+    await expect(api.teamSeason('18', 2099)).rejects.toMatchObject({ kind: 'not_found' })
+    expect(calls).toEqual({ espn: [], server: [] })
+  })
+
+  it('leaves a year the server refuses to the server', async () => {
+    const calls = stubFetch({ espn: espnAt(SEASON_2026) })
+    await api.teamSeason('18', 1990)
+    expect(calls.espn).toEqual([])
+    expect(calls.server).toHaveLength(1)
+    expect(calls.server[0]).toMatch(/\/api\/teams\/18\/seasons\/1990$/)
+  })
+
+  it('gets a matchup from ESPN', async () => {
+    const calls = stubFetch({ espn: espnAt(MATCHUP) })
+    const matchup = await api.matchup('14', '18')
+    expect(matchup.away.team.abbreviation).toBe('MIA')
+    expect(matchup.home.record).toBe('12-7')
+    expect(matchup.home.players[0]!.name).toBe('Jalen Brunson')
+    expect(matchup.home.players.some((p) => p.injury)).toBe(true) // today's injuries, from the roster
+    expect(matchup.league.points).toBeGreaterThan(100)
+    expect(matchup.homeCourt).toBe(2.5)
+    expect(calls.server).toEqual([])
+  })
+
+  it('simulates without injuries when a roster fails', async () => {
+    // Team 14 has no recording (404), and team 18's roster fails.
+    const calls = stubFetch({ espn: espnAt({ ...MATCHUP, [`${SITE}/teams/18/roster`]: json({}, 500) }) })
+    const matchup = await api.matchup('14', '18')
+    expect([...matchup.away.players, ...matchup.home.players].some((p) => p.injury)).toBe(false)
+    expect(calls.server).toEqual([])
+  })
+
+  it('does not ask the server for a team ESPN does not know', async () => {
+    const calls = stubFetch({ espn: espnAt(MATCHUP) })
+    await expect(api.matchup('99', '18')).rejects.toMatchObject({ kind: 'not_found' })
+    expect(calls.server).toEqual([])
+  })
+
+  it('leaves the same team twice to the server', async () => {
+    const calls = stubFetch({ espn: espnAt(MATCHUP) })
+    await api.matchup('18', '18')
+    expect(calls.espn).toEqual([])
+    expect(calls.server).toHaveLength(1)
+    expect(calls.server[0]).toMatch(/\/api\/sim\/matchup\?away=18&home=18$/)
+  })
+})
+
+describe('ratings', () => {
+  const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
+  const summary = (id: string) => `${SITE}/summary?event=${id}`
+  const FINAL_DAY = { [`${SITE}/scoreboard?dates=20261127`]: 'scoreboard_final', [summary('401909326')]: 'summary_final' }
+  // Its game 401909326 is live (summary_live's own game is on no recorded scoreboard).
+  const LIVE_DAY = { [`${SITE}/scoreboard?dates=20261128`]: 'scoreboard_live', [summary('401909326')]: 'summary_live' }
+
+  /** A fresh copy of the api: the ratings it keeps last as long as the app does. */
+  async function freshApi() {
+    vi.resetModules()
+    return (await import('.')).api
+  }
+  const at = (seconds: number) => vi.setSystemTime(new Date(Date.UTC(2026, 11, 14, 20) + seconds * 1000))
+  const asked = (calls: { espn: string[] }, url: string) => calls.espn.filter((u) => u === url).length
+
+  afterEach(() => vi.useRealTimers())
+
+  it("rates a day's games from ESPN", async () => {
+    const calls = stubFetch({ espn: espnAt(FINAL_DAY) })
+    const day = await (await freshApi()).ratings('20261127')
+    expect(day.date).toBe('20261127')
+    expect(day.games.map((r) => [r.gameId, r.label])).toEqual([['401909326', 'Instant classic']])
+    expect(calls.server).toEqual([])
+  })
+
+  it('does not download a finished game again', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    const calls = stubFetch({ espn: espnAt(FINAL_DAY) })
+    const fresh = await freshApi()
+    at(0)
+    await fresh.ratings('20261127')
+    at(600)
+    const day = await fresh.ratings('20261127')
+    expect(day.games).toHaveLength(1)
+    expect(asked(calls, summary('401909326'))).toBe(1)
+  })
+
+  it('downloads a live game again after two minutes, not before', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    const calls = stubFetch({ espn: espnAt(LIVE_DAY) })
+    const fresh = await freshApi()
+    at(0)
+    await fresh.ratings('20261128')
+    at(90)
+    expect((await fresh.ratings('20261128')).games).toHaveLength(1)
+    expect(asked(calls, summary('401909326'))).toBe(1)
+    at(130)
+    await fresh.ratings('20261128')
+    expect(asked(calls, summary('401909326'))).toBe(2)
+  })
+
+  it("keeps a live game's last rating when its summary then fails, as the server's cache does", async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    let live = true
+    const calls = stubFetch({ espn: (url) => (url === summary('401909326') && !live ? json({}, 500) : espnAt(LIVE_DAY)(url)) })
+    const fresh = await freshApi()
+    at(0)
+    await fresh.ratings('20261128')
+    live = false
+    at(130)
+    expect((await fresh.ratings('20261128')).games).toHaveLength(1)
+    expect(asked(calls, summary('401909326'))).toBe(2)
+  })
+
+  it('reads the scoreboard Scores just loaded instead of downloading it again', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    const calls = stubFetch({ espn: espnAt(FINAL_DAY) })
+    const fresh = await freshApi()
+    at(0)
+    await fresh.scoreboard('20261127')
+    at(5)
+    expect((await fresh.ratings('20261127')).games).toHaveLength(1)
+    expect(asked(calls, `${SITE}/scoreboard?dates=20261127`)).toBe(1)
+  })
+
+  it('waits for the scoreboard Scores is still downloading (saved scores ask for ratings at once)', async () => {
+    const calls = stubFetch({ espn: espnAt(FINAL_DAY) })
+    const fresh = await freshApi()
+    const [, day] = await Promise.all([fresh.scoreboard('20261127'), fresh.ratings('20261127')])
+    expect(day.games).toHaveLength(1)
+    expect(asked(calls, `${SITE}/scoreboard?dates=20261127`)).toBe(1)
+  })
+
+  it("downloads the scoreboard itself when the one Scores waits for fails", async () => {
+    const board = `${SITE}/scoreboard?dates=20261127`
+    let failures = 2 // the request and its one retry
+    const calls = stubFetch({
+      espn: (url) => (url === board && failures-- > 0 ? json({}, 503) : espnAt(FINAL_DAY)(url)),
+      server: [json({ date: '20261127', games: [] })],
+    })
+    const fresh = await freshApi()
+    const [, day] = await Promise.all([fresh.scoreboard('20261127'), fresh.ratings('20261127')])
+    expect(day.games).toHaveLength(1)
+    expect(asked(calls, board)).toBe(3)
+    expect(calls.server.filter((u) => u.includes('/ratings'))).toEqual([])
+  })
+
+  it('downloads the scoreboard again once it is 10 seconds old', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    const calls = stubFetch({ espn: espnAt(FINAL_DAY) })
+    const fresh = await freshApi()
+    at(0)
+    await fresh.scoreboard('20261127')
+    at(10)
+    await fresh.ratings('20261127')
+    expect(asked(calls, `${SITE}/scoreboard?dates=20261127`)).toBe(2)
+  })
+
+  it('leaves out a game whose summary fails', async () => {
+    const calls = stubFetch({ espn: espnAt({ ...FINAL_DAY, [summary('401909327')]: json({}, 500) }) })
+    const day = await (await freshApi()).ratings('20261127')
+    expect(day.games.map((r) => r.gameId)).toEqual(['401909326'])
+    expect(calls.server).toEqual([])
+  })
+
+  it('asks the server for ratings when the scoreboard fails', async () => {
+    const calls = stubFetch({ espn: [json({}, 503)] })
+    await (await freshApi()).ratings('20261127')
+    expect(calls.server).toHaveLength(1)
+    expect(calls.server[0]).toMatch(/\/api\/ratings\?date=20261127$/)
   })
 })

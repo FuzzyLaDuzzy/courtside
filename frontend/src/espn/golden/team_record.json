@@ -1,0 +1,8 @@
+{
+  "fixtures": [
+    "team_record_2026"
+  ],
+  "mapper": "record",
+  "args": [],
+  "output": "53-29"
+}

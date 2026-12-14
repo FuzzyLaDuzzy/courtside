@@ -12,7 +12,9 @@ import { useAiStore } from '@/stores/ai'
 import { useSettingsStore } from '@/stores/settings'
 
 useSettingsStore() // applies the saved theme
-void useAiStore().loadStatus() // AI features appear once the server says they're on
+// AI features appear once the server says they're on. Asking also wakes the server (it sleeps on the
+// free plan, and the screens read ESPN), so the AI is usually ready by the time it's used.
+void useAiStore().loadStatus()
 const { online } = usePwa()
 
 /** The tab pages, kept built between visits (each one pauses its live updates while hidden). */

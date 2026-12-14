@@ -1,15 +1,31 @@
 /**
- * Team page (info + roster + schedule), standings and search: a copy of
- * backend/app/providers/espn/teams.py, function for function. map_team_list and map_divisions stay
- * on the server, which alone uses them (ESPN won't let a browser read its team list; the season sim). golden.spec.ts holds both copies to the same JSON.
+ * The team list, the team page (info + roster + schedule), standings and search: a copy of
+ * backend/app/providers/espn/teams.py, function for function. map_divisions comes with the season
+ * sim in step 5. golden.spec.ts holds both copies to the same JSON.
  */
-import type { ConferenceStandings, GameSummary, PlayerHit, RosterPlayer, StandingsEntry, TeamDetail, TeamRecord } from '@/api/types'
+import type { ConferenceStandings, GameSummary, PlayerHit, RosterPlayer, StandingsEntry, TeamDetail, TeamRecord, TeamRef } from '@/api/types'
 import { athleteHeadshot, HEADSHOT_SMALL, mapEvent, mapTeam, positionAbbr, sizedImage } from './mappers'
 import { asDict, asList, byKeys, type Dict, dicts, dig, isDict, toBool, toFloat, toInt, toStr, truthy } from './parse'
 import { rank } from './standingsCalc'
 
 /** The team page less its games, which come from the schedule. */
 export type TeamOverview = Omit<TeamDetail, 'lastGames' | 'nextGames'>
+
+// ---------------------------------------------------------------------- team list
+
+export function mapTeamList(raw: unknown): TeamRef[] {
+  const teams: TeamRef[] = []
+  for (const league of dicts(dig(raw, 'sports', 0, 'leagues'))) {
+    for (const item of dicts(league.teams)) {
+      const team = asDict(item.team)
+      const entry = truthy(team) ? team : item
+      if ((toBool(entry.isAllStar) ?? false) || toBool(entry.isActive) === false) continue
+      const ref = mapTeam(entry)
+      if (ref && teams.every((t) => t.id !== ref.id)) teams.push(ref)
+    }
+  }
+  return teams.sort(byKeys((t) => [t.displayName]))
+}
 
 // ---------------------------------------------------------------------- team page
 

@@ -622,6 +622,13 @@ export interface SeasonLine {
   fgPct: number | null
   tpPct: number | null
   ftPct: number | null
+  /** Made and attempted per game. */
+  fgm: number | null
+  fga: number | null
+  tpm: number | null
+  tpa: number | null
+  ftm: number | null
+  fta: number | null
 }
 
 export interface CareerSplit {

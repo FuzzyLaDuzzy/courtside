@@ -6,10 +6,13 @@ import { test as base, expect, type Page } from '@playwright/test'
  * are answered from the recorded fixtures (backend/tests/fixtures) by the test server.
  */
 
-// Like ESPN, which lets a browser read everything the app asks it except the team list and a team
-// without the trailing slash: no CORS header there, which to the app is a request that failed
-// (left out, Chromium doesn't hold Playwright's answers to CORS). A team with the slash is the same team.
-const BROWSER_BLOCKED = /\/nba\/teams(\/\d+)?$/
+// Like ESPN, which lets a browser read everything the app asks it except a team without the trailing
+// slash, and the team list as other clients ask for it: ESPN sends its CORS header on the list only
+// when the request that filled its cache sent one, and theirs don't. The app asks for the list with
+// ?cors=1, an address no one else uses. No header is, to the app, a request that failed (left out
+// here: Chromium doesn't hold Playwright's answers to CORS). A team with the slash is the same team.
+const browserBlocked = (url: URL) =>
+  /\/nba\/teams\/\d+$/.test(url.pathname) || (/\/nba\/teams$/.test(url.pathname) && url.searchParams.get('cors') !== '1')
 export const test = base.extend<{ isPhone: boolean }>({
   isPhone: async ({}, use, testInfo) => {
     await use(testInfo.project.name === 'phone')
@@ -19,7 +22,7 @@ export const test = base.extend<{ isPhone: boolean }>({
     await context.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, async (route) => {
       try {
         const url = new URL(route.request().url())
-        if (BROWSER_BLOCKED.test(url.pathname)) return await route.abort()
+        if (browserBlocked(url)) return await route.abort()
         url.pathname = url.pathname.replace(/\/$/, '')
         const response = await route.fetch({ url: espnStandIn(url.toString(), baseURL) })
         await route.fulfill({

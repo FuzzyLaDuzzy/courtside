@@ -1,4 +1,4 @@
-import type { GameStatus, GameSummary, GameTeam, TeamRef } from '@/api/types'
+import type { GameStatus, GameSummary, GameTeam, SimPlayer, TeamRef } from '@/api/types'
 
 export function makeTeam(overrides: Partial<TeamRef> = {}): TeamRef {
   return {
@@ -44,3 +44,29 @@ export function makeGame(
     status: { state: 'pre', phase: null, period: 0, clock: null, detail: null, completed: false, ...status },
   }
 }
+
+/** A player's season averages for the sims: all zero but what's given. */
+export const makeSimPlayer = (fields: Partial<SimPlayer> & Pick<SimPlayer, 'id'>): SimPlayer => ({
+  name: fields.id,
+  shortName: fields.id,
+  position: null,
+  headshot: null,
+  games: 0,
+  minutes: 0,
+  points: 0,
+  fgm: 0,
+  fga: 0,
+  tpm: 0,
+  tpa: 0,
+  ftm: 0,
+  fta: 0,
+  reb: 0,
+  ast: 0,
+  stl: 0,
+  blk: 0,
+  tov: 0,
+  injury: null,
+  traded: false,
+  left: false,
+  ...fields,
+})
