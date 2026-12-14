@@ -69,6 +69,17 @@ def test_team_overview_without_roster_or_extras():
     assert map_team_overview({}, {}) is None
 
 
+def test_team_standing_comes_from_the_roster_first():
+    # ESPN's team address writes some standing lines wrongly ("5th in Eastern Conference Division");
+    # the roster's, like the schedule's, names the division.
+    team = copy.deepcopy(load_fixture("team"))
+    team["team"]["standingSummary"] = "5th in Eastern Conference Division"
+    roster = copy.deepcopy(load_fixture("team_roster"))
+    roster["team"] = {**roster.get("team", {}), "standingSummary": "2nd in Southeast Division"}
+    assert map_team_overview(team, roster).standing == "2nd in Southeast Division"
+    assert map_team_overview(team, {}).standing == "5th in Eastern Conference Division"
+
+
 def test_roster_accepts_position_grouped_format():
     flat = load_fixture("team_roster")
     grouped = {

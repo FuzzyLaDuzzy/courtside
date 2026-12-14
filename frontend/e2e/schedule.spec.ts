@@ -1,18 +1,21 @@
-import { expect, FIXTURES, test } from './fixtures'
+import { espnStandIn, expect, FIXTURES, test } from './fixtures'
 
 // The recorded Knicks season: 14 games from mid-November to mid-December 2026.
 
 test.describe('Team schedule', () => {
-  test('from the team page to the whole season, opening at the next game', async ({ page }) => {
+  test('from the team page to the whole season, opening at the next game', async ({ page, baseURL }) => {
     // Play the last November game, so the next game is in December, below November's results.
-    await page.route(`**/api/teams/${FIXTURES.team}/schedule`, async (route) => {
-      const response = await route.fetch()
+    // The schedule comes from ESPN: rewrite its season schedule (the playoff one, ?seasontype=3, is left alone).
+    await page.route(new RegExp(`/teams/${FIXTURES.team}/schedule$`), async (route) => {
+      const response = await route.fetch({ url: espnStandIn(route.request().url(), baseURL) })
       const json = await response.json()
-      const game = json.games.find((g: { id: string }) => g.id === '401910056')
-      game.status.state = 'post'
-      game.home.score = 110
-      game.away.score = 101
-      await route.fulfill({ response, json })
+      const competition = json.events.find((e: { id: string }) => e.id === '401910056').competitions[0]
+      Object.assign(competition.status.type, { state: 'post', completed: true, name: 'STATUS_FINAL' })
+      for (const competitor of competition.competitors) {
+        const score = competitor.homeAway === 'home' ? 110 : 101 // NY at home, ATL away
+        competitor.score = { value: score, displayValue: String(score) }
+      }
+      await route.fulfill({ status: response.status(), json, headers: { 'access-control-allow-origin': '*' } })
     })
     await page.goto(`/team/${FIXTURES.team}`)
     await page.getByRole('link', { name: 'Full schedule' }).click()

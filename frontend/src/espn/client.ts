@@ -4,7 +4,7 @@
  */
 import { ApiError, awaitEarly, buildUrl, type RequestOptions, takeEarly } from '@/api/client'
 
-export { ESPN_SITE } from './urls'
+export { ESPN_SITE, ESPN_WEB } from './urls'
 
 const TIMEOUT_MS = 10_000
 const RETRY_DELAY_MS = 400

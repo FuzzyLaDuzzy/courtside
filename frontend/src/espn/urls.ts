@@ -3,3 +3,5 @@
  * with no imports, so vite.config.ts can read it too.
  */
 export const ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
+/** Players, standings and search. */
+export const ESPN_WEB = 'https://site.web.api.espn.com/apis'

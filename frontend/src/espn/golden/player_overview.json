@@ -1,0 +1,70 @@
+{
+  "fixtures": [
+    "athlete",
+    "athlete_overview"
+  ],
+  "mapper": "player_overview",
+  "args": [],
+  "output": {
+    "profile": {
+      "id": "3934672",
+      "name": "Jalen Brunson",
+      "firstName": "Jalen",
+      "lastName": "Brunson",
+      "jersey": "11",
+      "position": "Guard",
+      "positionAbbr": "G",
+      "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3934672.png&w=520&h=378",
+      "team": {
+        "id": "18",
+        "abbreviation": "NY",
+        "name": "Knicks",
+        "displayName": "New York Knicks",
+        "location": "New York",
+        "color": "#1d428a",
+        "altColor": "#f58426",
+        "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+        "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+      },
+      "height": "6' 2\"",
+      "weight": "190 lbs",
+      "age": 30,
+      "birthDate": "31/8/1996",
+      "birthPlace": "New Brunswick, NJ",
+      "college": "Villanova",
+      "draft": "2018: Rd 2, Pk 33 (DAL)",
+      "experience": "9th Season",
+      "status": "Active",
+      "injury": null
+    },
+    "season": "2026-27",
+    "averages": {
+      "gamesPlayed": 19,
+      "minutes": 34.8,
+      "points": 26.2,
+      "rebounds": 3.1,
+      "assists": 6.0,
+      "steals": 0.8,
+      "blocks": 0.3,
+      "turnovers": 2.2,
+      "fouls": 1.9,
+      "fgPct": 42.7,
+      "tpPct": 38.5,
+      "ftPct": 81.3
+    },
+    "career": {
+      "gamesPlayed": 580,
+      "minutes": 30.2,
+      "points": 19.4,
+      "rebounds": 3.2,
+      "assists": 5.3,
+      "steals": 0.7,
+      "blocks": 0.1,
+      "turnovers": 1.8,
+      "fouls": 1.9,
+      "fgPct": 48.2,
+      "tpPct": 38.5,
+      "ftPct": 82.6
+    }
+  }
+}

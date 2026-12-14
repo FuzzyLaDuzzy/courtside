@@ -1,5 +1,7 @@
 {
-  "fixture": "scoreboard_live",
+  "fixtures": [
+    "scoreboard_live"
+  ],
   "mapper": "calendar",
   "args": [],
   "output": {

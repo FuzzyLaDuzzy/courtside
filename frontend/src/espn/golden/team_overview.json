@@ -1,0 +1,111 @@
+{
+  "fixtures": [
+    "team",
+    "team_roster"
+  ],
+  "mapper": "team_overview",
+  "args": [],
+  "output": {
+    "team": {
+      "id": "18",
+      "abbreviation": "NY",
+      "name": "Knicks",
+      "displayName": "New York Knicks",
+      "location": "New York",
+      "color": "#1d428a",
+      "altColor": "#f58426",
+      "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+      "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+    },
+    "record": {
+      "overall": "12-7",
+      "home": "7-4",
+      "road": "5-3",
+      "wins": 12,
+      "losses": 7
+    },
+    "standing": "2nd in Atlantic Division",
+    "venue": "Madison Square Garden",
+    "coach": "Mike Brown",
+    "roster": [
+      {
+        "id": "4683730",
+        "name": "Jaden Akins",
+        "jersey": "14",
+        "position": "G",
+        "positionName": "Guard",
+        "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/4683730.png&w=160&h=116",
+        "height": "6' 4\"",
+        "weight": "195 lbs",
+        "age": 23,
+        "experience": 0,
+        "injury": null
+      },
+      {
+        "id": "4277869",
+        "name": "Jose Alvarado",
+        "jersey": "5",
+        "position": "G",
+        "positionName": "Guard",
+        "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/4277869.png&w=160&h=116",
+        "height": "6' 0\"",
+        "weight": "179 lbs",
+        "age": 28,
+        "experience": 6,
+        "injury": null
+      },
+      {
+        "id": "3934719",
+        "name": "OG Anunoby",
+        "jersey": "8",
+        "position": "F",
+        "positionName": "Forward",
+        "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3934719.png&w=160&h=116",
+        "height": "6' 7\"",
+        "weight": "240 lbs",
+        "age": 29,
+        "experience": 10,
+        "injury": "Out"
+      },
+      {
+        "id": "3147657",
+        "name": "Mikal Bridges",
+        "jersey": "25",
+        "position": "G",
+        "positionName": "Guard",
+        "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3147657.png&w=160&h=116",
+        "height": "6' 6\"",
+        "weight": "209 lbs",
+        "age": 30,
+        "experience": 9,
+        "injury": null
+      },
+      {
+        "id": "3934672",
+        "name": "Jalen Brunson",
+        "jersey": "11",
+        "position": "G",
+        "positionName": "Guard",
+        "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3934672.png&w=160&h=116",
+        "height": "6' 2\"",
+        "weight": "190 lbs",
+        "age": 30,
+        "experience": 9,
+        "injury": null
+      },
+      {
+        "id": "2528426",
+        "name": "Jordan Clarkson",
+        "jersey": "00",
+        "position": "G",
+        "positionName": "Guard",
+        "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/2528426.png&w=160&h=116",
+        "height": "6' 5\"",
+        "weight": "194 lbs",
+        "age": 34,
+        "experience": 13,
+        "injury": "Out"
+      }
+    ]
+  }
+}

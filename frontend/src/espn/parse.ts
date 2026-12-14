@@ -104,6 +104,19 @@ export function toInt(value: unknown): number | null {
   return number === null ? null : pyRound(number)
 }
 
+/**
+ * A comparator for Python's `sorted(key=...)` with a tuple key: element by element, numbers by
+ * value and text by code unit (Python compares code points; the two agree outside emoji).
+ * Equal keys give 0, so the sort keeps their order, as Python's does.
+ */
+export const byKeys =
+  <T>(key: (item: T) => (number | string)[]) =>
+  (a: T, b: T): number => {
+    const [ka, kb] = [key(a), key(b)]
+    for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i]! < kb[i]! ? -1 : 1
+    return 0
+  }
+
 /** `"39-90"` → `[39, 90]`. */
 export function splitMadeAttempted(value: unknown): [number | null, number | null] {
   const text = toStr(value)

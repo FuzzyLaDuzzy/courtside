@@ -1,8 +1,8 @@
 """Golden files: the server's JSON for recorded ESPN responses, for the app's own mappers to match.
 
 The app reads ESPN directly for its everyday screens (frontend/src/espn). Each case here runs a
-server mapper on a fixture and writes the result exactly as the API sends it; the frontend tests
-run the TypeScript mapper on the same fixture and must get the same JSON.
+server mapper on one or more fixtures and writes the result exactly as the API sends it; the
+frontend tests run the TypeScript mapper on the same fixtures and must get the same JSON.
 
 Regenerate after changing a mapper: ``python -m tests.espn_golden`` (in backend/).
 """
@@ -14,7 +14,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from app.providers.espn import boxscore, mappers
+from pydantic_core import to_jsonable_python
+
+from app.providers.espn import athletes, boxscore, leaders, mappers, teams
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GOLDEN_DIR = Path(__file__).resolve().parents[2] / "frontend" / "src" / "espn" / "golden"
@@ -23,7 +25,7 @@ GOLDEN_DIR = Path(__file__).resolve().parents[2] / "frontend" / "src" / "espn" /
 @dataclass(frozen=True)
 class Case:
     name: str
-    fixture: str
+    fixtures: tuple[str, ...]
     mapper: str
     args: tuple[str, ...] = ()
 
@@ -32,28 +34,43 @@ MAPPERS = {
     "scoreboard": mappers.map_scoreboard,
     "calendar": mappers.map_calendar,
     "game": boxscore.map_game_detail,
+    "team_overview": teams.map_team_overview,
+    "schedule": teams.map_schedule,
+    "standings": teams.map_standings,
+    "search": teams.map_player_search,
+    "player_overview": athletes.map_overview,
+    "gamelog": athletes.map_gamelog,
+    "leaders": leaders.map_leaders,
 }
 
 # The dates are the league days of each fixture's games.
 CASES = [
-    Case("scoreboard_final", "scoreboard_final", "scoreboard", ("20261127",)),
-    Case("scoreboard_live", "scoreboard_live", "scoreboard", ("20261127",)),
-    Case("scoreboard_pre", "scoreboard_pre", "scoreboard", ("20261128",)),
-    Case("calendar", "scoreboard_live", "calendar"),
-    Case("game_final", "summary_final", "game"),
-    Case("game_live", "summary_live", "game"),
-    Case("game_pre", "summary_pre", "game"),
+    Case("scoreboard_final", ("scoreboard_final",), "scoreboard", ("20261127",)),
+    Case("scoreboard_live", ("scoreboard_live",), "scoreboard", ("20261127",)),
+    Case("scoreboard_pre", ("scoreboard_pre",), "scoreboard", ("20261128",)),
+    Case("calendar", ("scoreboard_live",), "calendar"),
+    Case("game_final", ("summary_final",), "game"),
+    Case("game_live", ("summary_live",), "game"),
+    Case("game_pre", ("summary_pre",), "game"),
+    Case("team_overview", ("team", "team_roster"), "team_overview"),
+    Case("team_schedule", ("team_schedule",), "schedule"),
+    Case("standings", ("standings",), "standings"),
+    Case("search", ("search_players",), "search"),
+    Case("player_overview", ("athlete", "athlete_overview"), "player_overview"),
+    Case("player_gamelog", ("athlete_gamelog",), "gamelog"),
+    Case("leaders", ("leaders",), "leaders"),
 ]
 
 
 def render(case: Case) -> dict[str, Any]:
-    raw = json.loads((FIXTURES / f"{case.fixture}.json").read_text(encoding="utf-8"))
-    model = MAPPERS[case.mapper](raw, *case.args)
+    raws = [json.loads((FIXTURES / f"{name}.json").read_text(encoding="utf-8")) for name in case.fixtures]
+    result = MAPPERS[case.mapper](*raws, *case.args)
     return {
-        "fixture": case.fixture,
+        "fixtures": list(case.fixtures),
         "mapper": case.mapper,
         "args": list(case.args),
-        "output": model.model_dump(mode="json", by_alias=True),
+        # Models as the API writes them; lists and tuples of them as JSON arrays.
+        "output": to_jsonable_python(result, by_alias=True),
     }
 
 

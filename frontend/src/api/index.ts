@@ -39,8 +39,9 @@ export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Pr
 }
 
 /**
- * The app's only door to data. Scores, the game-day calendar and the game page come straight from
- * ESPN (with the Courtside API as the fallback); everything else goes through the Courtside API.
+ * The app's only door to data. The everyday screens (scores, games, players, teams and their
+ * schedules, standings, leaders, player search) come straight from ESPN, with the Courtside API as
+ * the fallback. Ratings, sims, careers, past seasons and AI need the server, so they go through it.
  */
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) =>
@@ -62,16 +63,46 @@ export const api = {
       () => getJSON<GameDetail>(path('/games', id), undefined, options),
       options?.signal,
     ),
-  player: (id: string, options?: RequestOptions) => getJSON<PlayerDetail>(path('/players', id), undefined, options),
+  player: (id: string, options?: RequestOptions) =>
+    direct(
+      () => espn.player(id, options),
+      () => getJSON<PlayerDetail>(path('/players', id), undefined, options),
+      options?.signal,
+    ),
+  // ESPN won't let a browser read its team list (no CORS header), so it comes from the server.
   teams: (options?: RequestOptions) => getJSON<TeamList>('/teams', undefined, options),
-  team: (id: string, options?: RequestOptions) => getJSON<TeamDetail>(path('/teams', id), undefined, options),
+  team: (id: string, options?: RequestOptions) =>
+    direct(
+      () => espn.team(id, options),
+      () => getJSON<TeamDetail>(path('/teams', id), undefined, options),
+      options?.signal,
+    ),
   teamSchedule: (id: string, options?: RequestOptions) =>
-    getJSON<TeamSchedule>(`${path('/teams', id)}/schedule`, undefined, options),
+    direct(
+      () => espn.teamSchedule(id, options),
+      () => getJSON<TeamSchedule>(`${path('/teams', id)}/schedule`, undefined, options),
+      options?.signal,
+    ),
   /** The team's calendar feed as a full address (the API base is a full one in the Android app). */
   teamCalendarUrl: (id: string) => buildUrl(`${path('/teams', id)}/calendar.ics`),
-  standings: (options?: RequestOptions) => getJSON<Standings>('/standings', undefined, options),
-  leaders: (options?: RequestOptions) => getJSON<LeagueLeaders>('/leaders', undefined, options),
-  search: (q: string, options?: RequestOptions) => getJSON<SearchResults>('/search', { q }, options),
+  standings: (options?: RequestOptions) =>
+    direct(
+      () => espn.standings(options),
+      () => getJSON<Standings>('/standings', undefined, options),
+      options?.signal,
+    ),
+  leaders: (options?: RequestOptions) =>
+    direct(
+      () => espn.leaders(options),
+      () => getJSON<LeagueLeaders>('/leaders', undefined, options),
+      options?.signal,
+    ),
+  search: (q: string, options?: RequestOptions) =>
+    direct(
+      () => espn.search(q, options),
+      () => getJSON<SearchResults>('/search', { q }, options),
+      options?.signal,
+    ),
   aiStatus: (options?: RequestOptions) => getJSON<AIStatus>('/ai', undefined, options),
   gameStory: (id: string, options?: RequestOptions) =>
     getJSON<GameStory>(`${path('/games', id)}/story`, undefined, { timeoutMs: 60_000, ...options }),

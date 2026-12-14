@@ -1,5 +1,7 @@
 {
-  "fixture": "scoreboard_final",
+  "fixtures": [
+    "scoreboard_final"
+  ],
   "mapper": "scoreboard",
   "args": [
     "20261127"

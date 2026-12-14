@@ -1,0 +1,85 @@
+{
+  "fixtures": [
+    "search_players"
+  ],
+  "mapper": "search",
+  "args": [],
+  "output": [
+    {
+      "id": "1966",
+      "name": "LeBron James",
+      "team": {
+        "id": "20",
+        "abbreviation": "PHI",
+        "name": "76ers",
+        "displayName": "Philadelphia 76ers",
+        "location": "Philadelphia",
+        "color": "#1d428a",
+        "altColor": "#e01234",
+        "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/phi.png&w=128&h=128",
+        "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/phi.png&w=128&h=128"
+      },
+      "position": "F",
+      "jersey": "23",
+      "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/1966.png&w=160&h=116",
+      "active": true
+    },
+    {
+      "id": "5175737",
+      "name": "Yaxel Lendeborg",
+      "team": {
+        "id": "9",
+        "abbreviation": "GS",
+        "name": "Warriors",
+        "displayName": "Golden State Warriors",
+        "location": "Golden State",
+        "color": "#fdb927",
+        "altColor": "#1d428a",
+        "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/gs.png&w=128&h=128",
+        "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/gs.png&w=128&h=128"
+      },
+      "position": "F",
+      "jersey": "1",
+      "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/5175737.png&w=160&h=116",
+      "active": true
+    },
+    {
+      "id": "6450",
+      "name": "Kawhi Leonard",
+      "team": {
+        "id": "28",
+        "abbreviation": "TOR",
+        "name": "Raptors",
+        "displayName": "Toronto Raptors",
+        "location": "Toronto",
+        "color": "#d91244",
+        "altColor": "#000000",
+        "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/tor.png&w=128&h=128",
+        "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/tor.png&w=128&h=128"
+      },
+      "position": "F",
+      "jersey": "2",
+      "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/6450.png&w=160&h=116",
+      "active": true
+    },
+    {
+      "id": "2991043",
+      "name": "Caris LeVert",
+      "team": {
+        "id": "15",
+        "abbreviation": "MIL",
+        "name": "Bucks",
+        "displayName": "Milwaukee Bucks",
+        "location": "Milwaukee",
+        "color": "#00471b",
+        "altColor": "#eee1c6",
+        "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/mil.png&w=128&h=128",
+        "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/mil.png&w=128&h=128"
+      },
+      "position": "G",
+      "jersey": "12",
+      "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/2991043.png&w=160&h=116",
+      "active": true
+    }
+  ]
+}
