@@ -38,7 +38,7 @@ from app.providers.base import NotFound, StatsProvider
 from app.sim.backtest import build_backtest
 from app.sim.matchup import build_matchup
 from app.sim.roster import team_split
-from app.sim.season import build_season_input
+from app.sim.season import build_season_input, point_margins
 from app.timeutil import league_today
 from app.ttl import game_ttl, scoreboard_ttl
 
@@ -209,16 +209,7 @@ class StatsService:
         """Each team's average point margin in a finished season (team id -> points per game)."""
 
         async def load() -> tuple[dict[str, float], int]:
-            standings = await self.provider.standings(season)
-            margins: dict[str, float] = {}
-            for conference in standings.conferences:
-                for entry in conference.entries:
-                    margin = entry.differential
-                    if margin is None and entry.points_for is not None and entry.points_against is not None:
-                        margin = entry.points_for - entry.points_against
-                    if margin is not None:
-                        margins[entry.team.id] = margin
-            return margins, self.settings.ttl_history
+            return point_margins(await self.provider.standings(season)), self.settings.ttl_history
 
         return await self.cache.get_or_load(self._key("margins", str(season)), load)
 

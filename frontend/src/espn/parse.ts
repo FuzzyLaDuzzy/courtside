@@ -96,7 +96,7 @@ export function pyRound(x: number, digits = 0): number {
   const tie = /^50*$/.test(exact.slice(kept.length))
   const evenTie = tie && Number(kept.replace('.', '').at(-1)) % 2 === 0
   const rounded = Math.sign(x) * Number(evenTie ? kept : Math.abs(x).toFixed(digits))
-  return rounded === 0 ? 0 : rounded // no -0
+  return rounded === 0 && !digits ? 0 : rounded // round(x) is an int, never -0; round(x, 2) is a float and keeps it
 }
 
 export function toInt(value: unknown): number | null {

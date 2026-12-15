@@ -2,10 +2,10 @@
 import { ApiError } from '@/api/client'
 import type { Matchup, MatchupTeam, RosterPlayer, SimPlayer, Standings, TeamRates, TeamRef } from '@/api/types'
 import { pyRound, pySum } from './parse'
+import { DEFAULT_HOME_COURT } from './season'
 import { teamRates } from './sim'
 
 export const ROTATION = 13 // deepest bench the simulation uses
-export const DEFAULT_HOME_COURT = 2.5 // backend/app/sim/season.py's
 
 const AVERAGED: Exclude<keyof TeamRates, 'games'>[] = ['points', 'fgm', 'fga', 'tpm', 'tpa', 'ftm', 'fta', 'oreb', 'dreb', 'ast', 'tov', 'stl', 'blk']
 

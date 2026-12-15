@@ -1,7 +1,39 @@
-// The mapping cases of backend/tests/test_sim.py: win probability and season stats (the season sim's inputs come in step 5).
+// The mapping cases of backend/tests/test_sim.py: the season's games, win probability and season stats.
 import { expect, it } from 'vitest'
 import { espnFixture } from '@/test/espn'
-import { clockSeconds, mapPlayerSeasonStats, mapTeamSeasonStats, mapWinProbability, periodStart } from './sim'
+import { clockSeconds, mapPlayerSeasonStats, mapSeasonGames, mapTeamSeasonStats, mapWinProbability, periodStart } from './sim'
+
+it('reads the season\'s games from scoreboards', () => {
+  const games = mapSeasonGames(espnFixture('scoreboard_season'))
+  expect(games.length).toBeGreaterThan(1200)
+  const count = (state: string) => games.filter((g) => g.state === state).length
+  expect(count('post')).toBeGreaterThan(250)
+  expect(count('pre')).toBeGreaterThan(900)
+  const final = games.find((g) => g.state === 'post')!
+  expect(final.homeScore).not.toBeNull()
+  expect(final.awayScore).not.toBeNull()
+  expect(games.filter((g) => g.state === 'pre').every((g) => g.homeScore === null)).toBe(true)
+})
+
+it('skips the cup final and other season types', () => {
+  const event = (id: string, note: string, seasonType = 2) => ({
+    id,
+    date: '2026-12-16T01:30Z',
+    season: { type: seasonType },
+    status: { type: { state: 'pre', name: 'STATUS_SCHEDULED' } },
+    competitions: [
+      {
+        notes: note ? [{ headline: note }] : [],
+        competitors: [
+          { homeAway: 'home', team: { id: '1' } },
+          { homeAway: 'away', team: { id: '2' } },
+        ],
+      },
+    ],
+  })
+  const raw = { events: [event('1', 'NBA Cup - Championship'), event('2', 'NBA Cup - Semifinals'), event('3', ''), event('4', '', 1)] }
+  expect(mapSeasonGames(raw).map((g) => g.id)).toEqual(['2', '3'])
+})
 
 it.each([
   [1, 0],

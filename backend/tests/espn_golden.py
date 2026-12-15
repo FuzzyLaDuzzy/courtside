@@ -11,12 +11,16 @@ from __future__ import annotations
 
 import json
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any
 
 from pydantic_core import to_jsonable_python
 
+from app.models import Standings
 from app.providers.espn import athletes, boxscore, history, leaders, mappers, sim, teams
+from app.sim.backtest import build_backtest
+from app.sim.season import build_season_input, point_margins
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GOLDEN_DIR = Path(__file__).resolve().parents[2] / "frontend" / "src" / "espn" / "golden"
@@ -28,6 +32,43 @@ class Case:
     fixtures: tuple[str, ...]
     mapper: str
     args: tuple[str, ...] = ()
+
+
+def _standings(raw: Any) -> Standings:
+    season, conferences = teams.map_standings(raw)
+    return Standings(season=season, conferences=conferences)
+
+
+def _past_season_games(raw: Any, season: str) -> dict[str, Any]:
+    return {
+        "regular": sim.map_season_games(raw, season=int(season)),
+        "postseason": sim.map_season_games(raw, (3,), int(season)),
+    }
+
+
+def _season_input(scoreboard: Any, standings: Any, last: Any, divisions: Any, now: str) -> Any:
+    """The whole odds input, as the server assembles it (one recorded season, a fixed clock)."""
+    return build_season_input(
+        _standings(standings),
+        sim.map_season_games(scoreboard),
+        datetime.fromisoformat(now),
+        point_margins(_standings(last)),
+        teams.map_divisions(divisions),
+    )
+
+
+def _backtest(scoreboard: Any, standings: Any, before: Any, divisions: Any, season: str, now: str) -> Any:
+    """Last season replayed, as the server assembles it (one recorded season, a fixed clock)."""
+    games = _past_season_games(scoreboard, season)
+    return build_backtest(
+        int(season),
+        games["regular"],
+        games["postseason"],
+        _standings(standings),
+        point_margins(_standings(before)),
+        teams.map_divisions(divisions),
+        datetime.fromisoformat(now),
+    )
 
 
 MAPPERS = {
@@ -46,6 +87,11 @@ MAPPERS = {
     "record": history.map_record,
     "team_stats": sim.map_team_season_stats,
     "player_stats": sim.map_player_season_stats,
+    "season_games": sim.map_season_games,
+    "past_season_games": _past_season_games,
+    "divisions": teams.map_divisions,
+    "season_input": _season_input,
+    "backtest": _backtest,
 }
 
 # The dates are the league days of each fixture's games.
@@ -71,6 +117,21 @@ CASES = [
     Case("team_stats", ("team_stats",), "team_stats"),
     Case("player_stats", ("player_stats",), "player_stats"),
     Case("player_stats_2026", ("player_stats_2026",), "player_stats"),
+    Case("season_games", ("scoreboard_season",), "season_games"),
+    Case("past_season_games", ("scoreboard_season_2026",), "past_season_games", ("2026",)),
+    Case("divisions", ("standings_divisions",), "divisions"),
+    Case(
+        "season_input",
+        ("scoreboard_season", "standings", "standings_2026", "standings_divisions"),
+        "season_input",
+        ("2026-11-28T17:00:00+00:00",),
+    ),
+    Case(
+        "backtest",
+        ("scoreboard_season_2026", "standings", "standings_2025", "standings_divisions"),
+        "backtest",
+        ("2026", "2026-11-28T17:00:00+00:00"),
+    ),
 ]
 
 

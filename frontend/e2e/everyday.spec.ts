@@ -14,6 +14,10 @@ const CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba'
 const TEAMS = `${SITE}/teams?cors=1`
 const STATISTICS = `${WEB}/common/v3/sports/basketball/nba/statistics`
 const BYATHLETE = `${STATISTICS}/byathlete?limit=1000&seasontype=2`
+const STANDINGS = `${WEB}/v2/sports/basketball/nba/standings`
+const month = (value: string) => `${SITE}/scoreboard?dates=${value}&limit=1000`
+// Last season, October to June, for the accuracy replay.
+const LAST_SEASON = ['202510', '202511', '202512', '202601', '202602', '202603', '202604', '202605', '202606'].map(month)
 
 interface Screen {
   name: string
@@ -23,6 +27,8 @@ interface Screen {
   /** The server endpoints it used to wait for, never asked now (other server requests may be). */
   server: string[]
   ready: (page: Page, timeout?: number) => Promise<void>
+  /** How long it may take on a first visit (default 2 s): whole seasons take longer to download and read. */
+  within?: number
 }
 
 const SCREENS: Screen[] = [
@@ -101,6 +107,22 @@ const SCREENS: Screen[] = [
     ready: (page, timeout) =>
       expect(page.getByTestId('game-card').filter({ hasText: 'Knicks' }).getByTestId('game-flair')).toContainText('Instant classic', { timeout }),
   },
+  {
+    name: 'the playoff odds',
+    open: (page) => page.goto('/standings/odds'),
+    espn: [month('202611'), `${STANDINGS}?level=3`],
+    server: ['/api/sim/season'],
+    ready: (page, timeout = 30_000) => expect(page.getByTestId('odds-east').getByTestId('odds-row')).toHaveCount(15, { timeout }),
+    within: 20_000,
+  },
+  {
+    name: 'the model check',
+    open: (page) => page.goto('/standings/accuracy'),
+    espn: [...LAST_SEASON, `${STANDINGS}?season=2025`],
+    server: ['/api/sim/backtest'],
+    ready: (page, timeout = 60_000) => expect(page.getByTestId('checkpoint-row')).toHaveCount(30, { timeout }),
+    within: 30_000,
+  },
 ]
 
 test.describe('Everyday screens', () => {
@@ -118,14 +140,58 @@ test.describe('Everyday screens', () => {
     })
 
     test(`${screen.name}: there at once while the server is slow`, async ({ page }) => {
-      // Every API request takes 8 seconds, like a sleeping free-tier server waking up.
+      const within = screen.within ?? 2_000
+      // Every API request takes at least 8 seconds, like a sleeping free-tier server waking up, and
+      // always longer than the screen may take, so the server can't be what filled it.
       await page.route('**/api/**', async (route) => {
-        await new Promise((resolve) => setTimeout(resolve, 8_000))
+        await new Promise((resolve) => setTimeout(resolve, Math.max(8_000, within + 6_000)))
         await route.continue().catch(() => {}) // the page may be gone by then
       })
       // A first visit: nothing saved on the device, so the screen can only have come from ESPN.
       await screen.open(page)
-      await screen.ready(page, 2_000)
+      await screen.ready(page, within)
     })
   }
+
+  /** The URLs of whole months of games asked while `run` runs. */
+  async function monthsAsked(page: Page, run: () => Promise<unknown>) {
+    const asked: string[] = []
+    const listen = (request: { url: () => string }) => {
+      if (request.url().includes('/scoreboard?dates=') && request.url().endsWith('&limit=1000')) asked.push(request.url())
+    }
+    page.on('request', listen)
+    await run()
+    await page.waitForLoadState('networkidle')
+    page.off('request', listen)
+    return asked
+  }
+
+  test('the odds opened again: only months that can still change are downloaded', async ({ page }) => {
+    const odds = SCREENS.find((s) => s.name === 'the playoff odds')!
+    const first = await monthsAsked(page, async () => {
+      await odds.open(page)
+      await odds.ready(page)
+    })
+    const again = await monthsAsked(page, async () => {
+      await page.reload()
+      await odds.ready(page)
+    })
+    expect(first).toContain(month('202610'))
+    expect(again.length).toBeLessThan(first.length)
+    expect(again).not.toContain(month('202610')) // finished: kept on the device for good
+  })
+
+  test('the model check opened again: nothing is downloaded', async ({ page }) => {
+    const check = SCREENS.find((s) => s.name === 'the model check')!
+    await check.open(page)
+    await check.ready(page)
+    await page.waitForLoadState('networkidle')
+    const asked: string[] = []
+    page.on('request', (request) => asked.push(request.url()))
+    await page.reload()
+    await check.ready(page)
+    await page.waitForLoadState('networkidle')
+    expect(asked.filter((url) => url.includes('/scoreboard?dates='))).toEqual([])
+    expect(asked.filter((url) => url.includes('/api/sim/backtest'))).toEqual([])
+  })
 })

@@ -105,3 +105,12 @@ Built as: nothing new. The app already asks the server whether the AI is on at e
 - The exact app-only parameter for the team list.
 - How finished months are stored and keyed.
 - How the work splits between the worker and the screen.
+
+## Step 5 findings (2026-12-14, before planning)
+
+- **Browser access:** division standings (`standings?level=3`), a past season's standings and month scoreboards (`scoreboard?dates=YYYYMM&limit=1000`) all send `Access-Control-Allow-Origin: *`. A full month is about 345 KB compressed.
+- **Future months:** the odds need every month still to come, not only the current one. Saving only finished months means about 1.5 MB per load in December. Staying near the "current month only" budget means also saving months not yet started, refreshed about once a day (the server rebuilds its odds input hourly, `ttl_sim`). **Decided by the owner (2026-12-14): save future months too and refresh them daily.**
+- **Sizes from the recorded full seasons:** odds input about 94,000 characters (940 games left); accuracy result about 283,000 characters, under the 400,000-character limit on saved copies, so it can be saved per season. Python builds the accuracy result in 0.67 s.
+- **Exact matches:** the accuracy numbers go through `math.erf` and `math.log`, which come from the platform's C library, so even the server's last digits differ between Windows and Linux. Their golden comparison needs a tiny tolerance (about 1e-12). The odds input is rounded to 2 decimals and can match exactly. `fit_ratings` sums over a Python set, but Python 3.12's compensated `sum` (ported as `pySum`) makes the order not matter.
+- **Golden files:** existing recordings cover both seasons (`scoreboard_season`, `scoreboard_season_2026`, `standings_2025`/`_2026`, `standings_divisions`). New cases build the whole odds input and accuracy result with a fixed clock, not only the mappers.
+- **Worker:** a worker already runs the odds' Monte Carlo (`sim/season.worker.ts`, `sim/runner.ts`). Saved copies live in `localStorage`, which a worker can't reach, so the screen saves the months and the worker downloads, reads and replays them. To check: `espnJSON` imports `takeEarly` from `@/api/client`, which must be safe to load in a worker.

@@ -40,9 +40,8 @@ export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Pr
 
 /**
  * The app's only door to data. Everything a screen shows comes straight from ESPN, with the
- * Courtside API as the fallback, except the playoff odds and the model check (still the server's,
- * until they move too), the AI (it needs the server's key) and the calendar feed (calendar apps
- * need a web address).
+ * Courtside API as the fallback, except the AI (it needs the server's key) and the calendar feed
+ * (calendar apps need a web address).
  */
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) =>
@@ -117,9 +116,19 @@ export const api = {
   gameStory: (id: string, options?: RequestOptions) =>
     getJSON<GameStory>(`${path('/games', id)}/story`, undefined, { timeoutMs: 60_000, ...options }),
   ask: (body: AskRequest, options?: RequestOptions) => postJSON<AskAnswer>('/ask', body, { timeoutMs: 60_000, ...options }),
-  seasonSim: (options?: RequestOptions) => getJSON<SeasonSimInput>('/sim/season', undefined, options),
-  // Replaying a season means fetching it from ESPN and refitting every day: allow time on a cold server.
-  backtest: (options?: RequestOptions) => getJSON<Backtest>('/sim/backtest', undefined, { timeoutMs: 90_000, ...options }),
+  seasonSim: (options?: RequestOptions) =>
+    direct(
+      () => espn.seasonSim(options),
+      () => getJSON<SeasonSimInput>('/sim/season', undefined, options),
+      options?.signal,
+    ),
+  backtest: (options?: RequestOptions) =>
+    direct(
+      () => espn.backtest(options),
+      // Replaying a season means fetching it from ESPN and refitting every day: allow time on a cold server.
+      () => getJSON<Backtest>('/sim/backtest', undefined, { timeoutMs: 90_000, ...options }),
+      options?.signal,
+    ),
   playerSeasons: (id: string, options?: RequestOptions) =>
     direct(
       () => espn.playerSeasons(id, options),

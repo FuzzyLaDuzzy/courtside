@@ -1,10 +1,49 @@
 /**
- * Season stats (for the matchup sim and past seasons) and win probability through a game: a copy
- * of backend/app/providers/espn/sim.py. Its season schedule (map_season_games) comes in step 5.
+ * The season's games (for the odds and the accuracy replay), season stats (for the matchup sim and
+ * past seasons) and win probability through a game: a copy of backend/app/providers/espn/sim.py.
  */
-import type { SimPlayer, TeamRates, WinProbability, WinProbPoint } from '@/api/types'
-import { athleteHeadshot, HEADSHOT_SMALL, sizedImage } from './mappers'
-import { asDict, type Dict, dicts, dig, pyFloat, pyRound, toFloat, toInt, toStr } from './parse'
+import type { SeasonGame, SimPlayer, TeamRates, WinProbability, WinProbPoint } from '@/api/types'
+import { athleteHeadshot, HEADSHOT_SMALL, mapStatus, sizedImage } from './mappers'
+import { asDict, type Dict, dicts, dig, pyFloat, pyRound, toDatetime, toFloat, toInt, toStr } from './parse'
+
+/** The NBA Cup final is the one regular-season game that doesn't count in the standings. */
+const CUP_FINAL = /\bcup\b.*\b(championship|final)\b/i
+
+// -------------------------------------------------------------------------- schedule
+
+/** Games of the given kinds (2 regular season, 3 playoffs) from a scoreboard response, optionally only those of one season (the year it ends). */
+export function mapSeasonGames(raw: unknown, seasonTypes: number[] = [2], season: number | null = null): SeasonGame[] {
+  const games: SeasonGame[] = []
+  for (const event of dicts(dig(raw, 'events'))) {
+    const type = toInt(dig(event, 'season', 'type'))
+    if (type === null || !seasonTypes.includes(type)) continue
+    if (season !== null && toInt(dig(event, 'season', 'year')) !== season) continue
+    const competition = asDict(dig(event, 'competitions', 0))
+    const note = dicts(competition.notes)
+      .map((n) => toStr(n.headline) ?? '')
+      .join(' ')
+    if (CUP_FINAL.test(note)) continue
+    const sides = new Map(dicts(competition.competitors).map((c) => [toStr(c.homeAway), c]))
+    const home = asDict(sides.get('home'))
+    const away = asDict(sides.get('away'))
+    const homeId = toStr(dig(home, 'team', 'id'))
+    const awayId = toStr(dig(away, 'team', 'id'))
+    const id = toStr(event.id)
+    if (!id || !homeId || !awayId) continue
+    const state = mapStatus(event.status).state
+    const played = state === 'in' || state === 'post'
+    games.push({
+      id,
+      date: toDatetime(event.date),
+      home: homeId,
+      away: awayId,
+      state,
+      homeScore: played ? toInt(home.score) : null,
+      awayScore: played ? toInt(away.score) : null,
+    })
+  }
+  return games
+}
 
 // ---------------------------------------------------------------------- season stats
 

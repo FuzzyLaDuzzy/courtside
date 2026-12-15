@@ -1,0 +1,39 @@
+{
+  "fixtures": [
+    "standings_divisions"
+  ],
+  "mapper": "divisions",
+  "args": [],
+  "output": {
+    "17": "Atlantic",
+    "28": "Atlantic",
+    "2": "Atlantic",
+    "18": "Atlantic",
+    "20": "Atlantic",
+    "15": "Central",
+    "11": "Central",
+    "4": "Central",
+    "5": "Central",
+    "8": "Central",
+    "30": "Southeast",
+    "27": "Southeast",
+    "19": "Southeast",
+    "14": "Southeast",
+    "1": "Southeast",
+    "26": "Northwest",
+    "25": "Northwest",
+    "7": "Northwest",
+    "22": "Northwest",
+    "16": "Northwest",
+    "23": "Pacific",
+    "12": "Pacific",
+    "21": "Pacific",
+    "9": "Pacific",
+    "13": "Pacific",
+    "3": "Southwest",
+    "6": "Southwest",
+    "10": "Southwest",
+    "29": "Southwest",
+    "24": "Southwest"
+  }
+}

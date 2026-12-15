@@ -205,3 +205,18 @@ export function mapPlayerSearch(raw: unknown): PlayerHit[] {
   }
   return hits
 }
+
+/** Team id to division name, from standings requested with `level=3`. */
+export function mapDivisions(raw: unknown): Map<string, string> {
+  const result = new Map<string, string>()
+  for (const conference of dicts(dig(raw, 'children'))) {
+    for (const division of dicts(conference.children)) {
+      const name = toStr(division.name)
+      for (const entry of dicts(dig(division, 'standings', 'entries'))) {
+        const teamId = toStr(dig(entry, 'team', 'id'))
+        if (name && teamId) result.set(teamId, name)
+      }
+    }
+  }
+  return result
+}

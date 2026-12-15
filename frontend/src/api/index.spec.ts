@@ -1,8 +1,10 @@
-import { afterEach, describe, expect, it, vi } from 'vitest'
-import { espnFixture } from '@/test/espn'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { closeDeep, espnFixture, monthOf } from '@/test/espn'
+import backtestGolden from '@/espn/golden/backtest.json'
 import calendarGolden from '@/espn/golden/calendar.json'
 import gameGolden from '@/espn/golden/game_final.json'
 import finalGolden from '@/espn/golden/scoreboard_final.json'
+import seasonInputGolden from '@/espn/golden/season_input.json'
 import { api } from '.'
 
 const SERVER_DAY = { date: '20261127', games: [{ id: 'from-server' }] }
@@ -553,5 +555,104 @@ describe('ratings', () => {
     await (await freshApi()).ratings('20261127')
     expect(calls.server).toHaveLength(1)
     expect(calls.server[0]).toMatch(/\/api\/ratings\?date=20261127$/)
+  })
+})
+
+describe('the playoff odds and the model check', () => {
+  const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
+  const STANDINGS = 'https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings'
+  const monthUrl = (month: string) => `${SITE}/scoreboard?dates=${month}&limit=1000`
+  const asked = (calls: { espn: string[] }, url: string) => calls.espn.filter((u) => u === url).length
+
+  /** The recorded calendar runs five days: give it a day in each month of the recorded season. */
+  function seasonCalendar() {
+    const raw = espnFixture('scoreboard_live')
+    raw.leagues[0].calendar = ['2026-10', '2026-11', '2026-12', '2027-01', '2027-02', '2027-03', '2027-04'].map((m) => `${m}-15T07:00Z`)
+    return raw
+  }
+
+  /** ESPN as the server's stand-in serves it: months from both recorded seasons, standings by season. */
+  const seasonsAt =
+    (answers: Record<string, Answer> = {}, month: (value: string) => unknown = monthOf) =>
+    (url: string): Answer => {
+      if (answers[url]) return answers[url]
+      const value = /\/scoreboard\?dates=(\d{6})&limit=1000$/.exec(url)?.[1]
+      if (value) return json(month(value))
+      if (url === `${SITE}/scoreboard`) return json(seasonCalendar())
+      return espnAt({
+        [STANDINGS]: 'standings',
+        [`${STANDINGS}?season=2026`]: 'standings_2026',
+        [`${STANDINGS}?season=2025`]: 'standings_2025',
+        [`${STANDINGS}?level=3`]: 'standings_divisions',
+      })(url)
+    }
+
+  beforeEach(() => {
+    localStorage.clear()
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(Date.parse('2026-11-28T17:00:00Z'))
+  })
+  afterEach(() => vi.useRealTimers())
+
+  it('builds the odds from ESPN', async () => {
+    const calls = stubFetch({ espn: seasonsAt() })
+    await expect(api.seasonSim()).resolves.toEqual(seasonInputGolden.output)
+    expect(calls.server).toEqual([])
+  })
+
+  it('asks the server for the odds when a month fails', async () => {
+    const calls = stubFetch({ espn: seasonsAt({ [monthUrl('202611')]: json({}, 503) }) })
+    await api.seasonSim()
+    expect(calls.server).toHaveLength(1)
+    expect(calls.server[0]).toMatch(/\/api\/sim\/season$/)
+  })
+
+  it('builds the odds without last season or divisions', async () => {
+    const calls = stubFetch({ espn: seasonsAt({ [`${STANDINGS}?season=2026`]: json({}, 500), [`${STANDINGS}?level=3`]: json({}, 500) }) })
+    const input = await api.seasonSim()
+    expect(input.teams).toHaveLength(30)
+    expect(input.teams.every((t) => t.division === null)).toBe(true)
+    expect(calls.server).toEqual([])
+  })
+
+  it('downloads a finished month once', async () => {
+    const calls = stubFetch({ espn: seasonsAt() })
+    await api.seasonSim()
+    await api.seasonSim()
+    expect(asked(calls, monthUrl('202610'))).toBe(1)
+    expect(asked(calls, monthUrl('202611'))).toBe(2) // this month, still being played
+    expect(asked(calls, monthUrl('202612'))).toBe(1) // a month to come, reused for a day
+  })
+
+  it("builds last season's accuracy from ESPN", async () => {
+    const calls = stubFetch({ espn: seasonsAt() })
+    expect(closeDeep(await api.backtest(), backtestGolden.output)).toBeNull()
+    expect(calls.server).toEqual([])
+  })
+
+  it('serves the saved accuracy result without asking anyone', async () => {
+    const calls = stubFetch({ espn: seasonsAt() })
+    const first = await api.backtest()
+    const asks = calls.espn.length
+    await expect(api.backtest()).resolves.toEqual(first)
+    expect(calls.espn).toHaveLength(asks)
+    expect(calls.server).toEqual([])
+  })
+
+  it('builds a new accuracy result when the season turns over', async () => {
+    const calls = stubFetch({ espn: seasonsAt() })
+    await api.backtest()
+    vi.setSystemTime(Date.parse('2027-07-02T17:00:00Z'))
+    const later = await api.backtest()
+    expect(later.season).toBe('2026-27')
+    for (const month of ['202610', '202611', '202612', '202701', '202702', '202703', '202704', '202705', '202706']) {
+      expect(asked(calls, monthUrl(month))).toBe(1)
+    }
+  })
+
+  it("leaves a season without games to ESPN's not found", async () => {
+    const calls = stubFetch({ espn: seasonsAt({}, () => ({ events: [] })) })
+    await expect(api.backtest()).rejects.toMatchObject({ kind: 'not_found' })
+    expect(calls.server).toEqual([])
   })
 })

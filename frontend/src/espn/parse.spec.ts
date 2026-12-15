@@ -97,6 +97,12 @@ describe('pyRound', () => {
     const cases = [[0.25, 1], [0.35, 1], [2.675, 2], [0.125, 2], [0.375, 2], [7.25, 1], [7.35, 1], [0.0625, 3], [9.95, 1], [-0.25, 1]] as const
     expect(cases.map(([x, d]) => pyRound(x, d))).toEqual([0.2, 0.3, 2.67, 0.12, 0.38, 7.2, 7.3, 0.062, 9.9, -0.2])
   })
+
+  it('keeps a negative zero with digits, as Python\'s float does, but not without them (an int)', () => {
+    expect(Object.is(pyRound(-0.001, 2), -0)).toBe(true)
+    expect(Object.is(pyRound(-0.004, 2), -0)).toBe(true)
+    expect(Object.is(pyRound(-0.4), 0)).toBe(true)
+  })
 })
 
 it('splits made-attempted pairs', () => {

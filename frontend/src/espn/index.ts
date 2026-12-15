@@ -1,5 +1,6 @@
 import { ApiError, type RequestOptions } from '@/api/client'
 import type {
+  Backtest,
   Calendar,
   DayRatings,
   GameDetail,
@@ -12,6 +13,7 @@ import type {
   RosterPlayer,
   Scoreboard,
   SearchResults,
+  SeasonSimInput,
   SimPlayer,
   Standings,
   TeamDetail,
@@ -20,6 +22,7 @@ import type {
   TeamSeason,
 } from '@/api/types'
 import { leagueToday } from '@/lib/dates'
+import { readSaved, writeSaved } from '@/lib/savedData'
 import { currentSeason, seasonLabel } from '@/lib/sim'
 import { mapGamelog, mapOverview } from './athletes'
 import { mapGameDetail } from './boxscore'
@@ -29,14 +32,17 @@ import { mapLeaders } from './leaders'
 import { mapCalendar, mapScoreboard } from './mappers'
 import { buildMatchup } from './matchup'
 import { teamSplit } from './roster'
+import { buildSeasonInput, pointMargins } from './season'
+import { seasonGames, seasonsRunner } from './seasons'
 import { mapPlayerSeasonStats, mapTeamSeasonStats } from './sim'
-import { mapPlayerSearch, mapSchedule, mapStandings, mapTeamList, mapTeamOverview, type TeamOverview } from './teams'
+import { mapDivisions, mapPlayerSearch, mapSchedule, mapStandings, mapTeamList, mapTeamOverview, type TeamOverview } from './teams'
 
 const ATHLETES = `${ESPN_WEB}/common/v3/sports/basketball/nba/athletes`
 const STATISTICS = `${ESPN_WEB}/common/v3/sports/basketball/nba/statistics`
 const ESPN_ID = /^\d{1,12}$/ // the ids the server accepts (api.py)
 // Same host as the site API, but the v3 path.
 const LEADERS = `${ESPN_SITE.replace('/apis/site/v2/', '/apis/site/v3/')}/leaders`
+const STANDINGS = `${ESPN_WEB}/v2/sports/basketball/nba/standings`
 
 /** A settled request's JSON; `missing` (when given) if ESPN has nothing there; otherwise its error. */
 function settled(result: PromiseSettledResult<unknown>, missing?: unknown): unknown {
@@ -135,10 +141,18 @@ async function teamList(options?: RequestOptions): Promise<TeamList> {
   return { teams }
 }
 
-async function standings(options?: RequestOptions): Promise<Standings> {
-  const [season, conferences] = mapStandings(await espnJSON(`${ESPN_WEB}/v2/sports/basketball/nba/standings`, undefined, options))
+/** This season's standings, or a past season's (the year it ends). */
+async function standings(options?: RequestOptions, season?: number): Promise<Standings> {
+  const [label, conferences] = mapStandings(await espnJSON(STANDINGS, season ? { season } : undefined, options))
   if (!conferences.length) throw new ApiError('server', 'ESPN standings had no conferences') // the server may read them better
-  return { season, conferences }
+  return { season: label, conferences }
+}
+
+/** Team id to division name ("Atlantic", ...). */
+async function divisions(options?: RequestOptions): Promise<Map<string, string>> {
+  const result = mapDivisions(await espnJSON(STANDINGS, { level: 3 }, options))
+  if (!result.size) throw new ApiError('server', 'ESPN standings had no divisions')
+  return result
 }
 
 /** Per-game averages for every season of a career: none yet is fine, and so are no playoffs. */
@@ -258,5 +272,34 @@ export const espn = {
       if (overview.status === 'fulfilled') rosters.set([away, home][i]!, overview.value.roster)
     }
     return buildMatchup(away, home, teams, stats, players, table, rosters)
+  },
+  /** Records, team ratings and the rest of the schedule, for the playoff odds (the page runs the simulation). */
+  seasonSim: async (options?: RequestOptions): Promise<SeasonSimInput> => {
+    const current = currentSeason(leagueToday())
+    const [calendar, table, margins, groups] = await Promise.allSettled([
+      espn.calendar(options),
+      standings(options),
+      standings(options, current - 1).then(pointMargins),
+      divisions(options),
+    ])
+    if (calendar.status === 'rejected') throw calendar.reason
+    if (table.status === 'rejected') throw table.reason
+    const months = [...new Set(calendar.value.dates.map((day) => day.slice(0, 6)))].sort()
+    const games = await seasonGames(months, options?.fresh ?? false)
+    // Last season only sharpens early-season ratings, and without divisions the tiebreakers skip
+    // the division steps: never fail without either.
+    const last = margins.status === 'fulfilled' ? margins.value : new Map<string, number>()
+    const byTeam = groups.status === 'fulfilled' ? groups.value : new Map<string, string>()
+    return buildSeasonInput(table.value, games, new Date(), last, byTeam)
+  },
+  /** Last season replayed through the model: built once a season, then kept on this device. */
+  backtest: async (options?: RequestOptions): Promise<Backtest> => {
+    const season = currentSeason(leagueToday()) - 1
+    const saved = readSaved<Backtest>('backtest', String(season))
+    if (saved) return saved.data
+    const [table, before, groups] = await Promise.all([standings(options), standings(options, season - 1), divisions(options)])
+    const result = await seasonsRunner().backtest({ season, standings: table, lastSeason: pointMargins(before), divisions: groups, now: Date.now() })
+    writeSaved('backtest', String(season), result, 1)
+    return result
   },
 }

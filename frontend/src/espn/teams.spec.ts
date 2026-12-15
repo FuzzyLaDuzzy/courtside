@@ -1,7 +1,14 @@
 // backend/tests/test_teams.py (its standings maths is in standingsCalc.spec.ts).
 import { expect, it } from 'vitest'
 import { espnFixture } from '@/test/espn'
-import { mapPlayerSearch, mapSchedule, mapStandings, mapTeamList, mapTeamOverview } from './teams'
+import { mapDivisions, mapPlayerSearch, mapSchedule, mapStandings, mapTeamList, mapTeamOverview } from './teams'
+
+it('reads each team\'s division', () => {
+  const divisions = mapDivisions(espnFixture('standings_divisions'))
+  expect(divisions.size).toBe(30)
+  expect(divisions.get('18')).toBe('Atlantic')
+  expect(mapDivisions({})).toEqual(new Map())
+})
 
 // ------------------------------------------------------------------------ team list
 

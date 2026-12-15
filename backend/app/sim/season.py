@@ -82,6 +82,19 @@ def uncertainty(games_played: int) -> float:
     return math.sqrt(GAME_SD**2 / (games_played + PRIOR_GAMES) + DRIFT**2)
 
 
+def point_margins(standings: Standings) -> dict[str, float]:
+    """Each team's average point margin in a season's standings (team id -> points per game)."""
+    margins: dict[str, float] = {}
+    for conference in standings.conferences:
+        for entry in conference.entries:
+            margin = entry.differential
+            if margin is None and entry.points_for is not None and entry.points_against is not None:
+                margin = entry.points_for - entry.points_against
+            if margin is not None:
+                margins[entry.team.id] = margin
+    return margins
+
+
 def priors_from(last_season: dict[str, float]) -> dict[str, float]:
     """Last season's per-game margins, carried over and centred on an average team."""
     if not last_season:
