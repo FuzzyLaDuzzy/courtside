@@ -1,0 +1,5 @@
+/**
+ * ESPN's public NBA API, as the server uses it (backend/app/config.py). In a file of its own,
+ * with no imports, so vite.config.ts can read it too.
+ */
+export const ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'

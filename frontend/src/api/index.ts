@@ -1,4 +1,5 @@
-import { buildUrl, getJSON, postJSON, type RequestOptions } from './client'
+import { espn } from '@/espn'
+import { ApiError, buildUrl, getJSON, postJSON, type RequestOptions } from './client'
 import type {
   AIStatus,
   AskAnswer,
@@ -24,10 +25,36 @@ import type {
 
 const path = (base: string, id: string) => `${base}/${encodeURIComponent(id)}`
 
-/** The app's only door to data. Everything goes through the Courtside API. */
+/**
+ * Ask ESPN directly, and the server only when that fails: a sleeping server can take most of a
+ * minute to wake, ESPN answers in under one. "Not found" is final, and so is a cancelled request.
+ */
+export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Promise<T>, signal?: AbortSignal): Promise<T> {
+  try {
+    return await fromEspn()
+  } catch (error) {
+    if (signal?.aborted || (error instanceof ApiError && error.kind === 'not_found')) throw error
+    return fromServer()
+  }
+}
+
+/**
+ * The app's only door to data. Scores and the game-day calendar come straight from ESPN (with the
+ * Courtside API as the fallback); everything else goes through the Courtside API.
+ */
 export const api = {
-  scoreboard: (date: string, options?: RequestOptions) => getJSON<Scoreboard>('/scoreboard', { date }, options),
-  calendar: (options?: RequestOptions) => getJSON<Calendar>('/calendar', undefined, options),
+  scoreboard: (date: string, options?: RequestOptions) =>
+    direct(
+      () => espn.scoreboard(date, options),
+      () => getJSON<Scoreboard>('/scoreboard', { date }, options),
+      options?.signal,
+    ),
+  calendar: (options?: RequestOptions) =>
+    direct(
+      () => espn.calendar(options),
+      () => getJSON<Calendar>('/calendar', undefined, options),
+      options?.signal,
+    ),
   ratings: (date: string, options?: RequestOptions) => getJSON<DayRatings>('/ratings', { date }, options),
   game: (id: string, options?: RequestOptions) => getJSON<GameDetail>(path('/games', id), undefined, options),
   player: (id: string, options?: RequestOptions) => getJSON<PlayerDetail>(path('/players', id), undefined, options),
