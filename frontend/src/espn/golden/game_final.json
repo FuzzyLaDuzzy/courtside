@@ -1,5 +1,7 @@
 {
-  "fixture": "summary_final",
+  "fixtures": [
+    "summary_final"
+  ],
   "mapper": "game",
   "args": [],
   "output": {

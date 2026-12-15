@@ -1,0 +1,751 @@
+{
+  "fixtures": [
+    "team_schedule"
+  ],
+  "mapper": "schedule",
+  "args": [],
+  "output": [
+    {
+      "id": "401909990",
+      "date": "2026-11-15T23:00:00Z",
+      "status": {
+        "state": "post",
+        "phase": null,
+        "period": 5,
+        "clock": null,
+        "detail": "Final/OT",
+        "completed": true
+      },
+      "home": {
+        "team": {
+          "id": "28",
+          "abbreviation": "TOR",
+          "name": "Raptors",
+          "displayName": "Toronto Raptors",
+          "location": "Toronto",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/tor.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/tor.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": 108,
+        "winner": false,
+        "record": "5-8",
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": 112,
+        "winner": true,
+        "record": "7-6",
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": null,
+      "note": null
+    },
+    {
+      "id": "401910002",
+      "date": "2026-11-18T00:30:00Z",
+      "status": {
+        "state": "post",
+        "phase": null,
+        "period": 4,
+        "clock": null,
+        "detail": "Final",
+        "completed": true
+      },
+      "home": {
+        "team": {
+          "id": "28",
+          "abbreviation": "TOR",
+          "name": "Raptors",
+          "displayName": "Toronto Raptors",
+          "location": "Toronto",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/tor.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/tor.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": 102,
+        "winner": false,
+        "record": "5-9",
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": 111,
+        "winner": true,
+        "record": "8-6",
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": null,
+      "note": null
+    },
+    {
+      "id": "401910021",
+      "date": "2026-11-20T01:00:00Z",
+      "status": {
+        "state": "post",
+        "phase": null,
+        "period": 4,
+        "clock": null,
+        "detail": "Final",
+        "completed": true
+      },
+      "home": {
+        "team": {
+          "id": "16",
+          "abbreviation": "MIN",
+          "name": "Timberwolves",
+          "displayName": "Minnesota Timberwolves",
+          "location": "Minnesota",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/min.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/min.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": 99,
+        "winner": false,
+        "record": "11-5",
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": 102,
+        "winner": true,
+        "record": "9-6",
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "NBA TV · DAZN MIN",
+      "note": null
+    },
+    {
+      "id": "401910024",
+      "date": "2026-11-22T00:30:00Z",
+      "status": {
+        "state": "post",
+        "phase": null,
+        "period": 4,
+        "clock": null,
+        "detail": "Final",
+        "completed": true
+      },
+      "home": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": 97,
+        "winner": true,
+        "record": "10-6",
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "22",
+          "abbreviation": "POR",
+          "name": "Trail Blazers",
+          "displayName": "Portland Trail Blazers",
+          "location": "Portland",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/por.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/por.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": 96,
+        "winner": false,
+        "record": "10-6",
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "NBA TV · KUNP 16",
+      "note": null
+    },
+    {
+      "id": "401910034",
+      "date": "2026-11-23T01:00:00Z",
+      "status": {
+        "state": "post",
+        "phase": null,
+        "period": 4,
+        "clock": null,
+        "detail": "Final",
+        "completed": true
+      },
+      "home": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": 113,
+        "winner": true,
+        "record": "11-6",
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "11",
+          "abbreviation": "IND",
+          "name": "Pacers",
+          "displayName": "Indiana Pacers",
+          "location": "Indiana",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ind.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ind.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": 106,
+        "winner": false,
+        "record": "5-12",
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "DAZN IND",
+      "note": null
+    },
+    {
+      "id": "401909319",
+      "date": "2026-11-26T00:30:00Z",
+      "status": {
+        "state": "post",
+        "phase": null,
+        "period": 4,
+        "clock": null,
+        "detail": "Final",
+        "completed": true
+      },
+      "home": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": 121,
+        "winner": true,
+        "record": "12-6",
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "5",
+          "abbreviation": "CLE",
+          "name": "Cavaliers",
+          "displayName": "Cleveland Cavaliers",
+          "location": "Cleveland",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/cle.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/cle.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": 102,
+        "winner": false,
+        "record": "9-10",
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "DAZN CLE",
+      "note": null
+    },
+    {
+      "id": "401909326",
+      "date": "2026-11-28T00:00:00Z",
+      "status": {
+        "state": "post",
+        "phase": null,
+        "period": 4,
+        "clock": null,
+        "detail": "Final",
+        "completed": true
+      },
+      "home": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": 105,
+        "winner": false,
+        "record": "12-7",
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "14",
+          "abbreviation": "MIA",
+          "name": "Heat",
+          "displayName": "Miami Heat",
+          "location": "Miami",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/mia.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/mia.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": 108,
+        "winner": true,
+        "record": "11-7",
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "Prime Video",
+      "note": null
+    },
+    {
+      "id": "401910056",
+      "date": "2026-11-29T23:00:00Z",
+      "status": {
+        "state": "pre",
+        "phase": null,
+        "period": 0,
+        "clock": null,
+        "detail": "11/29 - 6:00 PM EST",
+        "completed": false
+      },
+      "home": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "1",
+          "abbreviation": "ATL",
+          "name": "Hawks",
+          "displayName": "Atlanta Hawks",
+          "location": "Atlanta",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/atl.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/atl.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": null,
+      "note": null
+    },
+    {
+      "id": "401910071",
+      "date": "2026-12-02T01:00:00Z",
+      "status": {
+        "state": "pre",
+        "phase": null,
+        "period": 0,
+        "clock": null,
+        "detail": "12/1 - 8:00 PM EST",
+        "completed": false
+      },
+      "home": {
+        "team": {
+          "id": "4",
+          "abbreviation": "CHI",
+          "name": "Bulls",
+          "displayName": "Chicago Bulls",
+          "location": "Chicago",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/chi.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/chi.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "NBC",
+      "note": null
+    },
+    {
+      "id": "401910080",
+      "date": "2026-12-03T01:00:00Z",
+      "status": {
+        "state": "pre",
+        "phase": null,
+        "period": 0,
+        "clock": null,
+        "detail": "12/2 - 8:00 PM EST",
+        "completed": false
+      },
+      "home": {
+        "team": {
+          "id": "15",
+          "abbreviation": "MIL",
+          "name": "Bucks",
+          "displayName": "Milwaukee Bucks",
+          "location": "Milwaukee",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/mil.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/mil.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "MyMi · Bucks App",
+      "note": null
+    },
+    {
+      "id": "401937099",
+      "date": "2026-12-06T23:00:00Z",
+      "status": {
+        "state": "pre",
+        "phase": null,
+        "period": 0,
+        "clock": null,
+        "detail": "12/6 - 6:00 PM EST",
+        "completed": false
+      },
+      "home": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "27",
+          "abbreviation": "WSH",
+          "name": "Wizards",
+          "displayName": "Washington Wizards",
+          "location": "Washington",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/wsh.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/wsh.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "MNMT",
+      "note": null
+    },
+    {
+      "id": "401937107",
+      "date": "2026-12-11T00:00:00Z",
+      "status": {
+        "state": "pre",
+        "phase": null,
+        "period": 0,
+        "clock": null,
+        "detail": "12/10 - 7:00 PM EST",
+        "completed": false
+      },
+      "home": {
+        "team": {
+          "id": "30",
+          "abbreviation": "CHA",
+          "name": "Hornets",
+          "displayName": "Charlotte Hornets",
+          "location": "Charlotte",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/cha.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/cha.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": null,
+      "note": null
+    },
+    {
+      "id": "401910094",
+      "date": "2026-12-13T01:30:00Z",
+      "status": {
+        "state": "pre",
+        "phase": null,
+        "period": 0,
+        "clock": null,
+        "detail": "12/12 - 8:30 PM EST",
+        "completed": false
+      },
+      "home": {
+        "team": {
+          "id": "14",
+          "abbreviation": "MIA",
+          "name": "Heat",
+          "displayName": "Miami Heat",
+          "location": "Miami",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/mia.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/mia.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": "ABC",
+      "note": null
+    },
+    {
+      "id": "401910111",
+      "date": "2026-12-15T01:30:00Z",
+      "status": {
+        "state": "pre",
+        "phase": null,
+        "period": 0,
+        "clock": null,
+        "detail": "12/14 - 8:30 PM EST",
+        "completed": false
+      },
+      "home": {
+        "team": {
+          "id": "10",
+          "abbreviation": "HOU",
+          "name": "Rockets",
+          "displayName": "Houston Rockets",
+          "location": "Houston",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/hou.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/hou.png&w=128&h=128"
+        },
+        "homeAway": "home",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "away": {
+        "team": {
+          "id": "18",
+          "abbreviation": "NY",
+          "name": "Knicks",
+          "displayName": "New York Knicks",
+          "location": "New York",
+          "color": null,
+          "altColor": null,
+          "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128",
+          "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/ny.png&w=128&h=128"
+        },
+        "homeAway": "away",
+        "score": null,
+        "winner": null,
+        "record": null,
+        "linescores": [],
+        "leader": null
+      },
+      "venue": null,
+      "broadcast": null,
+      "note": null
+    }
+  ]
+}

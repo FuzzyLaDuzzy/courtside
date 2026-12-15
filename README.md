@@ -81,7 +81,7 @@ The app must be served over **HTTPS** to be installable (or from `localhost` on 
 | iPhone / iPad (Safari) | Share → **Add to Home Screen** (the app shows these steps when you tap install) |
 | macOS Safari | File → **Add to Dock** |
 
-Once installed, every screen you have visited opens offline with the last data it loaded.
+Once installed, the screens you opened recently work offline with the last data they loaded.
 
 ### Put it online (free, on Render)
 
@@ -95,7 +95,7 @@ On the free plan the service sleeps after ~15 minutes without visitors, and the 
 
 - **A ping every 10 minutes** keeps the server awake. Use a free uptime service for it: [cron-job.org](https://cron-job.org) or [UptimeRobot](https://uptimerobot.com) → new job/monitor → `https://<service>.onrender.com/api/health`, every 10 minutes. Running all month uses about 744 of the 750 free hours a Render workspace gets, so it fits if this is the workspace's only free web service.
   The repository also has a GitHub Actions ping (`.github/workflows/keep-awake.yml`), but only as a backup: GitHub treats scheduled runs as low priority and skips most of them (in December 2026 it ran 1 to 4 times a day instead of 144), so on its own the server is asleep for most visits. GitHub also turns schedules off after 60 days without a commit (turn it back on in the Actions tab). For another deploy, set the repository variable `KEEP_AWAKE_URL`.
-- **No waiting for the server**: scores, the game-day calendar and the game page come straight from ESPN, so they show up in about a second even while the free-tier server is asleep. The server is only asked when ESPN can't be reached. Everything else (standings, leaders, teams, players, the AI recap) still comes from the server.
+- **No waiting for the server**: the screens come straight from ESPN (scores and their excitement ratings, games, players and their careers, teams, their schedules and past seasons, standings, leaders, search, the matchup sim, the playoff odds and the model check), so they show up even while the free-tier server is asleep. The server is only asked when ESPN can't be reached. What still waits for it: the AI recap and Ask, and the calendar feed. The playoff odds read the whole season, a month at a time, in a background thread: about 2 MB the first time, then only the months that can still change (this month, any month with a postponed game, and months to come once a day), as the phone keeps the rest. The model check downloads last season once (about 2.4 MB) and keeps its result until the next season. Asking the server whether the AI is on, as the app starts, also wakes it, so the AI is usually ready by the time it's used.
 - **Data saved on the device**: each screen keeps its last data (scores for recent days, standings, leaders, teams, recent games and players) and shows it at once on the next visit, then swaps in fresh data when it arrives. If the server takes long, the app says it is waking the server and how old the saved data is. Home also saves tomorrow's schedule, so the first visit of the day has the day's games straight away.
 
 ### Android APK
@@ -172,11 +172,11 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 ```
  Browser / installed PWA / Android shell ──/api──▶ FastAPI (cache + mapping) ──▶ ESPN public JSON
                     │                                                              ▲
-                    └──── scores, calendar, game page (FastAPI as fallback) ───────┘
+                    └──── every screen (FastAPI as fallback) ──────────────────────┘
 ```
 
-- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks to `/api`, and to ESPN for the everyday screens.
-  - `src/espn/`: a TypeScript copy of the server's ESPN mapping for those screens, function for function. Golden files written by `backend/tests/espn_golden.py` hold both copies to the same JSON, so change them together.
+- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks to ESPN for every screen, and to `/api` for the AI and the calendar feed (and when ESPN can't be reached).
+  - `src/espn/`: a TypeScript copy of the server's ESPN mapping and of the matchup, playoff-odds and model-check builders, function for function. Golden files written by `backend/tests/espn_golden.py` hold both copies to the same JSON, so change them together.
 - **backend/**: FastAPI. Fetches ESPN, maps it to small provider-neutral models, and caches the result.
   - `app/providers/espn/`: the server's code that knows ESPN URLs and JSON shapes (the app's copy is `frontend/src/espn/`). To change data source, implement `app/providers/base.py::StatsProvider` and wire it up in `app/main.py`.
   - `app/parse.py`: defensive readers. A missing or oddly typed field becomes `null` instead of a crash.
@@ -196,7 +196,7 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 | Team schedule (last/next 5) | 15 min, 30 s while the team is playing or about to |
 | Team list, player search | 24 h, 1 h |
 
-The API sends `Cache-Control` with the remaining TTL (capped at 1 h). In the installed app, requests to the server go network-first with the last response kept for offline use; what the app reads from ESPN itself is kept on the device instead (recent days of scores, the last 8 games opened). Logos and headshots are cached for 30 days.
+The API sends `Cache-Control` with the remaining TTL (capped at 1 h). Offline, each screen shows the copy it saved on the device: recent days of scores, the last 8 games, players, careers, teams and team seasons opened, the last 4 team schedules and matchups, the standings, the leaders, the playoff odds and the model check. The service worker keeps only what comes from the server alone, the AI's answers (network-first): an older server response would otherwise replace the newer copy saved from ESPN. Searches aren't kept for offline use. Logos and headshots are cached for 30 days.
 
 The first screen: a small script in the page asks for the home screen's data (today's and yesterday's games, the calendar) while the app's code is still downloading, and the API client takes those requests over; the main font is preloaded. Each screen's last data is also kept in `localStorage` (`src/lib/savedData.ts`, a few recent copies per kind, cleared when a new version of the app ships) and shown at once while fresh data loads.
 

@@ -527,6 +527,17 @@ export interface SimGame {
   away: string
 }
 
+/** One game of a season, as the odds and the accuracy replay read it. */
+export interface SeasonGame {
+  id: string
+  date: string | null
+  home: string
+  away: string
+  state: GameState
+  homeScore: number | null
+  awayScore: number | null
+}
+
 export interface SeasonSimInput {
   season: string | null
   updated: string
@@ -622,6 +633,13 @@ export interface SeasonLine {
   fgPct: number | null
   tpPct: number | null
   ftPct: number | null
+  /** Made and attempted per game. */
+  fgm: number | null
+  fga: number | null
+  tpm: number | null
+  tpa: number | null
+  ftm: number | null
+  fta: number | null
 }
 
 export interface CareerSplit {

@@ -99,8 +99,9 @@ def map_team_overview(team_raw: Any, roster_raw: Any) -> TeamOverview | None:
     return TeamOverview(
         team=team,
         record=_record(team_data),
-        standing=to_str(team_data.get("standingSummary"))
-        or to_str(dig(roster_raw, "team", "standingSummary")),
+        # The roster's line first: the team address gets some wrong ("5th in Eastern Conference Division").
+        standing=to_str(dig(roster_raw, "team", "standingSummary"))
+        or to_str(team_data.get("standingSummary")),
         venue=to_str(dig(team_data, "franchise", "venue", "fullName")),
         coach=_coach(roster_raw),
         roster=_roster(roster_raw),

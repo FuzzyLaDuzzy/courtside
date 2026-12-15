@@ -39,8 +39,9 @@ export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Pr
 }
 
 /**
- * The app's only door to data. Scores, the game-day calendar and the game page come straight from
- * ESPN (with the Courtside API as the fallback); everything else goes through the Courtside API.
+ * The app's only door to data. Everything a screen shows comes straight from ESPN, with the
+ * Courtside API as the fallback, except the AI (it needs the server's key) and the calendar feed
+ * (calendar apps need a web address).
  */
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) =>
@@ -55,36 +56,97 @@ export const api = {
       () => getJSON<Calendar>('/calendar', undefined, options),
       options?.signal,
     ),
-  ratings: (date: string, options?: RequestOptions) => getJSON<DayRatings>('/ratings', { date }, options),
+  ratings: (date: string, options?: RequestOptions) =>
+    direct(
+      () => espn.ratings(date, options),
+      () => getJSON<DayRatings>('/ratings', { date }, options),
+      options?.signal,
+    ),
   game: (id: string, options?: RequestOptions) =>
     direct(
       () => espn.game(id, options),
       () => getJSON<GameDetail>(path('/games', id), undefined, options),
       options?.signal,
     ),
-  player: (id: string, options?: RequestOptions) => getJSON<PlayerDetail>(path('/players', id), undefined, options),
-  teams: (options?: RequestOptions) => getJSON<TeamList>('/teams', undefined, options),
-  team: (id: string, options?: RequestOptions) => getJSON<TeamDetail>(path('/teams', id), undefined, options),
+  player: (id: string, options?: RequestOptions) =>
+    direct(
+      () => espn.player(id, options),
+      () => getJSON<PlayerDetail>(path('/players', id), undefined, options),
+      options?.signal,
+    ),
+  teams: (options?: RequestOptions) =>
+    direct(
+      () => espn.teams(options),
+      () => getJSON<TeamList>('/teams', undefined, options),
+      options?.signal,
+    ),
+  team: (id: string, options?: RequestOptions) =>
+    direct(
+      () => espn.team(id, options),
+      () => getJSON<TeamDetail>(path('/teams', id), undefined, options),
+      options?.signal,
+    ),
   teamSchedule: (id: string, options?: RequestOptions) =>
-    getJSON<TeamSchedule>(`${path('/teams', id)}/schedule`, undefined, options),
+    direct(
+      () => espn.teamSchedule(id, options),
+      () => getJSON<TeamSchedule>(`${path('/teams', id)}/schedule`, undefined, options),
+      options?.signal,
+    ),
   /** The team's calendar feed as a full address (the API base is a full one in the Android app). */
   teamCalendarUrl: (id: string) => buildUrl(`${path('/teams', id)}/calendar.ics`),
-  standings: (options?: RequestOptions) => getJSON<Standings>('/standings', undefined, options),
-  leaders: (options?: RequestOptions) => getJSON<LeagueLeaders>('/leaders', undefined, options),
-  search: (q: string, options?: RequestOptions) => getJSON<SearchResults>('/search', { q }, options),
+  standings: (options?: RequestOptions) =>
+    direct(
+      () => espn.standings(options),
+      () => getJSON<Standings>('/standings', undefined, options),
+      options?.signal,
+    ),
+  leaders: (options?: RequestOptions) =>
+    direct(
+      () => espn.leaders(options),
+      () => getJSON<LeagueLeaders>('/leaders', undefined, options),
+      options?.signal,
+    ),
+  search: (q: string, options?: RequestOptions) =>
+    direct(
+      () => espn.search(q, options),
+      () => getJSON<SearchResults>('/search', { q }, options),
+      options?.signal,
+    ),
   aiStatus: (options?: RequestOptions) => getJSON<AIStatus>('/ai', undefined, options),
   gameStory: (id: string, options?: RequestOptions) =>
     getJSON<GameStory>(`${path('/games', id)}/story`, undefined, { timeoutMs: 60_000, ...options }),
   ask: (body: AskRequest, options?: RequestOptions) => postJSON<AskAnswer>('/ask', body, { timeoutMs: 60_000, ...options }),
-  seasonSim: (options?: RequestOptions) => getJSON<SeasonSimInput>('/sim/season', undefined, options),
-  // Replaying a season means fetching it from ESPN and refitting every day: allow time on a cold server.
-  backtest: (options?: RequestOptions) => getJSON<Backtest>('/sim/backtest', undefined, { timeoutMs: 90_000, ...options }),
+  seasonSim: (options?: RequestOptions) =>
+    direct(
+      () => espn.seasonSim(options),
+      () => getJSON<SeasonSimInput>('/sim/season', undefined, options),
+      options?.signal,
+    ),
+  backtest: (options?: RequestOptions) =>
+    direct(
+      () => espn.backtest(options),
+      // Replaying a season means fetching it from ESPN and refitting every day: allow time on a cold server.
+      () => getJSON<Backtest>('/sim/backtest', undefined, { timeoutMs: 90_000, ...options }),
+      options?.signal,
+    ),
   playerSeasons: (id: string, options?: RequestOptions) =>
-    getJSON<PlayerSeasons>(`${path('/players', id)}/seasons`, undefined, options),
+    direct(
+      () => espn.playerSeasons(id, options),
+      () => getJSON<PlayerSeasons>(`${path('/players', id)}/seasons`, undefined, options),
+      options?.signal,
+    ),
   teamSeason: (id: string, season: number, options?: RequestOptions) =>
-    getJSON<TeamSeason>(`${path('/teams', id)}/seasons/${season}`, undefined, options),
+    direct(
+      () => espn.teamSeason(id, season, options),
+      () => getJSON<TeamSeason>(`${path('/teams', id)}/seasons/${season}`, undefined, options),
+      options?.signal,
+    ),
   matchup: (away: string, home: string, options?: RequestOptions) =>
-    getJSON<Matchup>('/sim/matchup', { away, home }, options),
+    direct(
+      () => espn.matchup(away, home, options),
+      () => getJSON<Matchup>('/sim/matchup', { away, home }, options),
+      options?.signal,
+    ),
 }
 
 export { ApiError, toApiError } from './client'

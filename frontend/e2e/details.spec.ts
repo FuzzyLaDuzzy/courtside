@@ -73,13 +73,15 @@ test.describe('Game', () => {
 })
 
 test.describe('Player', () => {
-  test('while the server is slow, shows what was saved on the last visit', async ({ page }) => {
+  test('when ESPN cannot be reached and the server is slow, shows what was saved on the last visit', async ({ page }) => {
     test.slow()
     await page.goto(`/player/${FIXTURES.player}`)
     await expect(page.getByRole('heading', { name: /Brunson/ })).toBeVisible()
     // The copy is written when the browser is idle: wait for it, as a person does by not reloading at once.
     await page.waitForFunction((id) => Object.keys(localStorage).some((key) => key.startsWith('courtside:saved:') && key.endsWith(`:${id}`)), FIXTURES.player)
 
+    // Without ESPN the page falls back to the server, which is waking up.
+    await page.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, (route) => route.abort())
     await page.route('**/api/**', async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 8_000))
       await route.continue().catch(() => {}) // the page may be gone by then

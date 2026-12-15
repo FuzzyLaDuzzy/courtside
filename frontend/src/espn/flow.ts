@@ -1,6 +1,6 @@
 /** Game flow from the play-by-play, scoring runs and how exciting a game was: a copy of backend/app/providers/espn/flow.py. */
 import type { GameRating, GameSummary, Run } from '@/api/types'
-import { asDict, type Dict, dicts, dig, pyRound, pySum, toFloat, toInt, toStr } from './parse'
+import { asDict, byKeys, type Dict, dicts, dig, pyRound, pySum, toFloat, toInt, toStr } from './parse'
 import { clockSeconds, OVERTIME_PERIOD, periodStart, REGULATION_PERIOD } from './sim'
 
 // A run: one team outscores the other by at least 8 while the other scores at most a third as
@@ -115,13 +115,6 @@ function run(stretch: Stretch, baskets: Basket[], teamIds: Record<Side, string>,
     awayAfter: end.away,
     ongoing,
   }
-}
-
-/** Compare as Python compares tuples. */
-const byKeys = <T>(key: (item: T) => number[]) => (a: T, b: T) => {
-  const [ka, kb] = [key(a), key(b)]
-  for (let i = 0; i < ka.length; i++) if (ka[i] !== kb[i]) return ka[i]! - kb[i]!
-  return 0
 }
 
 /** The biggest runs of a game that don't overlap, in game order. */

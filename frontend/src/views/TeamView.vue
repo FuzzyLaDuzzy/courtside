@@ -46,12 +46,15 @@ const season = computed(() => {
   return Number.isInteger(value) && value < thisSeason && value >= thisSeason - PAST_SEASONS ? value : thisSeason
 })
 const pastSeason = computed(() => season.value < thisSeason)
-watch([id, season], ([teamId, year]) => void history.loadTeamSeason(teamId, year), { immediate: true })
 /** Everyone's per-game averages in the chosen season (this one by default). */
 const stats = computed(() => history.teamSeason(id.value, season.value))
 /** One list of players at a time: who's on the team now, or everyone's numbers (where past seasons live). */
 const players = ref<'roster' | 'stats'>(pastSeason.value ? 'stats' : 'roster')
 watch(pastSeason, (past) => past && (players.value = 'stats'))
+/** ESPN sends the whole league's numbers (~225 KB), so wait until they're first asked for. */
+const statsWanted = ref(false)
+watch(players, (shown) => shown === 'stats' && (statsWanted.value = true), { immediate: true })
+watch([id, season, statsWanted], ([teamId, year, wanted]) => wanted && void history.loadTeamSeason(teamId, year), { immediate: true })
 const pickSeason = (value: number) => void router.replace({ query: value === thisSeason ? {} : { season: String(value) } })
 // Arriving from a player's career row: bring the roster into view once the page is there.
 const scrolled = ref(false)
