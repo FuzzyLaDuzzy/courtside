@@ -15,11 +15,17 @@ type ViewTransitionDocument = Document & {
   startViewTransition?: (update: () => Promise<void> | void) => { finished: Promise<void>; skipTransition?: () => void }
 }
 
-/** The View Transitions API, when available and motion is allowed. */
+/**
+ * Phones and tablets skip View Transitions: on a phone-speed CPU they made each page change about
+ * three times the work of the plain CSS slide (App.vue), and swallowed taps until they finished.
+ */
+const touchScreen = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches === true
+
+/** The View Transitions API, when available, motion is allowed and the screen isn't a touch screen. */
 export function viewTransitions(): ViewTransitionDocument['startViewTransition'] | null {
-  if (typeof document === 'undefined' || prefersReducedMotion()) return null
+  if (!supportsViewTransitions || prefersReducedMotion()) return null
   const doc = document as ViewTransitionDocument
-  return doc.startViewTransition ? doc.startViewTransition.bind(doc) : null
+  return doc.startViewTransition?.bind(doc) ?? null
 }
 
-export const supportsViewTransitions = typeof document !== 'undefined' && 'startViewTransition' in document
+export const supportsViewTransitions = !touchScreen && typeof document !== 'undefined' && 'startViewTransition' in document
