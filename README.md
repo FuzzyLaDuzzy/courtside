@@ -81,7 +81,7 @@ The app must be served over **HTTPS** to be installable (or from `localhost` on 
 | iPhone / iPad (Safari) | Share → **Add to Home Screen** (the app shows these steps when you tap install) |
 | macOS Safari | File → **Add to Dock** |
 
-Once installed, every screen you have visited opens offline with the last data it loaded.
+Once installed, the screens you opened recently work offline with the last data they loaded.
 
 ### Put it online (free, on Render)
 
@@ -196,7 +196,7 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 | Team schedule (last/next 5) | 15 min, 30 s while the team is playing or about to |
 | Team list, player search | 24 h, 1 h |
 
-The API sends `Cache-Control` with the remaining TTL (capped at 1 h). In the installed app, requests to the server go network-first with the last response kept for offline use; what the app reads from ESPN itself is kept on the device instead (recent days of scores, the last 8 games, players and teams opened, the last 4 team schedules, the standings and the leaders). Searches aren't kept for offline use. Logos and headshots are cached for 30 days.
+The API sends `Cache-Control` with the remaining TTL (capped at 1 h). Offline, each screen shows the copy it saved on the device: recent days of scores, the last 8 games, players, careers, teams and team seasons opened, the last 4 team schedules and matchups, the standings, the leaders, the playoff odds and the model check. The service worker keeps only what comes from the server alone, the AI's answers (network-first): an older server response would otherwise replace the newer copy saved from ESPN. Searches aren't kept for offline use. Logos and headshots are cached for 30 days.
 
 The first screen: a small script in the page asks for the home screen's data (today's and yesterday's games, the calendar) while the app's code is still downloading, and the API client takes those requests over; the main font is preloaded. Each screen's last data is also kept in `localStorage` (`src/lib/savedData.ts`, a few recent copies per kind, cleared when a new version of the app ships) and shown at once while fresh data loads.
 

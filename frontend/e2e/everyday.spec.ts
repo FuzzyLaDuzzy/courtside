@@ -181,6 +181,24 @@ test.describe('Everyday screens', () => {
     expect(again).not.toContain(month('202610')) // finished: kept on the device for good
   })
 
+  test("the team page downloads everyone's numbers only when they are asked for", async ({ page }) => {
+    const asked: string[] = []
+    page.on('request', (request) => asked.push(request.url()))
+    await page.goto(`/team/${FIXTURES.team}`)
+    await expect(page.getByRole('heading', { name: 'Knicks' })).toBeVisible()
+    await page.waitForLoadState('networkidle')
+    const leagueStats = () => asked.filter((url) => url.includes('/statistics/byathlete'))
+    expect(leagueStats()).toEqual([]) // the whole league, about 225 KB compressed
+
+    const list = (name: string) => page.getByRole('radio', { name }).click()
+    await list('Stats')
+    await expect(page.locator('#player-stats').getByRole('link', { name: /Brunson/ }).first()).toBeVisible()
+    await list('Roster')
+    await list('Stats')
+    await page.waitForLoadState('networkidle')
+    expect(leagueStats()).toHaveLength(1)
+  })
+
   test('the model check opened again: nothing is downloaded', async ({ page }) => {
     const check = SCREENS.find((s) => s.name === 'the model check')!
     await check.open(page)

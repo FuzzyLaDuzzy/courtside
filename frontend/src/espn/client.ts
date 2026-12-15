@@ -7,6 +7,8 @@ import { ApiError, awaitEarly, buildUrl, type RequestOptions, takeEarly } from '
 export { ESPN_CORE, ESPN_SITE, ESPN_WEB } from './urls'
 
 const TIMEOUT_MS = 10_000
+/** How long an answer that has started may take to arrive: a whole month is ~350 KB, slow on a weak signal. */
+const BODY_TIMEOUT_MS = 30_000
 const RETRY_DELAY_MS = 400
 /** Worth one more try, as on the server (backend/app/providers/espn/client.py). */
 const RETRYABLE = new Set([429, 502, 503, 504])
@@ -25,34 +27,42 @@ const isOffline = () => typeof navigator !== 'undefined' && navigator.onLine ===
 async function attempt(url: string, fresh: boolean, signal?: AbortSignal): Promise<unknown> {
   const controller = new AbortController()
   let timedOut = false
-  const timer = setTimeout(() => {
+  const giveUp = () => {
     timedOut = true
     controller.abort()
-  }, TIMEOUT_MS)
+  }
+  let timer = setTimeout(giveUp, TIMEOUT_MS)
   const forwardAbort = () => controller.abort()
   signal?.addEventListener('abort', forwardAbort, { once: true })
 
-  let response: Response
   try {
-    // A plain GET with no custom headers: ESPN allows any origin, so there's no preflight.
-    response = await fetch(url, { signal: controller.signal, cache: fresh ? 'no-cache' : 'default' })
-  } catch (error) {
-    if (signal?.aborted) throw error
-    if (timedOut) throw new Retryable(new ApiError('timeout', 'ESPN took too long'))
-    throw new Retryable(isOffline() ? new ApiError('offline', 'You are offline') : new ApiError('network', 'Could not reach ESPN'))
+    let response: Response
+    try {
+      // A plain GET with no custom headers: ESPN allows any origin, so there's no preflight.
+      response = await fetch(url, { signal: controller.signal, cache: fresh ? 'no-cache' : 'default' })
+    } catch (error) {
+      if (signal?.aborted) throw error
+      if (timedOut) throw new Retryable(new ApiError('timeout', 'ESPN took too long'))
+      throw new Retryable(isOffline() ? new ApiError('offline', 'You are offline') : new ApiError('network', 'Could not reach ESPN'))
+    }
+
+    if (response.status === 400 || response.status === 404) throw new ApiError('not_found', 'ESPN has no data for this', response.status)
+    const failed = new ApiError('server', `ESPN returned ${response.status}`, response.status)
+    if (RETRYABLE.has(response.status)) throw new Retryable(failed)
+    if (!response.ok) throw failed
+
+    clearTimeout(timer)
+    timer = setTimeout(giveUp, BODY_TIMEOUT_MS)
+    try {
+      return await response.json()
+    } catch (error) {
+      if (signal?.aborted) throw error
+      if (timedOut) throw new ApiError('timeout', 'ESPN stopped answering')
+      throw new ApiError('server', 'ESPN sent an unreadable response', response.status)
+    }
   } finally {
     clearTimeout(timer)
     signal?.removeEventListener('abort', forwardAbort)
-  }
-
-  if (response.status === 400 || response.status === 404) throw new ApiError('not_found', 'ESPN has no data for this', response.status)
-  const failed = new ApiError('server', `ESPN returned ${response.status}`, response.status)
-  if (RETRYABLE.has(response.status)) throw new Retryable(failed)
-  if (!response.ok) throw failed
-  try {
-    return await response.json()
-  } catch {
-    throw new ApiError('server', 'ESPN sent an unreadable response', response.status)
   }
 }
 

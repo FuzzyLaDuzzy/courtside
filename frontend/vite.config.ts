@@ -136,8 +136,10 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            // Data: always try the network (live scores), fall back to the last copy offline.
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/api/'),
+            // What only the server has (the AI): try the network, fall back to the last copy offline.
+            // Everything else is the fallback for ESPN, and each screen saves its own last copy
+            // (src/lib/savedData.ts): an older answer kept here would replace that newer one.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/api\/(ai|games\/[^/]+\/story)$/.test(url.pathname),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'courtside-api',

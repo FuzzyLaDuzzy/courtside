@@ -80,6 +80,9 @@ export async function replaySeason(job: BacktestJob): Promise<Backtest> {
     for (const g of postseason) playoffs.set(g.id, g)
   }
   if (!regular.size) throw new ApiError('not_found', `No games for the ${season} season`)
+  // The result is kept for the whole season, so never build it from part of one (October to April).
+  const missing = parts.slice(0, 7).findIndex(([games]) => !games.length)
+  if (missing >= 0) throw new ApiError('server', `ESPN returned no games for ${months[missing]}`)
   return buildBacktest(season, [...regular.values()], [...playoffs.values()], job.standings, job.lastSeason, job.divisions, new Date(job.now))
 }
 

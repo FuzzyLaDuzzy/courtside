@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { readSaved } from '@/lib/savedData'
 import { closeDeep, espnFixture, monthOf } from '@/test/espn'
 import backtestGolden from '@/espn/golden/backtest.json'
 import calendarGolden from '@/espn/golden/calendar.json'
@@ -486,6 +487,30 @@ describe('ratings', () => {
     expect(asked(calls, summary('401909326'))).toBe(2)
   })
 
+  it('rates a game as soon as the scoreboard says it is over, without waiting two minutes', async () => {
+    vi.useFakeTimers({ toFake: ['Date'] })
+    let over = false
+    const DAY = `${SITE}/scoreboard?dates=20261128`
+    const finalBoard = espnFixture('scoreboard_live')
+    for (const event of finalBoard.events) {
+      if (event.id === '401909326') event.status = event.competitions[0].status = espnFixture('scoreboard_final').events.find((e: { id: string }) => e.id === event.id).status
+    }
+    const calls = stubFetch({
+      espn: (url) => {
+        if (over && url === DAY) return json(finalBoard)
+        return espnAt(over ? { ...LIVE_DAY, [summary('401909326')]: 'summary_final' } : LIVE_DAY)(url)
+      },
+    })
+    const fresh = await freshApi()
+    at(0)
+    await fresh.ratings('20261128')
+    over = true
+    at(30)
+    const day = await fresh.ratings('20261128')
+    expect(day.games.find((r) => r.gameId === '401909326')?.label).toBe('Instant classic')
+    expect(asked(calls, summary('401909326'))).toBe(2)
+  })
+
   it("keeps a live game's last rating when its summary then fails, as the server's cache does", async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     let live = true
@@ -648,6 +673,14 @@ describe('the playoff odds and the model check', () => {
     for (const month of ['202610', '202611', '202612', '202701', '202702', '202703', '202704', '202705', '202706']) {
       expect(asked(calls, monthUrl(month))).toBe(1)
     }
+  })
+
+  it('never builds or keeps the accuracy result from a season with a month missing', async () => {
+    const calls = stubFetch({ espn: seasonsAt({}, (month) => (month === '202601' ? { events: [] } : monthOf(month))) })
+    await api.backtest()
+    expect(calls.server).toHaveLength(1)
+    expect(calls.server[0]).toMatch(/\/api\/sim\/backtest$/)
+    expect(readSaved('backtest', '2026')).toBeNull()
   })
 
   it("leaves a season without games to ESPN's not found", async () => {

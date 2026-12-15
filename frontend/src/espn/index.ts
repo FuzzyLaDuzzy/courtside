@@ -89,7 +89,9 @@ async function ratings(date: string, options?: RequestOptions): Promise<DayRatin
   const now = Date.now()
   const due = started.filter((g) => {
     const kept = rated.get(g.id)
-    return kept === undefined || (!kept.final && now - kept.at >= LIVE_RATING_MS)
+    if (kept === undefined) return true
+    // Over on the scoreboard: ask now. Scores stops refreshing with the last game, so there may be no later.
+    return !kept.final && (g.status.state === 'post' || now - kept.at >= LIVE_RATING_MS)
   })
   const details = await Promise.allSettled(due.map((g) => game(g.id, options)))
   due.forEach((g, i) => {

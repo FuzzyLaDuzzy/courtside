@@ -6,7 +6,7 @@ import { createEntryCache } from './entryCache'
 
 /** Inputs for the simulations, plus the "what if" results you've picked. */
 export const useSimStore = defineStore('sim', () => {
-  const seasonCache = createEntryCache((_key, { fresh }) => api.seasonSim({ fresh }))
+  const seasonCache = createEntryCache((_key, { fresh }) => api.seasonSim({ fresh }), { kind: 'odds', limit: 1 })
   const season = computed(() => seasonCache.get('current'))
   const loadSeason = ({ fresh = false } = {}) => seasonCache.load('current', { fresh })
 
@@ -34,14 +34,18 @@ export const useSimStore = defineStore('sim', () => {
     overrides.value = {}
   }
 
+  // Saved by the fetch itself, for the whole season (src/espn/index.ts).
   const backtestCache = createEntryCache((_key, { fresh }) => api.backtest({ fresh }))
   const backtest = computed(() => backtestCache.get('last'))
   const loadBacktest = ({ fresh = false } = {}) => backtestCache.load('last', { fresh })
 
-  const matchupCache = createEntryCache((key, { fresh }) => {
-    const [away = '', home = ''] = key.split('-')
-    return api.matchup(away, home, { fresh })
-  })
+  const matchupCache = createEntryCache(
+    (key, { fresh }) => {
+      const [away = '', home = ''] = key.split('-')
+      return api.matchup(away, home, { fresh })
+    },
+    { kind: 'matchup', limit: 4 },
+  )
   const matchupKey = (away: string, home: string) => `${away}-${home}`
 
   return {

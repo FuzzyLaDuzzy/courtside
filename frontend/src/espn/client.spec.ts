@@ -82,6 +82,46 @@ describe('espnJSON', () => {
     expect(fetchMock).toHaveBeenCalledTimes(2)
   })
 
+  it('gives up on an answer that starts but never finishes', async () => {
+    vi.useFakeTimers()
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      const body = new ReadableStream({
+        start(controller) {
+          controller.enqueue(new TextEncoder().encode('{"events":['))
+          init?.signal?.addEventListener('abort', () => controller.error(new DOMException('Aborted', 'AbortError')))
+        },
+      })
+      return new Response(body)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const result = espnJSON(SCOREBOARD).catch((error: unknown) => error)
+    let settled = false
+    void result.then(() => (settled = true))
+    await vi.advanceTimersByTimeAsync(29_000) // a slow phone may still be downloading a whole month
+    expect(settled).toBe(false)
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(settled).toBe(true)
+    expect(await result).toMatchObject({ kind: 'timeout' })
+    expect(fetchMock).toHaveBeenCalledTimes(1) // the server answers now, rather than another long wait
+  })
+
+  it('stops reading when the screen cancels', async () => {
+    const screen = new AbortController()
+    const fetchMock = vi.fn(async (_url: string, init?: RequestInit) => {
+      const body = new ReadableStream({
+        start(controller) {
+          init?.signal?.addEventListener('abort', () => controller.error(new DOMException('Aborted', 'AbortError')))
+        },
+      })
+      return new Response(body)
+    })
+    vi.stubGlobal('fetch', fetchMock)
+    const result = espnJSON(SCOREBOARD, undefined, { signal: screen.signal }).catch((error: unknown) => error)
+    await new Promise((resolve) => setTimeout(resolve))
+    screen.abort()
+    expect(await result).toMatchObject({ name: 'AbortError' })
+  })
+
   it('takes over a request index.html already started', async () => {
     const fetchMock = vi.fn()
     vi.stubGlobal('fetch', fetchMock)
