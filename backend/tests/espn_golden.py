@@ -14,7 +14,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-from app.providers.espn import mappers
+from app.providers.espn import boxscore, mappers
 
 FIXTURES = Path(__file__).parent / "fixtures"
 GOLDEN_DIR = Path(__file__).resolve().parents[2] / "frontend" / "src" / "espn" / "golden"
@@ -31,6 +31,7 @@ class Case:
 MAPPERS = {
     "scoreboard": mappers.map_scoreboard,
     "calendar": mappers.map_calendar,
+    "game": boxscore.map_game_detail,
 }
 
 # The dates are the league days of each fixture's games.
@@ -39,6 +40,9 @@ CASES = [
     Case("scoreboard_live", "scoreboard_live", "scoreboard", ("20261127",)),
     Case("scoreboard_pre", "scoreboard_pre", "scoreboard", ("20261128",)),
     Case("calendar", "scoreboard_live", "calendar"),
+    Case("game_final", "summary_final", "game"),
+    Case("game_live", "summary_live", "game"),
+    Case("game_pre", "summary_pre", "game"),
 ]
 
 

@@ -15,7 +15,7 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
 
   function loadCalendar(): Promise<void> {
     if (!gameDays.value) {
-      // The copy saved last time marks the date strip at once; the server's answer replaces it.
+      // The copy saved last time marks the date strip at once; the fresh answer replaces it.
       const saved = readSaved<string[]>('calendar', 'season')
       if (saved) gameDays.value = new Set(saved.data)
     }

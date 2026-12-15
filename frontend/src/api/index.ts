@@ -39,8 +39,8 @@ export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Pr
 }
 
 /**
- * The app's only door to data. Scores and the game-day calendar come straight from ESPN (with the
- * Courtside API as the fallback); everything else goes through the Courtside API.
+ * The app's only door to data. Scores, the game-day calendar and the game page come straight from
+ * ESPN (with the Courtside API as the fallback); everything else goes through the Courtside API.
  */
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) =>
@@ -56,7 +56,12 @@ export const api = {
       options?.signal,
     ),
   ratings: (date: string, options?: RequestOptions) => getJSON<DayRatings>('/ratings', { date }, options),
-  game: (id: string, options?: RequestOptions) => getJSON<GameDetail>(path('/games', id), undefined, options),
+  game: (id: string, options?: RequestOptions) =>
+    direct(
+      () => espn.game(id, options),
+      () => getJSON<GameDetail>(path('/games', id), undefined, options),
+      options?.signal,
+    ),
   player: (id: string, options?: RequestOptions) => getJSON<PlayerDetail>(path('/players', id), undefined, options),
   teams: (options?: RequestOptions) => getJSON<TeamList>('/teams', undefined, options),
   team: (id: string, options?: RequestOptions) => getJSON<TeamDetail>(path('/teams', id), undefined, options),

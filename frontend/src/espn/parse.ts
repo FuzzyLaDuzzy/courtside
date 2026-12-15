@@ -58,20 +58,57 @@ export function toFloat(value: unknown): number | null {
   if (typeof value !== 'string') return null
   let cleaned = value.trim().replace(/%+$/, '').replaceAll(',', '')
   if (cleaned.startsWith('+')) cleaned = cleaned.slice(1)
-  cleaned = cleaned.trim()
+  return pyFloat(cleaned)
+}
+
+/** Python's float(text) for number literals: spaces around, underscores between digits. */
+export function pyFloat(text: string): number | null {
+  const cleaned = text.trim()
   return FLOAT.test(cleaned) ? Number(cleaned.replaceAll('_', '')) : null
 }
 
-/** Python's round(): halves go to the even neighbour. */
-function roundHalfEven(x: number): number {
-  const r = Math.round(x)
-  const rounded = Math.abs(x % 1) === 0.5 && r % 2 !== 0 ? r - 1 : r
+/**
+ * Python's sum() of floats. Since 3.12 it carries the rounding error of each addition along
+ * (Neumaier's method), so sum([0.1] * 10) is exactly 1.0 where a plain loop gives 0.9999999999999999.
+ */
+export function pySum(values: number[]): number {
+  if (!values.length) return 0
+  let total = values[0]!
+  let carried = 0
+  for (const x of values.slice(1)) {
+    const t = total + x
+    carried += Math.abs(total) >= Math.abs(x) ? total - t + x : x - t + total
+    total = t
+  }
+  return carried && Number.isFinite(carried) ? total + carried : total
+}
+
+/**
+ * Python's round(x, digits). It rounds the exact binary value, so round(9.95, 1) is 9.9 (that
+ * double is a hair below 9.95), and exact ties go to the even neighbour (round(0.125, 2) is 0.12).
+ * toFixed also rounds the exact value but breaks ties upward; 25 more digits show a tie as "5"
+ * followed by zeros.
+ */
+export function pyRound(x: number, digits = 0): number {
+  if (!Number.isFinite(x) || Math.abs(x) >= 2 ** 52) return x // already whole
+  const exact = Math.abs(x).toFixed(digits + 25)
+  const kept = exact.slice(0, exact.indexOf('.') + 1 + digits) // "0.12" or "42."
+  const tie = /^50*$/.test(exact.slice(kept.length))
+  const evenTie = tie && Number(kept.replace('.', '').at(-1)) % 2 === 0
+  const rounded = Math.sign(x) * Number(evenTie ? kept : Math.abs(x).toFixed(digits))
   return rounded === 0 ? 0 : rounded // no -0
 }
 
 export function toInt(value: unknown): number | null {
   const number = toFloat(value)
-  return number === null ? null : roundHalfEven(number)
+  return number === null ? null : pyRound(number)
+}
+
+/** `"39-90"` → `[39, 90]`. */
+export function splitMadeAttempted(value: unknown): [number | null, number | null] {
+  const text = toStr(value)
+  const at = text ? text.indexOf('-') : -1
+  return at < 0 ? [null, null] : [toInt(text!.slice(0, at)), toInt(text!.slice(at + 1))]
 }
 
 export function toBool(value: unknown): boolean | null {

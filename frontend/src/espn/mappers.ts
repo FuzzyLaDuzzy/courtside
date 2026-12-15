@@ -24,6 +24,14 @@ export function sizedImage(url: string | null, width: number, height?: number): 
   return `https://a.espncdn.com/combiner/i?img=${match[1]}&w=${width}&h=${height || width}`
 }
 
+const NO_POSITION = new Set(['NA', 'N/A', '-', '--', 'UN'])
+
+/** ESPN position abbreviation, with its "not available" placeholders treated as missing. */
+export function positionAbbr(raw: unknown): string | null {
+  const text = isDict(raw) ? toStr(dig(raw, 'abbreviation')) : toStr(raw)
+  return text === null || NO_POSITION.has(text.toUpperCase()) ? null : text
+}
+
 // --------------------------------------------------------------------------- teams
 
 /** Choose the best logo from ESPN's `logos` list (prefer plain, non-scoreboard). */
