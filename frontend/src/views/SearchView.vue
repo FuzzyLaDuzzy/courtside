@@ -141,7 +141,8 @@ const isActive = (id: string) => activeId.value === id
               class="flex items-center gap-2.5 rounded-xl border border-line bg-surface p-2.5 transition hover:bg-surface-2"
             >
               <TeamLogo :team="team" :size="32" />
-              <span class="min-w-0 truncate text-sm font-semibold">{{ team.displayName }}</span>
+              <!-- Long names take two lines, as tall as the logo, rather than losing their end. -->
+              <span class="min-w-0 text-sm leading-4 font-semibold">{{ team.displayName }}</span>
             </RouterLink>
           </li>
         </template>

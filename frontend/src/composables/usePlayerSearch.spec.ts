@@ -3,9 +3,10 @@ import { defineComponent, h, nextTick, ref } from 'vue'
 import { mount } from '@vue/test-utils'
 import { searchKey, usePlayerSearch } from './usePlayerSearch'
 
+/** ESPN's answer to a player search (the app asks ESPN itself, the server only if that fails). */
 function response(names: string[]) {
-  const players = names.map((name, i) => ({ id: String(i), name, team: null, position: null, jersey: null, headshot: null, active: true }))
-  return new Response(JSON.stringify({ query: 'x', players }), { status: 200 })
+  const items = names.map((name, i) => ({ id: String(i), type: 'player', displayName: name }))
+  return new Response(JSON.stringify({ items }), { status: 200 })
 }
 
 function setup(fetchMock: ReturnType<typeof vi.fn>) {
@@ -46,7 +47,7 @@ describe('usePlayerSearch', () => {
     expect(state().status.value).toBe('loading')
     await vi.advanceTimersByTimeAsync(100)
     expect(fetchMock).toHaveBeenCalledTimes(1)
-    expect(String(fetchMock.mock.calls[0]![0])).toContain('q=leb')
+    expect(String(fetchMock.mock.calls[0]![0])).toContain('query=leb')
     expect(state().players.value.map((p) => p.name)).toEqual(['LeBron James'])
     expect(state().resultsFor.value).toBe('leb')
   })
@@ -81,7 +82,7 @@ describe('usePlayerSearch', () => {
     const { query, state } = setup(vi.fn().mockResolvedValue(new Response('{}', { status: 502 })))
     query.value = 'zz'
     await nextTick()
-    await vi.advanceTimersByTimeAsync(100)
+    await vi.advanceTimersByTimeAsync(1_000) // ESPN, its one retry 400 ms later, then the server
     expect(state().status.value).toBe('error')
   })
 })

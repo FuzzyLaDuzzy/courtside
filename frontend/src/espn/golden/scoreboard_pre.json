@@ -1,0 +1,215 @@
+{
+  "fixtures": [
+    "scoreboard_pre"
+  ],
+  "mapper": "scoreboard",
+  "args": [
+    "20261128"
+  ],
+  "output": {
+    "date": "20261128",
+    "games": [
+      {
+        "id": "401910046",
+        "date": "2026-11-28T22:00:00Z",
+        "status": {
+          "state": "pre",
+          "phase": null,
+          "period": 0,
+          "clock": null,
+          "detail": "11/28 - 5:00 PM EST",
+          "completed": false
+        },
+        "home": {
+          "team": {
+            "id": "27",
+            "abbreviation": "WSH",
+            "name": "Wizards",
+            "displayName": "Washington Wizards",
+            "location": "Washington",
+            "color": "#e31837",
+            "altColor": "#002b5c",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/wsh.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/wsh.png&w=128&h=128"
+          },
+          "homeAway": "home",
+          "score": null,
+          "winner": null,
+          "record": "7-12",
+          "linescores": [],
+          "leader": {
+            "athleteId": "5174563",
+            "name": "Kyshawn George",
+            "shortName": "K. George",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/5174563.png&w=160&h=116",
+            "value": "18.1",
+            "stat": "PPG"
+          }
+        },
+        "away": {
+          "team": {
+            "id": "19",
+            "abbreviation": "ORL",
+            "name": "Magic",
+            "displayName": "Orlando Magic",
+            "location": "Orlando",
+            "color": "#0150b5",
+            "altColor": "#9ca0a3",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/orl.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/orl.png&w=128&h=128"
+          },
+          "homeAway": "away",
+          "score": null,
+          "winner": null,
+          "record": "7-10",
+          "linescores": [],
+          "leader": {
+            "athleteId": "4566434",
+            "name": "Franz Wagner",
+            "shortName": "F. Wagner",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/4566434.png&w=160&h=116",
+            "value": "24.2",
+            "stat": "PPG"
+          }
+        },
+        "venue": "Capital One Arena",
+        "broadcast": "MNMT2 · MNMT",
+        "note": null
+      },
+      {
+        "id": "401910047",
+        "date": "2026-11-28T23:00:00Z",
+        "status": {
+          "state": "pre",
+          "phase": null,
+          "period": 0,
+          "clock": null,
+          "detail": "11/28 - 6:00 PM EST",
+          "completed": false
+        },
+        "home": {
+          "team": {
+            "id": "30",
+            "abbreviation": "CHA",
+            "name": "Hornets",
+            "displayName": "Charlotte Hornets",
+            "location": "Charlotte",
+            "color": "#008ca8",
+            "altColor": "#1d1060",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/cha.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/cha.png&w=128&h=128"
+          },
+          "homeAway": "home",
+          "score": null,
+          "winner": null,
+          "record": "4-13",
+          "linescores": [],
+          "leader": {
+            "athleteId": "4433287",
+            "name": "Brandon Miller",
+            "shortName": "B. Miller",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/4433287.png&w=160&h=116",
+            "value": "20.9",
+            "stat": "PPG"
+          }
+        },
+        "away": {
+          "team": {
+            "id": "17",
+            "abbreviation": "BKN",
+            "name": "Nets",
+            "displayName": "Brooklyn Nets",
+            "location": "Brooklyn",
+            "color": "#000000",
+            "altColor": "#ffffff",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/bkn.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/bkn.png&w=128&h=128"
+          },
+          "homeAway": "away",
+          "score": null,
+          "winner": null,
+          "record": "4-14",
+          "linescores": [],
+          "leader": {
+            "athleteId": "3064514",
+            "name": "Julius Randle",
+            "shortName": "J. Randle",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3064514.png&w=160&h=116",
+            "value": "21.9",
+            "stat": "PPG"
+          }
+        },
+        "venue": "Spectrum Center",
+        "broadcast": "DAZN (YES)",
+        "note": null
+      },
+      {
+        "id": "401910048",
+        "date": "2026-11-29T01:00:00Z",
+        "status": {
+          "state": "pre",
+          "phase": null,
+          "period": 0,
+          "clock": null,
+          "detail": "11/28 - 8:00 PM EST",
+          "completed": false
+        },
+        "home": {
+          "team": {
+            "id": "4",
+            "abbreviation": "CHI",
+            "name": "Bulls",
+            "displayName": "Chicago Bulls",
+            "location": "Chicago",
+            "color": "#ce1141",
+            "altColor": "#000000",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/chi.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/chi.png&w=128&h=128"
+          },
+          "homeAway": "home",
+          "score": null,
+          "winner": null,
+          "record": "6-12",
+          "linescores": [],
+          "leader": {
+            "athleteId": "4711294",
+            "name": "Matas Buzelis",
+            "shortName": "M. Buzelis",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/4711294.png&w=160&h=116",
+            "value": "15.6",
+            "stat": "PPG"
+          }
+        },
+        "away": {
+          "team": {
+            "id": "11",
+            "abbreviation": "IND",
+            "name": "Pacers",
+            "displayName": "Indiana Pacers",
+            "location": "Indiana",
+            "color": "#0c2340",
+            "altColor": "#ffd520",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/ind.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/ind.png&w=128&h=128"
+          },
+          "homeAway": "away",
+          "score": null,
+          "winner": null,
+          "record": "6-13",
+          "linescores": [],
+          "leader": {
+            "athleteId": "3149673",
+            "name": "Pascal Siakam",
+            "shortName": "P. Siakam",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3149673.png&w=160&h=116",
+            "value": "22.3",
+            "stat": "PPG"
+          }
+        },
+        "venue": "United Center",
+        "broadcast": "DAZN IND",
+        "note": null
+      }
+    ]
+  }
+}

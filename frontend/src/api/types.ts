@@ -152,6 +152,54 @@ export interface WinProbability {
   points: WinProbPoint[]
 }
 
+/** One line of the play-by-play, with the score after it. */
+export interface Play {
+  id: string
+  period: number
+  clock: string
+  /** None for end of period, official timeouts and reviews. */
+  teamId: string | null
+  text: string
+  scoring: boolean
+  awayScore: number
+  homeScore: number
+}
+
+export interface InjuredPlayer {
+  id: string
+  name: string
+  /** "Out (Groin)", like a player's profile. */
+  injury: string
+}
+
+/** A team's injury report as ESPN has it today (not as it was on game day). */
+export interface TeamInjuries {
+  teamId: string
+  players: InjuredPlayer[]
+}
+
+export interface SeriesGame {
+  id: string
+  date: string
+  state: GameState
+  /** ESPN's short status: "Final", "Final/OT", "Postponed", a tip-off time. */
+  status: string
+  awayId: string
+  homeId: string
+  /** Null before tip-off. */
+  awayScore: number | null
+  homeScore: number | null
+  winnerId: string | null
+}
+
+/** Every meeting of the two teams in a season (or a playoff round). */
+export interface SeasonSeries {
+  title: string
+  /** "MIA leads series 1-0". */
+  summary: string | null
+  games: SeriesGame[]
+}
+
 /** A scoring run: one team outscoring the other by 8 or more (10-0, 12-2, 16-5). */
 export interface Run {
   teamId: string
@@ -228,6 +276,11 @@ export interface GameDetail {
   rating?: GameRating | null
   /** The biggest scoring runs, in game order. */
   runs?: Run[]
+  /** Every play so far, in game order. */
+  plays?: Play[]
+  /** Today's injury report, away then home: only meaningful before tip-off. */
+  injuries?: TeamInjuries[]
+  series?: SeasonSeries[]
 }
 
 // --------------------------------------------------------------------- players
@@ -316,6 +369,12 @@ export interface RosterPlayer {
   age: number | null
   experience: number | null
   injury: string | null
+}
+
+/** Every game of a team's season, in date order (regular season, then playoffs). */
+export interface TeamSchedule {
+  team: TeamRef
+  games: GameSummary[]
 }
 
 export interface TeamDetail {
@@ -468,6 +527,17 @@ export interface SimGame {
   away: string
 }
 
+/** One game of a season, as the odds and the accuracy replay read it. */
+export interface SeasonGame {
+  id: string
+  date: string | null
+  home: string
+  away: string
+  state: GameState
+  homeScore: number | null
+  awayScore: number | null
+}
+
 export interface SeasonSimInput {
   season: string | null
   updated: string
@@ -563,6 +633,13 @@ export interface SeasonLine {
   fgPct: number | null
   tpPct: number | null
   ftPct: number | null
+  /** Made and attempted per game. */
+  fgm: number | null
+  fga: number | null
+  tpm: number | null
+  tpa: number | null
+  ftm: number | null
+  fta: number | null
 }
 
 export interface CareerSplit {

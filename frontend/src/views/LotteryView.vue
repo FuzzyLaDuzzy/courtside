@@ -106,7 +106,7 @@ const errorCopy = computed(() =>
           The 14 teams outside the top 8 seeds (the 7 and 8 seeds are assumed to win the play-in), worst record first.
           Four picks are drawn; everyone else picks in reverse order of record, so no team falls more than four spots.
         </p>
-        <div class="@container -mx-4 overflow-x-auto sm:mx-0">
+        <div class="@container -mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
           <table class="w-full text-sm tabular" data-testid="lottery-odds">
             <caption class="sr-only">Draft lottery odds</caption>
             <thead>

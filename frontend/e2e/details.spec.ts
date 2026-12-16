@@ -20,6 +20,17 @@ test.describe('Game', () => {
     }
   })
 
+  test('a table wider than the phone fades at the right edge until scrolled to the end', async ({ page, isPhone }) => {
+    test.skip(!isPhone, 'the box score fits on a desktop')
+    await page.goto(`/game/${FIXTURES.finalGame}`)
+    const scroller = page.getByTestId('box-score').locator('..')
+    await expect(scroller).toHaveCSS('mask-image', /gradient/)
+    const fade = () => scroller.evaluate((el) => parseFloat(getComputedStyle(el).getPropertyValue('--fade-end')))
+    await expect.poll(fade).toBeGreaterThan(20) // more columns off to the right
+    await scroller.evaluate((el) => el.scrollTo({ left: el.scrollWidth }))
+    await expect.poll(fade).toBe(0) // the last column is in view: nothing left to hint at
+  })
+
   test('live: clock and quarter', async ({ page }) => {
     await page.goto(`/game/${FIXTURES.liveGame}`)
     await expect(page.getByTestId('game-status').first()).toHaveText(/Q1 11:03/)
@@ -29,9 +40,57 @@ test.describe('Game', () => {
     await page.goto('/game/1')
     await expect(page.getByRole('heading', { name: 'Game not found' })).toBeVisible()
   })
+
+  test('the game page comes straight from ESPN, asked once', async ({ page }) => {
+    const asked: string[] = []
+    page.on('request', (request) => asked.push(request.url()))
+    await page.goto(`/game/${FIXTURES.finalGame}`)
+    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/)
+    await page.waitForLoadState('networkidle')
+
+    expect(asked.filter((url) => /\/api\/games\/\d+(\?|$)/.test(url))).toEqual([]) // the AI recap (/story) may still ask
+    expect(asked.filter((url) => url.includes(`/summary?event=${FIXTURES.finalGame}`))).toHaveLength(1)
+  })
+
+  test('when ESPN cannot be reached, the game page comes from the server', async ({ page }) => {
+    await page.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, (route) => route.abort())
+    const fromServer = page.waitForRequest(new RegExp(`/api/games/${FIXTURES.finalGame}(\\?|$)`))
+    await page.goto(`/game/${FIXTURES.finalGame}`)
+    await fromServer
+    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/)
+  })
+
+  test('while the server is slow, the game page still arrives straight away', async ({ page }) => {
+    // Every API request takes 8 seconds, like a sleeping free-tier server waking up.
+    await page.route('**/api/**', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 8_000))
+      await route.continue().catch(() => {}) // the page may be gone by then
+    })
+    // A first visit: nothing saved on the device, so the game can only have come from ESPN.
+    await page.goto(`/game/${FIXTURES.finalGame}`)
+    await expect(page.getByTestId('hero-score')).toHaveText(/108\s*–\s*105/, { timeout: 2_000 })
+  })
 })
 
 test.describe('Player', () => {
+  test('when ESPN cannot be reached and the server is slow, shows what was saved on the last visit', async ({ page }) => {
+    test.slow()
+    await page.goto(`/player/${FIXTURES.player}`)
+    await expect(page.getByRole('heading', { name: /Brunson/ })).toBeVisible()
+    // The copy is written when the browser is idle: wait for it, as a person does by not reloading at once.
+    await page.waitForFunction((id) => Object.keys(localStorage).some((key) => key.startsWith('courtside:saved:') && key.endsWith(`:${id}`)), FIXTURES.player)
+
+    // Without ESPN the page falls back to the server, which is waking up.
+    await page.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, (route) => route.abort())
+    await page.route('**/api/**', async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, 8_000))
+      await route.continue().catch(() => {}) // the page may be gone by then
+    })
+    await page.reload()
+    await expect(page.getByRole('heading', { name: /Brunson/ })).toBeVisible({ timeout: 2_000 })
+    await expect(page.getByTestId('slow-banner')).toContainText('showing what was saved', { timeout: 10_000 })
+  })
+
   test('averages, points chart and last 10 games', async ({ page }) => {
     await page.goto(`/player/${FIXTURES.player}`)
     await expect(page.getByRole('heading', { name: /Brunson/ })).toBeVisible()
@@ -48,6 +107,15 @@ test.describe('Team', () => {
     await expect(page.getByText('12-7').first()).toBeVisible()
     await expect(page.getByTestId('team-game')).toHaveCount(10)
     await expect(page.getByTestId('roster').getByRole('link')).toHaveCount(6)
+  })
+
+  test('the players are listed once: the roster, or a tap away, their stats', async ({ page }) => {
+    await page.goto(`/team/${FIXTURES.team}`)
+    await expect(page.getByTestId('roster').getByRole('link')).toHaveCount(6)
+    await expect(page.getByTestId('stats-player')).toHaveCount(0)
+    await page.getByRole('radio', { name: 'Stats' }).click()
+    await expect(page.getByTestId('stats-player').first()).toContainText('Brunson')
+    await expect(page.getByTestId('roster')).toHaveCount(0)
   })
 })
 

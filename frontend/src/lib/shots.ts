@@ -61,6 +61,15 @@ export function periodLabel(period: number): string {
   return period <= 4 ? `Q${period}` : period === 5 ? 'OT' : `${period - 4}OT`
 }
 
+/** Quarter picker choices: All, Q1-Q4, and any overtimes among `periods`. */
+export function periodOptions(periods: readonly number[]): { value: string; label: string }[] {
+  const last = Math.max(4, ...periods)
+  return [
+    { value: 'all', label: 'All' },
+    ...Array.from({ length: last }, (_, i) => ({ value: String(i + 1), label: periodLabel(i + 1) })),
+  ]
+}
+
 /** Shots grouped by shooter, most attempts first (for the player picker). */
 export function shooters(shots: readonly Shot[]): { id: string; name: string; attempts: number }[] {
   const byId = new Map<string, { id: string; name: string; attempts: number }>()

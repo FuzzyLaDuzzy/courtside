@@ -33,7 +33,7 @@ const linkable = (id: string) => /^\d+$/.test(id)
 <template>
   <div>
     <h3 class="mb-2 flex items-center gap-2 font-semibold"><TeamLogo :team="team" :size="22" /> {{ team.displayName }}</h3>
-    <div class="-mx-4 overflow-x-auto sm:mx-0">
+    <div class="-mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
       <table class="w-full min-w-[520px] text-sm whitespace-nowrap tabular" data-testid="sim-box">
         <caption class="sr-only">{{ team.displayName }} simulated box score</caption>
         <thead>

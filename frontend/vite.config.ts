@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig, type Plugin } from 'vite'
 import { VitePWA } from 'vite-plugin-pwa'
+import { ESPN_SITE } from './src/espn/urls'
 
 const apiTarget = process.env.COURTSIDE_API ?? 'http://127.0.0.1:8765'
 const proxy = { '/api': { target: apiTarget, changeOrigin: true } }
@@ -12,17 +13,15 @@ const DAY = 24 * 60 * 60
 
 /**
  * Two head tags that make the first screen arrive sooner:
- * - a script that asks for the home screen's data (today's and yesterday's games, the calendar)
- *   while the app's code is still downloading; the API client takes those requests over;
+ * - a script that asks ESPN for the home screen's data (today's and yesterday's games, the calendar)
+ *   while the app's code is still downloading; the ESPN client takes those requests over;
  * - a preload for the main text font, which the browser would otherwise find only after the CSS.
  */
 function fasterFirstScreen(): Plugin {
-  let apiBase = '/api'
   let base = '/'
   return {
     name: 'courtside-faster-first-screen',
     configResolved(config) {
-      apiBase = String(config.env.VITE_API_BASE ?? '/api').replace(/\/+$/, '')
       base = config.base
     },
     transformIndexHtml: {
@@ -31,7 +30,7 @@ function fasterFirstScreen(): Plugin {
         const font = Object.keys(ctx.bundle ?? {}).find((file) => /inter-latin-wght-normal-[\w-]+\.woff2$/.test(file))
         return {
           // In place of the marker: ahead of the stylesheet, which would otherwise hold the script back.
-          html: html.replace(/<!-- early-data:[^>]*-->/, `<script>${earlyDataScript(apiBase)}</script>`),
+          html: html.replace(/<!-- early-data:[^>]*-->/, `<script>${earlyDataScript()}</script>`),
           tags: font
             ? [
                 {
@@ -48,7 +47,7 @@ function fasterFirstScreen(): Plugin {
 }
 
 /** League day (YYYYMMDD, US Eastern, rolling over at 6am) as src/lib/dates.ts computes it. */
-function earlyDataScript(apiBase: string): string {
+function earlyDataScript(): string {
   return `
       (function () {
         try {
@@ -60,18 +59,20 @@ function earlyDataScript(apiBase: string): string {
           var today = parts.year + parts.month + parts.day;
           var yesterday = new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day - 1)).toISOString().slice(0, 10).replace(/-/g, '');
           var early = (window.__courtsideEarly = {});
-          var get = function (path) {
-            var url = new URL(${JSON.stringify(apiBase)} + path, location.origin).toString();
-            var request = fetch(url, { headers: { Accept: 'application/json' } }).then(function (r) {
+          var get = function (address) {
+            // A plain GET with no headers: ESPN allows any origin, so the browser sends no preflight.
+            var url = new URL(address).toString();
+            var request = fetch(url).then(function (r) {
               if (!r.ok) throw new Error(String(r.status));
               return r.json();
             });
             request.catch(function () {});
             early[url] = request;
           };
-          get('/scoreboard?date=' + today);
-          get('/scoreboard?date=' + yesterday);
-          get('/calendar');
+          var scoreboard = ${JSON.stringify(`${ESPN_SITE}/scoreboard`)};
+          get(scoreboard + '?dates=' + today);
+          get(scoreboard + '?dates=' + yesterday);
+          get(scoreboard); // the calendar
         } catch (e) {}
       })();
     `
@@ -135,8 +136,10 @@ export default defineConfig({
         cleanupOutdatedCaches: true,
         runtimeCaching: [
           {
-            // Data: always try the network (live scores), fall back to the last copy offline.
-            urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/api/'),
+            // What only the server has (the AI): try the network, fall back to the last copy offline.
+            // Everything else is the fallback for ESPN, and each screen saves its own last copy
+            // (src/lib/savedData.ts): an older answer kept here would replace that newer one.
+            urlPattern: ({ url, sameOrigin }) => sameOrigin && /^\/api\/(ai|games\/[^/]+\/story)$/.test(url.pathname),
             handler: 'NetworkFirst',
             options: {
               cacheName: 'courtside-api',

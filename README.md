@@ -32,8 +32,9 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 ## Features
 
 - **Home**: today's games with live score, quarter and clock (refreshing every 30 s), tip-off in your time zone, yesterday's results, a date strip and calendar picker. Your favorite teams' games come first.
-- **Game**: score by quarter (with overtime), full box score for both teams, team comparison bars (FG%, 3P%, REB, AST, TOV), top performers. Before tip-off: season averages and team leaders.
+- **Game**: score by quarter (with overtime), full box score for both teams, team comparison bars (FG%, 3P%, REB, AST, TOV), top performers. Before tip-off: season averages, team leaders and the injury report. On every game: the season series (who leads it, and every meeting this season).
 - **Shot chart** on every game page: each team's field-goal attempts on a half court drawn to scale (made shots filled, misses as rings), filterable by quarter and player, with the play on hover or tap and makes by zone (at the rim, paint, mid-range, corner 3, above the break). In live games new shots pop in as they happen.
+- **Play-by-play** on every game page: each play in words with the score after every basket, newest first, by quarter (following the live quarter until you pick one), with a scoring-plays-only switch.
 - **Game ratings and runs**: every game gets a 0-10 rating once it's over (how much the win probability swung, with the 4th quarter counting double, plus overtime, comebacks and close finishes), with what made it so ("Comeback", "Down to the wire", "15 lead changes"). Scores badges the best games of the night (7 and up, about one in five); live games show a run still going ("NY 14–4 run") or a close finish coming. Game pages list the biggest scoring runs in words ("MIA 23–6 run · Q2 10:01–3:47 · down 5 → up 12") and shade them on the win-probability chart.
 - **Player**: bio, season averages with career comparison, last 10 games, points-per-game trend chart with a 5-game average, and a **career table**: per-game averages for every season (regular season or playoffs), one row per team in traded seasons, the best scoring year highlighted. Each past team opens that team's roster from that season.
 - **Team**: record (home/road), standing, roster with headshots and injuries, last and next 5 games, and **player stats** for the whole roster, sortable by any column (points, rebounds, assists, steals, blocks, shooting…). Pick any of the last 20 seasons to see who played for the team that year and its record.
@@ -80,7 +81,7 @@ The app must be served over **HTTPS** to be installable (or from `localhost` on 
 | iPhone / iPad (Safari) | Share → **Add to Home Screen** (the app shows these steps when you tap install) |
 | macOS Safari | File → **Add to Dock** |
 
-Once installed, every screen you have visited opens offline with the last data it loaded.
+Once installed, the screens you opened recently work offline with the last data they loaded.
 
 ### Put it online (free, on Render)
 
@@ -94,11 +95,22 @@ On the free plan the service sleeps after ~15 minutes without visitors, and the 
 
 - **A ping every 10 minutes** keeps the server awake. Use a free uptime service for it: [cron-job.org](https://cron-job.org) or [UptimeRobot](https://uptimerobot.com) → new job/monitor → `https://<service>.onrender.com/api/health`, every 10 minutes. Running all month uses about 744 of the 750 free hours a Render workspace gets, so it fits if this is the workspace's only free web service.
   The repository also has a GitHub Actions ping (`.github/workflows/keep-awake.yml`), but only as a backup: GitHub treats scheduled runs as low priority and skips most of them (in December 2026 it ran 1 to 4 times a day instead of 144), so on its own the server is asleep for most visits. GitHub also turns schedules off after 60 days without a commit (turn it back on in the Actions tab). For another deploy, set the repository variable `KEEP_AWAKE_URL`.
-- **Data saved on the device**: each screen keeps its last data (scores for recent days, standings, leaders, teams, recent games and players) and shows it at once on the next visit, then swaps in fresh data when the server answers. If that takes long, the app says it is waking the server and how old the saved data is. Home also saves tomorrow's schedule, so the first visit of the day has the day's games straight away.
+- **No waiting for the server**: the screens come straight from ESPN (scores and their excitement ratings, games, players and their careers, teams, their schedules and past seasons, standings, leaders, search, the matchup sim, the playoff odds and the model check), so they show up even while the free-tier server is asleep. The server is only asked when ESPN can't be reached. What still waits for it: the AI recap and Ask, and the calendar feed. The playoff odds read the whole season, a month at a time, in a background thread: about 2 MB the first time, then only the months that can still change (this month, any month with a postponed game, and months to come once a day), as the phone keeps the rest. The model check downloads last season once (about 2.4 MB) and keeps its result until the next season. Asking the server whether the AI is on, as the app starts, also wakes it, so the AI is usually ready by the time it's used.
+- **Data saved on the device**: each screen keeps its last data (scores for recent days, standings, leaders, teams, recent games and players) and shows it at once on the next visit, then swaps in fresh data when it arrives. If the server takes long, the app says it is waking the server and how old the saved data is. Home also saves tomorrow's schedule, so the first visit of the day has the day's games straight away.
 
 ### Android APK
 
-`frontend/android` is a [Capacitor](https://capacitorjs.com) project that bundles the web app. Point it at your deployed API and build:
+`frontend/android` is a [Capacitor](https://capacitorjs.com) project that bundles the web app.
+
+**Get a build from GitHub Actions** (no Android Studio needed): in the repository's **Actions** tab pick **Android APK** → **Run workflow**. When it finishes, the run's page has an `app-debug` artifact (a zip with `app-debug.apk`); copy the APK to the phone and open it to install (allow installs from that app when Android asks). Pushing a tag such as `v1.2.0` also builds it and attaches the APK to a GitHub Release for that tag. Builds talk to `https://courtside-ik18.onrender.com/api`; set the repository variable `ANDROID_API_BASE` (e.g. `https://<service>.onrender.com/api`) to use another deploy.
+
+Android installs a new build over the old one (keeping the app's saved data) only if both are signed with the same key. Each build's version code is its run number, but without a saved key every run signs with a new one, and the old app has to be uninstalled first. To sign every build the same way, save a debug key as the repository secret `ANDROID_DEBUG_KEYSTORE` (Settings → Secrets and variables → Actions). Using the key Android Studio made on your computer also lets Actions builds install over the ones you built yourself. This PowerShell line copies it, base64-encoded, for pasting as the secret's value:
+
+```powershell
+[Convert]::ToBase64String([IO.File]::ReadAllBytes("$env:USERPROFILE\.android\debug.keystore")) | Set-Clipboard
+```
+
+**Or build it yourself**: point it at your deployed API and build:
 
 ```sh
 cd frontend
@@ -159,11 +171,14 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 
 ```
  Browser / installed PWA / Android shell ──/api──▶ FastAPI (cache + mapping) ──▶ ESPN public JSON
+                    │                                                              ▲
+                    └──── every screen (FastAPI as fallback) ──────────────────────┘
 ```
 
-- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks only to `/api`.
+- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks to ESPN for every screen, and to `/api` for the AI and the calendar feed (and when ESPN can't be reached).
+  - `src/espn/`: a TypeScript copy of the server's ESPN mapping and of the matchup, playoff-odds and model-check builders, function for function. Golden files written by `backend/tests/espn_golden.py` hold both copies to the same JSON, so change them together.
 - **backend/**: FastAPI. Fetches ESPN, maps it to small provider-neutral models, and caches the result.
-  - `app/providers/espn/`: the only code that knows ESPN URLs and JSON shapes. To change data source, implement `app/providers/base.py::StatsProvider` and wire it up in `app/main.py`.
+  - `app/providers/espn/`: the server's code that knows ESPN URLs and JSON shapes (the app's copy is `frontend/src/espn/`). To change data source, implement `app/providers/base.py::StatsProvider` and wire it up in `app/main.py`.
   - `app/parse.py`: defensive readers. A missing or oddly typed field becomes `null` instead of a crash.
   - `app/cache.py`: in-memory TTL cache. Concurrent requests share one upstream call, and if ESPN fails the last good response is served for up to 24 h.
   - `app/standings_calc.py`: win percentage and games behind are computed, not copied (tests check they match ESPN).
@@ -181,7 +196,7 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
 | Team schedule (last/next 5) | 15 min, 30 s while the team is playing or about to |
 | Team list, player search | 24 h, 1 h |
 
-The API sends `Cache-Control` with the remaining TTL (capped at 1 h). In the installed app, data requests go network-first with the last response kept for offline use; logos and headshots are cached for 30 days.
+The API sends `Cache-Control` with the remaining TTL (capped at 1 h). Offline, each screen shows the copy it saved on the device: recent days of scores, the last 8 games, players, careers, teams and team seasons opened, the last 4 team schedules and matchups, the standings, the leaders, the playoff odds and the model check. The service worker keeps only what comes from the server alone, the AI's answers (network-first): an older server response would otherwise replace the newer copy saved from ESPN. Searches aren't kept for offline use. Logos and headshots are cached for 30 days.
 
 The first screen: a small script in the page asks for the home screen's data (today's and yesterday's games, the calendar) while the app's code is still downloading, and the API client takes those requests over; the main font is preloaded. Each screen's last data is also kept in `localStorage` (`src/lib/savedData.ts`, a few recent copies per kind, cleared when a new version of the app ships) and shown at once while fresh data loads.
 

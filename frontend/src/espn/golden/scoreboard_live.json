@@ -1,0 +1,162 @@
+{
+  "fixtures": [
+    "scoreboard_live"
+  ],
+  "mapper": "scoreboard",
+  "args": [
+    "20261127"
+  ],
+  "output": {
+    "date": "20261127",
+    "games": [
+      {
+        "id": "401909326",
+        "date": "2026-11-28T00:00:00Z",
+        "status": {
+          "state": "in",
+          "phase": null,
+          "period": 3,
+          "clock": "5:42",
+          "detail": "5:42 - 3rd",
+          "completed": false
+        },
+        "home": {
+          "team": {
+            "id": "18",
+            "abbreviation": "NY",
+            "name": "Knicks",
+            "displayName": "New York Knicks",
+            "location": "New York",
+            "color": "#1d428a",
+            "altColor": "#f58426",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/ny.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/ny.png&w=128&h=128"
+          },
+          "homeAway": "home",
+          "score": 79,
+          "winner": null,
+          "record": "12-7",
+          "linescores": [
+            21,
+            23,
+            35
+          ],
+          "leader": {
+            "athleteId": "3934672",
+            "name": "Jalen Brunson",
+            "shortName": "J. Brunson",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3934672.png&w=160&h=116",
+            "value": "27",
+            "stat": "PTS"
+          }
+        },
+        "away": {
+          "team": {
+            "id": "14",
+            "abbreviation": "MIA",
+            "name": "Heat",
+            "displayName": "Miami Heat",
+            "location": "Miami",
+            "color": "#98002e",
+            "altColor": "#000000",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/mia.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/mia.png&w=128&h=128"
+          },
+          "homeAway": "away",
+          "score": 86,
+          "winner": null,
+          "record": "11-7",
+          "linescores": [
+            31,
+            29,
+            26
+          ],
+          "leader": {
+            "athleteId": "4066261",
+            "name": "Bam Adebayo",
+            "shortName": "B. Adebayo",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/4066261.png&w=160&h=116",
+            "value": "25",
+            "stat": "PTS"
+          }
+        },
+        "venue": "Madison Square Garden",
+        "broadcast": "Prime Video",
+        "note": "NBA Cup - Group Play"
+      },
+      {
+        "id": "401909327",
+        "date": "2026-11-28T00:30:00Z",
+        "status": {
+          "state": "in",
+          "phase": "halftime",
+          "period": 2,
+          "clock": "0.0",
+          "detail": "Halftime",
+          "completed": false
+        },
+        "home": {
+          "team": {
+            "id": "8",
+            "abbreviation": "DET",
+            "name": "Pistons",
+            "displayName": "Detroit Pistons",
+            "location": "Detroit",
+            "color": "#1d428a",
+            "altColor": "#c8102e",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/det.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/det.png&w=128&h=128"
+          },
+          "homeAway": "home",
+          "score": 48,
+          "winner": null,
+          "record": "12-6",
+          "linescores": [
+            24,
+            24
+          ],
+          "leader": {
+            "athleteId": "4395702",
+            "name": "Isaiah Joe",
+            "shortName": "I. Joe",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/4395702.png&w=160&h=116",
+            "value": "22",
+            "stat": "PTS"
+          }
+        },
+        "away": {
+          "team": {
+            "id": "15",
+            "abbreviation": "MIL",
+            "name": "Bucks",
+            "displayName": "Milwaukee Bucks",
+            "location": "Milwaukee",
+            "color": "#00471b",
+            "altColor": "#eee1c6",
+            "logo": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/scoreboard/mil.png&w=128&h=128",
+            "logoDark": "https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/mil.png&w=128&h=128"
+          },
+          "homeAway": "away",
+          "score": 50,
+          "winner": null,
+          "record": "2-18",
+          "linescores": [
+            29,
+            21
+          ],
+          "leader": {
+            "athleteId": "5082206",
+            "name": "Brayden Burries",
+            "shortName": "B. Burries",
+            "headshot": "https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/5082206.png&w=160&h=116",
+            "value": "23",
+            "stat": "PTS"
+          }
+        },
+        "venue": "Little Caesars Arena",
+        "broadcast": "MyMi · Bucks App",
+        "note": "NBA Cup - Group Play"
+      }
+    ]
+  }
+}

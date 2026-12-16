@@ -190,6 +190,33 @@ def test_team_detail_survives_failing_playoff_schedule(client):
     assert len(response.json()["lastGames"]) == 5
 
 
+def test_team_schedule_lists_every_game_in_order(client):
+    _mock_team(client)
+    response = client.get("/api/teams/18/schedule")
+    assert response.status_code == 200
+    assert response.headers["cache-control"].startswith("public, max-age=")
+    body = response.json()
+    assert body["team"]["abbreviation"] == "NY"
+    dates = [g["date"] for g in body["games"]]
+    assert len(dates) == 14
+    assert dates == sorted(dates)
+
+
+def test_team_calendar_feed(client):
+    _mock_team(client)
+    response = client.get("/api/teams/18/calendar.ics")
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/calendar")
+    assert response.headers["cache-control"].startswith("public, max-age=")
+    assert response.text.count("BEGIN:VEVENT") == 14
+    assert "URL:http://testserver/game/" in response.text
+
+
+def test_unknown_team_schedule_is_404(client):
+    client.mock.get(url__startswith=f"{SITE}/teams/999").mock(return_value=httpx.Response(404))
+    assert client.get("/api/teams/999/schedule").status_code == 404
+
+
 def test_unknown_team_is_404(client):
     client.mock.get(url__startswith=f"{SITE}/teams/999").mock(return_value=httpx.Response(404))
     assert client.get("/api/teams/999").status_code == 404
@@ -246,3 +273,7 @@ def test_cache_warm_up_fills_the_slow_data():
         while time.monotonic() < deadline and len(app.state.service.cache) < 4:
             time.sleep(0.05)
         assert client.get("/api/sim/season").headers["x-cache"] == "HIT"
+
+
+def test_espn_stand_in_is_absent_outside_fixture_mode(client):
+    assert client.get("/api/_fixtures/espn", params={"url": "https://x"}).status_code == 404

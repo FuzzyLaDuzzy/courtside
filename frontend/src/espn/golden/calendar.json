@@ -1,0 +1,17 @@
+{
+  "fixtures": [
+    "scoreboard_live"
+  ],
+  "mapper": "calendar",
+  "args": [],
+  "output": {
+    "season": "2026-27",
+    "dates": [
+      "20261003",
+      "20261004",
+      "20261005",
+      "20261006",
+      "20261007"
+    ]
+  }
+}

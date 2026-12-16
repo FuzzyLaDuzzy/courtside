@@ -6,8 +6,11 @@ import type { TeamBox } from '@/api/types'
 import BoxScoreTable from '@/components/game/BoxScoreTable.vue'
 import GameHero from '@/components/game/GameHero.vue'
 import GameSkeleton from '@/components/game/GameSkeleton.vue'
+import InjuryReport from '@/components/game/InjuryReport.vue'
 import LineScore from '@/components/game/LineScore.vue'
+import PlayByPlay from '@/components/game/PlayByPlay.vue'
 import SeasonLeaders from '@/components/game/SeasonLeaders.vue'
+import SeriesList from '@/components/game/SeriesList.vue'
 import ShotChart from '@/components/game/ShotChart.vue'
 import StoryCard from '@/components/game/StoryCard.vue'
 import WinProbabilityCard from '@/components/game/WinProbabilityCard.vue'
@@ -22,7 +25,7 @@ import { useMediaQuery } from '@/composables/useMediaQuery'
 import { usePolling } from '@/composables/usePolling'
 import { usePullToRefresh } from '@/composables/usePullToRefresh'
 import { matchupAccents } from '@/lib/colors'
-import { dayInZone, LEAGUE_TZ, leagueToday } from '@/lib/dates'
+import { dayDiff, dayInZone, LEAGUE_TZ, leagueToday } from '@/lib/dates'
 import { pollInterval } from '@/lib/games'
 import { gameComparison, seasonComparison } from '@/lib/stats'
 import { useGameStore } from '@/stores/details'
@@ -49,6 +52,10 @@ const accents = computed(() =>
 )
 
 const isPre = computed(() => !game.value || ['pre', 'postponed', 'canceled'].includes(game.value.status.state))
+/** ESPN's injury report is today's: it speaks for a game today or tomorrow, not one weeks away or already played. */
+const injuriesApply = computed(
+  () => game.value?.status.state === 'pre' && dayDiff(leagueToday(), leagueDay.value) <= 1,
+)
 
 /** Away and home box scores paired with their team. */
 const sides = computed(() => {
@@ -156,15 +163,19 @@ const errorCopy = computed(() => {
         <SectionCard title="Season leaders">
           <SeasonLeaders :teams="sides.map((s) => ({ team: s.team, leaders: s.leaders, accent: s.accent }))" />
         </SectionCard>
+        <SectionCard v-if="injuriesApply && detail.injuries?.length" title="Injuries" data-testid="injuries">
+          <InjuryReport :injuries="detail.injuries" :sides="sides" />
+        </SectionCard>
+        <SectionCard v-if="detail.series?.length" title="Season series" data-testid="season-series">
+          <SeriesList :series="detail.series" :game-id="game.id" :away="game.away.team" :home="game.home.team" />
+        </SectionCard>
+        <!-- Before tip-off the box score simply arrives; only a game that won't be played says so. -->
         <StateMessage
+          v-if="game.status.state !== 'pre'"
           class="lg:col-span-2"
           :icon="CalendarClock"
-          :title="game.status.state === 'pre' ? 'Box score at tip-off' : 'No box score'"
-          :body="
-            game.status.state === 'pre'
-              ? 'Player stats appear here once the game starts, updating every 30 seconds.'
-              : `This game was ${game.status.state}.`
-          "
+          title="No box score"
+          :body="`This game was ${game.status.state}.`"
         />
       </div>
 
@@ -179,6 +190,9 @@ const errorCopy = computed(() => {
           </SectionCard>
           <SectionCard v-if="comparison" :title="comparison.title">
             <TeamComparison :rows="comparison.rows" :away="game.away.team" :home="game.home.team" :accents="accents" />
+          </SectionCard>
+          <SectionCard v-if="detail.series?.length" title="Season series" data-testid="season-series">
+            <SeriesList :series="detail.series" :game-id="game.id" :away="game.away.team" :home="game.home.team" />
           </SectionCard>
         </div>
 
@@ -197,6 +211,10 @@ const errorCopy = computed(() => {
 
       <SectionCard v-if="!isPre && detail.shots?.length" title="Shot chart" class="mt-6" data-testid="shot-chart">
         <ShotChart :shots="detail.shots" :sides="sides" />
+      </SectionCard>
+
+      <SectionCard v-if="!isPre && detail.plays?.length" title="Play-by-play" class="mt-6" data-testid="play-by-play">
+        <PlayByPlay :plays="detail.plays" :sides="sides" />
       </SectionCard>
     </template>
   </div>

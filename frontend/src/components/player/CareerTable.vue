@@ -54,7 +54,7 @@ const cell = (line: SeasonLine, key: (typeof COLUMNS)[number]['key']) => {
     <SegmentedControl v-if="hasPlayoffs" v-model="split" class="mb-4" :options="options" label="Season type" />
 
     <p v-if="!data.seasons.length" class="text-sm text-ink-muted">No {{ split === 'playoffs' ? 'playoff ' : '' }}games yet.</p>
-    <div v-else class="@container -mx-4 overflow-x-auto sm:mx-0">
+    <div v-else class="@container -mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
       <table class="w-full text-sm whitespace-nowrap tabular" data-testid="career-table">
         <caption class="sr-only">Career averages by season, {{ split === 'playoffs' ? 'playoffs' : 'regular season' }}</caption>
         <thead>

@@ -21,22 +21,24 @@ const rows = computed(() =>
     <li v-for="(row, i) in rows" :key="row.player.id" class="rise" :style="{ '--i': i }">
       <RouterLink
         :to="{ name: 'player', params: { id: row.player.id } }"
-        class="lift flex items-center gap-2.5 rounded-xl border border-line bg-surface p-3 sm:gap-3"
+        class="lift flex items-center gap-2 rounded-xl border border-line bg-surface p-3 sm:gap-3"
         data-testid="top-performer"
       >
-        <Headshot :src="row.player.headshot" :name="row.player.name" :size="40" :color="row.accent" />
+        <!-- The team's logo rides on the headshot, leaving the name and shooting line the whole width. -->
+        <span class="relative shrink-0">
+          <Headshot :src="row.player.headshot" :name="row.player.name" :size="40" :color="row.accent" />
+          <TeamLogo :team="row.team" :size="18" class="absolute -right-1.5 -bottom-1 rounded-full bg-surface p-px" />
+        </span>
         <div class="min-w-0 flex-1">
-          <div class="flex items-center gap-1.5">
-            <TeamLogo :team="row.team" :size="16" />
-            <span class="truncate font-semibold">{{ row.player.shortName }}</span>
-          </div>
-          <div class="mt-0.5 truncate text-xs text-ink-muted tabular">
-            {{ fmtMadeAttempted(row.stats.fgm, row.stats.fga) }} FG ·
-            {{ fmtMadeAttempted(row.stats.tpm, row.stats.tpa) }} 3PT
-            <template v-if="row.stats.minutes != null"> · {{ row.stats.minutes }} MIN</template>
+          <div class="leading-tight font-semibold wrap-break-word">{{ row.player.shortName }}</div>
+          <!-- Each figure stays whole; on a narrow card the line wraps between them. -->
+          <div class="mt-0.5 flex flex-wrap gap-x-2 text-xs text-ink-muted tabular">
+            <span>{{ fmtMadeAttempted(row.stats.fgm, row.stats.fga) }} FG</span>
+            <span>{{ fmtMadeAttempted(row.stats.tpm, row.stats.tpa) }} 3PT</span>
+            <span v-if="row.stats.minutes != null">{{ row.stats.minutes }} MIN</span>
           </div>
         </div>
-        <dl class="flex shrink-0 gap-2 text-center sm:gap-3">
+        <dl class="flex shrink-0 gap-1.5 text-center sm:gap-3">
           <div v-for="stat in ['PTS', 'REB', 'AST'] as const" :key="stat" class="w-7 sm:w-8">
             <dt class="eyebrow text-[10px] text-ink-dim">{{ stat }}</dt>
             <dd class="font-display text-2xl leading-none font-extrabold">

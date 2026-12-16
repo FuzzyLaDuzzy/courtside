@@ -128,8 +128,9 @@
 
 @utility glass-bar {
   background-color: var(--c-bar);
+  /* No hand-written -webkit- copy: the minifier took it for a duplicate and kept only that one,
+     which Chrome ignores. The build adds the prefix for the Safari versions that need it. */
   backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
 }
 
 /* Interactive cards: lift and a soft violet edge on hover/focus. */
@@ -179,6 +180,33 @@
 
 @utility pt-safe {
   padding-top: env(safe-area-inset-top);
+}
+
+/* A table wider than its box fades out at the right edge, a hint that there's more that way.
+   The fade follows the box's own scroll position and is gone once the last column is in view;
+   a table that fits never starts the animation, so it never fades. */
+@property --fade-end {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+
+@utility scroll-fade-x {
+  @supports (animation-timeline: scroll()) {
+    mask-image: linear-gradient(to left, transparent, #000 var(--fade-end));
+    animation: fade-end linear both;
+    animation-timeline: scroll(self inline);
+  }
+}
+
+@keyframes fade-end {
+  from,
+  90% {
+    --fade-end: 2.5rem;
+  }
+  to {
+    --fade-end: 0px;
+  }
 }
 
 @keyframes shimmer {

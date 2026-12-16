@@ -53,7 +53,7 @@ declare global {
 }
 
 /** Take over a request index.html already started for this URL, if any (each one is used once). */
-function takeEarly(url: string): Promise<unknown> | undefined {
+export function takeEarly(url: string): Promise<unknown> | undefined {
   const early = typeof window === 'undefined' ? undefined : window.__courtsideEarly
   const promise = early?.[url]
   if (promise) delete early[url]
@@ -61,7 +61,7 @@ function takeEarly(url: string): Promise<unknown> | undefined {
 }
 
 /** Wait for an early request, with the same timeout and cancelling as any other. */
-function awaitEarly(early: Promise<unknown>, timeoutMs: number, signal?: AbortSignal): Promise<unknown> {
+export function awaitEarly(early: Promise<unknown>, timeoutMs: number, signal?: AbortSignal): Promise<unknown> {
   return new Promise((resolve, reject) => {
     const timer = setTimeout(() => reject(new ApiError('timeout', 'The request took too long')), timeoutMs)
     const onAbort = () => reject(signal?.reason ?? new DOMException('Aborted', 'AbortError'))

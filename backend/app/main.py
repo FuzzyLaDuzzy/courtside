@@ -8,6 +8,8 @@ import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
+from typing import Any
+from urllib.parse import parse_qsl, urlsplit, urlunsplit
 
 import httpx
 from fastapi import FastAPI, Request
@@ -44,7 +46,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                 logging.getLogger(__name__).warning(
                     "Serving recorded fixtures from %s", settings.fixtures_dir
                 )
-                provider = EspnProvider(FixtureEspnClient(Path(settings.fixtures_dir), settings))
+                app.state.fixture_espn = FixtureEspnClient(Path(settings.fixtures_dir), settings)
+                provider = EspnProvider(app.state.fixture_espn)
             else:
                 provider = EspnProvider(EspnClient(http, settings))
             cache = TTLCache(max_entries=settings.cache_max_entries, stale_grace=settings.stale_grace)
@@ -94,6 +97,16 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         )
 
     app.include_router(router)
+    if settings.fixtures_dir:
+
+        @app.get("/api/_fixtures/espn", include_in_schema=False)
+        async def espn_stand_in(request: Request, url: str) -> Any:
+            """Test-only: what the recorded ESPN would answer for ``url``. The browser tests send
+            the app's own ESPN requests here, so they never reach the real ESPN."""
+            parts = urlsplit(url)
+            base = urlunsplit((parts.scheme, parts.netloc, parts.path, "", ""))
+            return await request.app.state.fixture_espn.get_json(base, dict(parse_qsl(parts.query)))
+
     if settings.static_dir:
         mount_frontend(app, Path(settings.static_dir))  # after the API routes
     return app

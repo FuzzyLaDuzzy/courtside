@@ -8,6 +8,7 @@ import TeamHero from '@/components/team/TeamHero.vue'
 import TeamStatsTable from '@/components/team/TeamStatsTable.vue'
 import BackButton from '@/components/ui/BackButton.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
+import SegmentedControl from '@/components/ui/SegmentedControl.vue'
 import StateMessage from '@/components/ui/StateMessage.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { usePolling } from '@/composables/usePolling'
@@ -45,9 +46,15 @@ const season = computed(() => {
   return Number.isInteger(value) && value < thisSeason && value >= thisSeason - PAST_SEASONS ? value : thisSeason
 })
 const pastSeason = computed(() => season.value < thisSeason)
-watch([id, season], ([teamId, year]) => void history.loadTeamSeason(teamId, year), { immediate: true })
 /** Everyone's per-game averages in the chosen season (this one by default). */
 const stats = computed(() => history.teamSeason(id.value, season.value))
+/** One list of players at a time: who's on the team now, or everyone's numbers (where past seasons live). */
+const players = ref<'roster' | 'stats'>(pastSeason.value ? 'stats' : 'roster')
+watch(pastSeason, (past) => past && (players.value = 'stats'))
+/** ESPN sends the whole league's numbers (~225 KB), so wait until they're first asked for. */
+const statsWanted = ref(false)
+watch(players, (shown) => shown === 'stats' && (statsWanted.value = true), { immediate: true })
+watch([id, season, statsWanted], ([teamId, year, wanted]) => wanted && void history.loadTeamSeason(teamId, year), { immediate: true })
 const pickSeason = (value: number) => void router.replace({ query: value === thisSeason ? {} : { season: String(value) } })
 // Arriving from a player's career row: bring the roster into view once the page is there.
 const scrolled = ref(false)
@@ -115,7 +122,7 @@ const errorCopy = computed(() => {
           <div class="skeleton h-12 w-56" />
         </div>
       </div>
-      <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div class="glass h-80 rounded-2xl p-5"><div class="skeleton h-full" /></div>
         <div class="glass h-80 rounded-2xl p-5"><div class="skeleton h-full" /></div>
       </div>
@@ -130,62 +137,76 @@ const errorCopy = computed(() => {
     <template v-else>
       <TeamHero :detail="detail" :accent="accent" />
 
-      <div class="mt-6 grid grid-cols-1 gap-6 xl:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] 2xl:grid-cols-[minmax(0,30rem)_minmax(0,1fr)]">
-        <div class="grid grid-cols-1 gap-6 self-start lg:grid-cols-2 xl:grid-cols-1">
-          <SectionCard title="Next 5">
-            <TeamGames :games="detail.nextGames" :team-id="detail.team.id" empty="No upcoming games scheduled." />
-          </SectionCard>
-          <SectionCard title="Last 5">
-            <TeamGames :games="detail.lastGames" :team-id="detail.team.id" empty="No games played yet this season." />
-          </SectionCard>
-        </div>
-
-        <SectionCard title="Roster" class="self-start">
+      <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <SectionCard title="Next 5">
           <template #aside>
-            <span class="text-sm text-ink-muted">{{ detail.roster.length }} players</span>
+            <RouterLink
+              :to="{ name: 'team-schedule', params: { id: detail.team.id } }"
+              class="text-sm font-semibold text-accent hover:underline"
+            >
+              Full schedule
+            </RouterLink>
           </template>
-          <RosterGrid :roster="detail.roster" :accent="accent" />
+          <TeamGames :games="detail.nextGames" :team-id="detail.team.id" empty="No upcoming games scheduled." />
+        </SectionCard>
+        <SectionCard title="Last 5">
+          <TeamGames :games="detail.lastGames" :team-id="detail.team.id" empty="No games played yet this season." />
         </SectionCard>
       </div>
 
       <SectionCard
         id="player-stats"
-        :title="pastSeason ? `${seasonLabel(season)} player stats` : 'Player stats'"
+        :title="players === 'roster' ? 'Roster' : pastSeason ? `${seasonLabel(season)} player stats` : 'Player stats'"
         class="mt-6 scroll-mt-20"
         solid
       >
         <template #aside>
-          <label class="sr-only" for="stats-season">Season</label>
-          <select
-            id="stats-season"
-            :value="season"
-            class="rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold"
-            data-testid="stats-season"
-            @change="pickSeason(Number(($event.target as HTMLSelectElement).value))"
-          >
-            <option v-for="year in seasonOptions" :key="year" :value="year">
-              {{ year === thisSeason ? `${seasonLabel(year)} (now)` : seasonLabel(year) }}
-            </option>
-          </select>
+          <div class="flex flex-wrap items-center gap-2">
+            <template v-if="players === 'stats'">
+              <label class="sr-only" for="stats-season">Season</label>
+              <select
+                id="stats-season"
+                :value="season"
+                class="rounded-full border border-line bg-surface px-3 py-1.5 text-sm font-semibold"
+                data-testid="stats-season"
+                @change="pickSeason(Number(($event.target as HTMLSelectElement).value))"
+              >
+                <option v-for="year in seasonOptions" :key="year" :value="year">
+                  {{ year === thisSeason ? `${seasonLabel(year)} (now)` : seasonLabel(year) }}
+                </option>
+              </select>
+            </template>
+            <SegmentedControl
+              v-model="players"
+              :options="[
+                { value: 'roster', label: 'Roster' },
+                { value: 'stats', label: 'Stats' },
+              ]"
+              label="Show players as"
+            />
+          </div>
         </template>
-        <p class="-mt-1 mb-3 text-sm text-ink-muted" data-testid="season-note">
-          <template v-if="pastSeason && stats.data?.record">
-            Finished <b class="text-ink">{{ stats.data.record }}</b> in {{ stats.data.label }}. Everyone who played for
-            the team that season; traded players show their numbers here only.
-          </template>
-          <template v-else-if="pastSeason">Everyone who played for the team that season; traded players show their numbers here only.</template>
-          <template v-else>Per-game averages this season, including anyone traded in or out.</template>
-          Tap a column to sort.
-        </p>
-        <div v-if="!stats.data && stats.status !== 'error'" class="space-y-2" aria-busy="true" aria-label="Loading player stats">
-          <div v-for="n in 8" :key="n" class="skeleton h-9" />
-        </div>
-        <p v-else-if="!stats.data" class="text-sm text-ink-muted">
-          Couldn't load player stats.
-          <button type="button" class="ml-1 font-semibold text-accent" @click="history.loadTeamSeason(id, season)">Try again</button>
-        </p>
-        <p v-else-if="!stats.data.players.length" class="text-sm text-ink-muted">No player stats for that season.</p>
-        <TeamStatsTable v-else :players="stats.data.players" :accent="accent" />
+        <RosterGrid v-if="players === 'roster'" :roster="detail.roster" :accent="accent" />
+        <template v-else>
+          <p class="-mt-1 mb-3 text-sm text-ink-muted" data-testid="season-note">
+            <template v-if="pastSeason && stats.data?.record">
+              Finished <b class="text-ink">{{ stats.data.record }}</b> in {{ stats.data.label }}. Everyone who played for
+              the team that season; traded players show their numbers here only.
+            </template>
+            <template v-else-if="pastSeason">Everyone who played for the team that season; traded players show their numbers here only.</template>
+            <template v-else>Per-game averages this season, including anyone traded in or out.</template>
+            Tap a column to sort.
+          </p>
+          <div v-if="!stats.data && stats.status !== 'error'" class="space-y-2" aria-busy="true" aria-label="Loading player stats">
+            <div v-for="n in 8" :key="n" class="skeleton h-9" />
+          </div>
+          <p v-else-if="!stats.data" class="text-sm text-ink-muted">
+            Couldn't load player stats.
+            <button type="button" class="ml-1 font-semibold text-accent" @click="history.loadTeamSeason(id, season)">Try again</button>
+          </p>
+          <p v-else-if="!stats.data.players.length" class="text-sm text-ink-muted">No player stats for that season.</p>
+          <TeamStatsTable v-else :players="stats.data.players" :accent="accent" />
+        </template>
       </SectionCard>
     </template>
   </div>

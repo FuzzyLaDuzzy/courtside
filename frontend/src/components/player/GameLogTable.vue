@@ -27,7 +27,7 @@ const COLUMNS = [
 
 <template>
   <p v-if="!games.length" class="py-6 text-center text-sm text-ink-muted">No games played this season yet.</p>
-  <div v-else class="-mx-4 overflow-x-auto sm:mx-0">
+  <div v-else class="-mx-4 overflow-x-auto scroll-fade-x sm:mx-0">
     <table class="w-full min-w-[620px] text-sm tabular" data-testid="game-log">
       <caption class="sr-only">Last {{ games.length }} games</caption>
       <thead>

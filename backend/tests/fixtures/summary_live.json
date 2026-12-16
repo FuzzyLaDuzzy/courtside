@@ -2283,5 +2283,316 @@
    "playId": "40191004614",
    "homeWinPercentage": 0.473
   }
+ ],
+ "injuries": [
+  {
+   "team": {
+    "id": "27",
+    "abbreviation": "WSH",
+    "displayName": "Washington Wizards"
+   },
+   "injuries": [
+    {
+     "status": "Out",
+     "date": "2026-12-02T20:48Z",
+     "athlete": {
+      "id": "4997537",
+      "displayName": "Tristan Vukcevic",
+      "shortName": "T. Vukcevic"
+     },
+     "type": {
+      "description": "out"
+     },
+     "details": {
+      "type": "Hip",
+      "location": "Torso",
+      "returnDate": "2026-12-14"
+     }
+    },
+    {
+     "status": "Suspension",
+     "date": "2026-11-29T22:24Z",
+     "athlete": {
+      "id": "5105841",
+      "displayName": "Felix Okpara",
+      "shortName": "F. Okpara"
+     },
+     "type": {
+      "description": "Suspension"
+     },
+     "details": {
+      "type": "Suspension",
+      "location": "Other",
+      "returnDate": "2026-12-12"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-10-28T18:38Z",
+     "athlete": {
+      "id": "4432907",
+      "displayName": "Justin Champagnie",
+      "shortName": "J. Champagnie"
+     },
+     "type": {
+      "description": "out"
+     },
+     "details": {
+      "type": "Foot",
+      "location": "Leg",
+      "returnDate": "2027-02-25"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-07-30T20:11Z",
+     "athlete": {
+      "id": "4606840",
+      "displayName": "Jamir Watkins",
+      "shortName": "J. Watkins"
+     },
+     "type": {
+      "description": "out"
+     },
+     "details": {
+      "type": "Knee",
+      "location": "Leg",
+      "returnDate": "2027-04-02"
+     }
+    }
+   ]
+  },
+  {
+   "team": {
+    "id": "19",
+    "abbreviation": "ORL",
+    "displayName": "Orlando Magic"
+   },
+   "injuries": [
+    {
+     "status": "Day-To-Day",
+     "date": "2026-12-11T22:36Z",
+     "athlete": {
+      "id": "4593034",
+      "displayName": "Alex Morales",
+      "shortName": "A. Morales"
+     },
+     "type": {
+      "description": "day-to-day"
+     },
+     "details": {
+      "type": "Thumb",
+      "location": "Arm",
+      "returnDate": "2026-12-12"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-12-11T04:48Z",
+     "athlete": {
+      "id": "5107251",
+      "displayName": "Izaiyah Nelson",
+      "shortName": "I. Nelson"
+     },
+     "type": {
+      "description": "out"
+     },
+     "details": {
+      "type": "Ankle",
+      "location": "Leg",
+      "returnDate": "2027-01-01"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-12-05T17:15Z",
+     "athlete": {
+      "id": "5214637",
+      "displayName": "Noah Penda",
+      "shortName": "N. Penda"
+     },
+     "type": {
+      "description": "out"
+     },
+     "details": {
+      "type": "Hamstring",
+      "location": "Leg",
+      "returnDate": "2026-12-14"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-12-05T17:14Z",
+     "athlete": {
+      "id": "4065654",
+      "displayName": "Jonathan Isaac",
+      "shortName": "J. Isaac"
+     },
+     "type": {
+      "description": "out"
+     },
+     "details": {
+      "type": "Knee",
+      "location": "Leg",
+      "returnDate": "2026-12-14"
+     }
+    },
+    {
+     "status": "Out",
+     "date": "2026-12-04T17:10Z",
+     "athlete": {
+      "id": "4432573",
+      "displayName": "Paolo Banchero",
+      "shortName": "P. Banchero"
+     },
+     "type": {
+      "description": "out"
+     },
+     "details": {
+      "type": "Ankle",
+      "location": "Leg",
+      "returnDate": "2026-12-14"
+     }
+    }
+   ]
+  }
+ ],
+ "seasonseries": [
+  {
+   "type": "season",
+   "title": "Regular Season Series",
+   "summary": "WSH leads series 2-1",
+   "completed": false,
+   "totalCompetitions": 4,
+   "seriesScore": "2-1",
+   "events": [
+    {
+     "id": "401909911",
+     "date": "2026-11-03T00:30:00Z",
+     "status": "post",
+     "statusType": {
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     },
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": false,
+       "score": "94",
+       "team": {
+        "id": "19",
+        "abbreviation": "ORL"
+       }
+      },
+      {
+       "homeAway": "away",
+       "winner": true,
+       "score": "103",
+       "team": {
+        "id": "27",
+        "abbreviation": "WSH"
+       }
+      }
+     ]
+    },
+    {
+     "id": "401910031",
+     "date": "2026-11-23T00:00:00Z",
+     "status": "post",
+     "statusType": {
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     },
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": true,
+       "score": "116",
+       "team": {
+        "id": "27",
+        "abbreviation": "WSH"
+       }
+      },
+      {
+       "homeAway": "away",
+       "winner": false,
+       "score": "96",
+       "team": {
+        "id": "19",
+        "abbreviation": "ORL"
+       }
+      }
+     ]
+    },
+    {
+     "id": "401910046",
+     "date": "2026-11-28T22:00:00Z",
+     "status": "post",
+     "statusType": {
+      "state": "post",
+      "completed": true,
+      "description": "Final",
+      "detail": "Final",
+      "shortDetail": "Final"
+     },
+     "competitors": [
+      {
+       "homeAway": "home",
+       "winner": false,
+       "score": "91",
+       "team": {
+        "id": "27",
+        "abbreviation": "WSH"
+       }
+      },
+      {
+       "homeAway": "away",
+       "winner": true,
+       "score": "116",
+       "team": {
+        "id": "19",
+        "abbreviation": "ORL"
+       }
+      }
+     ]
+    },
+    {
+     "id": "401910881",
+     "date": "2027-04-03T23:00:00Z",
+     "status": "pre",
+     "statusType": {
+      "state": "pre",
+      "completed": false,
+      "description": "Scheduled",
+      "detail": "Sat, April 3rd at 7:00 PM EDT",
+      "shortDetail": "4/3 - 7:00 PM EDT"
+     },
+     "competitors": [
+      {
+       "homeAway": "home",
+       "score": "0",
+       "team": {
+        "id": "19",
+        "abbreviation": "ORL"
+       }
+      },
+      {
+       "homeAway": "away",
+       "score": "0",
+       "team": {
+        "id": "27",
+        "abbreviation": "WSH"
+       }
+      }
+     ]
+    }
+   ]
+  }
  ]
 }

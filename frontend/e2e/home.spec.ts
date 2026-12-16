@@ -1,6 +1,28 @@
-import { expect, FIXTURES, test } from './fixtures'
+import { expect, FIXTURES, test, watchLayoutShift } from './fixtures'
 
 test.describe('Home', () => {
+  test('the bars the page scrolls under are frosted, not just see-through', async ({ page }) => {
+    await page.goto('/')
+    const bars = page.locator('.glass-bar').filter({ visible: true })
+    await expect(bars.first()).toBeVisible()
+    // The built CSS once kept only Safari's -webkit- blur: Chrome showed the page crisp through the bars.
+    for (const bar of await bars.all()) await expect(bar).toHaveCSS('backdrop-filter', /blur/)
+  })
+
+  test('the footer stays out of sight while a page is still loading', async ({ page }) => {
+    // Hold each page's code back, as a slow phone network does: the app's frame shows first.
+    await page.route(/\/assets\/\w+View-[\w-]+\.js$/, async (route) => {
+      await new Promise((r) => setTimeout(r, 800))
+      await route.continue()
+    })
+    const shifted = await watchLayoutShift(page)
+    await page.goto('/players')
+    await expect(page.getByRole('heading', { name: 'Players', level: 1 })).toBeVisible()
+    await page.waitForTimeout(500) // let the frame that showed the page report its shifts
+    // The footer used to sit in view on the empty page, then jump away when the page arrived.
+    expect(await shifted()).toBeLessThan(0.02)
+  })
+
   test("shows today's live games and yesterday's results", async ({ page }) => {
     await page.goto('/')
     await expect(page.getByRole('heading', { name: "Today's games" })).toBeVisible()
@@ -12,19 +34,41 @@ test.describe('Home', () => {
     await expect(page.getByText('Not affiliated with the NBA. Data and images from ESPN.')).toBeVisible()
   })
 
-  test('while the server is slow, shows the games saved on the last visit', async ({ page }) => {
-    test.slow()
+  test('the scores come straight from ESPN, asked once each', async ({ page }) => {
+    const asked: string[] = []
+    page.on('request', (request) => asked.push(request.url()))
     await page.goto('/')
     await expect(page.getByTestId('game-card').first()).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Yesterday' })).toBeVisible()
+    await page.waitForLoadState('networkidle')
 
-    // Every API request now takes 8 seconds, like a sleeping free-tier server waking up.
+    expect(asked.filter((url) => /\/api\/(scoreboard|calendar)\b/.test(url))).toEqual([])
+    // Not the ratings' game summaries: the recorded days share games (everyday.spec.ts counts them).
+    const espn = asked.filter((url) => url.startsWith('https://site.api.espn.com/') && !url.includes('/summary?'))
+    expect(espn).toHaveLength(3) // today, yesterday, the calendar: the requests index.html started, taken over
+    expect(new Set(espn).size).toBe(espn.length)
+  })
+
+  test('when ESPN cannot be reached, the scores come from the server', async ({ page }) => {
+    await page.route(/^https:\/\/site\.api\.espn\.com\//, (route) => route.abort())
+    const fromServer = page.waitForRequest(/\/api\/scoreboard\?date=/)
+    await page.goto(`/?d=${FIXTURES.finalDay}`)
+    await fromServer
+    await expect(page.getByTestId('game-card').filter({ hasText: 'MIA' })).toContainText('108')
+  })
+
+  test('while the server is slow, the scores still arrive straight away', async ({ page }) => {
+    // Every API request takes 8 seconds, like a sleeping free-tier server waking up.
     await page.route('**/api/**', async (route) => {
       await new Promise((resolve) => setTimeout(resolve, 8_000))
       await route.continue().catch(() => {}) // the page may be gone by then
     })
-    await page.reload()
-    await expect(page.getByTestId('game-card').first()).toBeVisible({ timeout: 2_000 })
-    await expect(page.getByTestId('slow-banner')).toContainText('showing what was saved', { timeout: 10_000 })
+    // A first visit: nothing saved on the device, so the scores can only have come from ESPN.
+    await page.goto(`/?d=${FIXTURES.finalDay}`)
+    const game = page.getByTestId('game-card').filter({ hasText: 'MIA' })
+    await expect(game).toBeVisible({ timeout: 2_000 })
+    await expect(game).toContainText('108')
+    await expect(game).toContainText('105')
   })
 
   test('falls back to team initials when logos cannot load', async ({ page }) => {
