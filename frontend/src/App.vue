@@ -6,6 +6,7 @@ import MobileTopBar from '@/components/layout/MobileTopBar.vue'
 import { Hourglass, WifiOff } from '@lucide/vue'
 import { computed } from 'vue'
 import { oldestSavedCopy, slowRequests } from '@/api/activity'
+import { oldPageGone } from '@/back'
 import { supportsViewTransitions } from '@/lib/motion'
 import { usePwa } from '@/pwa'
 import { useAiStore } from '@/stores/ai'
@@ -70,7 +71,8 @@ const savedAgo = computed(() => {
         <KeepAlive v-if="supportsViewTransitions" :include="KEPT" :max="KEPT.length">
           <component :is="Component" :key="route.path" />
         </KeepAlive>
-        <Transition v-else name="page" mode="out-in">
+        <!-- After a back swipe the old page fades out as the finger left it (src/back.ts). -->
+        <Transition v-else name="page" mode="out-in" @after-leave="oldPageGone">
           <KeepAlive :include="KEPT" :max="KEPT.length">
             <component :is="Component" :key="route.path" />
           </KeepAlive>

@@ -12,6 +12,9 @@ const PREFIX = `${ROOT}${BUILD}:`
 /** Bigger copies aren't worth the storage (and the time to write them). */
 const MAX_CHARS = 400_000
 
+/** Each day's game ratings: saved by the scoreboard store, read back by src/espn when the app opens. */
+export const SAVED_RATINGS = { kind: 'ratings', limit: 10 } as const
+
 export interface SavedCopy<T> {
   data: T
   /** When it was saved (ms since epoch). */

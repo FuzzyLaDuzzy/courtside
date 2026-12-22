@@ -1,7 +1,7 @@
 import { defineStore } from 'pinia'
 import { ref } from 'vue'
 import { api } from '@/api'
-import { readSaved, writeSaved } from '@/lib/savedData'
+import { readSaved, SAVED_RATINGS, writeSaved } from '@/lib/savedData'
 import { createEntryCache } from './entryCache'
 
 export type { Entry as DayEntry, LoadStatus } from './entryCache'
@@ -9,7 +9,7 @@ export type { Entry as DayEntry, LoadStatus } from './entryCache'
 export const useScoreboardStore = defineStore('scoreboard', () => {
   const days = createEntryCache((date, { fresh }) => api.scoreboard(date, { fresh }), { kind: 'scoreboard', limit: 10 })
   // How exciting each game of a day is (badges on Scores), loaded after the scores themselves.
-  const ratings = createEntryCache((date, { fresh }) => api.ratings(date, { fresh }), { kind: 'ratings', limit: 10 })
+  const ratings = createEntryCache((date, { fresh }) => api.ratings(date, { fresh }), SAVED_RATINGS)
   const gameDays = ref<ReadonlySet<string> | null>(null)
   let calendar: Promise<void> | null = null
 

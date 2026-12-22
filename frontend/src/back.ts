@@ -1,7 +1,7 @@
 import { onBeforeUnmount, type Ref, watch } from 'vue'
 import type { Router } from 'vue-router'
 import { type BackStep, backStep } from '@/lib/back'
-import { prefersReducedMotion } from '@/lib/motion'
+import { prefersReducedMotion, supportsViewTransitions } from '@/lib/motion'
 
 /**
  * "Back" across the app: the back arrow on detail pages, and Android's back button and back
@@ -95,7 +95,7 @@ export function startSwipe(edge: 'left' | 'right'): void {
   direction = edge === 'right' ? -1 : 1
   // Shrink around the middle of what's on screen, wherever the page is scrolled.
   main.style.transformOrigin = `50% ${Math.round(window.scrollY + window.innerHeight / 2)}px`
-  main.classList.remove('is-settling')
+  main.classList.remove('is-settling', 'is-leaving')
   main.classList.add('is-swiping')
 }
 
@@ -119,7 +119,34 @@ export function settleSwipe(): void {
   settleTimer = setTimeout(endSwipe, 260)
 }
 
-/** Back went to another page: drop the effect (the page transition takes over from here). */
+/** Longer than the old page takes to fade out (App.vue): the effect never outlives it. */
+const LEAVE_AT_MOST_MS = 600
+
+/**
+ * Let go and back went somewhere. `captured`: a View Transition already has its picture of the
+ * shrunken page, so the effect can go. On touch screens the page itself is still there, fading out
+ * (App.vue): it stays as the finger left it until it's gone, or it would jump to full size first.
+ * `samePage`: only the day on Scores changed, so there's nothing to fade; it springs back.
+ */
+export function landSwipe({ samePage, captured }: { samePage: boolean; captured: boolean }): void {
+  if (!swiping) return
+  if (samePage) return settleSwipe()
+  if (captured) return endSwipe()
+  cancelAnimationFrame(swipeFrame)
+  clearTimeout(settleTimer)
+  page()?.classList.add('is-leaving')
+  settleTimer = setTimeout(endSwipe, LEAVE_AT_MOST_MS)
+}
+
+/**
+ * A page has finished fading out (App.vue, on every page change). Only a page that left by a swipe
+ * needs anything: a new swipe started while a tapped page was fading keeps going.
+ */
+export function oldPageGone(): void {
+  if (page()?.classList.contains('is-leaving')) endSwipe()
+}
+
+/** The shrunken page is out of sight: the next one starts whole. */
 export function endSwipe(): void {
   cancelAnimationFrame(swipeFrame)
   clearTimeout(settleTimer)
@@ -127,7 +154,7 @@ export function endSwipe(): void {
   swiping = false
   const main = page()
   if (!main) return
-  main.classList.remove('is-swiping', 'is-settling')
+  main.classList.remove('is-swiping', 'is-settling', 'is-leaving')
   main.style.transform = ''
   main.style.transformOrigin = ''
 }
@@ -173,8 +200,8 @@ export function installBackHandler(router: Router): void {
 
   const sync = nativeBackSync(router)
   layersChanged.add(sync)
-  router.afterEach(() => {
-    endSwipe()
+  router.afterEach((to, from, failure) => {
+    landSwipe({ samePage: Boolean(failure) || to.path === from.path, captured: supportsViewTransitions })
     sync()
   })
   void router.isReady().then(sync)

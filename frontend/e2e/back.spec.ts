@@ -65,3 +65,45 @@ test.describe('Back (Android button and gesture)', () => {
     await expect(page).toHaveURL(/\/$/)
   })
 })
+
+test('letting go of a back swipe never snaps the page back to full size (touch screens)', async ({ page, isPhone }) => {
+  test.skip(!isPhone, 'the gesture is a phone one')
+  await page.goto('/')
+  await expect(page.getByTestId('game-card').first()).toBeVisible()
+  await page.getByRole('navigation', { name: 'Main' }).filter({ visible: true }).getByRole('link', { name: 'Standings' }).click()
+  await expect(page.getByTestId('standings-east')).toBeVisible()
+  await page.waitForTimeout(500) // the page has finished sliding in
+
+  // What the Android app sends during the gesture, then every frame until the next page is in.
+  const frames = await page.evaluate(async () => {
+    const app = window as unknown as { courtsideBackStart(edge: string): void; courtsideBackProgress(p: number): void; courtsideBack(): boolean }
+    const main = document.getElementById('main')!
+    const frame = () => new Promise(requestAnimationFrame)
+    app.courtsideBackStart('left')
+    for (const progress of [0.3, 0.6, 0.9]) {
+      app.courtsideBackProgress(progress)
+      await frame()
+      await frame()
+    }
+    const look = () => ({
+      title: main.querySelector('h1')?.textContent?.trim() ?? '',
+      width: main.getBoundingClientRect().width / document.documentElement.clientWidth,
+      seen: Number(getComputedStyle(main).opacity) * Number(main.firstElementChild ? getComputedStyle(main.firstElementChild).opacity : 0),
+    })
+    const seen = [look()]
+    app.courtsideBack()
+    for (const until = performance.now() + 900; performance.now() < until; ) {
+      await frame()
+      seen.push(look())
+    }
+    return seen
+  })
+
+  expect(frames[0]!.width).toBeLessThan(0.93) // the finger is still down: shrunk
+  const leaving = frames.filter((f) => f.title === 'Standings' && f.seen > 0.02)
+  expect(leaving.length).toBeGreaterThan(3)
+  expect(Math.max(...leaving.map((f) => f.width))).toBeLessThan(0.93) // it fades out as it was
+  expect(frames.at(-1)).toMatchObject({ width: 1, seen: 1 }) // and the next page is whole
+  await expect(page).toHaveURL(/\/$/)
+})
+

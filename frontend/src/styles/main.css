@@ -344,6 +344,12 @@
   transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
+/* Let go on a touch screen: the page fades out, frame and all, as the finger left it. */
+#main.is-leaving {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
 /* A team logo or player photo flying into the page it opens, and back (lib/morph.ts). */
 ::view-transition-old(morph),
 ::view-transition-new(morph) {

@@ -22,7 +22,7 @@ import type {
   TeamSeason,
 } from '@/api/types'
 import { leagueToday } from '@/lib/dates'
-import { readSaved, writeSaved } from '@/lib/savedData'
+import { readSaved, SAVED_RATINGS, writeSaved } from '@/lib/savedData'
 import { currentSeason, seasonLabel } from '@/lib/sim'
 import { mapGamelog, mapOverview } from './athletes'
 import { mapGameDetail } from './boxscore'
@@ -76,6 +76,22 @@ const LIVE_RATING_MS = 2 * 60_000
 /** Each game's rating, kept while the app runs: for good once the game is over, as it can't change. */
 const rated = new Map<string, { rating: GameRating | null; final: boolean; at: number }>()
 
+/** Days whose saved ratings have been read back since the app opened. */
+const readBack = new Set<string>()
+
+/**
+ * Start a day from the ratings saved on an earlier visit: a finished game's can't change, and
+ * working it out again takes its whole summary (~50 KB, for each of last night's games). A game
+ * saved without a score is asked for again.
+ */
+function startFromSaved(date: string): void {
+  if (readBack.has(date)) return
+  readBack.add(date)
+  for (const rating of readSaved<DayRatings>(SAVED_RATINGS.kind, date)?.data.games ?? []) {
+    if (rating.final && rating.score !== null && !rated.has(rating.gameId)) rated.set(rating.gameId, { rating, final: true, at: 0 })
+  }
+}
+
 /**
  * How exciting each started game of a day is, from each game's play-by-play (service.ratings). A
  * game whose summary fails is left out, or keeps its last rating, as the server's cache would.
@@ -85,6 +101,7 @@ async function ratings(date: string, options?: RequestOptions): Promise<DayRatin
   const board = await (kept !== undefined && Date.now() - kept.at < BOARD_REUSE_MS
     ? kept.board.catch(() => scoreboard(date, options)) // Scores' request failed (or was cancelled): try once more
     : scoreboard(date, options))
+  startFromSaved(date)
   const started = board.games.filter((g) => g.status.state === 'in' || g.status.state === 'post')
   const now = Date.now()
   const due = started.filter((g) => {

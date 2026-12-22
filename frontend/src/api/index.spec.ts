@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import { readSaved } from '@/lib/savedData'
+import { readSaved, SAVED_RATINGS, writeSaved } from '@/lib/savedData'
 import { closeDeep, espnFixture, monthOf } from '@/test/espn'
 import backtestGolden from '@/espn/golden/backtest.json'
 import calendarGolden from '@/espn/golden/calendar.json'
@@ -471,6 +471,36 @@ describe('ratings', () => {
     const day = await fresh.ratings('20261127')
     expect(day.games).toHaveLength(1)
     expect(asked(calls, summary('401909326'))).toBe(1)
+  })
+
+  describe('kept from the last visit', () => {
+    beforeEach(() => localStorage.clear())
+    /** Close the app and open it again: only what's saved on the device is left. */
+    const reopened = async (date: string, ratings: unknown) => {
+      writeSaved(SAVED_RATINGS.kind, date, ratings, SAVED_RATINGS.limit)
+      return freshApi()
+    }
+
+    it("doesn't download a finished game again after the app is closed and opened", async () => {
+      const calls = stubFetch({ espn: espnAt(FINAL_DAY) })
+      const first = await (await freshApi()).ratings('20261127')
+      const again = await (await reopened('20261127', first)).ratings('20261127')
+      expect(again).toEqual(first)
+      expect(asked(calls, summary('401909326'))).toBe(1)
+    })
+
+    it('still asks for a live game, and for a finished one saved without a score', async () => {
+      const calls = stubFetch({ espn: espnAt(LIVE_DAY) })
+      const live = await (await freshApi()).ratings('20261128')
+      await (await reopened('20261128', live)).ratings('20261128')
+      expect(asked(calls, summary('401909326'))).toBe(2)
+
+      const over = stubFetch({ espn: espnAt(FINAL_DAY) })
+      const unscored = { date: '20261127', games: [{ ...live.games[0]!, final: true, score: null, label: null }] }
+      const day = await (await reopened('20261127', unscored)).ratings('20261127')
+      expect(day.games[0]!.label).toBe('Instant classic')
+      expect(asked(over, summary('401909326'))).toBe(1)
+    })
   })
 
   it('downloads a live game again after two minutes, not before', async () => {
