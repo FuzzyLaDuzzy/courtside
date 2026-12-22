@@ -1,0 +1,7 @@
+.gradle
+build
+bin
+out
+src/test
+contract
+*.md

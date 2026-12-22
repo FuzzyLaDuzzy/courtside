@@ -10,6 +10,7 @@ frontend/playwright-report
 frontend/test-results
 frontend/.env*
 backend/tests
+backend-java
 docs
 .git
 *.apk

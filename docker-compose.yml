@@ -15,3 +15,29 @@ services:
     depends_on:
       api:
         condition: service_healthy
+
+  # The same app on the Java backend, next to the Python one: docker compose --profile java up
+  # (or only this one: docker compose up web-java)
+  api-java:
+    profiles: [java]
+    build: ./backend-java
+    restart: unless-stopped
+    environment:
+      COURTSIDE_CORS_ORIGINS: '["http://localhost:${COURTSIDE_JAVA_PORT:-8081}"]'
+    networks:
+      java:
+        aliases: [api] # the web image sends /api to http://api:8000
+
+  web-java:
+    profiles: [java]
+    build: ./frontend
+    restart: unless-stopped
+    ports:
+      - "${COURTSIDE_JAVA_PORT:-8081}:80"
+    depends_on:
+      api-java:
+        condition: service_healthy
+    networks: [java]
+
+networks:
+  java:
