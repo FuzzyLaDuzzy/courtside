@@ -9,8 +9,7 @@ import app.courtside.model.GameSummary;
 import app.courtside.model.GameTeam.Side;
 import app.courtside.model.Run;
 import app.courtside.provider.espn.WinProbabilityMapper.Chance;
-import java.math.BigDecimal;
-import java.math.RoundingMode;
+import app.courtside.support.Rounding;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -219,9 +218,9 @@ record GameFlow(@Nullable GameRating rating, List<Run> runs) {
         if (leadChanges >= 10) {
             tags.add(leadChanges + " lead changes");
         }
-        double rounded = round(Math.min(10, score), 1);
+        double rounded = Rounding.round(Math.min(10, score), 1);
         return new GameRating(
-                game.id(), true, rounded, label(rounded, margin), tags, leadChanges, round(winnerLowest, 3), false, null);
+                game.id(), true, rounded, label(rounded, margin), tags, leadChanges, Rounding.round(winnerLowest, 3), false, null);
     }
 
     private static double swing(List<Chance> chances) {
@@ -272,10 +271,5 @@ record GameFlow(@Nullable GameRating rating, List<Run> runs) {
 
     private static int score(GameSummary game, Side side) {
         return Objects.requireNonNullElse((side == Side.HOME ? game.home() : game.away()).score(), 0);
-    }
-
-    /** Python's round(): halves of the exact binary value go to the even digit. */
-    private static double round(double value, int digits) {
-        return new BigDecimal(value).setScale(digits, RoundingMode.HALF_EVEN).doubleValue();
     }
 }

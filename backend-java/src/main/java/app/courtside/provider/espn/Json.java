@@ -11,6 +11,10 @@ import java.util.regex.Pattern;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.JsonNodeFactory;
+import tools.jackson.databind.node.MissingNode;
+import tools.jackson.databind.node.ObjectNode;
+import tools.jackson.databind.node.StringNode;
 
 /**
  * Reads ESPN's loosely typed JSON. A field that's missing or odd becomes null instead of an error, so a
@@ -114,6 +118,26 @@ final class Json {
     /** The objects of a list, without the nulls and strings ESPN sometimes mixes in. */
     static Stream<JsonNode> objects(JsonNode list) {
         return list.isArray() ? list.valueStream().filter(JsonNode::isObject) : Stream.empty();
+    }
+
+    /** ESPN's parallel lists of names and values as one object, so the order of the columns never matters. */
+    static JsonNode row(JsonNode names, JsonNode values) {
+        ObjectNode row = JsonNodeFactory.instance.objectNode();
+        for (int i = 0; i < Math.min(names.size(), values.size()); i++) {
+            row.set(orEmpty(text(names.path(i))), values.path(i));
+        }
+        return row;
+    }
+
+    /** The two halves of "39-90"; missing nodes when it isn't a pair. */
+    record Pair(JsonNode made, JsonNode attempted) {}
+
+    static Pair pair(JsonNode node) {
+        String text = orEmpty(text(node));
+        int dash = text.indexOf('-');
+        return dash < 0
+                ? new Pair(MissingNode.getInstance(), MissingNode.getInstance())
+                : new Pair(StringNode.valueOf(text.substring(0, dash)), StringNode.valueOf(text.substring(dash + 1)));
     }
 
     /** String.strip() leaves no-break spaces alone. */

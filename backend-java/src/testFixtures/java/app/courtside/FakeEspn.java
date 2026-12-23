@@ -4,12 +4,17 @@ import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.any;
 import static com.github.tomakehurst.wiremock.client.WireMock.equalTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.matching;
+import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
+import static com.github.tomakehurst.wiremock.client.WireMock.urlPathMatching;
 
 import app.courtside.service.LeagueDay;
 import com.github.tomakehurst.wiremock.WireMockServer;
+import com.github.tomakehurst.wiremock.client.MappingBuilder;
 import com.github.tomakehurst.wiremock.client.ResponseDefinitionBuilder;
 import com.github.tomakehurst.wiremock.core.WireMockConfiguration;
+import com.github.tomakehurst.wiremock.matching.StringValuePattern;
 import com.github.tomakehurst.wiremock.matching.UrlPathPattern;
 import java.io.IOException;
 import java.nio.file.Files;
@@ -36,6 +41,11 @@ public final class FakeEspn {
     public static final String GAME_THAT_FAILS = "900000002";
 
     private static final String SITE = "/apis/site/v2/sports/basketball/nba";
+    private static final String LEADERS = "/apis/site/v3/sports/basketball/nba/leaders";
+    private static final String WEB = "/apis";
+    private static final String CORE = "/v2/sports/basketball/leagues/nba";
+    private static final String ATHLETE = WEB + "/common/v3/sports/basketball/nba/athletes/3934672";
+    private static final String PLAYER_STATS = WEB + "/common/v3/sports/basketball/nba/statistics/byathlete";
 
     private final WireMockServer server;
 
@@ -51,6 +61,14 @@ public final class FakeEspn {
         return server.baseUrl() + SITE;
     }
 
+    public String webBase() {
+        return server.baseUrl() + WEB;
+    }
+
+    public String coreBase() {
+        return server.baseUrl() + CORE;
+    }
+
     /** Start, or go back to the recorded answers after a test stubbed its own. */
     public FakeEspn start() {
         if (!server.isRunning()) {
@@ -59,12 +77,18 @@ public final class FakeEspn {
         server.resetAll();
         scoreboards();
         summaries();
+        teams();
+        players();
         return this;
     }
 
-    /** Make one site endpoint ("/scoreboard") answer in some other way. */
+    /** Make every address that ends like this ("/scoreboard") answer in some other way. */
     public void answer(String path, ResponseDefinitionBuilder response) {
-        server.stubFor(any(site(path)).atPriority(1).willReturn(response));
+        server.stubFor(any(urlPathMatching(".*" + path)).atPriority(1).willReturn(response));
+    }
+
+    public void answerPlayoffSchedule(String teamId, ResponseDefinitionBuilder response) {
+        server.stubFor(playoffs(site("/teams/" + teamId + "/schedule")).atPriority(1).willReturn(response));
     }
 
     /** Today's slate has a live game; any other day shows finished games. */
@@ -93,6 +117,45 @@ public final class FakeEspn {
 
     private void summary(String gameId, String fixture) {
         server.stubFor(get(site("/summary")).withQueryParam("event", equalTo(gameId)).willReturn(recorded(fixture)));
+    }
+
+    /** The Knicks are the one recorded team. */
+    private void teams() {
+        server.stubFor(get(site("/teams")).willReturn(recorded("teams")));
+        server.stubFor(get(site("/teams/18")).willReturn(recorded("team")));
+        server.stubFor(get(site("/teams/18/roster")).willReturn(recorded("team_roster")));
+        server.stubFor(get(site("/teams/18/schedule")).willReturn(recorded("team_schedule")));
+        server.stubFor(playoffs(site("/teams/18/schedule")).atPriority(4).willReturn(okJson("{\"events\": []}")));
+        server.stubFor(get(urlPathEqualTo(CORE + "/seasons/2026/types/2/teams/18/record"))
+                .willReturn(recorded("team_record_2026")));
+        server.stubFor(get(urlPathEqualTo(WEB + "/v2/sports/basketball/nba/standings")).willReturn(recorded("standings")));
+    }
+
+    /** Jalen Brunson is the one recorded player; everyone's averages are for this season and 2026. */
+    private void players() {
+        server.stubFor(get(urlPathEqualTo(ATHLETE)).willReturn(recorded("athlete")));
+        server.stubFor(get(urlPathEqualTo(ATHLETE + "/overview")).willReturn(recorded("athlete_overview")));
+        server.stubFor(get(urlPathEqualTo(ATHLETE + "/gamelog")).willReturn(recorded("athlete_gamelog")));
+        server.stubFor(get(urlPathEqualTo(ATHLETE + "/stats")).willReturn(recorded("athlete_stats")));
+        server.stubFor(playoffs(urlPathEqualTo(ATHLETE + "/stats"))
+                .atPriority(4)
+                .willReturn(recorded("athlete_stats_playoffs")));
+        server.stubFor(get(urlPathEqualTo(PLAYER_STATS)).willReturn(recorded("player_stats")));
+        playerStats(matching(".*"), okJson("{\"athletes\": [], \"categories\": []}"), 4);
+        playerStats(equalTo("2026"), recorded("player_stats_2026"), 3);
+        server.stubFor(get(urlPathEqualTo(WEB + "/common/v3/search")).willReturn(recorded("search_players")));
+        server.stubFor(get(urlPathEqualTo(LEADERS)).willReturn(recorded("leaders")));
+    }
+
+    private void playerStats(StringValuePattern season, ResponseDefinitionBuilder response, int priority) {
+        server.stubFor(get(urlPathEqualTo(PLAYER_STATS))
+                .atPriority(priority)
+                .withQueryParam("season", season)
+                .willReturn(response));
+    }
+
+    private static MappingBuilder playoffs(UrlPathPattern address) {
+        return get(address).withQueryParam("seasontype", equalTo("3"));
     }
 
     private static UrlPathPattern site(String path) {

@@ -19,24 +19,19 @@ import app.courtside.model.GameSummary;
 import app.courtside.model.Leader;
 import app.courtside.model.SeasonSeries;
 import app.courtside.model.SeasonSeries.Meeting;
-import app.courtside.model.StatLine;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.Objects;
-import java.util.Set;
 import java.util.function.Function;
 import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.node.JsonNodeFactory;
 import tools.jackson.databind.node.MissingNode;
+import tools.jackson.databind.node.ObjectNode;
 
 /** One game's page, from ESPN's {@code /summary?event={id}}. */
 final class SummaryMapper {
-
-    private static final Set<String> NO_POSITION = Set.of("NA", "N/A", "-", "--", "UN");
 
     private SummaryMapper() {}
 
@@ -88,7 +83,7 @@ final class SummaryMapper {
         if (team.isMissingNode() && group.isMissingNode()) {
             return null;
         }
-        Map<String, JsonNode> totals = totals(team.path("statistics"));
+        ObjectNode totals = totals(team.path("statistics"));
         JsonNode table = group.path("statistics").path(0);
         JsonNode keys = table.path("keys");
         return new TeamBox(
@@ -106,46 +101,45 @@ final class SummaryMapper {
                 .orElse(MissingNode.getInstance());
     }
 
-    private static Map<String, JsonNode> totals(JsonNode statistics) {
-        var totals = new HashMap<String, JsonNode>();
-        objects(statistics).forEach(stat -> totals.put(text(stat.path("name")), stat.path("displayValue")));
+    private static ObjectNode totals(JsonNode statistics) {
+        ObjectNode totals = JsonNodeFactory.instance.objectNode();
+        objects(statistics).forEach(stat -> totals.set(orEmpty(text(stat.path("name"))), stat.path("displayValue")));
         return totals;
     }
 
-    private static @Nullable TeamGameStats gameStats(Map<String, JsonNode> totals) {
-        if (!totals.containsKey(StatLines.FIELD_GOALS)) {
+    private static @Nullable TeamGameStats gameStats(ObjectNode totals) {
+        if (!totals.has(StatLines.FIELD_GOALS)) {
             return null;
         }
         // The total includes the team's own turnovers (a shot clock violation), not just its players'.
-        if (StatLines.stat(totals, "totalTurnovers") != null) {
-            totals.put("turnovers", totals.get("totalTurnovers"));
+        if (whole(totals.path("totalTurnovers")) != null) {
+            totals.set("turnovers", totals.path("totalTurnovers"));
         }
         return new TeamGameStats(
                 StatLines.of(totals),
-                StatLines.stat(totals, "pointsInPaint"),
-                StatLines.stat(totals, "fastBreakPoints"),
-                StatLines.stat(totals, "turnoverPoints"),
-                StatLines.stat(totals, "largestLead"));
+                whole(totals.path("pointsInPaint")),
+                whole(totals.path("fastBreakPoints")),
+                whole(totals.path("turnoverPoints")),
+                whole(totals.path("largestLead")));
     }
 
     /** Before tip-off the same list holds season averages instead. */
-    private static @Nullable TeamSeasonStats seasonStats(Map<String, JsonNode> totals) {
-        if (totals.containsKey(StatLines.FIELD_GOALS) || !totals.containsKey("avgPoints")) {
+    private static @Nullable TeamSeasonStats seasonStats(ObjectNode totals) {
+        if (totals.has(StatLines.FIELD_GOALS) || !totals.has("avgPoints")) {
             return null;
         }
-        Function<String, JsonNode> stat = name -> totals.getOrDefault(name, MissingNode.getInstance());
         return new TeamSeasonStats(
-                decimal(stat.apply("avgPoints")),
-                decimal(stat.apply("avgPointsAgainst")),
-                decimal(stat.apply("fieldGoalPct")),
-                decimal(stat.apply("threePointFieldGoalPct")),
-                decimal(stat.apply("avgRebounds")),
-                decimal(stat.apply("avgAssists")),
-                decimal(stat.apply("avgSteals")),
-                decimal(stat.apply("avgBlocks")),
-                decimal(stat.apply("avgTotalTurnovers")),
-                text(stat.apply("streak")),
-                text(stat.apply("Last Ten Games")));
+                decimal(totals.path("avgPoints")),
+                decimal(totals.path("avgPointsAgainst")),
+                decimal(totals.path("fieldGoalPct")),
+                decimal(totals.path("threePointFieldGoalPct")),
+                decimal(totals.path("avgRebounds")),
+                decimal(totals.path("avgAssists")),
+                decimal(totals.path("avgSteals")),
+                decimal(totals.path("avgBlocks")),
+                decimal(totals.path("avgTotalTurnovers")),
+                text(totals.path("streak")),
+                text(totals.path("Last Ten Games")));
     }
 
     private static @Nullable BoxPlayer player(JsonNode row, JsonNode keys) {
@@ -161,18 +155,13 @@ final class SummaryMapper {
                 orEmpty(text(athlete, "displayName", "shortName")),
                 orEmpty(text(athlete, "shortName", "displayName")),
                 text(athlete.path("jersey")),
-                position(athlete.path("position")),
+                PlayerMapper.position(athlete),
                 Images.headshot(athlete),
                 isTrue(row.path("starter")),
                 didNotPlay,
                 didNotPlay ? text(row.path("reason")) : null, // ESPN fills it in for everyone
                 isTrue(row.path("ejected")),
                 didNotPlay ? null : StatLines.of(keys, values));
-    }
-
-    private static @Nullable String position(JsonNode position) {
-        String abbreviation = text(position.isObject() ? position.path("abbreviation") : position);
-        return abbreviation == null || NO_POSITION.contains(abbreviation.toUpperCase(Locale.ROOT)) ? null : abbreviation;
     }
 
     // --------------------------------------------------- leaders and injuries
@@ -196,16 +185,10 @@ final class SummaryMapper {
     private static @Nullable InjuredPlayer injury(JsonNode injury) {
         JsonNode athlete = injury.path("athlete");
         String id = text(athlete.path("id"));
-        String status = text(injury.path("status"));
-        if (id == null || status == null) {
-            return null;
-        }
-        String type = text(injury.path("details").path("type"));
-        String detail = type != null ? type : text(injury.path("type"));
-        return new InjuredPlayer(
-                id,
-                orEmpty(text(athlete, "shortName", "displayName")),
-                detail == null ? status : "%s (%s)".formatted(status, detail));
+        String label = PlayerMapper.injury(injury);
+        return id == null || label == null
+                ? null
+                : new InjuredPlayer(id, orEmpty(text(athlete, "shortName", "displayName")), label);
     }
 
     // --------------------------------------------------------- season series

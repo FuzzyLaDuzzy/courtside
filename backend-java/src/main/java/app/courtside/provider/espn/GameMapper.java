@@ -38,13 +38,16 @@ final class GameMapper {
             "reboundsPerGame", "RPG",
             "assistsPerGame", "APG");
 
+    static final Comparator<GameSummary> BY_DATE =
+            Comparator.comparing(GameSummary::date, Comparator.nullsLast(Comparator.naturalOrder()));
+
     private GameMapper() {}
 
     static Scoreboard scoreboard(JsonNode raw, LocalDate day) {
         List<GameSummary> games = objects(raw.path("events"))
                 .map(GameMapper::game)
                 .filter(Objects::nonNull)
-                .sorted(Comparator.comparing(GameSummary::date, Comparator.nullsLast(Comparator.naturalOrder())))
+                .sorted(BY_DATE)
                 .toList();
         return new Scoreboard(day.format(DateTimeFormatter.BASIC_ISO_DATE), games);
     }

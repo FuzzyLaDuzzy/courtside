@@ -23,11 +23,19 @@ public record CourtsideProperties(
         corsOrigins = corsOrigins.stream().map(origin -> origin.replaceAll("[\\[\\]\"\\s]", "")).toList();
     }
 
-    public record Espn(String siteBase) {}
+    public record Espn(String siteBase, String webBase, String coreBase) {}
 
     public record Ttl(
             @DurationUnit(ChronoUnit.SECONDS) Duration live,
             @DurationUnit(ChronoUnit.SECONDS) Duration upcoming,
             @Name("final") @DurationUnit(ChronoUnit.SECONDS) Duration finished,
-            @DurationUnit(ChronoUnit.SECONDS) Duration calendar) {}
+            @DurationUnit(ChronoUnit.SECONDS) Duration standings,
+            @DurationUnit(ChronoUnit.SECONDS) Duration season,
+            @DurationUnit(ChronoUnit.SECONDS) Duration roster,
+            @DurationUnit(ChronoUnit.SECONDS) Duration schedule,
+            @DurationUnit(ChronoUnit.SECONDS) Duration gamelog,
+            @DurationUnit(ChronoUnit.SECONDS) Duration search,
+            @DurationUnit(ChronoUnit.SECONDS) Duration calendar,
+            @DurationUnit(ChronoUnit.SECONDS) Duration teams,
+            @DurationUnit(ChronoUnit.SECONDS) Duration history) {}
 }

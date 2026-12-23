@@ -49,9 +49,49 @@ REQUESTS = [
     ("GET", "/api/scoreboard?date=20260231"),
     ("GET", "/api/ratings?date=yesterday"),
     ("GET", "/api/scoreboard?date=bad&date=20261127"),  # the last one counts
+    ("GET", "/api/teams"),
+    ("GET", "/api/teams/18"),
+    ("GET", "/api/teams/18/schedule"),
+    ("GET", "/api/teams/18/calendar.ics"),
+    ("GET", "/api/teams/18/seasons/2027"),
+    ("GET", "/api/teams/18/seasons/2026"),
+    ("GET", "/api/teams/20/seasons/2026"),  # not the recorded team: no record
+    ("GET", "/api/teams/18/seasons/2016"),  # a season without players
+    ("GET", "/api/teams/18/seasons/2099"),  # hasn't started: 404
+    ("GET", "/api/teams/18/seasons/1990"),
+    ("GET", "/api/teams/18/seasons/2101"),
+    ("GET", "/api/teams/18/seasons/last"),
+    ("GET", "/api/teams/99"),
+    ("GET", "/api/teams/99/schedule"),
+    ("GET", "/api/teams/99/calendar.ics"),
+    ("GET", "/api/teams/99/seasons/2026"),
+    ("GET", "/api/teams/knicks"),
+    ("GET", "/api/teams/knicks/seasons/1990"),  # two problems at once
+    ("GET", "/api/standings"),
+    ("GET", "/api/leaders"),
+    ("GET", "/api/players/3934672"),
+    ("GET", "/api/players/3934672/seasons"),
+    ("GET", "/api/players/1"),
+    ("GET", "/api/players/1/seasons"),  # unknown, but an empty career
+    ("GET", "/api/players/brunson"),
+    ("GET", "/api/search?q=le"),
+    ("GET", "/api/search?q=%20%20LE%20%20Bron%20"),
+    ("GET", "/api/search?q=le%C2%A0bron"),  # a no-break space
+    ("GET", "/api/search?q=%C4%B0lyasova"),  # a capital that is two characters in lower case
+    ("GET", "/api/search?q=a%26limit%3D999%2B%7Bx%7D"),
+    ("GET", "/api/search"),
+    ("GET", "/api/search?q="),
+    ("GET", "/api/search?q=a"),
+    ("GET", "/api/search?q=%F0%9F%8F%80"),  # one character, two in UTF-16
+    ("GET", "/api/search?q=" + "x" * 51),
+    ("GET", "/api/search?q=%20%20%20"),
+    ("GET", "/api/search?q=%20a%20"),
     ("GET", "/api/nope"),
     ("POST", "/api/health"),
 ]
+
+# As a proxy would ask: the calendar feed's links use this address.
+ASKED_AT = {"Host": "courtside.test:8080", "X-Forwarded-Proto": "https", "X-Forwarded-Host": "elsewhere.test"}
 
 HEADERS = ("X-Cache", "Cache-Control", "Content-Type", "Allow", "Retry-After")
 
@@ -63,6 +103,8 @@ def main() -> int:
     espn, python, java = free_ports(3)
     settings = os.environ | {
         "COURTSIDE_ESPN_SITE_BASE": f"http://127.0.0.1:{espn}/apis/site/v2/sports/basketball/nba",
+        "COURTSIDE_ESPN_WEB_BASE": f"http://127.0.0.1:{espn}/apis",
+        "COURTSIDE_ESPN_CORE_BASE": f"http://127.0.0.1:{espn}/v2/sports/basketball/leagues/nba",
         "SERVER_PORT": str(java),
     }
     jdk = Path(os.environ["JAVA_HOME"]) / "bin" / "java" if "JAVA_HOME" in os.environ else "java"
@@ -92,8 +134,8 @@ def main() -> int:
                 failed += report(title, differences(expected, actual))
         schemas = [ask(port, "GET", "/openapi.json")["body"] for port in (python, java)]
         for method, path in operations(schemas[1]):
-            if path == "/api/health":
-                continue  # FastAPI only documents it as an object
+            if path == "/api/health" or path.endswith(".ics"):
+                continue  # FastAPI documents the first as just an object, and the second as nothing
             shapes = [operation_shape(schema, method, path) for schema in schemas]
             failed += report(f"schema of {method.upper()} {path}", differences(*shapes))
     print(f"\n{failed} difference(s)" if failed else "\nNo differences")
@@ -185,7 +227,7 @@ def shape(node: dict[str, Any], schema: dict[str, Any]) -> Any:
 
 
 def ask(port: int, method: str, path: str) -> dict[str, Any]:
-    request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", method=method)
+    request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", method=method, headers=ASKED_AT)
     try:
         response = urllib.request.urlopen(request, timeout=30)
     except urllib.error.HTTPError as error:
@@ -193,7 +235,12 @@ def ask(port: int, method: str, path: str) -> dict[str, Any]:
     with response:
         text = response.read().decode()
         headers = {name: response.headers.get(name) for name in HEADERS}
-        return {"status": response.status, **headers, "body": json.loads(text) if text else None}
+        headers["Content-Type"] = (headers["Content-Type"] or "").replace(" ", "").lower()
+        if headers["Content-Type"].startswith("text/calendar"):  # stamped with the time of the answer
+            body: Any = [line for line in text.split("\r\n") if not line.startswith("DTSTAMP:")]
+        else:
+            body = json.loads(text) if text else None
+        return {"status": response.status, **headers, "body": body}
 
 
 def free_ports(count: int) -> list[int]:
