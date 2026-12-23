@@ -26,6 +26,17 @@ courtside:
     sim: 3600 # needs the whole schedule: about 20 MB from ESPN
   stale-grace: 86400 # how long an expired entry may still be served while ESPN is failing
   cache-max-entries: 2048
+  # Game stories and questions. Off until there's a provider: gemini or groq (they need an api-key), openrouter,
+  # ollama, custom (any OpenAI-compatible base-url), or fake (canned text, for tests and demos).
+  ai:
+    timeout: 30 # seconds
+    # Calls to the model: a minute for each visitor, and a day for the whole server (one visitor: at most a fifth).
+    ask-per-minute: 6
+    ask-per-day: 200
+    story-per-minute: 10
+    story-per-day: 500
+  # client-ip-header: the header in which the proxy in front puts the visitor's address, for those limits. It has
+  # to be one that visitors can't set themselves.
 
 spring:
   application.name: courtside
