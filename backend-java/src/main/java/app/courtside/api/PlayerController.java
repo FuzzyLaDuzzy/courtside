@@ -8,6 +8,7 @@ import app.courtside.model.PlayerSeasons;
 import app.courtside.model.SearchResults;
 import app.courtside.service.PlayerService;
 import io.swagger.v3.oas.annotations.Operation;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import java.util.Locale;
 import org.hibernate.validator.constraints.CodePointLength;
@@ -52,7 +53,8 @@ class PlayerController {
 
     @GetMapping("/search")
     @Operation(summary = "Players by the start of their name")
-    ResponseEntity<SearchResults> search(@RequestParam @CodePointLength(min = 2, max = 50) String q) {
+    ResponseEntity<SearchResults> search(
+            @RequestParam(required = false) @NotNull @CodePointLength(min = 2, max = 50) String q) {
         // (?U): any Unicode space, a no-break one too
         String query = q.replaceAll("(?U)\\s+", " ").strip();
         if (query.codePointCount(0, query.length()) < 2) {

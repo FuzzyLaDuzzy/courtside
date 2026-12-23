@@ -6,14 +6,18 @@ import static app.courtside.provider.espn.Json.text;
 
 import app.courtside.model.SimPlayer;
 import app.courtside.model.SimPlayer.Averages;
+import app.courtside.model.TeamRates;
+import app.courtside.model.TeamStats;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
+import java.util.stream.Collectors;
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.node.MissingNode;
 
@@ -43,7 +47,7 @@ final class SeasonStatsMapper {
                     Objects.requireNonNullElse(text(athlete.path("shortName")), name),
                     text(athlete.path("position").path("abbreviation")),
                     Images.headshot(athlete),
-                    averages(rows(entry.path("categories"), names)),
+                    averages(rows(objects(entry.path("categories")).toList(), names)),
                     null,
                     playedFor.size() > 1,
                     false);
@@ -74,6 +78,45 @@ final class SeasonStatsMapper {
                 average(rows, "avgTurnovers"));
     }
 
+    /** Every team's averages by team id. The categories about opponents have the same stats under the same names. */
+    static Map<String, TeamStats> teams(JsonNode raw) {
+        Map<String, JsonNode> names = namesByCategory(raw.path("categories"));
+        var teams = new HashMap<String, TeamStats>();
+        objects(raw.path("teams")).forEach(entry -> {
+            String id = text(entry.path("team").path("id"));
+            if (id != null) {
+                Map<Boolean, List<JsonNode>> categories = objects(entry.path("categories"))
+                        .collect(Collectors.partitioningBy(SeasonStatsMapper::isAboutOpponents));
+                List<JsonNode> own = rows(categories.get(false), names);
+                int games = (int) average(own, "gamesPlayed");
+                teams.put(id, new TeamStats(rates(games, own), rates(games, rows(categories.get(true), names))));
+            }
+        });
+        return teams;
+    }
+
+    private static boolean isAboutOpponents(JsonNode category) {
+        return orEmpty(text(category, "displayName", "name")).toLowerCase(Locale.ROOT).startsWith("opponent");
+    }
+
+    private static TeamRates rates(int games, List<JsonNode> rows) {
+        return new TeamRates(
+                games,
+                average(rows, "avgPoints"),
+                average(rows, "avgFieldGoalsMade"),
+                average(rows, "avgFieldGoalsAttempted"),
+                average(rows, "avgThreePointFieldGoalsMade"),
+                average(rows, "avgThreePointFieldGoalsAttempted"),
+                average(rows, "avgFreeThrowsMade"),
+                average(rows, "avgFreeThrowsAttempted"),
+                average(rows, "avgOffensiveRebounds"),
+                average(rows, "avgDefensiveRebounds"),
+                average(rows, "avgAssists"),
+                average(rows, "avgTurnovers"),
+                average(rows, "avgSteals"),
+                average(rows, "avgBlocks"));
+    }
+
     /** From the first category that has it. */
     private static double average(List<JsonNode> rows, String stat) {
         return rows.stream()
@@ -92,8 +135,8 @@ final class SeasonStatsMapper {
         return names;
     }
 
-    private static List<JsonNode> rows(JsonNode categories, Map<String, JsonNode> names) {
-        return objects(categories)
+    private static List<JsonNode> rows(List<JsonNode> categories, Map<String, JsonNode> names) {
+        return categories.stream()
                 .map(category -> Json.row(
                         names.getOrDefault(orEmpty(text(category.path("name"))), MissingNode.getInstance()),
                         category.path("values")))

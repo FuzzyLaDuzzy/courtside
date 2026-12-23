@@ -7,6 +7,7 @@ import app.courtside.config.CourtsideProperties;
 import app.courtside.model.CareerSplit;
 import app.courtside.model.GameState;
 import app.courtside.model.GameSummary;
+import app.courtside.model.LeagueDay;
 import app.courtside.model.PlayerSeasons;
 import app.courtside.model.SimPlayer;
 import app.courtside.model.Standings;
@@ -88,7 +89,7 @@ public class TeamService {
         return Cached.merge(new TeamSchedule(overview.value().team(), games.value()), List.of(overview, games));
     }
 
-    private Cached<TeamOverview> overview(String teamId) {
+    Cached<TeamOverview> overview(String teamId) {
         return cache.get("team:" + teamId, () -> new Fresh<>(provider.teamOverview(teamId), ttl.roster()));
     }
 
@@ -124,9 +125,9 @@ public class TeamService {
         List<SimPlayer> roster = onlyHere(byTeam.value().getOrDefault(teamId, List.of()), teamId, season).stream()
                 .sorted(byMinutes)
                 .toList();
-        String label = "%d-%02d".formatted(season - 1, season % 100);
         return Cached.merge(
-                new TeamSeason(season, label, team, record.value(), roster), List.of(byTeam, record, teams));
+                new TeamSeason(season, LeagueDay.label(season), team, record.value(), roster),
+                List.of(byTeam, record, teams));
     }
 
     /**

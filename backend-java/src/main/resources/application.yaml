@@ -23,6 +23,7 @@ courtside:
     calendar: 86400
     teams: 86400
     history: 604800 # finished seasons don't change
+    sim: 3600 # needs the whole schedule: about 20 MB from ESPN
   stale-grace: 86400 # how long an expired entry may still be served while ESPN is failing
   cache-max-entries: 2048
 

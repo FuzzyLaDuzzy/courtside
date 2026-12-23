@@ -37,5 +37,6 @@ public record CourtsideProperties(
             @DurationUnit(ChronoUnit.SECONDS) Duration search,
             @DurationUnit(ChronoUnit.SECONDS) Duration calendar,
             @DurationUnit(ChronoUnit.SECONDS) Duration teams,
-            @DurationUnit(ChronoUnit.SECONDS) Duration history) {}
+            @DurationUnit(ChronoUnit.SECONDS) Duration history,
+            @DurationUnit(ChronoUnit.SECONDS) Duration sim) {}
 }

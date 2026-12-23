@@ -95,7 +95,7 @@ final class GameMapper {
                 note != null ? note : text(event.path("gameNote")));
     }
 
-    private static GameStatus status(JsonNode raw) {
+    static GameStatus status(JsonNode raw) {
         JsonNode type = raw.path("type");
         String name = orEmpty(text(type.path("name"))).toUpperCase(Locale.ROOT);
         GameState state = state(name, orEmpty(text(type.path("state"))).toLowerCase(Locale.ROOT));

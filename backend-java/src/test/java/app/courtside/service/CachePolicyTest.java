@@ -24,7 +24,7 @@ class CachePolicyTest {
     private final CachePolicy policy = new CachePolicy(
             new CourtsideProperties.Ttl(
                     seconds(30), seconds(600), seconds(86_400), seconds(1), seconds(1), seconds(1), seconds(900),
-                    seconds(1), seconds(1), seconds(1), seconds(1), seconds(1)),
+                    seconds(1), seconds(1), seconds(1), seconds(1), seconds(1), seconds(1)),
             Clock.fixed(NOW, ZoneOffset.UTC));
 
     private static Duration seconds(long seconds) {

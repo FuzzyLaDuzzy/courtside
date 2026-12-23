@@ -4,16 +4,20 @@ import app.courtside.model.Calendar;
 import app.courtside.model.GameDetail;
 import app.courtside.model.GameSummary;
 import app.courtside.model.LeagueLeaders;
+import app.courtside.model.PastSeason;
 import app.courtside.model.PlayerGame;
 import app.courtside.model.PlayerOverview;
 import app.courtside.model.PlayerSeasons;
 import app.courtside.model.Scoreboard;
 import app.courtside.model.SearchResults.PlayerHit;
+import app.courtside.model.SeasonGame;
 import app.courtside.model.SimPlayer;
 import app.courtside.model.Standings;
 import app.courtside.model.TeamOverview;
 import app.courtside.model.TeamRef;
+import app.courtside.model.TeamStats;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
 import org.jspecify.annotations.Nullable;
@@ -47,6 +51,20 @@ public interface StatsProvider {
     @Nullable String teamRecord(String teamId, int season);
 
     Standings standings();
+
+    /** The final standings of a finished season. */
+    Standings standings(int season);
+
+    /** Each team's division, by team id. */
+    Map<String, String> divisions();
+
+    /** Every game of the regular season in these months, each one once. */
+    List<SeasonGame> seasonGames(List<YearMonth> months);
+
+    PastSeason pastSeason(int season);
+
+    /** Every team's averages this season, by team id. */
+    Map<String, TeamStats> teamStats();
 
     /** A player's bio and averages. */
     PlayerOverview playerOverview(String playerId);

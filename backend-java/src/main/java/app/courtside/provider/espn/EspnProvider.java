@@ -5,15 +5,18 @@ import app.courtside.model.Calendar;
 import app.courtside.model.GameDetail;
 import app.courtside.model.GameSummary;
 import app.courtside.model.LeagueLeaders;
+import app.courtside.model.PastSeason;
 import app.courtside.model.PlayerGame;
 import app.courtside.model.PlayerOverview;
 import app.courtside.model.PlayerSeasons;
 import app.courtside.model.Scoreboard;
 import app.courtside.model.SearchResults.PlayerHit;
+import app.courtside.model.SeasonGame;
 import app.courtside.model.SimPlayer;
 import app.courtside.model.Standings;
 import app.courtside.model.TeamOverview;
 import app.courtside.model.TeamRef;
+import app.courtside.model.TeamStats;
 import app.courtside.provider.NotFoundException;
 import app.courtside.provider.StatsProvider;
 import app.courtside.provider.UpstreamUnavailableException;
@@ -21,8 +24,14 @@ import app.courtside.provider.espn.EspnUrls.SeasonPart;
 import app.courtside.support.Background;
 import java.net.URI;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Gatherers;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.JsonNode;
@@ -109,11 +118,76 @@ class EspnProvider implements StatsProvider {
 
     @Override
     public Standings standings() {
-        Standings standings = StandingsMapper.standings(espn.get(urls.standings()));
+        return standings(urls.standings());
+    }
+
+    @Override
+    public Standings standings(int season) {
+        return standings(urls.standings(season));
+    }
+
+    private Standings standings(URI uri) {
+        Standings standings = StandingsMapper.standings(espn.get(uri));
         if (standings.conferences().isEmpty()) {
             throw new UpstreamUnavailableException("ESPN standings had no conferences");
         }
         return standings;
+    }
+
+    @Override
+    public Map<String, String> divisions() {
+        Map<String, String> divisions = StandingsMapper.divisions(espn.get(urls.divisions()));
+        if (divisions.isEmpty()) {
+            throw new UpstreamUnavailableException("ESPN standings had no divisions");
+        }
+        return divisions;
+    }
+
+    @Override
+    public Map<String, TeamStats> teamStats() {
+        Map<String, TeamStats> stats = SeasonStatsMapper.teams(espn.get(urls.teamStats()));
+        if (stats.isEmpty()) {
+            throw new UpstreamUnavailableException("ESPN team stats were empty");
+        }
+        return stats;
+    }
+
+    // --------------------------------------------------------------- seasons
+
+    @Override
+    public List<SeasonGame> seasonGames(List<YearMonth> months) {
+        List<SeasonGame> games =
+                once(monthByMonth(months, SeasonGamesMapper::regularSeason).flatMap(List::stream));
+        if (games.isEmpty()) {
+            throw new UpstreamUnavailableException("ESPN returned no games for the season");
+        }
+        return games;
+    }
+
+    @Override
+    public PastSeason pastSeason(int season) {
+        YearMonth october = YearMonth.of(season - 1, 10);
+        List<YearMonth> toJune = IntStream.range(0, 9).mapToObj(october::plusMonths).toList();
+        List<PastSeason> months = monthByMonth(toJune, raw -> SeasonGamesMapper.pastSeason(raw, season)).toList();
+        var games = new PastSeason(
+                once(months.stream().flatMap(month -> month.regular().stream())),
+                once(months.stream().flatMap(month -> month.postseason().stream())));
+        if (games.regular().isEmpty()) {
+            throw new NotFoundException("No games for the " + season + " season");
+        }
+        return games;
+    }
+
+    /** A month is several MB: never more than two at once in memory, and only the games are kept. */
+    private <T> Stream<T> monthByMonth(List<YearMonth> months, Function<JsonNode, T> mapper) {
+        return months.stream()
+                .gather(Gatherers.mapConcurrent(2, month -> mapper.apply(espn.get(urls.scoreboard(month)))));
+    }
+
+    /** A game may be in two months, if ESPN moves it between our requests: the later one counts. */
+    private static List<SeasonGame> once(Stream<SeasonGame> games) {
+        return List.copyOf(games.collect(Collectors.toMap(SeasonGame::id, Function.identity(), (first, last) -> last))
+                .values());
     }
 
     // --------------------------------------------------------------- players
