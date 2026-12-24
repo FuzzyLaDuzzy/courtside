@@ -3,6 +3,8 @@
 courtside:
   espn:
     site-base: https://site.api.espn.com/apis/site/v2/sports/basketball/nba
+    web-base: https://site.web.api.espn.com/apis
+    core-base: https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba
   http-timeout: 10 # seconds
   user-agent: Courtside/0.1 (self-hosted basketball stats app)
   # "http://localhost" is the Android app (Capacitor WebView).
@@ -12,7 +14,15 @@ courtside:
     live: 30
     upcoming: 600
     final: 86400
+    standings: 21600
+    season: 21600
+    roster: 21600
+    schedule: 900
+    gamelog: 1800
+    search: 3600
     calendar: 86400
+    teams: 86400
+    history: 604800 # finished seasons don't change
   stale-grace: 86400 # how long an expired entry may still be served while ESPN is failing
   cache-max-entries: 2048
 
@@ -23,6 +33,8 @@ spring:
 
 server:
   port: 8000
+  # Behind a proxy (only one on a private network is believed): links say https when the visitor used it.
+  tomcat.remoteip.protocol-header: X-Forwarded-Proto
   compression:
     enabled: true
     min-response-size: 1KB

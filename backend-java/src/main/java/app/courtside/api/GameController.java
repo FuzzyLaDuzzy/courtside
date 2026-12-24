@@ -29,7 +29,6 @@ import org.springframework.web.server.ResponseStatusException;
 class GameController {
 
     private static final String DAY = "^\\d{8}$";
-    private static final String ESPN_ID = "^\\d{1,12}$";
 
     private final GameService games;
     private final Clock clock;
@@ -59,7 +58,7 @@ class GameController {
 
     @GetMapping("/games/{game_id}")
     @Operation(summary = "One game: box score, plays, shots, runs and win probability")
-    ResponseEntity<GameDetail> game(@PathVariable("game_id") @Pattern(regexp = ESPN_ID) String gameId) {
+    ResponseEntity<GameDetail> game(@PathVariable("game_id") @Pattern(regexp = EspnId.PATTERN) String gameId) {
         return respond(games.game(gameId));
     }
 

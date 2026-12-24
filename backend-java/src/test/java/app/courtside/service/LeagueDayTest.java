@@ -21,4 +21,10 @@ class LeagueDayTest {
     void rollsOverAtSixInTheMorningEastern(Instant now, LocalDate expected, String when) {
         assertThat(LeagueDay.today(Clock.fixed(now, ZoneOffset.UTC))).as(when).isEqualTo(expected);
     }
+
+    @ParameterizedTest
+    @CsvSource({"2026-07-01T05:00:00Z, 2026", "2026-07-01T12:00:00Z, 2027", "2026-12-22T12:00:00Z, 2027", "2027-01-02T12:00:00Z, 2027"})
+    void aSeasonIsNamedAfterTheYearItEnds(Instant now, int expected) {
+        assertThat(LeagueDay.season(Clock.fixed(now, ZoneOffset.UTC))).isEqualTo(expected);
+    }
 }

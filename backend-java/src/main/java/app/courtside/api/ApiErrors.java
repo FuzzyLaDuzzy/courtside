@@ -4,22 +4,29 @@ import app.courtside.provider.NotFoundException;
 import app.courtside.provider.UpstreamUnavailableException;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.ConstraintViolation;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Pattern;
 import java.util.List;
 import java.util.Map;
+import org.hibernate.validator.constraints.CodePointLength;
 import org.jspecify.annotations.Nullable;
+import org.springframework.beans.TypeMismatchException;
 import org.springframework.context.MessageSourceResolvable;
+import org.springframework.core.MethodParameter;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.method.ParameterValidationResult;
+import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.context.request.WebRequest;
 import org.springframework.web.method.annotation.HandlerMethodValidationException;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
 
@@ -54,27 +61,80 @@ class ApiErrors extends ResponseEntityExceptionHandler {
     @Override
     protected ResponseEntity<Object> handleHandlerMethodValidationException(
             HandlerMethodValidationException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        List<Problem> problems = e.getParameterValidationResults().stream()
+        return invalid(headers, e.getParameterValidationResults().stream()
                 .flatMap(result -> result.getResolvableErrors().stream().map(error -> problem(result, error)))
-                .toList();
-        return ResponseEntity.unprocessableContent().headers(headers).body(new ErrorBody(problems));
+                .toArray(Problem[]::new));
     }
 
     private static Problem problem(ParameterValidationResult result, MessageSourceResolvable error) {
-        var parameter = result.getMethodParameter();
-        var path = parameter.getParameterAnnotation(PathVariable.class);
-        List<String> loc =
-                path != null ? List.of("path", path.value()) : List.of("query", String.valueOf(parameter.getParameterName()));
+        List<String> loc = location(result.getMethodParameter());
+        String input = String.valueOf(result.getArgument());
         var constraint = result.unwrap(error, ConstraintViolation.class).getConstraintDescriptor().getAnnotation();
-        if (constraint instanceof Pattern pattern) {
-            return new Problem(
+        return switch (constraint) {
+            case Pattern pattern -> new Problem(
                     "string_pattern_mismatch",
                     loc,
                     "String should match pattern '" + pattern.regexp() + "'",
-                    result.getArgument(),
+                    input,
                     Map.of("pattern", pattern.regexp()));
+            case Min min -> new Problem(
+                    "greater_than_equal",
+                    loc,
+                    "Input should be greater than or equal to " + min.value(),
+                    input,
+                    Map.of("ge", min.value()));
+            case Max max -> new Problem(
+                    "less_than_equal",
+                    loc,
+                    "Input should be less than or equal to " + max.value(),
+                    input,
+                    Map.of("le", max.value()));
+            case CodePointLength length when input.codePointCount(0, input.length()) < length.min() -> new Problem(
+                    "string_too_short",
+                    loc,
+                    "String should have at least %d characters".formatted(length.min()),
+                    input,
+                    Map.of("min_length", length.min()));
+            case CodePointLength length -> new Problem(
+                    "string_too_long",
+                    loc,
+                    "String should have at most %d characters".formatted(length.max()),
+                    input,
+                    Map.of("max_length", length.max()));
+            default -> new Problem("value_error", loc, String.valueOf(error.getDefaultMessage()), input, null);
+        };
+    }
+
+    /** The only parameters that aren't text are whole numbers. */
+    @Override
+    protected ResponseEntity<Object> handleTypeMismatch(
+            TypeMismatchException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        if (!(e instanceof MethodArgumentTypeMismatchException mismatch)) {
+            return super.handleTypeMismatch(e, headers, status, request);
         }
-        return new Problem("value_error", loc, String.valueOf(error.getDefaultMessage()), result.getArgument(), null);
+        return invalid(headers, new Problem(
+                "int_parsing",
+                location(mismatch.getParameter()),
+                "Input should be a valid integer, unable to parse string as an integer",
+                e.getValue(),
+                null));
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMissingServletRequestParameter(
+            MissingServletRequestParameterException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return invalid(headers, new Problem("missing", List.of("query", e.getParameterName()), "Field required", null, null));
+    }
+
+    private static ResponseEntity<Object> invalid(HttpHeaders headers, Problem... problems) {
+        return ResponseEntity.unprocessableContent().headers(headers).body(new ErrorBody(problems));
+    }
+
+    private static List<String> location(MethodParameter parameter) {
+        var path = parameter.getParameterAnnotation(PathVariable.class);
+        return path != null
+                ? List.of("path", path.value())
+                : List.of("query", String.valueOf(parameter.getParameterName()));
     }
 
     /** Everything Spring MVC rejects by itself: unknown paths, wrong methods, and our own ResponseStatusExceptions. */

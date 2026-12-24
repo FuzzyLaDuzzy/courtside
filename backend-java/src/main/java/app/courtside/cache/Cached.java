@@ -3,6 +3,7 @@ package app.courtside.cache;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.function.Function;
 
 /** @param ttl how much longer the value may be reused */
 public record Cached<T>(T value, Status status, Duration ttl) {
@@ -20,6 +21,10 @@ public record Cached<T>(T value, Status status, Duration ttl) {
                 value,
                 parts.stream().map(Cached::status).max(Comparator.naturalOrder()).orElseThrow(),
                 parts.stream().map(Cached::ttl).min(Comparator.naturalOrder()).orElseThrow());
+    }
+
+    public <R> Cached<R> map(Function<T, R> change) {
+        return new Cached<>(change.apply(value), status, ttl);
     }
 
     /** The lifetime in whole seconds, rounded up. */

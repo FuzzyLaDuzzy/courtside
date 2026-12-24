@@ -2,13 +2,13 @@ package app.courtside.cache;
 
 import app.courtside.cache.Cached.Status;
 import app.courtside.provider.NotFoundException;
+import app.courtside.support.Background;
 import com.github.benmanes.caffeine.cache.Cache;
 import com.github.benmanes.caffeine.cache.Caffeine;
 import com.github.benmanes.caffeine.cache.Expiry;
 import com.github.benmanes.caffeine.cache.Ticker;
 import java.time.Duration;
 import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ConcurrentMap;
 import java.util.function.Supplier;
@@ -71,7 +71,7 @@ public class ResponseCache {
         var mine = new CompletableFuture<Entry>();
         CompletableFuture<Entry> running = loading.putIfAbsent(key, mine);
         if (running != null) {
-            return join(running);
+            return Background.join(running);
         }
         try {
             // Another request may have finished loading it between our look at the entry and now.
@@ -88,17 +88,6 @@ public class ResponseCache {
             throw failure;
         } finally {
             loading.remove(key, mine);
-        }
-    }
-
-    private static Entry join(CompletableFuture<Entry> running) {
-        try {
-            return running.join();
-        } catch (CompletionException e) {
-            if (e.getCause() instanceof RuntimeException cause) {
-                throw cause;
-            }
-            throw e;
         }
     }
 

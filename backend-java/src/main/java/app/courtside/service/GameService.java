@@ -10,14 +10,13 @@ import app.courtside.model.GameDetail;
 import app.courtside.model.GameRating;
 import app.courtside.model.Scoreboard;
 import app.courtside.provider.StatsProvider;
+import app.courtside.support.Background;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
 import org.springframework.stereotype.Service;
 
 /** Scoreboards, the calendar and single games. */
@@ -57,16 +56,12 @@ public class GameService {
     /** How exciting each started game of a day is, from its play-by-play. Games that fail to load are left out. */
     public Cached<DayRatings> ratings(LocalDate day) {
         Cached<Scoreboard> board = scoreboard(day);
-        List<Future<Cached<GameDetail>>> loads;
-        try (var threads = Executors.newVirtualThreadPerTaskExecutor()) { // close() waits for all of them
-            loads = board.value().games().stream()
-                    .filter(game -> game.status().started())
-                    .map(game -> threads.submit(() -> game(game.id())))
-                    .toList();
-        }
-        List<Cached<GameDetail>> games = loads.stream()
-                .filter(load -> load.state() == Future.State.SUCCESS)
-                .map(Future::resultNow)
+        List<Cached<GameDetail>> games = board.value().games().stream()
+                .filter(game -> game.status().started())
+                .map(game -> Background.start(() -> game(game.id())))
+                .toList() // start them all before waiting for the first
+                .stream()
+                .flatMap(load -> load.ifSuccessful().stream())
                 .toList();
         List<GameRating> ratings =
                 games.stream().map(game -> game.value().rating()).filter(Objects::nonNull).toList();

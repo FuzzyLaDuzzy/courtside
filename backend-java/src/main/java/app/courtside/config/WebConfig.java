@@ -5,8 +5,10 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.format.FormatterRegistry;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.filter.CorsFilter;
+import org.springframework.web.servlet.config.annotation.ContentNegotiationConfigurer;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
 @Configuration(proxyBeanMethods = false)
@@ -25,6 +27,12 @@ class WebConfig implements WebMvcConfigurer {
         allowed.addAllowedHeader(CorsConfiguration.ALL);
         return new CorsFilter(request ->
                 properties.corsOrigins().contains(request.getHeader(HttpHeaders.ORIGIN)) ? allowed : null);
+    }
+
+    /** Always JSON: a client that only accepts something else gets it anyway, as from FastAPI, and not a 406. */
+    @Override
+    public void configureContentNegotiation(ContentNegotiationConfigurer negotiation) {
+        negotiation.ignoreAcceptHeader(true).defaultContentType(MediaType.APPLICATION_JSON);
     }
 
     /** {@code ?date=a&date=b} means b, as in FastAPI. Spring would join them: "a,b". */

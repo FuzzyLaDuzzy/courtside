@@ -6,55 +6,13 @@ import static com.github.tomakehurst.wiremock.client.WireMock.containing;
 import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import app.courtside.FakeEspn;
-import app.courtside.cache.ResponseCache;
 import com.github.tomakehurst.wiremock.http.Fault;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.junit.jupiter.params.provider.ValueSource;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
-import org.springframework.test.context.DynamicPropertyRegistry;
-import org.springframework.test.context.DynamicPropertySource;
-import org.springframework.test.web.servlet.client.RestTestClient;
-import org.springframework.test.web.servlet.client.RestTestClient.ResponseSpec;
 
-/** The whole server over HTTP, with WireMock as ESPN. */
-@SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
-@AutoConfigureRestTestClient
-class GameApiTest {
-
-    private static final FakeEspn ESPN = new FakeEspn(0).start();
-
-    @Autowired
-    private RestTestClient client;
-
-    @Autowired
-    private ResponseCache cache;
-
-    @DynamicPropertySource
-    static void espn(DynamicPropertyRegistry registry) {
-        registry.add("courtside.espn.site-base", ESPN::siteBase);
-        registry.add("courtside.http-timeout", () -> "0.5");
-    }
-
-    @BeforeEach
-    void startFresh() {
-        ESPN.start();
-        cache.clear();
-    }
-
-    private ResponseSpec get(String path) {
-        return client.get().uri(path).exchange();
-    }
-
-    private void assertEspnWasAsked(int times) {
-        ESPN.server().verify(times, getRequestedFor(anyUrl()));
-    }
+class GameApiTest extends ApiTest {
 
     @Test
     void theScoreboardIsCached() {
@@ -198,6 +156,13 @@ class GameApiTest {
                 .expectStatus().isEqualTo(405)
                 .expectHeader().valueEquals("Allow", "GET")
                 .expectBody().json("{\"detail\": \"Method Not Allowed\"}");
+    }
+
+    @Test
+    void theAnswerIsJsonWhateverTheClientSaysItAccepts() {
+        client.get().uri("/api/health").header("Accept", "text/html").exchange()
+                .expectStatus().isOk()
+                .expectHeader().contentType("application/json");
     }
 
     @Test

@@ -3,6 +3,7 @@ package app.courtside.service;
 import java.time.Clock;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.Month;
 import java.time.ZoneId;
 
 /** The NBA schedules games by US Eastern date. */
@@ -17,5 +18,11 @@ public final class LeagueDay {
 
     public static LocalDate today(Clock clock) {
         return LocalDateTime.now(clock.withZone(EASTERN)).minusHours(ROLLOVER_HOURS).toLocalDate();
+    }
+
+    /** The year the current season ends: 2027 for 2026-27. A new one starts in July. */
+    public static int season(Clock clock) {
+        LocalDate today = today(clock);
+        return today.getMonthValue() >= Month.JULY.getValue() ? today.getYear() + 1 : today.getYear();
     }
 }

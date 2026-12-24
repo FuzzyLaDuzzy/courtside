@@ -16,10 +16,18 @@ final class Images {
         return sized(url, 128, 128);
     }
 
-    /** An athlete's small photo. The field is a link, or an object with one. */
     static @Nullable String headshot(JsonNode athlete) {
+        return sized(headshotUrl(athlete), 160, 116);
+    }
+
+    static @Nullable String largeHeadshot(JsonNode athlete) {
+        return sized(headshotUrl(athlete), 520, 378);
+    }
+
+    /** The field is a link, or an object with one. */
+    private static @Nullable String headshotUrl(JsonNode athlete) {
         JsonNode headshot = athlete.path("headshot");
-        return sized(Json.text(headshot.isObject() ? headshot.path("href") : headshot), 160, 116);
+        return Json.text(headshot.isObject() ? headshot.path("href") : headshot);
     }
 
     private static @Nullable String sized(@Nullable String url, int width, int height) {

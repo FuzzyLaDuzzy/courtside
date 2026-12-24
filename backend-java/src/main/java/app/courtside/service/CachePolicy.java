@@ -1,6 +1,7 @@
 package app.courtside.service;
 
 import app.courtside.config.CourtsideProperties;
+import app.courtside.model.GameState;
 import app.courtside.model.GameStatus;
 import app.courtside.model.GameSummary;
 import java.time.Clock;
@@ -9,6 +10,8 @@ import java.time.Instant;
 import java.time.temporal.ChronoUnit;
 import java.util.Collection;
 import java.util.Comparator;
+import java.util.List;
+import java.util.stream.Stream;
 import org.jspecify.annotations.Nullable;
 
 /** How long a game may be reused: seconds while it's live, a day once it's over. */
@@ -40,6 +43,15 @@ class CachePolicy {
                 .map(game -> game(game.status(), game.date()))
                 .min(Comparator.naturalOrder())
                 .orElse(ttl.upcoming());
+    }
+
+    /** A team's season: as urgent as its live or next game, but never kept longer than schedules are. */
+    Duration schedule(List<GameSummary> games) {
+        Stream<GameSummary> live = games.stream().filter(game -> game.status().state() == GameState.IN);
+        Stream<GameSummary> next = games.stream().filter(game -> game.status().state() == GameState.PRE).limit(1);
+        return Stream.concat(live, next)
+                .map(game -> game(game.status(), game.date()))
+                .reduce(ttl.schedule(), (one, other) -> one.compareTo(other) <= 0 ? one : other);
     }
 
     /** Expire right as the tip-off window opens: no sooner than a live game, no later than an upcoming one. */
