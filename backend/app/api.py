@@ -7,11 +7,15 @@ from typing import Annotated, Any
 
 from fastapi import APIRouter, HTTPException, Path, Query, Request, Response
 
+from app.ai.client import RateLimited
 from app.ai.service import AIService
+from app.alerts.firebase import AlertsUnavailable, Firebase
 from app.cache import CacheResult
 from app.ics import team_calendar
 from app.models import (
     AIStatus,
+    AlertRequest,
+    AlertsStatus,
     AskAnswer,
     AskRequest,
     Backtest,
@@ -184,6 +188,30 @@ async def game_story(request: Request, response: Response, game_id: EspnId) -> A
 async def ask(request: Request, response: Response, body: AskRequest) -> Any:
     response.headers["Cache-Control"] = "no-store"
     return await _ai(request).ask(body, _visitor(request))
+
+
+# ----------------------------------------------------------------------- alerts
+
+
+@router.get("/alerts", response_model=AlertsStatus)
+async def alerts_status(request: Request) -> Any:
+    enabled = request.app.state.firebase is not None
+    return AlertsStatus(enabled=enabled, web=_service(request).settings.firebase_web if enabled else None)
+
+
+@router.post("/alerts", status_code=204)
+async def set_alert(request: Request, body: AlertRequest) -> None:
+    """Turn the bell on a team or a game on or off for one device."""
+    firebase: Firebase | None = request.app.state.firebase
+    if firebase is None:
+        raise AlertsUnavailable
+    try:
+        request.app.state.alert_limiter.check(_visitor(request))
+    except RateLimited as exc:
+        raise HTTPException(
+            429, "Too many changes; try again in a minute", {"Retry-After": str(exc.retry_after)}
+        ) from None
+    await firebase.set_topic(body.device, body.topic, body.on)
 
 
 # ------------------------------------------------------------------ simulations

@@ -745,3 +745,28 @@ class Backtest(ApiModel):
     games: GameBacktest
     checkpoints: list[Checkpoint]
     outcome: SeasonOutcome
+
+
+# ---------------------------------------------------------------------- alerts
+
+
+class FirebaseWeb(ApiModel):
+    """What a browser needs to sign up for alerts: Firebase's public settings, no secrets."""
+
+    api_key: str
+    project_id: str
+    messaging_sender_id: str
+    app_id: str
+    vapid_key: str
+
+
+class AlertsStatus(ApiModel):
+    enabled: bool
+    web: FirebaseWeb | None = None
+
+
+class AlertRequest(ApiModel):
+    # A Firebase installation id (browsers) or registration token (the Android app).
+    device: str = Field(pattern=r"^[A-Za-z0-9_:-]+$", min_length=10, max_length=4096)
+    topic: str = Field(pattern=r"^(team|game)-[0-9]{1,12}$")
+    on: bool

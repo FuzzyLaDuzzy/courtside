@@ -130,7 +130,8 @@ export default defineConfig({
           '**/inter-latin-wght-*.woff2',
           '**/barlow-condensed-latin-[0-9]*.woff2',
         ],
-        globIgnores: ['**/pwa-192x192.png', '**/pwa-512x512.png', '**/maskable-icon-512x512.png'],
+        // Alerts have a worker of their own, and Firebase loads with the first bell.
+        globIgnores: ['**/firebase-messaging-sw.js', '**/web-*.js', '**/badge-96x96.png', '**/pwa-192x192.png', '**/pwa-512x512.png', '**/maskable-icon-512x512.png'],
         navigateFallback: '/index.html',
         navigateFallbackDenylist: [/^\/api\//],
         cleanupOutdatedCaches: true,

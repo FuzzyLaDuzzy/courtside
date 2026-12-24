@@ -50,6 +50,7 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
   - **Win probability** on every game page: how each team's chances moved through the game (ESPN's model), or the pre-game prediction.
   - **Matchup sim** (sidebar, Teams page, or any game page): play any two teams possession by possession from their season stats, with a live play-by-play, a scoring-margin chart and a box score, or play the matchup 1,000 times for win odds and the spread of final margins.
 - **AI (optional, free)**: a short recap of every finished game, a running take during live games and a preview before tip-off, plus **Ask Courtside** for questions like "who leads the league in assists?" or "how has Brunson played lately?". Runs on a free model (Gemini or Groq) and only uses Courtside's own data. Hidden until you add a key; see [Turn on AI](#turn-on-ai-free).
+- **Game alerts (optional, free)**: a bell on a team (all its games) or on a single game. Four notifications per game: tip-off, halftime, a close finish (5 minutes or less left, 5 points or less apart) and the final. They arrive with the app closed, in the Android app, in browsers, and on an iPhone with Courtside on its home screen. Hidden until you connect a Firebase project; see [Turn on game alerts](#turn-on-game-alerts-free).
 - Violet, dark-first design with a light mode (the theme spreads in a circle from the toggle), skeleton loaders, pull-to-refresh on phones, clear empty, error and offline states.
 - Motion: live scores tick (a changed digit slides out as the new one slides in, and the points scored float up); a tapped team logo, player photo or game card flies into the page it opens and back into the list when you return; going back runs the page animation in reverse. Everything respects "reduce motion".
 - Smooth on phones: tab pages stay built between visits (pausing live updates while hidden), page transitions capture only the page and the bars, items rise in one by one only on the first page the app shows, and copies of data are saved when the phone is idle. On a phone-speed CPU (4x slower) this took page changes from 7 dropped frames to 3 and the worst frame from 93 ms to 32 ms.
@@ -156,6 +157,27 @@ How it stays inside a free quota:
 
 Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free models), `ollama` for a model running on your own computer (no key), or any OpenAI-compatible service with `COURTSIDE_AI_BASE_URL` and `COURTSIDE_AI_MODEL`. On free tiers, providers may use requests to improve their models; Courtside only sends public game data and the question that was typed.
 
+## Turn on game alerts (free)
+
+Alerts go through [Firebase Cloud Messaging](https://firebase.google.com/docs/cloud-messaging), which costs nothing. You need a Google account, about ten minutes, and:
+
+1. **A Firebase project**: [console.firebase.google.com](https://console.firebase.google.com) → create a project (Google Analytics isn't needed).
+2. **The server's key**: Project settings → **Service accounts** → **Generate new private key**. It downloads a JSON file. This is a secret: whoever has it can send alerts in your name. On Render, add the whole file as `COURTSIDE_FIREBASE_KEY` (Dashboard → your service → **Environment**).
+3. **Browsers**: Project settings → **General** → **Your apps** → add a **Web** app, and copy the values of the `firebaseConfig` it shows. Then **Cloud Messaging** → **Web Push certificates** → **Generate key pair**. Put them together as `COURTSIDE_FIREBASE_WEB` (public settings, not secrets), as JSON with quoted names:
+
+   ```json
+   {"apiKey": "…", "projectId": "…", "messagingSenderId": "…", "appId": "…", "vapidKey": "<the key pair>"}
+   ```
+4. **The Android app**: in **Your apps** add an **Android** app with the package name `app.courtside` and download `google-services.json`. Paste its contents into a repository secret named `ANDROID_GOOGLE_SERVICES` (GitHub → Settings → Secrets and variables → Actions) and build a new APK. Building on your own computer, save the file as `frontend/android/app/google-services.json` (git ignores it) and add `VITE_ANDROID_PUSH=true` to `frontend/.env.android`. An APK built without the file has no bell.
+5. **A server that stays awake**: a sleeping server watches no games. Set up the ping described in [Put it online](#put-it-online-free-on-render).
+
+How it works:
+
+- The server reads today's games as often as its cache allows (every 30 s with a live game) and sends each alert once (`backend/app/alerts/`). It keeps no list of people: a bell joins the device to a Firebase *topic* such as `team-13`, and Firebase knows who is in it. The device keeps its own list of bells.
+- Nobody is asked for permission, and nothing is loaded from Google, before the first tap on a bell.
+- An alert comes up to about 30 s after ESPN shows it, plus Firebase's delivery. A game has one notification, which each alert replaces. An alert that can't be delivered expires within minutes (the final: 12 hours).
+- An alert due while the server restarts (about a minute, on each deploy) is lost.
+
 ## How the simulations work
 
 - **Team strength** (`backend/app/sim/season.py`): each team's average point margin, adjusted for the opponents it has played and for home court (a "simple rating system"), then pulled toward where the team started: 60% of last season's per-game margin, weighted like 10 games, so November odds aren't built on a handful of results. Ratings read as "points per game better than an average team".
@@ -175,12 +197,13 @@ Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free model
                     └──── every screen (FastAPI as fallback) ──────────────────────┘
 ```
 
-- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks to ESPN for every screen, and to `/api` for the AI and the calendar feed (and when ESPN can't be reached).
+- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks to ESPN for every screen, and to `/api` for the AI, the game alerts and the calendar feed (and when ESPN can't be reached).
   - `src/espn/`: a TypeScript copy of the server's ESPN mapping and of the matchup, playoff-odds and model-check builders, function for function. Golden files written by `backend/tests/espn_golden.py` hold both copies to the same JSON, so change them together.
 - **backend/**: FastAPI. Fetches ESPN, maps it to small provider-neutral models, and caches the result.
   - `app/providers/espn/`: the server's code that knows ESPN URLs and JSON shapes (the app's copy is `frontend/src/espn/`). To change data source, implement `app/providers/base.py::StatsProvider` and wire it up in `app/main.py`.
   - `app/parse.py`: defensive readers. A missing or oddly typed field becomes `null` instead of a crash.
   - `app/cache.py`: in-memory TTL cache. Concurrent requests share one upstream call, and if ESPN fails the last good response is served for up to 24 h.
+  - `app/alerts/`: decides which alert a game is in, watches today's games and sends through Firebase.
   - `app/standings_calc.py`: win percentage and games behind are computed, not copied (tests check they match ESPN).
   - Images stay on ESPN's CDN (resized via its image service, ~10× smaller). None are bundled in the repo.
 
@@ -292,6 +315,8 @@ Backend settings come from environment variables prefixed `COURTSIDE_` (see `bac
 | `COURTSIDE_AI_ASK_PER_DAY` | `200` | Questions per day for the whole server (one visitor: at most a fifth) |
 | `COURTSIDE_AI_STORY_PER_MINUTE` | `10` | Game stories written per visitor per minute (cached stories are free) |
 | `COURTSIDE_AI_STORY_PER_DAY` | `500` | Game stories written per day for the whole server (one visitor: at most a fifth) |
+| `COURTSIDE_FIREBASE_KEY` | unset (alerts off) | The Firebase service account's JSON file (secret, stays on the server) |
+| `COURTSIDE_FIREBASE_WEB` | unset (no alerts in browsers) | The Firebase web app's settings plus `vapidKey`, as JSON (public) |
 | `COURTSIDE_CLIENT_IP_HEADER` | unset (`CF-Connecting-IP` on Render, `X-Real-IP` with `docker compose`) | Header with the visitor's real IP, set by the proxy in front of the app; used for the AI limits |
 
 Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origin.
@@ -318,6 +343,8 @@ Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origi
 | `GET /api/ai` | Whether AI is on, and which provider and model |
 | `GET /api/games/{id}/story` | AI recap (final), live take or preview for a game |
 | `POST /api/ask` | `{"question", "gameId"?, "playerId"?, "teamId"?}` → AI answer and the data it used |
+| `GET /api/alerts` | Whether game alerts are on, and Firebase's public settings for browsers |
+| `POST /api/alerts` | Turns the bell on a team or a game on or off for one device: `{"device": "…", "topic": "team-13", "on": true}` |
 | `GET /api/health` | Liveness, provider, cache size |
 
 Interactive docs: <http://localhost:8765/docs> while the API runs.

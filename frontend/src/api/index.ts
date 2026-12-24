@@ -2,6 +2,8 @@ import { espn } from '@/espn'
 import { ApiError, buildUrl, getJSON, postJSON, type RequestOptions } from './client'
 import type {
   AIStatus,
+  AlertRequest,
+  AlertsStatus,
   AskAnswer,
   AskRequest,
   Backtest,
@@ -40,8 +42,8 @@ export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Pr
 
 /**
  * The app's only door to data. Everything a screen shows comes straight from ESPN, with the
- * Courtside API as the fallback, except the AI (it needs the server's key) and the calendar feed
- * (calendar apps need a web address).
+ * Courtside API as the fallback, except the AI and the game alerts (they need the server's keys) and
+ * the calendar feed (calendar apps need a web address).
  */
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) =>
@@ -116,6 +118,8 @@ export const api = {
   gameStory: (id: string, options?: RequestOptions) =>
     getJSON<GameStory>(`${path('/games', id)}/story`, undefined, { timeoutMs: 60_000, ...options }),
   ask: (body: AskRequest, options?: RequestOptions) => postJSON<AskAnswer>('/ask', body, { timeoutMs: 60_000, ...options }),
+  alertsStatus: (options?: RequestOptions) => getJSON<AlertsStatus>('/alerts', undefined, options),
+  setAlert: (body: AlertRequest, options?: RequestOptions) => postJSON<void>('/alerts', body, options),
   seasonSim: (options?: RequestOptions) =>
     direct(
       () => espn.seasonSim(options),

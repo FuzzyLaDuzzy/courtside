@@ -2,7 +2,7 @@
 // Playwright's Chromium. Run: npm run icons
 import { writeFile } from 'node:fs/promises'
 import { chromium } from '@playwright/test'
-import { fullBleedSvg, markSvg } from './brand.mjs'
+import { ball, fullBleedSvg, markSvg } from './brand.mjs'
 
 const publicDir = new URL('../public/', import.meta.url)
 const fileOf = (name) => new URL(name, publicDir).pathname.replace(/^\/([A-Za-z]:)/, '$1')
@@ -10,12 +10,15 @@ const fileOf = (name) => new URL(name, publicDir).pathname.replace(/^\/([A-Za-z]
 await writeFile(new URL('favicon.svg', publicDir), `${markSvg()}\n`)
 console.log('wrote favicon.svg')
 
+const badgeSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="5 5 22 22">${ball()}</svg>`
 const ICONS = [
   { file: 'pwa-64x64.png', size: 64, svg: markSvg(), transparent: true },
   { file: 'pwa-192x192.png', size: 192, svg: markSvg(), transparent: true },
   { file: 'pwa-512x512.png', size: 512, svg: markSvg(), transparent: true },
   // Maskable: keep the ball inside the central 80% safe zone.
   { file: 'maskable-icon-512x512.png', size: 512, svg: fullBleedSvg(0.78), transparent: false },
+  // Android's status bar keeps only the shape (alerts).
+  { file: 'badge-96x96.png', size: 96, svg: badgeSvg, transparent: true },
   { file: 'apple-touch-icon-180x180.png', size: 180, svg: fullBleedSvg(0.92), transparent: false },
 ]
 

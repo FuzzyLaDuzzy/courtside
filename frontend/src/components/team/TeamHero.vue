@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { TeamDetail } from '@/api/types'
+import AlertBell from '@/components/ui/AlertBell.vue'
 import AskLink from '@/components/ui/AskLink.vue'
 import StarButton from '@/components/ui/StarButton.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
@@ -50,6 +51,7 @@ const facts = computed(() =>
             :label="detail.team.displayName"
             @toggle="favorites.toggleTeam(detail.team)"
           />
+          <AlertBell :topic="`team-${detail.team.id}`" :label="detail.team.displayName" />
           <AskLink :query="{ team: detail.team.id }" :label="detail.team.displayName" />
         </div>
       </div>

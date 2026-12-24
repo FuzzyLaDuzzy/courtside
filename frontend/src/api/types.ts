@@ -729,3 +729,25 @@ export interface Backtest {
   checkpoints: Checkpoint[]
   outcome: SeasonOutcome
 }
+
+// ---------------------------------------------------------------------- alerts
+
+/** What a browser needs to sign up with Firebase (public settings, no secrets). */
+export interface FirebaseWeb {
+  apiKey: string
+  projectId: string
+  messagingSenderId: string
+  appId: string
+  vapidKey: string
+}
+
+export interface AlertsStatus {
+  enabled: boolean
+  web: FirebaseWeb | null
+}
+
+export interface AlertRequest {
+  device: string
+  topic: string
+  on: boolean
+}

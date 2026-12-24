@@ -10,9 +10,11 @@ const deferredPrompt = ref<BeforeInstallPromptEvent | null>(null)
 const installed = ref(false)
 const online = ref(typeof navigator === 'undefined' ? true : navigator.onLine)
 
-const isNativeShell = () => typeof window !== 'undefined' && 'Capacitor' in window
+/** Inside the Android app. */
+export const isNativeShell = () => typeof window !== 'undefined' && 'Capacitor' in window
 
-function isStandalone(): boolean {
+/** Opened from the home screen (or as an installed app), not in a browser tab. */
+export function isStandalone(): boolean {
   if (typeof window === 'undefined') return false
   const nav = navigator as Navigator & { standalone?: boolean }
   return window.matchMedia?.('(display-mode: standalone)').matches === true || nav.standalone === true
