@@ -26,6 +26,7 @@ courtside:
     sim: 3600 # needs the whole schedule: about 20 MB from ESPN
   stale-grace: 86400 # how long an expired entry may still be served while ESPN is failing
   cache-max-entries: 2048
+  warm-cache: false # load the season's schedule and stats at the start (the Docker image does)
   # Game stories and questions. Off until there's a provider: gemini or groq (they need an api-key), openrouter,
   # ollama, custom (any OpenAI-compatible base-url), or fake (canned text, for tests and demos).
   ai:

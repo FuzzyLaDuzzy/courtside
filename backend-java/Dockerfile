@@ -15,6 +15,7 @@ COPY --from=build /layers/application/ ./
 RUN adduser -D -u 10001 courtside
 USER courtside
 
+ENV COURTSIDE_WARM_CACHE=true
 EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=3s --start-period=30s --retries=3 \
   CMD wget -q -O /dev/null http://127.0.0.1:8000/api/health || exit 1

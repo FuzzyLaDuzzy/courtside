@@ -6,9 +6,7 @@ import type { FullConfig } from '@playwright/test'
  * on a cold server made first-load checks slow. Failures are ignored: the tests report real ones.
  */
 export default async function warmUp(config: FullConfig): Promise<void> {
-  const health = config.webServer?.url // the first web server is the API (see webServers())
-  if (!health?.endsWith('/api/health')) return
-  const api = health.slice(0, -'/health'.length)
+  const api = `${config.projects[0]?.use.baseURL}/api`
   const paths = [
     '/sim/season',
     '/sim/matchup?away=14&home=18',

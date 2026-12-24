@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 class HealthController {
 
-    /** @param fixtures whether the answers are recordings, for the browser tests; not yet here */
+    /** @param fixtures whether this backend plays ESPN itself; never here: for tests ESPN is another server */
     record Health(String status, String provider, boolean fixtures, long cacheEntries) {}
 
     private final StatsProvider provider;

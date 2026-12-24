@@ -1,6 +1,7 @@
 plugins {
     java
     `java-test-fixtures`
+    jacoco
     id("org.springframework.boot") version "4.2.1"
     id("io.spring.dependency-management") version "1.1.7"
 }
@@ -43,6 +44,13 @@ tasks.test {
     // Recorded ESPN responses and the JSON the Python mappers make of them, shared with the other backend.
     inputs.dir("../backend/tests/fixtures").withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.dir("../frontend/src/espn/golden").withPathSensitivity(PathSensitivity.RELATIVE)
+    finalizedBy(tasks.jacocoTestReport)
+}
+
+// What the tests run through: build/reports/jacoco/test/html/index.html
+tasks.jacocoTestReport {
+    dependsOn(tasks.test)
+    reports.csv.required = true // CI makes a table of it
 }
 
 // Lets contract/compare.py start the recorded ESPN without Gradle: java @build/fake-espn.args <port>

@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test'
 import { expect, FIXTURES, test } from './fixtures'
 
-// The screens read ESPN themselves, so none of them waits for a sleeping server.
+// The screens read ESPN themselves, so none of them waits for a sleeping server; it's there for when they can't.
 // (Scores are in home.spec.ts and the game page in details.spec.ts.)
 
 const SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketball/nba'
@@ -24,7 +24,7 @@ interface Screen {
   open: (page: Page) => Promise<unknown>
   /** What the screen asks ESPN, each exactly once. */
   espn: string[]
-  /** The server endpoints it used to wait for, never asked now (other server requests may be). */
+  /** The server endpoints that can fill it too: asked only when ESPN fails (other server requests may be made). */
   server: string[]
   ready: (page: Page, timeout?: number) => Promise<void>
   /** How long it may take on a first visit (default 2 s): whole seasons take longer to download and read. */
@@ -150,6 +150,17 @@ test.describe('Everyday screens', () => {
       // A first visit: nothing saved on the device, so the screen can only have come from ESPN.
       await screen.open(page)
       await screen.ready(page, within)
+    })
+
+    test(`${screen.name}: from the server when ESPN cannot be reached`, async ({ page }) => {
+      await page.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, (route) => route.abort())
+      const answered: string[] = []
+      page.on('response', (response) => {
+        if (response.ok()) answered.push(new URL(response.url()).pathname)
+      })
+      await screen.open(page)
+      await screen.ready(page, screen.within ?? 10_000)
+      await expect.poll(() => answered).toEqual(expect.arrayContaining(screen.server))
     })
   }
 

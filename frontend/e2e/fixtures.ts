@@ -1,4 +1,5 @@
 import { test as base, expect, type Page } from '@playwright/test'
+import { RECORDED_ESPN } from '../playwright.config'
 
 /**
  * Shared test setup. Runs never depend on the network: ESPN's image CDN is blocked, so every
@@ -44,7 +45,9 @@ export { expect }
 
 /** The test server's stand-in for an ESPN API address: it answers from the recorded fixtures. */
 export const espnStandIn = (url: string, baseURL: string | undefined) =>
-  new URL(`/api/_fixtures/espn?url=${encodeURIComponent(url)}`, baseURL).toString()
+  RECORDED_ESPN
+    ? url.replace(/^https:\/\/[^/]+/, RECORDED_ESPN)
+    : new URL(`/api/_fixtures/espn?url=${encodeURIComponent(url)}`, baseURL).toString()
 
 /**
  * Starts adding up how far the page jumps on its own (layout shift with no tap or key before it).

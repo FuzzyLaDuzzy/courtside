@@ -1,0 +1,13 @@
+# For the "Docker images" job in ci.yml, on top of docker-compose.yml: no real ESPN, a stand-in for the
+# model, and one question a minute for each visitor, to see that nginx tells the backends who is asking.
+services:
+  api:
+    environment: &offline
+      COURTSIDE_ESPN_SITE_BASE: http://127.0.0.1:9
+      COURTSIDE_ESPN_WEB_BASE: http://127.0.0.1:9
+      COURTSIDE_ESPN_CORE_BASE: http://127.0.0.1:9
+      COURTSIDE_WARM_CACHE: "false"
+      COURTSIDE_AI_PROVIDER: fake
+      COURTSIDE_AI_ASK_PER_MINUTE: "1"
+  api-java:
+    environment: *offline
