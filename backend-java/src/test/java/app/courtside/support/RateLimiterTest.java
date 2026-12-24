@@ -1,4 +1,4 @@
-package app.courtside.ai;
+package app.courtside.support;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -19,7 +19,7 @@ class RateLimiterTest {
     private final Instant start = now;
 
     private RateLimiter limiter(int perMinute, int perDay) {
-        return new RateLimiter(perMinute, perDay, () -> now, () -> Duration.between(start, now).toNanos());
+        return new RateLimiter("questions", perMinute, perDay, () -> now, () -> Duration.between(start, now).toNanos());
     }
 
     private void pass(Duration time) {

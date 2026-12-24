@@ -36,6 +36,10 @@ courtside:
     ask-per-day: 200
     story-per-minute: 10
     story-per-day: 500
+  # Game alerts, through a Firebase project. Off until there's a key: the JSON file of a service account. "web" has
+  # the web app's public settings, as JSON (the main README has the steps).
+  firebase:
+    base-url: https://fcm.googleapis.com
   # client-ip-header: the header in which the proxy in front puts the visitor's address, for those limits. It has
   # to be one that visitors can't set themselves.
 

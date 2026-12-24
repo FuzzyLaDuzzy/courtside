@@ -208,9 +208,8 @@ async def set_alert(request: Request, body: AlertRequest) -> None:
     try:
         request.app.state.alert_limiter.check(_visitor(request))
     except RateLimited as exc:
-        raise HTTPException(
-            429, "Too many changes; try again in a minute", {"Retry-After": str(exc.retry_after)}
-        ) from None
+        wait = str(exc.retry_after)
+        raise HTTPException(429, f"Too many changes; try again in {wait}s", {"Retry-After": wait}) from None
     await firebase.set_topic(body.device, body.topic, body.on)
 
 

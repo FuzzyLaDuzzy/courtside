@@ -3,7 +3,6 @@ package app.courtside.api;
 import static app.courtside.api.CacheHeaders.respond;
 
 import app.courtside.ai.AiService;
-import app.courtside.config.CourtsideProperties;
 import app.courtside.model.AiStatus;
 import app.courtside.model.AskAnswer;
 import app.courtside.model.AskRequest;
@@ -13,10 +12,8 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Pattern;
-import org.jspecify.annotations.Nullable;
 import org.springframework.http.CacheControl;
 import org.springframework.http.ResponseEntity;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -29,11 +26,11 @@ import org.springframework.web.bind.annotation.RestController;
 class AiController {
 
     private final AiService ai;
-    private final @Nullable String clientIpHeader;
+    private final ClientAddress visitor;
 
-    AiController(AiService ai, CourtsideProperties properties) {
+    AiController(AiService ai, ClientAddress visitor) {
         this.ai = ai;
-        this.clientIpHeader = properties.clientIpHeader();
+        this.visitor = visitor;
     }
 
     @GetMapping("/ai")
@@ -46,18 +43,12 @@ class AiController {
     @Operation(summary = "A recap, a live take or a preview of a game, written by the model")
     ResponseEntity<GameStory> story(
             @PathVariable("game_id") @Pattern(regexp = EspnId.PATTERN) String gameId, HttpServletRequest request) {
-        return respond(ai.story(gameId, visitor(request)));
+        return respond(ai.story(gameId, visitor.of(request)));
     }
 
     @PostMapping("/ask")
     @Operation(summary = "Answers a question from Courtside's data")
     ResponseEntity<AskAnswer> ask(@Valid @RequestBody AskRequest question, HttpServletRequest request) {
-        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(ai.ask(question, visitor(request)));
-    }
-
-    /** The visitor's address, for their limits: what the proxy in front says, if the settings name its header. */
-    private String visitor(HttpServletRequest request) {
-        String address = StringUtils.hasText(clientIpHeader) ? request.getHeader(clientIpHeader) : null;
-        return StringUtils.hasText(address) ? address.strip() : request.getRemoteAddr();
+        return ResponseEntity.ok().cacheControl(CacheControl.noStore()).body(ai.ask(question, visitor.of(request)));
     }
 }

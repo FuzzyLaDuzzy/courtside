@@ -5,6 +5,7 @@ import app.courtside.config.CourtsideProperties;
 import app.courtside.service.GameService;
 import app.courtside.service.PlayerService;
 import app.courtside.service.TeamService;
+import app.courtside.support.RateLimiter;
 import com.github.benmanes.caffeine.cache.Ticker;
 import java.time.Clock;
 import org.springframework.context.annotation.Bean;
@@ -31,7 +32,7 @@ class AiConfig {
                 cache,
                 clock,
                 OpenAiChat.create(ai, properties.userAgent(), http),
-                new RateLimiter(ai.askPerMinute(), ai.askPerDay(), clock, Ticker.systemTicker()),
-                new RateLimiter(ai.storyPerMinute(), ai.storyPerDay(), clock, Ticker.systemTicker()));
+                new RateLimiter("questions", ai.askPerMinute(), ai.askPerDay(), clock, Ticker.systemTicker()),
+                new RateLimiter("questions", ai.storyPerMinute(), ai.storyPerDay(), clock, Ticker.systemTicker()));
     }
 }

@@ -2,9 +2,11 @@ package app.courtside.api;
 
 import app.courtside.ai.AiException;
 import app.courtside.ai.AiUnavailableException;
-import app.courtside.ai.RateLimitedException;
+import app.courtside.alerts.AlertsException;
+import app.courtside.alerts.AlertsUnavailableException;
 import app.courtside.provider.NotFoundException;
 import app.courtside.provider.UpstreamUnavailableException;
+import app.courtside.support.RateLimitedException;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.constraints.Max;
@@ -86,6 +88,19 @@ class ApiErrors extends ResponseEntityExceptionHandler {
     @ResponseStatus(HttpStatus.BAD_GATEWAY)
     ErrorBody modelFailed(AiException e) {
         return new ErrorBody(e.getMessage());
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    ErrorBody noAlerts(AlertsUnavailableException e) {
+        return new ErrorBody(e.getMessage());
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    ErrorBody alertsFailed(AlertsException e) {
+        logger.warn("Game alerts: a bell was not changed (" + e.getMessage() + ")");
+        return new ErrorBody("Alerts are unavailable right now");
     }
 
     @ExceptionHandler
@@ -171,12 +186,7 @@ class ApiErrors extends ResponseEntityExceptionHandler {
             HttpMessageNotReadableException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
         return invalid(headers, switch (e.getCause()) {
             case null -> new Problem("missing", List.of("body"), "Field required", null, null);
-            case MismatchedInputException wrong when !wrong.getPath().isEmpty() -> new Problem(
-                    "string_type",
-                    List.of("body", wrong.getPath().getFirst().getPropertyName()),
-                    "Input should be a valid string",
-                    wrong instanceof InvalidFormatException format ? format.getValue() : null,
-                    null);
+            case MismatchedInputException wrong when !wrong.getPath().isEmpty() -> wrongType(wrong);
             case MismatchedInputException wrong -> NOT_AN_OBJECT;
             case JacksonException broken -> new Problem(
                     "json_invalid",
@@ -186,6 +196,17 @@ class ApiErrors extends ResponseEntityExceptionHandler {
                     Map.of("error", broken.getOriginalMessage()));
             default -> new Problem("json_invalid", List.of("body"), "JSON decode error", Map.of(), null);
         });
+    }
+
+    /** The only fields that aren't text are true or false. */
+    private static Problem wrongType(MismatchedInputException wrong) {
+        boolean flag = wrong.getTargetType() == Boolean.class;
+        return new Problem(
+                flag ? "bool_type" : "string_type",
+                List.of("body", wrong.getPath().getFirst().getPropertyName()),
+                "Input should be a valid " + (flag ? "boolean" : "string"),
+                wrong instanceof InvalidFormatException format ? format.getValue() : null,
+                null);
     }
 
     /** FastAPI doesn't read a body that isn't said to be JSON as such, and then it's not an object. */

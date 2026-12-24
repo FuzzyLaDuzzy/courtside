@@ -343,8 +343,9 @@ def test_one_visitor_cannot_flood_firebase(server):
     body = {"device": DEVICE, "topic": "team-13", "on": True}
     answers = [server.post("/api/alerts", json=body) for _ in range(61)]
     assert [a.status_code for a in answers] == [204] * 60 + [429]
-    assert int(answers[-1].headers["Retry-After"]) > 0
-    assert "question" not in answers[-1].text
+    wait = answers[-1].headers["Retry-After"]
+    assert int(wait) > 0
+    assert answers[-1].json() == {"detail": f"Too many changes; try again in {wait}s"}
 
 
 def test_a_recorded_game_played_through_the_server(monkeypatch):

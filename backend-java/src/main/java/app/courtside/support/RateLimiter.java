@@ -1,4 +1,4 @@
-package app.courtside.ai;
+package app.courtside.support;
 
 import com.github.benmanes.caffeine.cache.Ticker;
 import java.net.Inet6Address;
@@ -14,12 +14,12 @@ import java.util.HexFormat;
 import java.util.Map;
 
 /**
- * Keeps visitors from using up the model's quota: so many calls a minute each, and so many a day (UTC) for the
- * whole server, of which one visitor gets at most a fifth.
+ * Keeps visitors from using up something the server has a limited amount of: so many calls a minute each, and so
+ * many a day (UTC) for the whole server, of which one visitor gets at most a fifth.
  *
  * <p>Only calls that count are remembered, so there are never more visitors in memory than calls in a day.
  */
-class RateLimiter {
+public class RateLimiter {
 
     private static final long MINUTE = Duration.ofMinutes(1).toNanos();
     private static final long SECOND = Duration.ofSeconds(1).toNanos();
@@ -28,6 +28,7 @@ class RateLimiter {
     /** When the day is used up: worth another try in an hour. */
     private static final int LATER = 3_600;
 
+    private final String what;
     private final int perMinute;
     private final int perDay;
     private final int perVisitorAndDay;
@@ -40,10 +41,12 @@ class RateLimiter {
     private int callsToday;
 
     /**
+     * @param what what there can be too many of, for the message: "questions"
      * @param clock tells the day
      * @param ticker measures the minute: setting the computer's clock doesn't move it
      */
-    RateLimiter(int perMinute, int perDay, InstantSource clock, Ticker ticker) {
+    public RateLimiter(String what, int perMinute, int perDay, InstantSource clock, Ticker ticker) {
+        this.what = what;
         this.perMinute = perMinute;
         this.perDay = perDay;
         this.perVisitorAndDay = Math.max(1, Math.ceilDiv(perDay, VISITOR_SHARE_OF_DAY));
@@ -52,7 +55,7 @@ class RateLimiter {
     }
 
     /** Counts one call from the visitor at this address. A refused one doesn't count. */
-    synchronized void check(String address) {
+    public synchronized void check(String address) {
         String visitor = visitor(address);
         long now = ticker.read();
         startAnotherDay(now);
@@ -60,10 +63,10 @@ class RateLimiter {
         Deque<Long> calls = lastMinute.getOrDefault(visitor, new ArrayDeque<>());
         calls.removeIf(call -> now - call >= MINUTE);
         if (calls.size() >= perMinute) {
-            throw new RateLimitedException(Math.ceilDiv(MINUTE - (now - calls.getFirst()), SECOND));
+            throw new RateLimitedException(what, Math.ceilDiv(MINUTE - (now - calls.getFirst()), SECOND));
         }
         if (callsToday >= perDay || today.getOrDefault(visitor, 0) >= perVisitorAndDay) {
-            throw new RateLimitedException(LATER);
+            throw new RateLimitedException(what, LATER);
         }
 
         calls.add(now);

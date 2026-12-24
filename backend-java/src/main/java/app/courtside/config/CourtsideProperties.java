@@ -19,6 +19,7 @@ public record CourtsideProperties(
         @DurationUnit(ChronoUnit.SECONDS) Duration staleGrace,
         int cacheMaxEntries,
         Ai ai,
+        Firebase firebase,
         @Nullable String clientIpHeader) {
 
     public CourtsideProperties {
@@ -54,4 +55,10 @@ public record CourtsideProperties(
             int askPerDay,
             int storyPerMinute,
             int storyPerDay) {}
+
+    /**
+     * @param key the service account's JSON file, which is a secret
+     * @param web the web app's public settings, as JSON
+     */
+    public record Firebase(String baseUrl, @Nullable String key, @Nullable String web) {}
 }
