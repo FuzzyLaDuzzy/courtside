@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 import java.util.List;
 import java.util.Map;
@@ -19,7 +20,6 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.validation.method.ParameterValidationResult;
-import org.springframework.web.bind.MissingServletRequestParameterException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -68,9 +68,10 @@ class ApiErrors extends ResponseEntityExceptionHandler {
 
     private static Problem problem(ParameterValidationResult result, MessageSourceResolvable error) {
         List<String> loc = location(result.getMethodParameter());
-        String input = String.valueOf(result.getArgument());
+        String input = String.valueOf(result.getArgument()); // "null" only for a missing one, which has no input
         var constraint = result.unwrap(error, ConstraintViolation.class).getConstraintDescriptor().getAnnotation();
         return switch (constraint) {
+            case NotNull missing -> new Problem("missing", loc, "Field required", null, null);
             case Pattern pattern -> new Problem(
                     "string_pattern_mismatch",
                     loc,
@@ -118,12 +119,6 @@ class ApiErrors extends ResponseEntityExceptionHandler {
                 "Input should be a valid integer, unable to parse string as an integer",
                 e.getValue(),
                 null));
-    }
-
-    @Override
-    protected ResponseEntity<Object> handleMissingServletRequestParameter(
-            MissingServletRequestParameterException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
-        return invalid(headers, new Problem("missing", List.of("query", e.getParameterName()), "Field required", null, null));
     }
 
     private static ResponseEntity<Object> invalid(HttpHeaders headers, Problem... problems) {

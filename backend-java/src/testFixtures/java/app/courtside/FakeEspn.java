@@ -9,7 +9,7 @@ import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathMatching;
 
-import app.courtside.service.LeagueDay;
+import app.courtside.model.LeagueDay;
 import com.github.tomakehurst.wiremock.WireMockServer;
 import com.github.tomakehurst.wiremock.client.MappingBuilder;
 import com.github.tomakehurst.wiremock.client.ResponseDefinitionBuilder;
@@ -21,6 +21,12 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.Clock;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * ESPN, played by WireMock with the responses recorded in {@code backend/tests/fixtures}: the same
@@ -47,9 +53,17 @@ public final class FakeEspn {
     private static final String ATHLETE = WEB + "/common/v3/sports/basketball/nba/athletes/3934672";
     private static final String PLAYER_STATS = WEB + "/common/v3/sports/basketball/nba/statistics/byathlete";
 
-    private final WireMockServer server;
+    private static final Map<String, List<JsonNode>> MONTHS = months();
 
-    public FakeEspn(int port) {
+    private static final String STANDINGS = WEB + "/v2/sports/basketball/nba/standings";
+    private static final String TEAM_STATS = WEB + "/common/v3/sports/basketball/nba/statistics/byteam";
+
+    private final WireMockServer server;
+    private final Clock clock;
+
+    /** @param clock decides which day has the live game */
+    public FakeEspn(int port, Clock clock) {
+        this.clock = clock;
         server = new WireMockServer(WireMockConfiguration.options().port(port).http2PlainDisabled(true));
     }
 
@@ -79,6 +93,7 @@ public final class FakeEspn {
         summaries();
         teams();
         players();
+        seasons();
         return this;
     }
 
@@ -91,9 +106,19 @@ public final class FakeEspn {
         server.stubFor(playoffs(site("/teams/" + teamId + "/schedule")).atPriority(1).willReturn(response));
     }
 
+    /** @param month YYYYMM, or a pattern of them */
+    public void answerMonth(String month, ResponseDefinitionBuilder response) {
+        month(matching(month), response, 1);
+    }
+
+    /** @param parameter which standings: those asked for with "season", or with "level" (the divisions) */
+    public void answerStandings(String parameter, ResponseDefinitionBuilder response) {
+        standings(parameter, matching(".*"), response, 1);
+    }
+
     /** Today's slate has a live game; any other day shows finished games. */
     private void scoreboards() {
-        String today = LeagueDay.today(Clock.systemUTC()).format(DateTimeFormatter.BASIC_ISO_DATE);
+        String today = LeagueDay.today(clock).format(DateTimeFormatter.BASIC_ISO_DATE);
         server.stubFor(get(site("/scoreboard")).atPriority(5).willReturn(recorded("scoreboard_final")));
         scoreboard(today, "scoreboard_live");
         scoreboard(DAY_BEFORE_TIP_OFF, "scoreboard_pre");
@@ -128,7 +153,40 @@ public final class FakeEspn {
         server.stubFor(playoffs(site("/teams/18/schedule")).atPriority(4).willReturn(okJson("{\"events\": []}")));
         server.stubFor(get(urlPathEqualTo(CORE + "/seasons/2026/types/2/teams/18/record"))
                 .willReturn(recorded("team_record_2026")));
-        server.stubFor(get(urlPathEqualTo(WEB + "/v2/sports/basketball/nba/standings")).willReturn(recorded("standings")));
+        server.stubFor(get(urlPathEqualTo(TEAM_STATS)).willReturn(recorded("team_stats")));
+    }
+
+    /** Every game of this season and the last, a month at a time, and the standings of three. */
+    private void seasons() {
+        month(matching("[0-9]{6}"), okJson("{\"events\": []}"), 4);
+        MONTHS.forEach((month, events) -> month(equalTo(month), okJson("{\"events\": " + events + "}"), 3));
+        server.stubFor(get(urlPathEqualTo(STANDINGS)).willReturn(recorded("standings")));
+        standings("season", equalTo("2026"), recorded("standings_2026"), 4);
+        standings("season", equalTo("2025"), recorded("standings_2025"), 4);
+        standings("level", equalTo("3"), recorded("standings_divisions"), 4);
+    }
+
+    private void month(StringValuePattern month, ResponseDefinitionBuilder response, int priority) {
+        server.stubFor(get(site("/scoreboard"))
+                .atPriority(priority)
+                .withQueryParam("dates", month)
+                .willReturn(response));
+    }
+
+    private void standings(
+            String parameter, StringValuePattern value, ResponseDefinitionBuilder response, int priority) {
+        server.stubFor(get(urlPathEqualTo(STANDINGS))
+                .atPriority(priority)
+                .withQueryParam(parameter, value)
+                .willReturn(response));
+    }
+
+    /** The recorded games by the month (YYYYMM) of their date in UTC. */
+    private static Map<String, List<JsonNode>> months() {
+        var json = JsonMapper.shared();
+        return Stream.of("scoreboard_season", "scoreboard_season_2026")
+                .flatMap(fixture -> json.readTree(FIXTURES.resolve(fixture + ".json").toFile()).path("events").valueStream())
+                .collect(Collectors.groupingBy(event -> event.path("date").asString().substring(0, 7).replace("-", "")));
     }
 
     /** Jalen Brunson is the one recorded player; everyone's averages are for this season and 2026. */
@@ -174,7 +232,7 @@ public final class FakeEspn {
 
     /** {@code java @build/fake-espn.args 8790} (see build.gradle.kts). */
     public static void main(String[] args) {
-        var espn = new FakeEspn(Integer.parseInt(args[0])).start();
+        var espn = new FakeEspn(Integer.parseInt(args[0]), Clock.systemUTC()).start();
         System.out.println("Recorded ESPN at " + espn.server().baseUrl());
     }
 }

@@ -13,6 +13,7 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.Objects;
 import org.jspecify.annotations.Nullable;
 import tools.jackson.databind.JsonNode;
@@ -39,6 +40,21 @@ final class StandingsMapper {
                 .toList();
         String season = text(raw.path("seasons").path(0).path("displayName"));
         return new Standings(season != null ? season : text(raw.path("season").path("displayName")), conferences);
+    }
+
+    /** Each team's division, from standings that are split into them. */
+    static Map<String, String> divisions(JsonNode raw) {
+        var divisions = new HashMap<String, String>();
+        objects(raw.path("children"))
+                .flatMap(conference -> objects(conference.path("children")))
+                .forEach(division -> objects(division.path("standings").path("entries")).forEach(entry -> {
+                    String teamId = text(entry.path("team").path("id"));
+                    String name = text(division.path("name"));
+                    if (teamId != null && name != null) {
+                        divisions.put(teamId, name);
+                    }
+                }));
+        return divisions;
     }
 
     private static boolean isEast(Conference conference) {

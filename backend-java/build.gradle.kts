@@ -27,6 +27,7 @@ dependencies {
 
     // The stand-in for ESPN: used by the tests and by contract/compare.py.
     testFixturesApi("org.wiremock:wiremock-standalone:3.13.3")
+    testFixturesImplementation("tools.jackson.core:jackson-databind")
 
     testImplementation("org.springframework.boot:spring-boot-starter-webmvc-test")
     testImplementation("org.springframework.boot:spring-boot-starter-restclient-test")

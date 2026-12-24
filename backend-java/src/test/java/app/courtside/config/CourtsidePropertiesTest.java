@@ -36,6 +36,7 @@ class CourtsidePropertiesTest {
         assertThat(properties.ttl().live()).isEqualTo(Duration.ofSeconds(30));
         assertThat(properties.ttl().finished()).isEqualTo(Duration.ofDays(1));
         assertThat(properties.ttl().gamelog()).isEqualTo(Duration.ofMinutes(30));
+        assertThat(properties.ttl().sim()).isEqualTo(Duration.ofHours(1));
         assertThat(properties.ttl().history()).isEqualTo(Duration.ofDays(7));
         assertThat(properties.staleGrace()).isEqualTo(Duration.ofDays(1));
         assertThat(properties.corsOrigins())

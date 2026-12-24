@@ -5,6 +5,9 @@ import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 
 import app.courtside.FakeEspn;
 import app.courtside.cache.ResponseCache;
+import java.time.Clock;
+import java.time.Instant;
+import java.time.ZoneOffset;
 import org.junit.jupiter.api.BeforeEach;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureRestTestClient;
@@ -12,15 +15,28 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.context.SpringBootTest.WebEnvironment;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
+import org.springframework.test.context.bean.override.convention.TestBean;
 import org.springframework.test.web.servlet.client.RestTestClient;
 import org.springframework.test.web.servlet.client.RestTestClient.ResponseSpec;
 
-/** The whole server over HTTP, with WireMock as ESPN. The subclasses share one running server. */
+/**
+ * The whole server over HTTP, with WireMock as ESPN, on the day after most of its responses were recorded.
+ * The subclasses share one running server.
+ */
 @SpringBootTest(webEnvironment = WebEnvironment.RANDOM_PORT)
 @AutoConfigureRestTestClient
 abstract class ApiTest {
 
-    static final FakeEspn ESPN = new FakeEspn(0).start();
+    private static final Clock CLOCK = Clock.fixed(Instant.parse("2026-11-28T17:00:00Z"), ZoneOffset.UTC);
+
+    static final FakeEspn ESPN = new FakeEspn(0, CLOCK).start();
+
+    @TestBean
+    private Clock clock;
+
+    static Clock clock() {
+        return CLOCK;
+    }
 
     @Autowired
     RestTestClient client;

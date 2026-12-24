@@ -4,8 +4,6 @@ import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.okJson;
 import static org.assertj.core.api.Assertions.assertThat;
 
-import app.courtside.service.LeagueDay;
-import java.time.Clock;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -110,8 +108,7 @@ class TeamApiTest extends ApiTest {
 
     @Test
     void thisSeasonsPlayersComeFromTheCurrentFeed() {
-        int season = LeagueDay.season(Clock.systemUTC());
-        get("/api/teams/18/seasons/" + season)
+        get("/api/teams/18/seasons/2027")
                 .expectStatus().isOk()
                 .expectHeader().valueEquals("Cache-Control", "public, max-age=3600")
                 .expectBody()

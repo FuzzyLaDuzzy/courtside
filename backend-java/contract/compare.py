@@ -86,12 +86,28 @@ REQUESTS = [
     ("GET", "/api/search?q=" + "x" * 51),
     ("GET", "/api/search?q=%20%20%20"),
     ("GET", "/api/search?q=%20a%20"),
+    ("GET", "/api/sim/season"),
+    ("GET", "/api/sim/backtest"),
+    ("GET", "/api/sim/matchup?away=14&home=18"),
+    ("GET", "/api/sim/matchup?away=18&home=14"),
+    ("GET", "/api/sim/matchup?away=99&home=18"),  # no such team
+    ("GET", "/api/sim/matchup?away=18&home=18"),
+    ("GET", "/api/sim/matchup?away=18"),
+    ("GET", "/api/sim/matchup?away=knicks"),  # two problems at once
+    ("GET", "/api/sim/matchup?away=knicks&home=knicks"),
+    ("GET", "/api/sim/matchup"),
     ("GET", "/api/nope"),
     ("POST", "/api/health"),
 ]
 
 # As a proxy would ask: the calendar feed's links use this address.
 ASKED_AT = {"Host": "courtside.test:8080", "X-Forwarded-Proto": "https", "X-Forwarded-Host": "elsewhere.test"}
+
+# When the answer was put together.
+TIMESTAMPS = {"/api/sim/season": "updated", "/api/sim/backtest": "generated"}
+
+# These averages aren't rounded, and adding up a season's games in another order moves the last digits.
+TOLERANCE = {"/api/sim/backtest": 1e-12}
 
 HEADERS = ("X-Cache", "Cache-Control", "Content-Type", "Allow", "Retry-After")
 
@@ -131,7 +147,7 @@ def main() -> int:
             for turn in ("first", "again"):  # the second answer comes from the cache
                 expected, actual = ask(python, method, path), ask(java, method, path)
                 title = f"{method} {path} ({turn}, {expected['status']})"
-                failed += report(title, differences(expected, actual))
+                failed += report(title, differences(expected, actual, tolerance=TOLERANCE.get(path, 0)))
         schemas = [ask(port, "GET", "/openapi.json")["body"] for port in (python, java)]
         for method, path in operations(schemas[1]):
             if path == "/api/health" or path.endswith(".ics"):
@@ -154,7 +170,7 @@ def report(title: str, found: list[str]) -> int:
 # ------------------------------------------------------------------ comparing
 
 
-def differences(expected: Any, actual: Any, path: str = "") -> list[str]:
+def differences(expected: Any, actual: Any, path: str = "", tolerance: float = 0) -> list[str]:
     """Where two JSON values differ. Numbers compare by value: Python writes 0 where Java writes 0.0."""
     if isinstance(expected, dict) and isinstance(actual, dict):
         found = []
@@ -164,13 +180,15 @@ def differences(expected: Any, actual: Any, path: str = "") -> list[str]:
             elif name == "Cache-Control":
                 found += lifetime_differences(expected[name], actual[name])
             else:
-                found += differences(expected[name], actual[name], f"{path}.{name}")
+                found += differences(expected[name], actual[name], f"{path}.{name}", tolerance)
         return found
     if isinstance(expected, list) and isinstance(actual, list) and len(expected) == len(actual):
         pairs = enumerate(zip(expected, actual, strict=True))
-        return [line for i, (e, a) in pairs for line in differences(e, a, f"{path}[{i}]")]
+        return [line for i, (e, a) in pairs for line in differences(e, a, f"{path}[{i}]", tolerance)]
     # In Python True == 1
     same = expected == actual and isinstance(expected, bool) == isinstance(actual, bool)
+    if not same and isinstance(expected, float) and isinstance(actual, float):
+        same = abs(expected - actual) <= tolerance
     return [] if same else [f"{path}: Python {short(expected)}, Java {short(actual)}"]
 
 
@@ -240,6 +258,8 @@ def ask(port: int, method: str, path: str) -> dict[str, Any]:
             body: Any = [line for line in text.split("\r\n") if not line.startswith("DTSTAMP:")]
         else:
             body = json.loads(text) if text else None
+            if timestamp := TIMESTAMPS.get(path):
+                body[timestamp] = "Z" if body[timestamp].endswith("Z") else body[timestamp]
         return {"status": response.status, **headers, "body": body}
 
 

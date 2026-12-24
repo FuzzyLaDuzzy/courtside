@@ -3,6 +3,7 @@ package app.courtside.provider.espn;
 import app.courtside.config.CourtsideProperties;
 import java.net.URI;
 import java.time.LocalDate;
+import java.time.YearMonth;
 import java.time.format.DateTimeFormatter;
 import org.springframework.web.util.UriComponentsBuilder;
 
@@ -11,12 +12,19 @@ record EspnUrls(CourtsideProperties.Espn base) {
 
     private static final String LEAGUE = "/sports/basketball/nba";
 
+    private static final DateTimeFormatter MONTH = DateTimeFormatter.ofPattern("yyyyMM");
+
     URI scoreboard() {
         return site("/scoreboard");
     }
 
     URI scoreboard(LocalDate day) {
         return site("/scoreboard?dates={day}", day.format(DateTimeFormatter.BASIC_ISO_DATE));
+    }
+
+    /** A whole month. The simulations need every game of the season. */
+    URI scoreboard(YearMonth month) {
+        return site("/scoreboard?dates={month}&limit=1000", month.format(MONTH));
     }
 
     URI summary(String gameId) {
@@ -52,6 +60,15 @@ record EspnUrls(CourtsideProperties.Espn base) {
         return web("/v2" + LEAGUE + "/standings");
     }
 
+    URI standings(int season) {
+        return web("/v2" + LEAGUE + "/standings?season={season}", season);
+    }
+
+    /** The standings split into divisions rather than conferences. */
+    URI divisions() {
+        return web("/v2" + LEAGUE + "/standings?level=3");
+    }
+
     URI athlete(String playerId) {
         return web("/common/v3" + LEAGUE + "/athletes/{id}", playerId);
     }
@@ -82,6 +99,11 @@ record EspnUrls(CourtsideProperties.Espn base) {
         return web("/common/v3" + LEAGUE + "/statistics/byathlete?limit=1000&seasontype=2&season={season}", season);
     }
 
+    /** Every team's averages this season, and their opponents'. */
+    URI teamStats() {
+        return web("/common/v3" + LEAGUE + "/statistics/byteam?limit=50&seasontype=2");
+    }
+
     URI teamRecord(int season, String teamId) {
         return uri(base.coreBase(), "/seasons/{season}/types/2/teams/{id}/record", season, teamId);
     }
@@ -94,6 +116,10 @@ record EspnUrls(CourtsideProperties.Espn base) {
 
         SeasonPart(int code) {
             this.code = code;
+        }
+
+        int code() {
+            return code;
         }
     }
 

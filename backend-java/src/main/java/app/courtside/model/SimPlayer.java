@@ -42,6 +42,10 @@ public record SimPlayer(
         return new SimPlayer(id, name, shortName, position, headshot, averages, injury, traded, true);
     }
 
+    public SimPlayer withInjury(@Nullable String status) {
+        return new SimPlayer(id, name, shortName, position, headshot, averages, status, traded, left);
+    }
+
     /** With the averages of that line, where it has them. */
     public SimPlayer with(SeasonLine line) {
         var narrowed = new Averages(
