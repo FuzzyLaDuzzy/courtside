@@ -1,5 +1,6 @@
 import json
 import re
+from contextlib import nullcontext
 from pathlib import Path
 
 import httpx
@@ -138,6 +139,24 @@ def test_one_visitor_gets_a_fifth_of_the_day():
     with pytest.raises(RateLimited):
         limiter.check("a")
     limiter.check("b")  # the rest of the day is still there for everyone else
+
+
+@pytest.mark.parametrize(
+    ("one", "other", "same"),
+    [
+        ("2001:db8:1:2::1", "2001:DB8:1:2:ffff::9", True),
+        ("2001:db8:1:2::1", "2001:db8:1:3::1", False),
+        ("198.51.100.7", "198.51.100.8", False),
+        ("::ffff:198.51.100.7", "::ffff:198.51.100.8", False),  # IPv4, written as IPv6
+        ("::ffff:198.51.100.7", "198.51.100.7", True),
+        ("unknown", "testclient", False),  # not addresses
+    ],
+)
+def test_an_ipv6_connection_is_one_visitor(one, other, same):
+    limiter = AskLimiter(per_minute=1, per_day=100)
+    limiter.check(one)
+    with pytest.raises(RateLimited) if same else nullcontext():
+        limiter.check(other)
 
 
 # --------------------------------------------------------------- fact sheets
