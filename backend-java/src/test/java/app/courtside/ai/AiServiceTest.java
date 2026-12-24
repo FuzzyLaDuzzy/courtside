@@ -18,6 +18,8 @@ import app.courtside.model.TeamRef;
 import app.courtside.service.GameService;
 import app.courtside.service.PlayerService;
 import app.courtside.service.TeamService;
+import app.courtside.support.RateLimitedException;
+import app.courtside.support.RateLimiter;
 import java.time.Clock;
 import java.time.Duration;
 import java.util.List;
@@ -40,7 +42,7 @@ class AiServiceTest {
                 game, null, List.of(), List.of(), null, List.of(), null, List.of(), List.of(), List.of(), List.of());
         var games = mock(GameService.class);
         when(games.game(anyString())).thenReturn(new Cached<>(detail, Status.HIT, Duration.ZERO));
-        var limiter = new RateLimiter(1, 100, Clock.systemUTC(), () -> 0); // its minute never ends
+        var limiter = new RateLimiter("questions", 1, 100, Clock.systemUTC(), () -> 0); // its minute never ends
         var ai = new AiService(games, mock(TeamService.class), mock(PlayerService.class),
                 new ResponseCache(10, Duration.ofDays(1), nanos::get), Clock.systemUTC(), new DemoChat(), limiter, limiter);
 

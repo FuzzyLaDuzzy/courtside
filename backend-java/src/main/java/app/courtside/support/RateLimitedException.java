@@ -1,12 +1,12 @@
-package app.courtside.ai;
+package app.courtside.support;
 
-/** The visitor, or the whole server, has asked the model too much. */
+/** The visitor, or the whole server, has reached a limit. */
 public class RateLimitedException extends RuntimeException {
 
     private final long retryAfterSeconds;
 
-    RateLimitedException(long retryAfterSeconds) {
-        super("Too many questions; try again in " + retryAfterSeconds + "s");
+    RateLimitedException(String what, long retryAfterSeconds) {
+        super("Too many " + what + "; try again in " + retryAfterSeconds + "s");
         this.retryAfterSeconds = retryAfterSeconds;
     }
 

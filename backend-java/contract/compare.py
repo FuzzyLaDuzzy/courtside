@@ -98,6 +98,7 @@ REQUESTS = [
     ("GET", "/api/sim/matchup?away=knicks"),  # two problems at once
     ("GET", "/api/sim/matchup?away=knicks&home=knicks"),
     ("GET", "/api/sim/matchup"),
+    ("GET", "/api/alerts"),  # off: neither has a Firebase project
     ("GET", "/api/ai"),
     ("GET", "/api/games/401909326/story"),  # a recap
     ("GET", "/api/games/401910046/story"),  # a live take
@@ -140,6 +141,18 @@ QUESTIONS = [
 
 # These have the same status and kind of problem; how it's described differs.
 INVALID_BODIES = ["{}", '{"question": ["a"]}', "[]", '"Who leads?"', "{bad", '{"question": "Who leads?"} x']
+
+# Bodies of POST /api/alerts. The first two are fine, and a 503 because alerts are off.
+BELLS = [
+    '{"device": "fid-0123456789", "topic": "team-13", "on": true}',
+    '{"device": "abc:DEF_123-45", "topic": "game-401910046", "on": false, "other": 1}',
+    '{"device": "too-short", "topic": "team-13", "on": true}',
+    '{"device": "' + "x" * 4097 + '", "topic": "team-13", "on": true}',
+    '{"device": "a/../../b-123456", "topic": "news", "on": true}',  # two problems at once
+    '{"device": "fid-0123456789", "topic": "game-1234567890123", "on": true}',
+    '{"device": 5, "topic": "team-13", "on": true}',
+    "",
+]
 
 # As a proxy would ask: the calendar feed's links use this address.
 ASKED_AT = {"Host": "courtside.test:8080", "X-Forwarded-Proto": "https", "X-Forwarded-Host": "elsewhere.test"}
@@ -215,6 +228,9 @@ def main() -> int:
                         answer["body"] = {"type": problem["type"], "loc": problem["loc"][:1]}
                 title = f"POST /api/ask {body[:60]} ({turn}, {answers[0]['status']})"
                 failed += report(title, differences(*answers))
+        for body in BELLS:
+            answers = [ask(port, "POST", "/api/alerts", body) for port in (python, java)]
+            failed += report(f"POST /api/alerts {body[:60]} ({answers[0]['status']})", differences(*answers))
         for number in range(3):
             body = json.dumps({"question": f"Question number {number}"})
             visitor = f"2001:db8:1:2::{number + 1}"  # one IPv6 connection, moving from address to address
