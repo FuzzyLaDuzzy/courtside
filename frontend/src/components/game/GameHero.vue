@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { GameSummary } from '@/api/types'
+import AlertBell from '@/components/ui/AlertBell.vue'
 import ScoreNumber from '@/components/ui/ScoreNumber.vue'
 import StatusPill from '@/components/ui/StatusPill.vue'
 import TeamLogo from '@/components/ui/TeamLogo.vue'
@@ -63,6 +64,13 @@ const facts = computed(() =>
     <div class="relative px-3 pt-5 pb-5 sm:px-8 sm:pt-7 sm:pb-6">
       <div class="flex justify-center">
         <StatusPill :status="status" size="lg" />
+      </div>
+      <div v-if="game.status.state === 'pre' || game.status.state === 'in'" class="absolute top-3 right-3 sm:top-5 sm:right-5">
+        <AlertBell
+          :topic="`game-${game.id}`"
+          :label="`${game.away.team.abbreviation} @ ${game.home.team.abbreviation}`"
+          :teams="[game.away.team, game.home.team]"
+        />
       </div>
 
       <div class="mt-4 grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-2 sm:gap-6">

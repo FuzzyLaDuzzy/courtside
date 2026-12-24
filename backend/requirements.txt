@@ -3,4 +3,5 @@ uvicorn[standard]>=0.56.0,<1.0
 httpx>=0.29.0,<1.0
 pydantic>=2.14.4,<3.0
 pydantic-settings>=2.16.4,<3.0
+google-auth[requests]>=2.63,<3 # signs in to Firebase (game alerts)
 tzdata>=2026.6

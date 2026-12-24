@@ -2,4 +2,6 @@
 <resources>
     <!-- The app's dark background (src/styles/main.css). -->
     <color name="courtside_canvas">#07080f</color>
+    <!-- Tints the icon of game alerts (scripts/brand.mjs: solid). -->
+    <color name="courtside_accent">#7c4dff</color>
 </resources>

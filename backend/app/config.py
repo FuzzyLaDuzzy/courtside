@@ -1,8 +1,11 @@
 """Runtime settings, overridable with COURTSIDE_* environment variables."""
 
 from functools import lru_cache
+from typing import Any
 
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+from app.models import FirebaseWeb
 
 
 class Settings(BaseSettings):
@@ -64,6 +67,12 @@ class Settings(BaseSettings):
     # Game stories the model writes (a story already written is served from the cache for free).
     ai_story_per_minute: int = 10  # per visitor
     ai_story_per_day: int = 500  # whole server
+
+    # Game alerts, through a Firebase project. The key is the service account's JSON file (a secret);
+    # firebase_web is the web app's public settings plus "vapidKey" (the README has the steps), and
+    # without it only the Android app gets alerts. No key = alerts are off.
+    firebase_key: dict[str, Any] | None = None
+    firebase_web: FirebaseWeb | None = None
 
     # Request header holding the visitor's real IP, set by the proxy in front of the app and
     # never passed through from the visitor (Render: "CF-Connecting-IP", docker-compose.yml:

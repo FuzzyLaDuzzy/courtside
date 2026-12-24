@@ -9,12 +9,14 @@ import { oldestSavedCopy, slowRequests } from '@/api/activity'
 import { supportsViewTransitions } from '@/lib/motion'
 import { usePwa } from '@/pwa'
 import { useAiStore } from '@/stores/ai'
+import { useAlertsStore } from '@/stores/alerts'
 import { useSettingsStore } from '@/stores/settings'
 
 useSettingsStore() // applies the saved theme
 // AI features appear once the server says they're on. Asking also wakes the server (it sleeps on the
 // free plan, and the screens read ESPN), so the AI is usually ready by the time it's used.
 void useAiStore().loadStatus()
+void useAlertsStore().start() // the bells: shown once the server says it sends alerts
 const { online } = usePwa()
 
 /** The tab pages, kept built between visits (each one pauses its live updates while hidden). */

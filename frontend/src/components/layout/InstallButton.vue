@@ -1,11 +1,10 @@
 <script setup lang="ts">
-import { Download, Share, X } from '@lucide/vue'
-import { useBackLayer } from '@/back'
+import { Download, Share } from '@lucide/vue'
+import NoticeCard from '@/components/ui/NoticeCard.vue'
 import { usePwa } from '@/pwa'
 
 defineProps<{ withLabel?: boolean }>()
 const { canInstall, install, iosHelp } = usePwa()
-useBackLayer(iosHelp)
 </script>
 
 <template>
@@ -22,26 +21,10 @@ useBackLayer(iosHelp)
       <span v-if="withLabel">Install app</span>
     </button>
 
-    <Teleport to="body">
-      <Transition name="fade">
-        <div
-          v-if="iosHelp"
-          class="fixed inset-x-4 bottom-[calc(5.5rem+env(safe-area-inset-bottom))] z-50 mx-auto max-w-sm rounded-2xl border border-line-strong bg-canvas-raised p-4 text-sm shadow-xl"
-          role="dialog"
-          aria-label="Install on iPhone or iPad"
-        >
-          <div class="flex items-start gap-3">
-            <Share class="mt-0.5 size-5 shrink-0 text-accent" />
-            <p class="flex-1">
-              Tap <span class="font-semibold">Share</span> in Safari, then
-              <span class="font-semibold">Add to Home Screen</span>.
-            </p>
-            <button type="button" class="text-ink-muted hover:text-ink" aria-label="Close" @click="iosHelp = false">
-              <X class="size-4" />
-            </button>
-          </div>
-        </div>
-      </Transition>
-    </Teleport>
+    <NoticeCard v-model:open="iosHelp" label="Install on iPhone or iPad">
+      <template #icon><Share class="mt-0.5 size-5 shrink-0 text-accent" /></template>
+      Tap <span class="font-semibold">Share</span> in Safari, then
+      <span class="font-semibold">Add to Home Screen</span>.
+    </NoticeCard>
   </template>
 </template>

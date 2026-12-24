@@ -4,6 +4,8 @@ The same API as [`backend/`](../backend) (FastAPI), written again with Spring Bo
 
 A script asks both the same questions and compares the answers, and it runs on every pull request.
 
+**Not here yet:** game alerts (`/api/alerts`). With this backend the app hides the bell.
+
 ## Run it
 
 **The whole app, with Docker:**

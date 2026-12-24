@@ -20,6 +20,8 @@ from fastapi.responses import JSONResponse
 from app.ai.client import AIError, AIUnavailable, RateLimited, build_chat
 from app.ai.limits import AskLimiter
 from app.ai.service import AIService
+from app.alerts.firebase import AlertsError, AlertsUnavailable, Firebase
+from app.alerts.watcher import Watcher
 from app.api import router
 from app.cache import TTLCache
 from app.config import Settings, get_settings
@@ -30,6 +32,11 @@ from app.service import StatsService
 from app.static import mount_frontend
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
+
+
+# Bells turned on or off: per visitor, and for the whole server (one visitor: a fifth of it).
+ALERT_CHANGES_PER_MINUTE = 60
+ALERT_CHANGES_PER_DAY = 10_000
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
@@ -58,12 +65,19 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             limiter = AskLimiter(settings.ai_ask_per_minute, settings.ai_ask_per_day)
             story_limiter = AskLimiter(settings.ai_story_per_minute, settings.ai_story_per_day)
             app.state.ai = AIService(app.state.service, chat, cache, limiter, story_limiter)
-            warm = asyncio.create_task(app.state.service.warm()) if settings.warm_cache else None
+            firebase = Firebase(http, settings.firebase_key) if settings.firebase_key else None
+            app.state.firebase = firebase
+            app.state.alert_limiter = AskLimiter(ALERT_CHANGES_PER_MINUTE, ALERT_CHANGES_PER_DAY)
+            jobs = []
+            if settings.warm_cache:
+                jobs.append(asyncio.create_task(app.state.service.warm()))
+            if firebase:
+                jobs.append(asyncio.create_task(Watcher(app.state.service, firebase).run()))
             yield
-            if warm:
-                warm.cancel()
+            for job in jobs:
+                job.cancel()
                 with contextlib.suppress(asyncio.CancelledError):
-                    await warm
+                    await job
 
     app = FastAPI(title="Courtside API", version="0.1.0", lifespan=lifespan)
     app.add_middleware(GZipMiddleware, minimum_size=1024)
@@ -89,6 +103,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     @app.exception_handler(AIError)
     async def ai_failed(_: Request, exc: AIError) -> JSONResponse:
         return JSONResponse({"detail": str(exc)}, status_code=502)
+
+    @app.exception_handler(AlertsUnavailable)
+    async def alerts_off(_: Request, exc: AlertsUnavailable) -> JSONResponse:
+        return JSONResponse({"detail": "Alerts are not set up on this server"}, status_code=503)
+
+    @app.exception_handler(AlertsError)
+    async def alerts_failed(_: Request, exc: AlertsError) -> JSONResponse:
+        logging.getLogger(__name__).warning("Game alerts: a bell was not changed (%s)", exc)
+        return JSONResponse({"detail": "Alerts are unavailable right now"}, status_code=502)
 
     @app.exception_handler(RateLimited)
     async def too_many(_: Request, exc: RateLimited) -> JSONResponse:
