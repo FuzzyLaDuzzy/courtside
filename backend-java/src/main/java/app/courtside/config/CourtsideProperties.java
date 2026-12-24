@@ -1,0 +1,33 @@
+package app.courtside.config;
+
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
+import java.util.List;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+import org.springframework.boot.context.properties.bind.Name;
+import org.springframework.boot.convert.DurationUnit;
+
+/** Settings, with their defaults in application.yaml. */
+@ConfigurationProperties("courtside")
+public record CourtsideProperties(
+        Espn espn,
+        double httpTimeout,
+        String userAgent,
+        List<String> corsOrigins,
+        Ttl ttl,
+        @DurationUnit(ChronoUnit.SECONDS) Duration staleGrace,
+        int cacheMaxEntries) {
+
+    public CourtsideProperties {
+        // The Python backend takes a JSON list, ["http://a", "http://b"]; Spring splits it at the commas.
+        corsOrigins = corsOrigins.stream().map(origin -> origin.replaceAll("[\\[\\]\"\\s]", "")).toList();
+    }
+
+    public record Espn(String siteBase) {}
+
+    public record Ttl(
+            @DurationUnit(ChronoUnit.SECONDS) Duration live,
+            @DurationUnit(ChronoUnit.SECONDS) Duration upcoming,
+            @Name("final") @DurationUnit(ChronoUnit.SECONDS) Duration finished,
+            @DurationUnit(ChronoUnit.SECONDS) Duration calendar) {}
+}

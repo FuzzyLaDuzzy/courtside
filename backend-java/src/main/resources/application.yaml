@@ -1,0 +1,33 @@
+# Every courtside.* value can be set with the environment variable the Python backend reads:
+# courtside.ttl.live is COURTSIDE_TTL_LIVE, courtside.espn.site-base is COURTSIDE_ESPN_SITE_BASE.
+courtside:
+  espn:
+    site-base: https://site.api.espn.com/apis/site/v2/sports/basketball/nba
+  http-timeout: 10 # seconds
+  user-agent: Courtside/0.1 (self-hosted basketball stats app)
+  # "http://localhost" is the Android app (Capacitor WebView).
+  cors-origins: http://localhost:5173, http://127.0.0.1:5173, http://localhost
+  # How long a response may be reused, in seconds.
+  ttl:
+    live: 30
+    upcoming: 600
+    final: 86400
+    calendar: 86400
+  stale-grace: 86400 # how long an expired entry may still be served while ESPN is failing
+  cache-max-entries: 2048
+
+spring:
+  application.name: courtside
+  threads.virtual.enabled: true
+  jackson.mapper.sort-properties-alphabetically: false
+
+server:
+  port: 8000
+  compression:
+    enabled: true
+    min-response-size: 1KB
+
+# Where FastAPI has them.
+springdoc:
+  api-docs.path: /openapi.json
+  swagger-ui.path: /docs
