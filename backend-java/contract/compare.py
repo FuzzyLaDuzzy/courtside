@@ -1,7 +1,8 @@
 """Ask the Python and the Java backend the same questions and list every difference in the answers.
 
-Both run as real servers, with the same recorded ESPN (WireMock) behind them. From the repository's root,
-with a Python that has backend/requirements.txt installed:
+Both run as real servers, with the same recorded ESPN and language model (WireMock) behind them. What they
+send the model has to be the same too. From the repository's root, with a Python that has
+backend/requirements.txt installed:
 
     python backend-java/contract/compare.py
 
@@ -19,6 +20,7 @@ import sys
 import tempfile
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterator
 from pathlib import Path
@@ -96,15 +98,60 @@ REQUESTS = [
     ("GET", "/api/sim/matchup?away=knicks"),  # two problems at once
     ("GET", "/api/sim/matchup?away=knicks&home=knicks"),
     ("GET", "/api/sim/matchup"),
+    ("GET", "/api/ai"),
+    ("GET", "/api/games/401909326/story"),  # a recap
+    ("GET", "/api/games/401910046/story"),  # a live take
+    ("GET", "/api/games/900000001/story"),  # a preview
+    ("GET", "/api/games/900000002/story"),  # ESPN fails: 502
+    ("GET", "/api/games/1/story"),
+    ("GET", "/api/games/abc/story"),
+    ("GET", "/api/ask"),
     ("GET", "/api/nope"),
     ("POST", "/api/health"),
 ]
+
+# Bodies of POST /api/ask. "Fail: ..." makes the model fail in that way: see FakeAi.java.
+QUESTIONS = [
+    '{"question": "Who leads the East?"}',
+    '{"question": "Who won?", "gameId": "401909326"}',
+    '{"question": "How is he doing?", "playerId": "3934672", "gameId": null}',
+    '{"question": "Who plays next?", "teamId": "18", "other": 1}',
+    '{"question": "All of it?", "gameId": "401910046", "playerId": "3934672", "teamId": "18"}',
+    '{"question": "Who are they?", "gameId": "1", "playerId": "1", "teamId": "99"}',  # unknown: left out
+    '{"question": "  WHO \\u00a0 leads\\n the \\u0130st? "}',
+    '{"question": "\\ud83c\\udfc0\\ud83c\\udfc0\\ud83c\\udfc0"}',  # three characters, six in UTF-16
+    '{"question": "Who?", "question": "The last one counts?"}',
+    '{"question": "In parts"}',
+    '{"question": "Fail: quota"}',
+    '{"question": "Fail: key"}',
+    '{"question": "Fail: server"}',
+    '{"question": "Fail: page"}',
+    '{"question": "Fail: silence"}',
+    '{"question": "hi"}',
+    '{"question": "\\ud83c\\udfc0\\ud83c\\udfc0"}',
+    '{"question": "' + "x" * 301 + '"}',
+    '{"question": 5}',
+    '{"question": true}',
+    '{"question": "Who?", "playerId": 18}',
+    '{"question": "Who?", "gameId": ""}',
+    '{"question": "Who?", "gameId": "1234567890123", "playerId": "12a", "teamId": "knicks"}',
+    "",
+]
+
+# These have the same status and kind of problem; how it's described differs.
+INVALID_BODIES = ["{}", '{"question": ["a"]}', "[]", '"Who leads?"', "{bad", '{"question": "Who leads?"} x']
 
 # As a proxy would ask: the calendar feed's links use this address.
 ASKED_AT = {"Host": "courtside.test:8080", "X-Forwarded-Proto": "https", "X-Forwarded-Host": "elsewhere.test"}
 
 # When the answer was put together.
-TIMESTAMPS = {"/api/sim/season": "updated", "/api/sim/backtest": "generated"}
+TIMESTAMPS = {
+    "/api/sim/season": "updated",
+    "/api/sim/backtest": "generated",
+    "/api/games/401909326/story": "generatedAt",
+    "/api/games/401910046/story": "generatedAt",
+    "/api/games/900000001/story": "generatedAt",
+}
 
 # These averages aren't rounded, and adding up a season's games in another order moves the last digits.
 TOLERANCE = {"/api/sim/backtest": 1e-12}
@@ -122,7 +169,13 @@ def main() -> int:
         "COURTSIDE_ESPN_WEB_BASE": f"http://127.0.0.1:{espn}/apis",
         "COURTSIDE_ESPN_CORE_BASE": f"http://127.0.0.1:{espn}/v2/sports/basketball/leagues/nba",
         "SERVER_PORT": str(java),
+        "COURTSIDE_AI_PROVIDER": "custom",
+        "COURTSIDE_AI_MODEL": "recorded",
+        "COURTSIDE_AI_API_KEY": "made-up",
+        "COURTSIDE_AI_ASK_PER_MINUTE": "2",
+        "COURTSIDE_CLIENT_IP_HEADER": "CF-Connecting-IP",
     }
+    model = f"http://127.0.0.1:{espn}/python", f"http://127.0.0.1:{espn}/java"
     jdk = Path(os.environ["JAVA_HOME"]) / "bin" / "java" if "JAVA_HOME" in os.environ else "java"
     uvicorn = [
         sys.executable,
@@ -136,8 +189,12 @@ def main() -> int:
     ]
     with (
         server([jdk, "@build/fake-espn.args", espn], JAVA_DIR, settings) as espn_ready,
-        server(uvicorn, PYTHON_DIR, settings) as python_ready,
-        server([jdk, "-jar", "build/libs/courtside.jar"], JAVA_DIR, settings) as java_ready,
+        server(uvicorn, PYTHON_DIR, settings | {"COURTSIDE_AI_BASE_URL": model[0]}) as python_ready,
+        server(
+            [jdk, "-jar", "build/libs/courtside.jar"],
+            JAVA_DIR,
+            settings | {"COURTSIDE_AI_BASE_URL": model[1]},
+        ) as java_ready,
     ):
         espn_ready(f"http://127.0.0.1:{espn}/__admin/health")
         python_ready(f"http://127.0.0.1:{python}/api/health")
@@ -148,6 +205,26 @@ def main() -> int:
                 expected, actual = ask(python, method, path), ask(java, method, path)
                 title = f"{method} {path} ({turn}, {expected['status']})"
                 failed += report(title, differences(expected, actual, tolerance=TOLERANCE.get(path, 0)))
+        for number, body in enumerate(QUESTIONS + INVALID_BODIES):
+            for turn in ("first", "again"):
+                visitor = f"visitor {number}"  # each has two questions a minute
+                answers = [ask(port, "POST", "/api/ask", body, visitor) for port in (python, java)]
+                if body in INVALID_BODIES:
+                    for answer in answers:
+                        problem = answer["body"]["detail"][0]
+                        answer["body"] = {"type": problem["type"], "loc": problem["loc"][:1]}
+                title = f"POST /api/ask {body[:60]} ({turn}, {answers[0]['status']})"
+                failed += report(title, differences(*answers))
+        for number in range(3):
+            body = json.dumps({"question": f"Question number {number}"})
+            answers = [ask(port, "POST", "/api/ask", body, "somebody in a hurry") for port in (python, java)]
+            for answer in answers:  # the seconds left depend on when each was asked
+                if wait := answer["Retry-After"]:
+                    answer["Retry-After"] = 50 <= int(wait) <= 60
+                    answer["body"]["detail"] = answer["body"]["detail"].replace(wait, "N")
+            failed += report(f"POST /api/ask {body} ({answers[0]['status']})", differences(*answers))
+        prompts = [sent_to(f"{address}/chat/completions") for address in model]
+        failed += report(f"what the model was sent ({len(prompts[0])} prompts)", differences(*prompts))
         schemas = [ask(port, "GET", "/openapi.json")["body"] for port in (python, java)]
         for method, path in operations(schemas[1]):
             if path == "/api/health" or path.endswith(".ics"):
@@ -217,7 +294,9 @@ def operation_shape(schema: dict[str, Any], method: str, path: str) -> dict[str,
     operation = schema["paths"].get(path, {}).get(method, {})
     content = operation.get("responses", {}).get("200", {}).get("content", {})
     parameters = operation.get("parameters", [])
+    body = operation.get("requestBody", {}).get("content", {}).get("application/json", {})
     return {
+        "body": shape(body.get("schema", {}), schema),
         "parameters": {p["name"]: {"in": p["in"], "required": p.get("required", False)} for p in parameters},
         "response": shape(next(iter(content.values()), {}).get("schema", {}), schema),
     }
@@ -244,8 +323,15 @@ def shape(node: dict[str, Any], schema: dict[str, Any]) -> Any:
 # -------------------------------------------------------------------- servers
 
 
-def ask(port: int, method: str, path: str) -> dict[str, Any]:
-    request = urllib.request.Request(f"http://127.0.0.1:{port}{path}", method=method, headers=ASKED_AT)
+def ask(
+    port: int, method: str, path: str, sent: str | None = None, visitor: str = "a visitor"
+) -> dict[str, Any]:
+    request = urllib.request.Request(
+        f"http://127.0.0.1:{port}{path}",
+        method=method,
+        headers=ASKED_AT | {"CF-Connecting-IP": visitor, "Content-Type": "application/json"},
+        data=None if sent is None else sent.encode(),
+    )
     try:
         response = urllib.request.urlopen(request, timeout=30)
     except urllib.error.HTTPError as error:
@@ -261,6 +347,20 @@ def ask(port: int, method: str, path: str) -> dict[str, Any]:
             if timestamp := TIMESTAMPS.get(path):
                 body[timestamp] = "Z" if body[timestamp].endswith("Z") else body[timestamp]
         return {"status": response.status, **headers, "body": body}
+
+
+def sent_to(address: str) -> list[Any]:
+    """The requests a model received, from WireMock's own record of them."""
+    parts = urllib.parse.urlsplit(address)
+    search = json.dumps({"method": "POST", "urlPath": parts.path}).encode()
+    with urllib.request.urlopen(
+        f"http://{parts.netloc}/__admin/requests/find", data=search, timeout=30
+    ) as found:
+        requests = json.load(found)["requests"]
+    return [
+        {"key": request["headers"].get("Authorization"), "body": json.loads(request["body"])}
+        for request in requests
+    ]
 
 
 def free_ports(count: int) -> list[int]:

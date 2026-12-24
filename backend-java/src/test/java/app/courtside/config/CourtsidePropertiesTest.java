@@ -41,6 +41,8 @@ class CourtsidePropertiesTest {
         assertThat(properties.staleGrace()).isEqualTo(Duration.ofDays(1));
         assertThat(properties.corsOrigins())
                 .containsExactly("http://localhost:5173", "http://127.0.0.1:5173", "http://localhost");
+        assertThat(properties.ai()).isEqualTo(new CourtsideProperties.Ai(null, null, null, null, 30, 6, 200, 10, 500));
+        assertThat(properties.clientIpHeader()).isNull();
     }
 
     @Test
@@ -62,5 +64,23 @@ class CourtsidePropertiesTest {
         assertThat(properties.staleGrace()).isEqualTo(Duration.ofSeconds(9));
         assertThat(properties.cacheMaxEntries()).isEqualTo(10);
         assertThat(properties.corsOrigins()).containsExactly("http://localhost:8080", "https://example.org");
+    }
+
+    @Test
+    void readsTheSameEnvironmentVariablesForTheAi() {
+        var properties = load(Map.of(
+                "COURTSIDE_AI_PROVIDER", "gemini",
+                "COURTSIDE_AI_API_KEY", "made-up-key",
+                "COURTSIDE_AI_BASE_URL", "http://ai.test/v1",
+                "COURTSIDE_AI_MODEL", "some-model",
+                "COURTSIDE_AI_TIMEOUT", "2.5",
+                "COURTSIDE_AI_ASK_PER_MINUTE", "1",
+                "COURTSIDE_AI_ASK_PER_DAY", "2",
+                "COURTSIDE_AI_STORY_PER_MINUTE", "3",
+                "COURTSIDE_AI_STORY_PER_DAY", "4",
+                "COURTSIDE_CLIENT_IP_HEADER", "CF-Connecting-IP"));
+        assertThat(properties.ai()).isEqualTo(new CourtsideProperties.Ai(
+                "gemini", "made-up-key", "http://ai.test/v1", "some-model", 2.5, 1, 2, 3, 4));
+        assertThat(properties.clientIpHeader()).isEqualTo("CF-Connecting-IP");
     }
 }

@@ -3,6 +3,7 @@ package app.courtside.config;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
 import java.util.List;
+import org.jspecify.annotations.Nullable;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.Name;
 import org.springframework.boot.convert.DurationUnit;
@@ -16,7 +17,9 @@ public record CourtsideProperties(
         List<String> corsOrigins,
         Ttl ttl,
         @DurationUnit(ChronoUnit.SECONDS) Duration staleGrace,
-        int cacheMaxEntries) {
+        int cacheMaxEntries,
+        Ai ai,
+        @Nullable String clientIpHeader) {
 
     public CourtsideProperties {
         // The Python backend takes a JSON list, ["http://a", "http://b"]; Spring splits it at the commas.
@@ -39,4 +42,16 @@ public record CourtsideProperties(
             @DurationUnit(ChronoUnit.SECONDS) Duration teams,
             @DurationUnit(ChronoUnit.SECONDS) Duration history,
             @DurationUnit(ChronoUnit.SECONDS) Duration sim) {}
+
+    /** @param timeout in seconds */
+    public record Ai(
+            @Nullable String provider,
+            @Nullable String apiKey,
+            @Nullable String baseUrl,
+            @Nullable String model,
+            double timeout,
+            int askPerMinute,
+            int askPerDay,
+            int storyPerMinute,
+            int storyPerDay) {}
 }

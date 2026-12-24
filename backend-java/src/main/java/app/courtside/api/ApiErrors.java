@@ -1,5 +1,8 @@
 package app.courtside.api;
 
+import app.courtside.ai.AiException;
+import app.courtside.ai.AiUnavailableException;
+import app.courtside.ai.RateLimitedException;
 import app.courtside.provider.NotFoundException;
 import app.courtside.provider.UpstreamUnavailableException;
 import com.fasterxml.jackson.annotation.JsonInclude;
@@ -8,6 +11,9 @@ import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
+import java.lang.reflect.RecordComponent;
+import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import org.hibernate.validator.constraints.CodePointLength;
@@ -19,7 +25,10 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.validation.method.ParameterValidationResult;
+import org.springframework.web.HttpMediaTypeNotSupportedException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -29,6 +38,9 @@ import org.springframework.web.method.annotation.HandlerMethodValidationExceptio
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.method.annotation.ResponseEntityExceptionHandler;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.exc.InvalidFormatException;
+import tools.jackson.databind.exc.MismatchedInputException;
 
 /** Errors in FastAPI's shape, {"detail": ...}, which the web app reads. */
 @RestControllerAdvice
@@ -45,6 +57,13 @@ class ApiErrors extends ResponseEntityExceptionHandler {
             @Nullable Object input,
             @JsonInclude(JsonInclude.Include.NON_NULL) @Nullable Map<String, Object> ctx) {}
 
+    private static final Problem NOT_AN_OBJECT = new Problem(
+            "model_attributes_type",
+            List.of("body"),
+            "Input should be a valid dictionary or object to extract fields from",
+            null,
+            null);
+
     @ExceptionHandler
     @ResponseStatus(HttpStatus.NOT_FOUND)
     ErrorBody notFound(NotFoundException e) {
@@ -57,6 +76,25 @@ class ApiErrors extends ResponseEntityExceptionHandler {
         return new ErrorBody("The data provider is unavailable right now");
     }
 
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.SERVICE_UNAVAILABLE)
+    ErrorBody noModel(AiUnavailableException e) {
+        return new ErrorBody(e.getMessage());
+    }
+
+    @ExceptionHandler
+    @ResponseStatus(HttpStatus.BAD_GATEWAY)
+    ErrorBody modelFailed(AiException e) {
+        return new ErrorBody(e.getMessage());
+    }
+
+    @ExceptionHandler
+    ResponseEntity<ErrorBody> tooMany(RateLimitedException e) {
+        return ResponseEntity.status(HttpStatus.TOO_MANY_REQUESTS)
+                .header(HttpHeaders.RETRY_AFTER, String.valueOf(e.retryAfterSeconds()))
+                .body(new ErrorBody(e.getMessage()));
+    }
+
     /** Invalid parameters are a 422, not Spring's 400. */
     @Override
     protected ResponseEntity<Object> handleHandlerMethodValidationException(
@@ -67,10 +105,15 @@ class ApiErrors extends ResponseEntityExceptionHandler {
     }
 
     private static Problem problem(ParameterValidationResult result, MessageSourceResolvable error) {
-        List<String> loc = location(result.getMethodParameter());
-        String input = String.valueOf(result.getArgument()); // "null" only for a missing one, which has no input
-        var constraint = result.unwrap(error, ConstraintViolation.class).getConstraintDescriptor().getAnnotation();
-        return switch (constraint) {
+        return problem(
+                location(result.getMethodParameter()),
+                result.getArgument(),
+                result.unwrap(error, ConstraintViolation.class));
+    }
+
+    private static Problem problem(List<String> loc, @Nullable Object value, ConstraintViolation<?> violation) {
+        String input = String.valueOf(value); // "null" only for a missing one, which has no input
+        return switch (violation.getConstraintDescriptor().getAnnotation()) {
             case NotNull missing -> new Problem("missing", loc, "Field required", null, null);
             case Pattern pattern -> new Problem(
                     "string_pattern_mismatch",
@@ -102,8 +145,54 @@ class ApiErrors extends ResponseEntityExceptionHandler {
                     "String should have at most %d characters".formatted(length.max()),
                     input,
                     Map.of("max_length", length.max()));
-            default -> new Problem("value_error", loc, String.valueOf(error.getDefaultMessage()), input, null);
+            default -> new Problem("value_error", loc, violation.getMessage(), input, null);
         };
+    }
+
+    @Override
+    protected ResponseEntity<Object> handleMethodArgumentNotValid(
+            MethodArgumentNotValidException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        // They come in any order; they're listed in the body's.
+        List<String> fields = Arrays.stream(e.getParameter().getParameterType().getRecordComponents())
+                .map(RecordComponent::getName)
+                .toList();
+        return invalid(headers, e.getFieldErrors().stream()
+                .sorted(Comparator.comparingInt(error -> fields.indexOf(error.getField())))
+                .map(error -> problem(
+                        List.of("body", error.getField()),
+                        error.getRejectedValue(),
+                        error.unwrap(ConstraintViolation.class)))
+                .toArray(Problem[]::new));
+    }
+
+    /** A body that is missing, isn't JSON, or has something other than text where text goes. */
+    @Override
+    protected ResponseEntity<Object> handleHttpMessageNotReadable(
+            HttpMessageNotReadableException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return invalid(headers, switch (e.getCause()) {
+            case null -> new Problem("missing", List.of("body"), "Field required", null, null);
+            case MismatchedInputException wrong when !wrong.getPath().isEmpty() -> new Problem(
+                    "string_type",
+                    List.of("body", wrong.getPath().getFirst().getPropertyName()),
+                    "Input should be a valid string",
+                    wrong instanceof InvalidFormatException format ? format.getValue() : null,
+                    null);
+            case MismatchedInputException wrong -> NOT_AN_OBJECT;
+            case JacksonException broken -> new Problem(
+                    "json_invalid",
+                    List.of("body"),
+                    "JSON decode error",
+                    Map.of(),
+                    Map.of("error", broken.getOriginalMessage()));
+            default -> new Problem("json_invalid", List.of("body"), "JSON decode error", Map.of(), null);
+        });
+    }
+
+    /** FastAPI doesn't read a body that isn't said to be JSON as such, and then it's not an object. */
+    @Override
+    protected ResponseEntity<Object> handleHttpMediaTypeNotSupported(
+            HttpMediaTypeNotSupportedException e, HttpHeaders headers, HttpStatusCode status, WebRequest request) {
+        return invalid(headers, NOT_AN_OBJECT);
     }
 
     /** The only parameters that aren't text are whole numbers. */

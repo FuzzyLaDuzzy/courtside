@@ -233,6 +233,7 @@ public final class FakeEspn {
     /** {@code java @build/fake-espn.args 8790} (see build.gradle.kts). */
     public static void main(String[] args) {
         var espn = new FakeEspn(Integer.parseInt(args[0]), Clock.systemUTC()).start();
+        FakeAi.answerOn(espn.server());
         System.out.println("Recorded ESPN at " + espn.server().baseUrl());
     }
 }
