@@ -7,6 +7,9 @@ import { defineConfig, devices, type PlaywrightTestConfig } from '@playwright/te
  * End-to-end tests run the real stack: the production build (with its service
  * worker) served by `vite preview`, proxying /api to the real FastAPI backend in
  * fixture mode, so every "ESPN" response comes from backend/tests/fixtures.
+ *
+ * COURTSIDE_BACKEND=java runs the same tests on the Java backend instead, with the same recorded
+ * responses behind it. Build it first: cd backend-java && ./gradlew bootJar fakeEspnArgs
  */
 
 const here = path.dirname(fileURLToPath(import.meta.url))
@@ -15,6 +18,13 @@ const python =
   process.env.COURTSIDE_PYTHON ??
   [path.join(backend, '.venv/Scripts/python.exe'), path.join(backend, '.venv/bin/python')].find((p) => existsSync(p)) ??
   'python'
+
+const backendJava = path.resolve(here, '../backend-java')
+const java = process.env.JAVA_HOME ? path.join(process.env.JAVA_HOME, 'bin', 'java') : 'java'
+
+/** The recorded ESPN is a server of its own for the Java backend; the Python one plays it itself. */
+const ESPN_PORT = 8798
+export const RECORDED_ESPN = process.env.COURTSIDE_BACKEND === 'java' ? `http://127.0.0.1:${ESPN_PORT}` : undefined
 
 export const API_PORT = 8799
 export const WEB_PORT = 4199
@@ -33,19 +43,46 @@ export function webServers({
   webPort: number
   ai: boolean
 }): NonNullable<PlaywrightTestConfig['webServer']> {
+  const api = {
+    url: `http://127.0.0.1:${apiPort}/api/health`,
+    reuseExistingServer: !CI,
+    timeout: 60_000,
+  }
+  const settings = {
+    COURTSIDE_AI_PROVIDER: ai ? 'fake' : '',
+    COURTSIDE_AI_ASK_PER_MINUTE: '1000', // every test asks from the same address
+  }
+  const backends = RECORDED_ESPN
+    ? [
+        {
+          ...api,
+          command: `"${java}" @build/fake-espn.args ${ESPN_PORT}`,
+          cwd: backendJava,
+          url: `${RECORDED_ESPN}/__admin/health`,
+        },
+        {
+          ...api,
+          command: `"${java}" -jar build/libs/courtside.jar`,
+          cwd: backendJava,
+          env: {
+            ...settings,
+            SERVER_PORT: String(apiPort),
+            COURTSIDE_ESPN_SITE_BASE: `${RECORDED_ESPN}/apis/site/v2/sports/basketball/nba`,
+            COURTSIDE_ESPN_WEB_BASE: `${RECORDED_ESPN}/apis`,
+            COURTSIDE_ESPN_CORE_BASE: `${RECORDED_ESPN}/v2/sports/basketball/leagues/nba`,
+          },
+        },
+      ]
+    : [
+        {
+          ...api,
+          command: `"${python}" -m uvicorn app.main:app --host 127.0.0.1 --port ${apiPort}`,
+          cwd: backend,
+          env: { ...settings, COURTSIDE_FIXTURES_DIR: path.join(backend, 'tests', 'fixtures') },
+        },
+      ]
   return [
-    {
-      command: `"${python}" -m uvicorn app.main:app --host 127.0.0.1 --port ${apiPort}`,
-      cwd: backend,
-      url: `http://127.0.0.1:${apiPort}/api/health`,
-      env: {
-        COURTSIDE_FIXTURES_DIR: path.join(backend, 'tests', 'fixtures'),
-        COURTSIDE_AI_PROVIDER: ai ? 'fake' : '',
-        COURTSIDE_AI_ASK_PER_MINUTE: '1000', // every test asks from the same address
-      },
-      reuseExistingServer: !CI,
-      timeout: 60_000,
-    },
+    ...backends,
     {
       command: `npx vite build && npx vite preview --host 127.0.0.1 --port ${webPort} --strictPort`,
       cwd: here,

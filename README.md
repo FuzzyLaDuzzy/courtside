@@ -212,6 +212,8 @@ docker compose up --build
 
 Open <http://localhost:8080>. Set `COURTSIDE_PORT` to use a different port.
 
+The API also exists in Java (Spring Boot), and the app works with either: `docker compose up --build web-java` runs it with that one on <http://localhost:8081>. [backend-java/README.md](backend-java/README.md) compares the two.
+
 Single container (what Render runs): `docker build -t courtside . && docker run -p 8000:8000 courtside`, then open <http://localhost:8000>.
 
 ## Local development
@@ -257,12 +259,13 @@ npm run lint && npm run typecheck
 npm run build
 npx playwright install chromium         # once
 npm run test:e2e                        # Playwright on desktop (1440×900) and phone (Pixel 7)
+                                        # (COURTSIDE_BACKEND=java: on the Java backend, see its README)
 npm run screenshots                     # regenerate docs/screenshots
 ```
 
 The end-to-end tests run the real stack: the production build with its service worker, and the FastAPI backend in fixture mode with the stand-in AI. They cover every screen, favorites, keyboard search, the AI recap and Ask flows, playoff odds with "what if" picks, the model check, the lottery draw, win probability, the matchup sim, the shot chart, the phone and desktop layouts, the manifest, offline use of already-visited pages, saved data showing at once while the server is slow, and the Android back rules.
 
-GitHub Actions runs all of the above (backend, frontend, end-to-end) and builds both Docker images on every push to `main` and on pull requests.
+GitHub Actions runs all of the above on every push to `main` and on pull requests. It also tests the Java backend, compares its answers with the Python one's, runs the end-to-end tests on each, and builds and starts the Docker images.
 
 ## Configuration
 
