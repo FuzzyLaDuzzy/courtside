@@ -6,6 +6,7 @@ services:
     restart: unless-stopped
     environment:
       COURTSIDE_CORS_ORIGINS: '["http://localhost:${COURTSIDE_PORT:-8080}"]'
+      COURTSIDE_CLIENT_IP_HEADER: X-Real-IP # written by nginx in the web image
 
   web:
     build: ./frontend
@@ -24,6 +25,7 @@ services:
     restart: unless-stopped
     environment:
       COURTSIDE_CORS_ORIGINS: '["http://localhost:${COURTSIDE_JAVA_PORT:-8081}"]'
+      COURTSIDE_CLIENT_IP_HEADER: X-Real-IP # written by nginx in the web image
     networks:
       java:
         aliases: [api] # the web image sends /api to http://api:8000

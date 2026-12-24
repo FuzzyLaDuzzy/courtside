@@ -10,6 +10,8 @@ import java.util.concurrent.Callable;
 import java.util.concurrent.CyclicBarrier;
 import java.util.concurrent.Executors;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
 
 class RateLimiterTest {
 
@@ -75,6 +77,25 @@ class RateLimiterTest {
         limiter.check("a");
         assertRefused(limiter, "a", 3_600);
         limiter.check("b"); // the rest of the day is still there for everyone else
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+        "2001:db8:1:2::1, 2001:DB8:1:2:ffff::9, true",
+        "2001:db8:1:2::1, 2001:db8:1:3::1, false",
+        "198.51.100.7, 198.51.100.8, false",
+        "::ffff:198.51.100.7, ::ffff:198.51.100.8, false", // IPv4, written as IPv6
+        "::ffff:198.51.100.7, 198.51.100.7, true",
+        "unknown, somebody, false", // not addresses
+    })
+    void anIpv6ConnectionIsOneVisitor(String one, String other, boolean same) {
+        var limiter = limiter(1, 100);
+        limiter.check(one);
+        if (same) {
+            assertRefused(limiter, other, 60);
+        } else {
+            limiter.check(other);
+        }
     }
 
     @Test

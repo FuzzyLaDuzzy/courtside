@@ -7,11 +7,24 @@ import time
 from collections import Counter, defaultdict, deque
 from collections.abc import Callable
 from datetime import UTC, datetime
+from ipaddress import IPv4Address, IPv6Network, ip_address
 
 from app.ai.client import RateLimited
 
 # One visitor may use at most this share of the day's budget (1/5).
 VISITOR_SHARE_OF_DAY = 5
+
+
+def _visitor(address: str) -> str:
+    """Who an address belongs to. An IPv6 connection has at least a /64 (2^64 addresses) to pick from,
+    so the whole /64 is one visitor."""
+    try:
+        ip = ip_address(address)
+    except ValueError:
+        return address
+    if isinstance(ip, IPv4Address):
+        return address
+    return str(ip.ipv4_mapped or IPv6Network((int(ip), 64), strict=False))
 
 
 class AskLimiter:
@@ -32,8 +45,9 @@ class AskLimiter:
         self._day_count = 0
         self._visitor_day: Counter[str] = Counter()
 
-    def check(self, visitor: str) -> None:
-        """Record one question from `visitor`, or raise RateLimited."""
+    def check(self, address: str) -> None:
+        """Record one question from the visitor at `address`, or raise RateLimited."""
+        visitor = _visitor(address)
         now = self._clock()
         window = self._recent[visitor]
         while window and now - window[0] >= 60:

@@ -152,7 +152,7 @@ How it stays inside a free quota:
 - The model only receives a compact fact sheet built from Courtside's own data (box score, standings, league leaders, recent games) and is told to use nothing else, so prompts are small and answers stick to real numbers.
 - Stories are cached on the server: a finished game's recap is written once and kept for a week, a preview for 6 hours, a live take for 3 minutes. Everyone sees the same copy.
 - Questions are limited to 6 per minute per visitor and 200 per day for the whole server, of which one visitor can use at most a fifth (`COURTSIDE_AI_ASK_PER_MINUTE`, `COURTSIDE_AI_ASK_PER_DAY`). Game stories have their own limits: 10 written per minute per visitor and 500 per day (`COURTSIDE_AI_STORY_PER_MINUTE`, `COURTSIDE_AI_STORY_PER_DAY`). Only calls to the model count: a question asked again or a story already written comes from the cache. If the provider's free quota runs out, the app says so and the rest of Courtside keeps working.
-- Visitors are told apart by IP. On Render that comes from the `CF-Connecting-IP` header (`COURTSIDE_CLIENT_IP_HEADER`, set in `render.yaml`), which Cloudflare writes itself; `X-Forwarded-For` starts with whatever the visitor sent, so it can't be trusted for limits.
+- Visitors are told apart by IP. On Render that comes from the `CF-Connecting-IP` header (`COURTSIDE_CLIENT_IP_HEADER`, set in `render.yaml`), which Cloudflare writes itself; with `docker compose` it comes from `X-Real-IP`, which nginx writes. `X-Forwarded-For` starts with whatever the visitor sent, so it can't be trusted for limits: behind another proxy, set `COURTSIDE_CLIENT_IP_HEADER` to a header that proxy writes. An IPv6 connection can change its address at will, so everything in the same /64 counts as one visitor.
 
 Other providers: `openrouter` (set `COURTSIDE_AI_MODEL` to one of its free models), `ollama` for a model running on your own computer (no key), or any OpenAI-compatible service with `COURTSIDE_AI_BASE_URL` and `COURTSIDE_AI_MODEL`. On free tiers, providers may use requests to improve their models; Courtside only sends public game data and the question that was typed.
 
@@ -289,7 +289,7 @@ Backend settings come from environment variables prefixed `COURTSIDE_` (see `bac
 | `COURTSIDE_AI_ASK_PER_DAY` | `200` | Questions per day for the whole server (one visitor: at most a fifth) |
 | `COURTSIDE_AI_STORY_PER_MINUTE` | `10` | Game stories written per visitor per minute (cached stories are free) |
 | `COURTSIDE_AI_STORY_PER_DAY` | `500` | Game stories written per day for the whole server (one visitor: at most a fifth) |
-| `COURTSIDE_CLIENT_IP_HEADER` | unset (`CF-Connecting-IP` on Render) | Header with the visitor's real IP, set by the proxy in front of the app; used for the AI limits |
+| `COURTSIDE_CLIENT_IP_HEADER` | unset (`CF-Connecting-IP` on Render, `X-Real-IP` with `docker compose`) | Header with the visitor's real IP, set by the proxy in front of the app; used for the AI limits |
 
 Frontend: `VITE_API_BASE` (default `/api`) if the API is hosted on another origin.
 

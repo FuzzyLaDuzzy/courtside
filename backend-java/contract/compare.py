@@ -217,7 +217,8 @@ def main() -> int:
                 failed += report(title, differences(*answers))
         for number in range(3):
             body = json.dumps({"question": f"Question number {number}"})
-            answers = [ask(port, "POST", "/api/ask", body, "somebody in a hurry") for port in (python, java)]
+            visitor = f"2001:db8:1:2::{number + 1}"  # one IPv6 connection, moving from address to address
+            answers = [ask(port, "POST", "/api/ask", body, visitor) for port in (python, java)]
             for answer in answers:  # the seconds left depend on when each was asked
                 if wait := answer["Retry-After"]:
                     answer["Retry-After"] = 50 <= int(wait) <= 60

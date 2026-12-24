@@ -1,6 +1,8 @@
 package app.courtside.ai;
 
 import com.github.benmanes.caffeine.cache.Ticker;
+import java.net.Inet6Address;
+import java.net.InetAddress;
 import java.time.Duration;
 import java.time.InstantSource;
 import java.time.LocalDate;
@@ -8,6 +10,7 @@ import java.time.ZoneOffset;
 import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.HashMap;
+import java.util.HexFormat;
 import java.util.Map;
 
 /**
@@ -48,8 +51,9 @@ class RateLimiter {
         this.ticker = ticker;
     }
 
-    /** Counts one call. A refused one doesn't count. */
-    synchronized void check(String visitor) {
+    /** Counts one call from the visitor at this address. A refused one doesn't count. */
+    synchronized void check(String address) {
+        String visitor = visitor(address);
         long now = ticker.read();
         startAnotherDay(now);
 
@@ -66,6 +70,21 @@ class RateLimiter {
         lastMinute.put(visitor, calls);
         today.merge(visitor, 1, Integer::sum);
         callsToday++;
+    }
+
+    /**
+     * Who an address belongs to. An IPv6 connection has at least a /64 (2^64 addresses) to pick from, so the whole
+     * /64 is one visitor.
+     */
+    private static String visitor(String address) {
+        try {
+            return switch (InetAddress.ofLiteral(address)) {
+                case Inet6Address ip -> HexFormat.of().formatHex(ip.getAddress(), 0, 8);
+                case InetAddress ip -> ip.getHostAddress(); // also when it was written as IPv6: ::ffff:192.0.2.1
+            };
+        } catch (IllegalArgumentException e) {
+            return address;
+        }
     }
 
     private void startAnotherDay(long now) {

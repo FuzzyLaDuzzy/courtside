@@ -66,8 +66,9 @@ class Settings(BaseSettings):
     ai_story_per_day: int = 500  # whole server
 
     # Request header holding the visitor's real IP, set by the proxy in front of the app and
-    # never passed through from the visitor (Render: "CF-Connecting-IP"). Unset = the
-    # connecting address. Used to rate-limit AI calls per visitor.
+    # never passed through from the visitor (Render: "CF-Connecting-IP", docker-compose.yml:
+    # "X-Real-IP"). Unset = the connecting address, or the start of X-Forwarded-For where uvicorn
+    # trusts it, which a visitor can make up. Used to rate-limit AI calls per visitor.
     client_ip_header: str | None = None
 
 
