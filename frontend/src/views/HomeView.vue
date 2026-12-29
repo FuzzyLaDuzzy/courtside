@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import DateStrip from '@/components/games/DateStrip.vue'
 import GameCard from '@/components/games/GameCard.vue'
 import GameCardSkeleton from '@/components/games/GameCardSkeleton.vue'
+import LatestNews from '@/components/news/LatestNews.vue'
 import StateMessage from '@/components/ui/StateMessage.vue'
 import UiButton from '@/components/ui/UiButton.vue'
 import { useOnReturn } from '@/composables/useOnReturn'
@@ -13,12 +14,14 @@ import { usePullToRefresh } from '@/composables/usePullToRefresh'
 import { formatDay, isDay, leagueToday, localTimeZone, relativeDay, shiftDay } from '@/lib/dates'
 import { involvesTeam, isLive, pollInterval, sortGames } from '@/lib/games'
 import { useFavoritesStore } from '@/stores/favorites'
+import { useLeagueStore } from '@/stores/league'
 import { useScoreboardStore } from '@/stores/scoreboard'
 
 const route = useRoute()
 const router = useRouter()
 const store = useScoreboardStore()
 const favorites = useFavoritesStore()
+const league = useLeagueStore()
 
 // ------------------------------------------------------------------ the day
 
@@ -50,6 +53,7 @@ onMounted(() => void store.loadCalendar())
 // Kept built between visits: shown again, catch up with the day and its scores.
 useOnReturn(() => {
   refreshToday()
+  if (isToday.value) void league.loadNews()
   return store.load(selected.value)
 })
 
@@ -100,6 +104,16 @@ const showPrior = computed(
   () => isToday.value && (priorGames.value.length > 0 || (!prior.value?.data && prior.value?.status !== 'error')),
 )
 
+// Under today's games, once the scores (or their absence) are settled: the news never slows them down.
+watch(
+  () => isToday.value && ['ready', 'error'].includes(main.value.status),
+  (settled) => {
+    if (settled && league.news.status === 'idle') void league.loadNews()
+  },
+  { immediate: true },
+)
+const showNews = computed(() => isToday.value && (league.news.data ? league.news.data.length > 0 : league.news.status !== 'error'))
+
 const neighbours = computed(() => {
   const days = store.gameDays ? [...store.gameDays] : []
   return {
@@ -110,7 +124,10 @@ const neighbours = computed(() => {
 
 // --------------------------------------------------------------- refreshing
 
-const refresh = () => store.load(selected.value, { fresh: true })
+const refresh = () => {
+  if (isToday.value) void league.loadNews({ fresh: true })
+  return store.load(selected.value, { fresh: true })
+}
 
 const interval = computed(() => pollInterval(main.value.data?.games ?? []))
 usePolling(() => {
@@ -194,7 +211,7 @@ const errorCopy = computed(() => {
       Couldn't refresh. Showing scores from {{ updatedAgo ?? 'earlier' }}.
     </div>
 
-    <div class="mt-6 grid grid-cols-1 gap-8" :class="showPrior ? 'xl:grid-cols-[minmax(0,1fr)_22rem] 2xl:grid-cols-[minmax(0,1fr)_25rem]' : ''">
+    <div class="mt-6 grid grid-cols-1 gap-8" :class="showPrior ? 'xl:grid-cols-[minmax(0,1fr)_22rem] xl:grid-rows-[auto_1fr] 2xl:grid-cols-[minmax(0,1fr)_25rem]' : ''">
       <section aria-labelledby="games-heading">
         <div class="mb-3 flex items-baseline justify-between">
           <h2 id="games-heading" class="font-display text-2xl font-bold tracking-tight uppercase">
@@ -260,7 +277,10 @@ const errorCopy = computed(() => {
         </TransitionGroup>
       </section>
 
-      <section v-if="showPrior" aria-labelledby="yesterday-heading">
+      <LatestNews v-if="showNews" :stories="league.news.data" />
+
+      <!-- In its own column (xl), beside the games and the news. -->
+      <section v-if="showPrior" class="xl:col-start-2 xl:row-span-2 xl:row-start-1" aria-labelledby="yesterday-heading">
         <div class="mb-3 flex items-baseline justify-between">
           <h2 id="yesterday-heading" class="font-display text-2xl font-bold tracking-tight uppercase">Yesterday</h2>
           <RouterLink :to="{ query: { d: yesterday } }" class="text-sm text-ink-muted hover:text-ink">All results</RouterLink>

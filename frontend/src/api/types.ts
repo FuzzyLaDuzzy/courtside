@@ -751,3 +751,25 @@ export interface AlertRequest {
   topic: string
   on: boolean
 }
+
+// ------------------------------------------------- news (from ESPN alone: not in models.py)
+
+export interface NewsStory {
+  id: string
+  headline: string
+  summary: string | null
+  /** ISO-8601 UTC */
+  published: string
+  /** The story on ESPN. */
+  url: string
+  image: string | null
+}
+
+/** A trade, a signing, a waiver: one team's side of it, in ESPN's words. */
+export interface Move {
+  /** League day, YYYYMMDD. */
+  day: string
+  team: TeamRef
+  text: string
+  trade: boolean
+}

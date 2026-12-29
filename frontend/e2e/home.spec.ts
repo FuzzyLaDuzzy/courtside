@@ -45,7 +45,9 @@ test.describe('Home', () => {
     expect(asked.filter((url) => /\/api\/(scoreboard|calendar)\b/.test(url))).toEqual([])
     // Not the ratings' game summaries: the recorded days share games (everyday.spec.ts counts them).
     const espn = asked.filter((url) => url.startsWith('https://site.api.espn.com/') && !url.includes('/summary?'))
-    expect(espn).toHaveLength(3) // today, yesterday, the calendar: the requests index.html started, taken over
+    // Today, yesterday, the calendar: the requests index.html started, taken over. Then the news.
+    expect(espn).toHaveLength(4)
+    expect(espn.at(-1)).toContain('/news?')
     expect(new Set(espn).size).toBe(espn.length)
   })
 

@@ -41,6 +41,7 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 - **Teams**: all 30 teams by conference with record, seed and streak; follow any of them in one tap.
 - **Players**: league leaders in 11 categories (points, rebounds, assists, steals, blocks, threes, shooting %, double-doubles, minutes), top 10 each, plus the players you follow.
 - **Standings**: East/West with W-L, PCT, GB, streak, home/away, last 10; playoff and play-in zones.
+- **News**: ESPN's latest stories (they open there), and the league's official trades, signings and waivers by day, with the trades on their own. On phones it's under today's games on Home.
 - **Search**: teams match instantly as you type (nicknames like "sixers" or "dubs" work), players follow a moment later; full keyboard support.
 - **Favorites**: follow teams and players; saved on the device.
 - **Simulations** (run on your own device, no AI needed):
@@ -197,8 +198,8 @@ How it works:
                     └──── every screen (FastAPI as fallback) ──────────────────────┘
 ```
 
-- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks to ESPN for every screen, and to `/api` for the AI, the game alerts and the calendar feed (and when ESPN can't be reached).
-  - `src/espn/`: a TypeScript copy of the server's ESPN mapping and of the matchup, playoff-odds and model-check builders, function for function. Golden files written by `backend/tests/espn_golden.py` hold both copies to the same JSON, so change them together.
+- **frontend/**: Vue 3, TypeScript, Vite, Tailwind CSS v4, Pinia, Vue Router, vite-plugin-pwa (Workbox). Talks to ESPN for every screen, and to `/api` for the AI, the game alerts and the calendar feed (and when ESPN can't be reached; the news is the exception, the server has no copy of it).
+  - `src/espn/`: a TypeScript copy of the server's ESPN mapping and of the matchup, playoff-odds and model-check builders, function for function. Golden files written by `backend/tests/espn_golden.py` hold both copies to the same JSON, so change them together. `news.ts` is the app's alone.
 - **backend/**: FastAPI. Fetches ESPN, maps it to small provider-neutral models, and caches the result.
   - `app/providers/espn/`: the server's code that knows ESPN URLs and JSON shapes (the app's copy is `frontend/src/espn/`). To change data source, implement `app/providers/base.py::StatsProvider` and wire it up in `app/main.py`.
   - `app/parse.py`: defensive readers. A missing or oddly typed field becomes `null` instead of a crash.
@@ -219,7 +220,7 @@ How it works:
 | Team schedule (last/next 5) | 15 min, 30 s while the team is playing or about to |
 | Team list, player search | 24 h, 1 h |
 
-The API sends `Cache-Control` with the remaining TTL (capped at 1 h). Offline, each screen shows the copy it saved on the device: recent days of scores, the last 8 games, players, careers, teams and team seasons opened, the last 4 team schedules and matchups, the standings, the leaders, the playoff odds and the model check. The service worker keeps only what comes from the server alone, the AI's answers (network-first): an older server response would otherwise replace the newer copy saved from ESPN. Searches aren't kept for offline use. Logos and headshots are cached for 30 days.
+The API sends `Cache-Control` with the remaining TTL (capped at 1 h). Offline, each screen shows the copy it saved on the device: recent days of scores, the last 8 games, players, careers, teams and team seasons opened, the last 4 team schedules and matchups, the standings, the leaders, the news and moves, the playoff odds and the model check. The service worker keeps only what comes from the server alone, the AI's answers (network-first): an older server response would otherwise replace the newer copy saved from ESPN. Searches aren't kept for offline use. Logos and headshots are cached for 30 days.
 
 The first screen: a small script in the page asks for the home screen's data (today's and yesterday's games, the calendar) while the app's code is still downloading, and the API client takes those requests over; the main font is preloaded. Each screen's last data is also kept in `localStorage` (`src/lib/savedData.ts`, a few recent copies per kind, cleared when a new version of the app ships) and shown at once while fresh data loads.
 

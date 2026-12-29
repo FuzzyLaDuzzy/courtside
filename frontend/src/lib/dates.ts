@@ -103,6 +103,14 @@ export function inputToDay(value: string): string | null {
   return isDay(day) ? day : null
 }
 
+/** Roughly how long ago: "5 min ago", "3 h ago", "2 days ago". */
+export function timeAgo(then: number, now = Date.now()): string {
+  const minutes = Math.max(1, Math.round((now - then) / 60_000))
+  if (minutes < 60) return `${minutes} min ago`
+  const hours = Math.round(minutes / 60)
+  return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} days ago`
+}
+
 /**
  * Tip-off in the viewer's time zone, e.g. "8:00 PM". When that local time falls
  * on a different calendar date than the league day (common outside the US),

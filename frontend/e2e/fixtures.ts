@@ -1,5 +1,6 @@
 import { test as base, expect, type Page } from '@playwright/test'
 import { RECORDED_ESPN } from '../playwright.config'
+import { espnNews, espnTransactions } from '../src/test/news'
 
 /**
  * Shared test setup. Runs never depend on the network: ESPN's image CDN is blocked, so every
@@ -14,6 +15,9 @@ import { RECORDED_ESPN } from '../playwright.config'
 // here: Chromium doesn't hold Playwright's answers to CORS). A team with the slash is the same team.
 const browserBlocked = (url: URL) =>
   /\/nba\/teams\/\d+$/.test(url.pathname) || (/\/nba\/teams$/.test(url.pathname) && url.searchParams.get('cors') !== '1')
+/** What only the app reads isn't among the server's recorded responses. */
+const OWN_SAMPLES: Record<string, (() => unknown) | undefined> = { news: espnNews, transactions: espnTransactions }
+
 export const test = base.extend<{ isPhone: boolean }>({
   isPhone: async ({}, use, testInfo) => {
     await use(testInfo.project.name === 'phone')
@@ -24,6 +28,8 @@ export const test = base.extend<{ isPhone: boolean }>({
       try {
         const url = new URL(route.request().url())
         if (browserBlocked(url)) return await route.abort()
+        const own = OWN_SAMPLES[url.pathname.split('/').pop()!]
+        if (own) return await route.fulfill({ json: own(), headers: { 'access-control-allow-origin': '*' } })
         url.pathname = url.pathname.replace(/\/$/, '')
         const response = await route.fetch({ url: espnStandIn(url.toString(), baseURL) })
         await route.fulfill({
