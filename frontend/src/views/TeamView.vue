@@ -5,6 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import RosterGrid from '@/components/team/RosterGrid.vue'
 import TeamGames from '@/components/team/TeamGames.vue'
 import TeamHero from '@/components/team/TeamHero.vue'
+import TeamMoves from '@/components/team/TeamMoves.vue'
 import TeamStatsTable from '@/components/team/TeamStatsTable.vue'
 import BackButton from '@/components/ui/BackButton.vue'
 import SectionCard from '@/components/ui/SectionCard.vue'
@@ -211,6 +212,8 @@ const errorCopy = computed(() => {
           <TeamStatsTable v-else :players="stats.data.players" :accent="accent" />
         </template>
       </SectionCard>
+
+      <TeamMoves :team="detail.team" class="mt-6" />
     </template>
   </div>
 </template>
