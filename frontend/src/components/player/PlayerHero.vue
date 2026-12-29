@@ -56,7 +56,8 @@ const facts = computed(() =>
     </span>
 
     <!-- Top band: name and follow beside the photo. On phones the photo fills the
-         band's bottom-right corner; on larger screens it sits on the left. -->
+         band's bottom-right corner; on larger screens it sits on the right. PlayerView's
+         loading version is laid out the same way. -->
     <div class="relative flex min-h-[14.5rem] items-end sm:min-h-0 sm:flex-row-reverse sm:justify-end sm:gap-8 sm:px-8 sm:pt-8">
       <div
         :data-morph="`player:${profile.id}`"

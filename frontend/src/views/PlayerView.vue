@@ -83,26 +83,28 @@ const errorCopy = computed(() => {
 
     <!-- loading -->
     <div v-if="!player && entry.status !== 'error'" aria-busy="true" aria-label="Loading player" data-testid="player-skeleton">
-      <div class="glass flex flex-col gap-5 rounded-3xl p-5 sm:flex-row sm:items-end sm:p-8">
-        <!-- The tapped photo lands here while the page loads (lib/morph.ts). -->
+      <!-- Laid out like PlayerHero: the tapped photo lands here while the page loads (lib/morph.ts),
+           and has to be in the same place when it has. -->
+      <div class="glass relative flex min-h-[14.5rem] items-end overflow-hidden rounded-3xl sm:min-h-0 sm:flex-row-reverse sm:gap-8 sm:px-8 sm:pt-8">
         <img
           v-if="flyingPhoto"
           :src="flyingPhoto"
           alt=""
-          class="aspect-[520/378] w-44 self-center object-contain object-bottom sm:w-60"
+          class="absolute right-0 bottom-0 aspect-[520/378] w-[62%] max-w-[19rem] object-contain object-bottom sm:static sm:w-64 sm:max-w-none sm:shrink-0 lg:w-80"
           :data-morph="`player:${id}`"
           data-morph-hero
         />
         <div
           v-else
-          class="skeleton aspect-[520/378] w-44 self-center rounded-2xl sm:w-60"
+          class="skeleton absolute right-0 bottom-0 aspect-[520/378] w-[62%] max-w-[19rem] rounded-2xl sm:static sm:w-64 sm:max-w-none sm:shrink-0 lg:w-80"
           :data-morph="`player:${id}`"
           data-morph-hero
         />
-        <div class="flex-1 space-y-3">
-          <div class="skeleton h-7 w-40 rounded-full" />
-          <div class="skeleton h-14 w-64" />
-          <div class="skeleton h-4 w-32" />
+        <div class="relative flex-1 px-5 pt-5 pb-5 sm:px-0 sm:pb-8">
+          <div class="skeleton h-8 w-36 rounded-full" />
+          <div class="skeleton mt-3 h-20 w-28 sm:h-24 sm:w-64 lg:h-27" />
+          <div class="skeleton mt-2 h-5 w-24" />
+          <div class="skeleton mt-4 h-10 w-28 rounded-full" />
         </div>
       </div>
       <div class="mt-6 grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
