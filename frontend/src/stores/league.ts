@@ -9,6 +9,7 @@ export const useLeagueStore = defineStore('league', () => {
   const standingsCache = createEntryCache((_key, { fresh }) => api.standings({ fresh }), { kind: 'standings', limit: 1 })
   const leadersCache = createEntryCache((_key, { fresh }) => api.leaders({ fresh }), { kind: 'leaders', limit: 1 })
   const newsCache = createEntryCache((_key, { fresh }) => api.news({ fresh }), { kind: 'news', limit: 1 })
+  const storyCache = createEntryCache((id, { fresh }) => api.story(id, { fresh }), { kind: 'story', limit: 10 })
   const movesCache = createEntryCache((_key, { fresh }) => api.moves({ fresh }), { kind: 'moves', limit: 1 })
 
   const teams = computed(() => teamsCache.get('all'))
@@ -34,6 +35,11 @@ export const useLeagueStore = defineStore('league', () => {
     return newsCache.load('latest', { fresh })
   }
 
+  /** One that isn't in the latest news. */
+  function loadStory(id: string, { fresh = false } = {}) {
+    return storyCache.load(id, { fresh })
+  }
+
   function loadMoves({ fresh = false } = {}) {
     return movesCache.load('latest', { fresh })
   }
@@ -52,6 +58,8 @@ export const useLeagueStore = defineStore('league', () => {
     loadLeaders,
     news,
     loadNews,
+    story: storyCache.get,
+    loadStory,
     moves,
     loadMoves,
   }

@@ -4,6 +4,14 @@
  */
 
 const NBA = { type: 'league', description: 'NBA', leagueId: 46 }
+/** ESPN numbers teams and players per sport: 46 is the NBA, 28 the NFL. */
+const teamTag = (id: number, abbreviation: string, description: string, sportId = 46) => ({
+  type: 'team',
+  description,
+  sportId,
+  team: { id, abbreviation, description, shortDisplayName: description.split(' ').pop() },
+})
+const playerTag = (id: number, description: string, sportId = 46) => ({ type: 'athlete', description, sportId, athlete: { id, description } })
 
 function article(id: number, type: string, headline: string, published: string, more: Record<string, unknown> = {}) {
   return {
@@ -31,6 +39,17 @@ export const espnNews = () => ({
         { type: 'Media', url: 'https://espnmedia-cdn.akamaized.net/espn/media/clip.jpg' },
         { type: 'header', url: 'https://a.espncdn.com/photo/2026/1229/r3_1296x729_16-9.jpg' },
       ],
+      byline: 'Robin Reporter',
+      categories: [
+        NBA,
+        playerTag(3934672, 'Jalen Brunson'),
+        teamTag(18, 'NY', 'New York Knicks'),
+        teamTag(14, 'MIA', 'Miami Heat'),
+        teamTag(18, 'NY', 'New York Knicks'), // ESPN repeats some
+        teamTag(20, 'NYJ', 'New York Jets', 28),
+        playerTag(5, 'Quinn Quarterback', 28),
+        { type: 'topic', description: 'Injuries' },
+      ],
     }),
     article(4, 'Story', 'Players to add and bets to make', '2026-12-29T17:00:00Z', {
       categories: [{ type: 'league', description: 'Fantasy NBA', leagueId: 3090 }, NBA],
@@ -41,6 +60,12 @@ export const espnNews = () => ({
     article(8, 'Story', 'How the trade deadline works', '2026-12-28T20:00:00Z'),
   ],
 })
+
+/** One story, asked for by its number. */
+export const espnStory = (id: string) => {
+  const headlines = espnNews().articles.filter((a) => String(a.id) === id)
+  return headlines.length ? { headlines } : null
+}
 
 const team = (id: string, abbreviation: string, location: string, name: string, color: string) => ({
   id,

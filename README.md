@@ -41,7 +41,7 @@ Screenshots are generated from recorded data (`npm run screenshots`). ESPN image
 - **Teams**: all 30 teams by conference with record, seed and streak; follow any of them in one tap.
 - **Players**: league leaders in 11 categories (points, rebounds, assists, steals, blocks, threes, shooting %, double-doubles, minutes), top 10 each, plus the players you follow.
 - **Standings**: East/West with W-L, PCT, GB, streak, home/away, last 10; playoff and play-in zones.
-- **News**: ESPN's latest stories (they open there), and the league's official trades, signings and waivers by day, with the trades on their own. On phones it's under today's games on Home.
+- **News**: ESPN's latest stories, each with a page of its own (picture, summary, the players and teams it's about, and a link to the full text on ESPN), and the league's official trades, signings and waivers by day, with the trades on their own. On phones it's under today's games on Home.
 - **Picks**: say who wins each game, up to tip-off, and see how you do against the playoff odds' model over the season. The model's pick shows once you've made yours. Saved on the device, no account.
 - **Search**: teams match instantly as you type (nicknames like "sixers" or "dubs" work), players follow a moment later; full keyboard support.
 - **Favorites**: follow teams and players; saved on the device.

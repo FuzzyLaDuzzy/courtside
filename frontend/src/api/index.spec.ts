@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { readSaved } from '@/lib/savedData'
 import { closeDeep, espnFixture, monthOf } from '@/test/espn'
+import { espnStory } from '@/test/news'
 import backtestGolden from '@/espn/golden/backtest.json'
 import calendarGolden from '@/espn/golden/calendar.json'
 import gameGolden from '@/espn/golden/game_final.json'
@@ -11,7 +12,7 @@ import { api } from '.'
 const SERVER_DAY = { date: '20261127', games: [{ id: 'from-server' }] }
 
 type Answer = Response | Error
-const ESPN_HOST = /^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//
+const ESPN_HOST = /^https:\/\/(site|site\.web|sports\.core|content\.core)\.api\.espn\.com\//
 
 /**
  * Stub fetch: ESPN and the server each answer in turn from their own list (the last answer
@@ -687,5 +688,24 @@ describe('the playoff odds and the model check', () => {
     const calls = stubFetch({ espn: seasonsAt({}, () => ({ events: [] })) })
     await expect(api.backtest()).rejects.toMatchObject({ kind: 'not_found' })
     expect(calls.server).toEqual([])
+  })
+})
+
+describe('a news story', () => {
+  const at = (id: string) => `https://content.core.api.espn.com/v1/sports/news/${id}`
+
+  it('comes from ESPN by its number, without the full text', async () => {
+    const { headlines } = espnStory('8')!
+    const calls = stubFetch({ espn: espnAt({ [at('8')]: json({ headlines: [{ ...headlines[0], story: '<p>All of it.</p>' }] }) }) })
+    const story = await api.story('8')
+    expect(story).toMatchObject({ id: '8', headline: 'How the trade deadline works', summary: 'Summary of story 8.' })
+    expect(JSON.stringify(story)).not.toContain('All of it')
+    expect(calls).toEqual({ espn: [at('8')], server: [] })
+  })
+
+  it("isn't found when ESPN has none, or when it's one the app leaves out", async () => {
+    stubFetch({ espn: espnAt({ [at('4')]: json(espnStory('4')) }) }) // betting
+    await expect(api.story('4')).rejects.toMatchObject({ kind: 'not_found' })
+    await expect(api.story('404')).rejects.toMatchObject({ kind: 'not_found' })
   })
 })

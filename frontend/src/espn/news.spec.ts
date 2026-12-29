@@ -15,6 +15,10 @@ describe('news', () => {
       published: '2026-12-29T12:00:00Z',
       url: 'https://www.espn.com/nba/story/_/id/2/story',
       image: 'https://a.espncdn.com/combiner/i?img=/photo/2026/1229/r2_608x342_16-9.jpg&w=352&h=198&scale=crop',
+      photo: 'https://a.espncdn.com/combiner/i?img=/photo/2026/1229/r2_608x342_16-9.jpg&w=1296&h=729&scale=crop',
+      byline: null,
+      teams: [],
+      players: [],
     })
   })
 
@@ -22,6 +26,21 @@ describe('news', () => {
     const [first, second] = mapNews(espnNews())!
     expect(first!.image).toContain('/photo/2026/1229/r3_')
     expect(second!.image).toBeNull()
+    expect(second!.photo).toBeNull()
+  })
+
+  it("who it's about, once each: NBA teams and players only, since other sports use the same numbers", () => {
+    const [story] = mapNews(espnNews())!
+    expect(story!.byline).toBe('Robin Reporter')
+    expect(story!.teams.map((t) => [t.id, t.abbreviation, t.displayName])).toEqual([
+      ['18', 'NY', 'New York Knicks'],
+      ['14', 'MIA', 'Miami Heat'],
+    ])
+    expect(story!.teams[0]!.logo).toBe('https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500/ny.png&w=128&h=128')
+    expect(story!.teams[0]!.logoDark).toBe('https://a.espncdn.com/combiner/i?img=/i/teamlogos/nba/500-dark/scoreboard/ny.png&w=128&h=128')
+    expect(story!.players).toEqual([
+      { id: '3934672', name: 'Jalen Brunson', headshot: 'https://a.espncdn.com/combiner/i?img=/i/headshots/nba/players/full/3934672.png&w=160&h=116' },
+    ])
   })
 
   it('leaves out a story with no title, or with an address that is not a web page', () => {

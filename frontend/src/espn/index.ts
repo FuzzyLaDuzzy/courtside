@@ -28,12 +28,13 @@ import { readSaved, writeSaved } from '@/lib/savedData'
 import { currentSeason, seasonLabel } from '@/lib/sim'
 import { mapGamelog, mapOverview } from './athletes'
 import { mapGameDetail } from './boxscore'
-import { ESPN_CORE, ESPN_SITE, ESPN_WEB, espnJSON } from './client'
+import { ESPN_CORE, ESPN_SITE, ESPN_STORIES, ESPN_WEB, espnJSON } from './client'
 import { mapCareer, mapRecord } from './history'
 import { mapLeaders } from './leaders'
 import { mapCalendar, mapScoreboard } from './mappers'
 import { buildMatchup } from './matchup'
 import { mapMoves, mapNews } from './news'
+import { dig } from './parse'
 import { teamSplit } from './roster'
 import { buildSeasonInput, pointMargins } from './season'
 import { seasonGames, seasonsRunner } from './seasons'
@@ -302,6 +303,12 @@ export const espn = {
     const stories = mapNews(await espnJSON(`${ESPN_SITE}/news`, { limit: 50 }, options)) // the most it sends
     if (stories === null) throw new ApiError('server', 'ESPN news had no list of articles')
     return stories
+  },
+  /** One story, also when it has left the list. The answer holds its full text too, which is ESPN's to show. */
+  story: async (id: string, options?: RequestOptions): Promise<NewsStory> => {
+    const [story] = mapNews({ articles: dig(await espnJSON(`${ESPN_STORIES}/${id}`, undefined, options), 'headlines') }) ?? []
+    if (!story) throw new ApiError('not_found', 'Not an NBA story')
+    return story
   },
   /** The league's latest trades, signings and waivers. */
   moves: async (options?: RequestOptions): Promise<Move[]> => {

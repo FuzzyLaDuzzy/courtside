@@ -115,6 +115,7 @@ export const api = {
       options?.signal,
     ),
   news: espn.news,
+  story: espn.story,
   moves: espn.moves,
   aiStatus: (options?: RequestOptions) => getJSON<AIStatus>('/ai', undefined, options),
   gameStory: (id: string, options?: RequestOptions) =>

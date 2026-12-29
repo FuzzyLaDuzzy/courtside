@@ -72,7 +72,6 @@ const errorCopy = computed(() =>
           <NewsRow :story="story" summary class="h-full" />
         </li>
       </ul>
-      <p class="mt-4 text-xs text-ink-muted">Stories open on ESPN.</p>
     </template>
 
     <template v-else>
