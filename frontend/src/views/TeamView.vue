@@ -106,8 +106,9 @@ const errorCopy = computed(() => {
     <div class="mb-4 hidden lg:block"><BackButton /></div>
 
     <div v-if="!detail && entry.status !== 'error'" aria-busy="true" aria-label="Loading team" data-testid="team-skeleton">
-      <div class="glass flex items-center gap-6 rounded-3xl p-5 sm:p-8">
-        <!-- The tapped logo lands here while the page loads (lib/morph.ts). -->
+      <!-- Laid out like TeamHero: the tapped logo lands here while the page loads (lib/morph.ts),
+           and has to be in the same place when it has. -->
+      <div class="glass flex flex-col gap-5 rounded-3xl p-5 sm:flex-row sm:items-center sm:gap-8 sm:p-8">
         <img
           v-if="flyingLogo"
           :src="flyingLogo"
@@ -120,6 +121,8 @@ const errorCopy = computed(() => {
         <div class="flex-1 space-y-3">
           <div class="skeleton h-4 w-24" />
           <div class="skeleton h-12 w-56" />
+          <div class="skeleton h-4 w-32" />
+          <div class="skeleton h-9 w-40 rounded-full" />
         </div>
       </div>
       <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">

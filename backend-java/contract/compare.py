@@ -108,6 +108,7 @@ REQUESTS = [
     ("GET", "/api/games/abc/story"),
     ("GET", "/api/ask"),
     ("GET", "/api/nope"),
+    ("HEAD", "/api/health"),
     ("POST", "/api/health"),
 ]
 
@@ -357,6 +358,8 @@ def ask(
         text = response.read().decode()
         headers = {name: response.headers.get(name) for name in HEADERS}
         headers["Content-Type"] = (headers["Content-Type"] or "").replace(" ", "").lower()
+        if headers["Allow"]:  # in any order: Python's changes from one start to the next
+            headers["Allow"] = sorted(headers["Allow"].replace(" ", "").split(","))
         if headers["Content-Type"].startswith("text/calendar"):  # stamped with the time of the answer
             body: Any = [line for line in text.split("\r\n") if not line.startswith("DTSTAMP:")]
         else:

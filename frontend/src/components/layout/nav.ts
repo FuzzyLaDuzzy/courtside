@@ -1,7 +1,7 @@
-import { House, ListOrdered, Search, Shield, Sparkles, Star, Swords, Users } from '@lucide/vue'
+import { House, ListOrdered, Newspaper, Search, Shield, Sparkles, Star, Swords, Users } from '@lucide/vue'
 import type { Component } from 'vue'
 
-export type Tab = 'home' | 'teams' | 'players' | 'standings' | 'matchup' | 'search' | 'favorites' | 'ask'
+export type Tab = 'home' | 'teams' | 'players' | 'standings' | 'news' | 'matchup' | 'search' | 'favorites' | 'ask'
 
 export interface NavItem {
   tab: Tab
@@ -18,11 +18,12 @@ export const NAV_ITEMS: NavItem[] = [
   { tab: 'teams', to: '/teams', label: 'Teams', icon: Shield },
   { tab: 'players', to: '/players', label: 'Players', icon: Users },
   { tab: 'standings', to: '/standings', label: 'Standings', icon: ListOrdered },
+  { tab: 'news', to: '/news', label: 'News', icon: Newspaper },
   { tab: 'matchup', to: '/matchup', label: 'Matchup sim', icon: Swords },
   { tab: 'search', to: '/search', label: 'Search', icon: Search },
   { tab: 'favorites', to: '/favorites', label: 'Favorites', icon: Star },
   { tab: 'ask', to: '/ask', label: 'Ask Courtside', icon: Sparkles, ai: true },
 ]
 
-/** Bottom tab bar (phones): five fit. Search and Ask live in the top bar; the matchup sim is linked from Teams and games. */
-export const MOBILE_TABS: NavItem[] = NAV_ITEMS.filter((item) => !['search', 'ask', 'matchup'].includes(item.tab))
+/** Bottom tab bar (phones): five fit. Search and Ask live in the top bar; News is linked from Home, the matchup sim from Teams and games. */
+export const MOBILE_TABS: NavItem[] = NAV_ITEMS.filter((item) => !['search', 'ask', 'news', 'matchup'].includes(item.tab))

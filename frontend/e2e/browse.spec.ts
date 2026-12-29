@@ -1,4 +1,4 @@
-import { expect, test } from './fixtures'
+import { expect, FIXTURES, test } from './fixtures'
 
 test.describe('Teams', () => {
   test('all 30 teams by conference, followable', async ({ page }) => {
@@ -47,9 +47,37 @@ test.describe('Navigation', () => {
       await page.getByTestId('top-search').click()
       await expect(page).toHaveURL(/\/search$/)
     } else {
-      expect(labels).toEqual(['Home', 'Teams', 'Players', 'Standings', 'Matchup sim', 'Search', 'Favorites', 'Ask Courtside'])
+      expect(labels).toEqual(['Home', 'Teams', 'Players', 'Standings', 'News', 'Matchup sim', 'Search', 'Favorites', 'Ask Courtside'])
       await nav.getByRole('link', { name: 'Players' }).click()
       await expect(page).toHaveURL(/\/players$/)
     }
   })
+})
+
+test.describe('A tapped photo or logo', () => {
+  for (const [name, path] of [
+    ['player', `/player/${FIXTURES.player}`],
+    ['team', `/team/${FIXTURES.team}`],
+  ] as const) {
+    test(`lands where it stays once the ${name} has loaded`, async ({ page }) => {
+      let answer = () => {}
+      const held = new Promise<void>((resolve) => (answer = resolve))
+      await page.route(/api\.espn\.com\/|\/api\//, async (route) => {
+        await held
+        await route.fallback()
+      })
+      await page.goto(path)
+      const landing = page.locator('[data-morph-hero]')
+      await expect(page.getByTestId(`${name}-skeleton`)).toBeVisible()
+      await page.waitForTimeout(500) // the page has stopped moving in
+      const loading = (await landing.boundingBox())!
+
+      answer()
+      await expect(page.getByTestId(`${name}-skeleton`)).toHaveCount(0)
+      const loaded = (await landing.boundingBox())!
+      for (const side of ['x', 'y', 'width', 'height'] as const) {
+        expect(Math.abs(loaded[side] - loading[side]), side).toBeLessThan(8)
+      }
+    })
+  }
 })

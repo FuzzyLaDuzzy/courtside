@@ -6,6 +6,7 @@ import MobileTopBar from '@/components/layout/MobileTopBar.vue'
 import { Hourglass, WifiOff } from '@lucide/vue'
 import { computed } from 'vue'
 import { oldestSavedCopy, slowRequests } from '@/api/activity'
+import { timeAgo } from '@/lib/dates'
 import { supportsViewTransitions } from '@/lib/motion'
 import { usePwa } from '@/pwa'
 import { useAiStore } from '@/stores/ai'
@@ -22,14 +23,7 @@ const { online } = usePwa()
 /** The tab pages, kept built between visits (each one pauses its live updates while hidden). */
 const KEPT = ['HomeView', 'TeamsView', 'PlayersView', 'StandingsView', 'FavoritesView']
 
-const savedAgo = computed(() => {
-  const at = oldestSavedCopy.value
-  if (at === null) return null
-  const minutes = Math.max(1, Math.round((Date.now() - at) / 60_000))
-  if (minutes < 60) return `${minutes} min ago`
-  const hours = Math.round(minutes / 60)
-  return hours < 48 ? `${hours} h ago` : `${Math.round(hours / 24)} days ago`
-})
+const savedAgo = computed(() => (oldestSavedCopy.value === null ? null : timeAgo(oldestSavedCopy.value)))
 </script>
 
 <template>

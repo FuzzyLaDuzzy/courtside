@@ -10,6 +10,7 @@ import {
   leagueToday,
   relativeDay,
   shiftDay,
+  timeAgo,
 } from './dates'
 
 describe('leagueToday', () => {
@@ -21,6 +22,16 @@ describe('leagueToday', () => {
   ])('%s -> %s', (iso, expected) => {
     expect(leagueToday(new Date(iso))).toBe(expected)
   })
+})
+
+it.each([
+  ['2026-12-29T18:00:20Z', '1 min ago'],
+  ['2026-12-29T17:02:00Z', '59 min ago'],
+  ['2026-12-29T13:10:00Z', '5 h ago'],
+  ['2026-12-27T17:00:00Z', '2 days ago'],
+  ['2026-12-29T18:05:00Z', '1 min ago'], // this device's clock is behind
+])('timeAgo %s -> %s', (then, expected) => {
+  expect(timeAgo(Date.parse(then), Date.parse('2026-12-29T18:00:30Z'))).toBe(expected)
 })
 
 describe('day arithmetic', () => {

@@ -8,6 +8,8 @@ import type {
   GameSummary,
   LeagueLeaders,
   Matchup,
+  Move,
+  NewsStory,
   PlayerDetail,
   PlayerSeasons,
   RosterPlayer,
@@ -31,6 +33,7 @@ import { mapCareer, mapRecord } from './history'
 import { mapLeaders } from './leaders'
 import { mapCalendar, mapScoreboard } from './mappers'
 import { buildMatchup } from './matchup'
+import { mapMoves, mapNews } from './news'
 import { teamSplit } from './roster'
 import { buildSeasonInput, pointMargins } from './season'
 import { seasonGames, seasonsRunner } from './seasons'
@@ -184,7 +187,8 @@ async function withTeamSplits(players: SimPlayer[], season: number, teamId: stri
 
 /**
  * The screens the app reads from ESPN itself: the same requests, the same rules for missing parts
- * and the same results as the server's (backend/app/providers/espn/provider.py and service.py).
+ * and the same results as the server's (backend/app/providers/espn/provider.py and service.py). The
+ * news and the moves are the app's alone.
  */
 export const espn = {
   scoreboard,
@@ -293,6 +297,17 @@ export const espn = {
     const last = margins.status === 'fulfilled' ? margins.value : new Map<string, number>()
     const byTeam = groups.status === 'fulfilled' ? groups.value : new Map<string, string>()
     return buildSeasonInput(table.value, games, new Date(), last, byTeam)
+  },
+  news: async (options?: RequestOptions): Promise<NewsStory[]> => {
+    const stories = mapNews(await espnJSON(`${ESPN_SITE}/news`, { limit: 50 }, options)) // the most it sends
+    if (stories === null) throw new ApiError('server', 'ESPN news had no list of articles')
+    return stories
+  },
+  /** The league's latest trades, signings and waivers. */
+  moves: async (options?: RequestOptions): Promise<Move[]> => {
+    const moves = mapMoves(await espnJSON(`${ESPN_SITE}/transactions`, { limit: 100 }, options))
+    if (moves === null) throw new ApiError('server', 'ESPN transactions had no list')
+    return moves
   },
   /** Last season replayed through the model: built once a season, then kept on this device. */
   backtest: async (options?: RequestOptions): Promise<Backtest> => {
