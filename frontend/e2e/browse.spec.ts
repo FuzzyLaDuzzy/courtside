@@ -47,7 +47,7 @@ test.describe('Navigation', () => {
       await page.getByTestId('top-search').click()
       await expect(page).toHaveURL(/\/search$/)
     } else {
-      expect(labels).toEqual(['Home', 'Teams', 'Players', 'Standings', 'News', 'Matchup sim', 'Search', 'Favorites', 'Ask Courtside'])
+      expect(labels).toEqual(['Home', 'Teams', 'Players', 'Standings', 'News', 'Picks', 'Matchup sim', 'Search', 'Favorites', 'Ask Courtside'])
       await nav.getByRole('link', { name: 'Players' }).click()
       await expect(page).toHaveURL(/\/players$/)
     }

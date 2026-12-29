@@ -86,6 +86,7 @@ export const router = createRouter({
       component: () => import('@/views/LotteryView.vue'),
       meta: { title: 'Draft lottery', tab: 'standings' },
     },
+    { path: '/picks', name: 'picks', component: () => import('@/views/PicksView.vue'), meta: { title: 'Picks', tab: 'picks' } },
     { path: '/news', name: 'news', component: () => import('@/views/NewsView.vue'), meta: { title: 'News', tab: 'news' } },
     {
       path: '/matchup',

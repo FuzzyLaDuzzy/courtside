@@ -219,6 +219,7 @@ const errorCopy = computed(() => {
           </h2>
           <span v-if="main.data" class="text-sm text-ink-muted">
             {{ games.length }} {{ games.length === 1 ? 'game' : 'games' }}
+            <RouterLink v-if="isToday && games.length" :to="{ name: 'picks' }" class="ml-3 font-semibold text-accent hover:underline">Your picks</RouterLink>
           </span>
         </div>
 
