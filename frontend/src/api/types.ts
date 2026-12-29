@@ -762,7 +762,14 @@ export interface NewsStory {
   published: string
   /** The story on ESPN. */
   url: string
+  /** Its picture, at a list's size. */
   image: string | null
+  /** The same picture, across the page. */
+  photo: string | null
+  byline: string | null
+  /** Who it's about. */
+  teams: TeamRef[]
+  players: { id: string; name: string; headshot: string | null }[]
 }
 
 /** A trade, a signing, a waiver: one team's side of it, in ESPN's words. */

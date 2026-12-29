@@ -1,6 +1,6 @@
 import { test as base, expect, type Page } from '@playwright/test'
 import { RECORDED_ESPN } from '../playwright.config'
-import { espnNews, espnTransactions } from '../src/test/news'
+import { espnNews, espnStory, espnTransactions } from '../src/test/news'
 
 /**
  * Shared test setup. Runs never depend on the network: ESPN's image CDN is blocked, so every
@@ -24,11 +24,16 @@ export const test = base.extend<{ isPhone: boolean }>({
   },
   context: async ({ context, baseURL }, use) => {
     await context.route(/^https:\/\/a\.espncdn\.com\//, (route) => route.abort())
-    await context.route(/^https:\/\/(site|site\.web|sports\.core)\.api\.espn\.com\//, async (route) => {
+    await context.route(/^https:\/\/(site|site\.web|sports\.core|content\.core)\.api\.espn\.com\//, async (route) => {
       try {
         const url = new URL(route.request().url())
         if (browserBlocked(url)) return await route.abort()
-        const own = OWN_SAMPLES[url.pathname.split('/').pop()!]
+        const last = url.pathname.split('/').pop()!
+        if (url.host.startsWith('content.')) {
+          const story = espnStory(last)
+          return await route.fulfill({ status: story ? 200 : 404, json: story ?? {}, headers: { 'access-control-allow-origin': '*' } })
+        }
+        const own = OWN_SAMPLES[last]
         if (own) return await route.fulfill({ json: own(), headers: { 'access-control-allow-origin': '*' } })
         url.pathname = url.pathname.replace(/\/$/, '')
         const response = await route.fetch({ url: espnStandIn(url.toString(), baseURL) })

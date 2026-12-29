@@ -3,7 +3,7 @@ import { createRouter, createWebHistory } from 'vue-router'
 import type { Tab } from '@/components/layout/nav'
 import { takeGoingBack } from '@/back'
 import { prepareMorph } from '@/lib/morph'
-import { viewTransitions } from '@/lib/motion'
+import { supportsViewTransitions, viewTransitions } from '@/lib/motion'
 import HomeView from '@/views/HomeView.vue'
 
 declare module 'vue-router' {
@@ -21,6 +21,17 @@ declare module 'vue-router' {
  * rather than at the top. Set after the page renders, before timers it starts then run.
  */
 export let restoredScroll = false
+
+/**
+ * Without View Transitions (phones) the old page leaves before the new one is there (App.vue).
+ * Its place waits for it: set sooner, it would be cut to the height of the page that's leaving.
+ */
+let place: ScrollToOptions | null = null
+/** The new page is in the document. */
+export function pageEntered() {
+  if (place) window.scrollTo(place)
+  place = null
+}
 
 export const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -88,6 +99,7 @@ export const router = createRouter({
     },
     { path: '/picks', name: 'picks', component: () => import('@/views/PicksView.vue'), meta: { title: 'Picks', tab: 'picks' } },
     { path: '/news', name: 'news', component: () => import('@/views/NewsView.vue'), meta: { title: 'News', tab: 'news' } },
+    { path: '/news/:id(\\d+)', name: 'story', component: () => import('@/views/StoryView.vue'), meta: { title: 'News', tab: 'news', detail: true } },
     {
       path: '/matchup',
       name: 'matchup',
@@ -111,8 +123,10 @@ export const router = createRouter({
   ],
   scrollBehavior(to, from, savedPosition) {
     restoredScroll = Boolean(savedPosition)
-    if (savedPosition) return savedPosition
-    if (to.path !== from.path) return { top: 0 }
+    if (to.path === from.path) return savedPosition ?? undefined
+    const position = savedPosition ?? { top: 0 }
+    if (supportsViewTransitions || !from.matched.length) return position
+    place = position
   },
 })
 

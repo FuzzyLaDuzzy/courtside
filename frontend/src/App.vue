@@ -9,6 +9,7 @@ import { oldestSavedCopy, slowRequests } from '@/api/activity'
 import { timeAgo } from '@/lib/dates'
 import { supportsViewTransitions } from '@/lib/motion'
 import { usePwa } from '@/pwa'
+import { pageEntered } from '@/router'
 import { useAiStore } from '@/stores/ai'
 import { useAlertsStore } from '@/stores/alerts'
 import { useSettingsStore } from '@/stores/settings'
@@ -66,7 +67,7 @@ const savedAgo = computed(() => (oldestSavedCopy.value === null ? null : timeAgo
         <KeepAlive v-if="supportsViewTransitions" :include="KEPT" :max="KEPT.length">
           <component :is="Component" :key="route.path" />
         </KeepAlive>
-        <Transition v-else name="page" mode="out-in">
+        <Transition v-else name="page" mode="out-in" @enter="pageEntered">
           <KeepAlive :include="KEPT" :max="KEPT.length">
             <component :is="Component" :key="route.path" />
           </KeepAlive>

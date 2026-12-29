@@ -7,3 +7,5 @@ export const ESPN_SITE = 'https://site.api.espn.com/apis/site/v2/sports/basketba
 export const ESPN_WEB = 'https://site.web.api.espn.com/apis'
 /** A team's record in any season. */
 export const ESPN_CORE = 'https://sports.core.api.espn.com/v2/sports/basketball/leagues/nba'
+/** A news story by its number. */
+export const ESPN_STORIES = 'https://content.core.api.espn.com/v1/sports/news'

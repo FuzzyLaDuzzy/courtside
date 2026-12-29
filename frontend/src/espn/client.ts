@@ -4,7 +4,7 @@
  */
 import { ApiError, awaitEarly, buildUrl, type RequestOptions, takeEarly } from '@/api/client'
 
-export { ESPN_CORE, ESPN_SITE, ESPN_WEB } from './urls'
+export { ESPN_CORE, ESPN_SITE, ESPN_STORIES, ESPN_WEB } from './urls'
 
 const TIMEOUT_MS = 10_000
 /** How long an answer that has started may take to arrive: a whole month is ~350 KB, slow on a weak signal. */

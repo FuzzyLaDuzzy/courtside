@@ -4,16 +4,14 @@ import { ref } from 'vue'
 import type { NewsStory } from '@/api/types'
 import { timeAgo } from '@/lib/dates'
 
-/** One story, opening on ESPN. `summary`: with ESPN's line about it. */
+/** One story in a list, opening its page. `summary`: with ESPN's line about it. */
 defineProps<{ story: NewsStory; summary?: boolean }>()
 const failed = ref(false)
 </script>
 
 <template>
-  <a
-    :href="story.url"
-    target="_blank"
-    rel="noopener"
+  <RouterLink
+    :to="{ name: 'story', params: { id: story.id } }"
     class="group flex items-start gap-3 rounded-xl p-2 transition hover:bg-surface-2 sm:gap-4"
     data-testid="news-story"
   >
@@ -41,5 +39,5 @@ const failed = ref(false)
       <span v-if="summary && story.summary" class="mt-1 hidden text-sm text-ink-muted sm:block">{{ story.summary }}</span>
       <span class="mt-1 block text-xs text-ink-muted">{{ timeAgo(Date.parse(story.published)) }}</span>
     </span>
-  </a>
+  </RouterLink>
 </template>
