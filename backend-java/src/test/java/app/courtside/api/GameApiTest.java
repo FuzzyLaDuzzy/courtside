@@ -154,7 +154,7 @@ class GameApiTest extends ApiTest {
         get("/api/nope").expectStatus().isNotFound().expectBody().json("{\"detail\": \"Not Found\"}");
         client.post().uri("/api/health").exchange()
                 .expectStatus().isEqualTo(405)
-                .expectHeader().valueEquals("Allow", "GET")
+                .expectHeader().valueEquals("Allow", "GET,HEAD")
                 .expectBody().json("{\"detail\": \"Method Not Allowed\"}");
     }
 

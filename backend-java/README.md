@@ -112,7 +112,6 @@ The web app never runs into these. Each would take more code than it's worth.
 
 | Case | Python | Java |
 | --- | --- | --- |
-| `HEAD` requests | 405 | 200 |
 | A slash at the end of a path | Redirect | 404 |
 | Season `2026.0` or `2_026` | Accepted | 422 |
 | Season `0x7EA` | 422 | Accepted (2026) |
