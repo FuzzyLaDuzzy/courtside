@@ -1,4 +1,4 @@
-import { expect, test, watchLayoutShift } from './fixtures'
+import { expect, FIXTURES, test, watchLayoutShift } from './fixtures'
 
 // The stories and moves are in src/test/news.ts.
 const FIRST = /^Star guard out a week/
@@ -91,5 +91,33 @@ test.describe('News', () => {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0)
       expect(await shifted()).toBeLessThan(0.1)
     }
+  })
+})
+
+test.describe("A team's trades and signings", () => {
+  test('on its page: its own moves, and the trades written down for the other team', async ({ page }) => {
+    await page.goto(`/team/${FIXTURES.team}`)
+    const moves = page.getByTestId('team-moves')
+    await expect(moves.getByTestId('team-move')).toHaveCount(3)
+    await expect(moves.getByTestId('team-move').first()).toContainText('Acquired G Alex Sample')
+    await expect(moves.getByTestId('team-move').first()).toContainText('Dec 17')
+    await expect(moves.getByTestId('team-move').nth(1)).toContainText('Miami Heat: Traded G Lee Specimen')
+    await moves.getByRole('link', { name: 'Miami Heat:' }).click()
+    await expect(page).toHaveURL(/\/team\/14$/)
+    await page.goBack()
+    await moves.getByRole('link', { name: 'Every team' }).click()
+    await expect(page.getByRole('radio', { name: 'All moves' })).toBeChecked()
+  })
+
+  test('without ESPN: a way to try again, and the rest of the page is there', async ({ page }) => {
+    let down = true
+    await page.route(/\/nba\/transactions\?/, (route) => (down ? route.abort() : route.fallback()))
+    await page.goto(`/team/${FIXTURES.team}`)
+    const moves = page.getByTestId('team-moves')
+    await expect(moves).toContainText("Couldn't load trades and signings.")
+    await expect(page.getByRole('heading', { name: 'Knicks', level: 1 })).toBeVisible()
+    down = false
+    await moves.getByRole('button', { name: 'Try again' }).click()
+    await expect(moves.getByTestId('team-move')).toHaveCount(3)
   })
 })
