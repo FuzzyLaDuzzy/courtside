@@ -725,3 +725,25 @@ describe('a news story', () => {
     await expect(api.story('404')).rejects.toMatchObject({ kind: 'not_found' })
   })
 })
+
+describe('guess the player', () => {
+  const STATS = 'https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete?limit=1000&seasontype=2'
+  const LIST = 'https://sports.core.api.espn.com/v3/sports/basketball/nba/athletes?limit=1000&active=true'
+  const STANDINGS = 'https://site.web.api.espn.com/apis/v2/sports/basketball/nba/standings'
+  const bios = { items: [{ id: '3934672', height: 74, age: 30 }, { id: '4066261', height: 81, age: 29 }, { id: '3136195', height: 84 }, { id: '1', height: 80, age: 20 }] }
+
+  it('puts the season stats, heights and ages and the conferences together, most minutes first', async () => {
+    const calls = stubFetch({ espn: espnAt({ [STATS]: 'player_stats', [LIST]: json(bios), [STANDINGS]: 'standings' }) })
+    const players = await api.guessPlayers()
+    expect(players.map(({ team, headshot, ...rest }) => ({ ...rest, team: team.abbreviation, photo: headshot?.includes(rest.id) }))).toEqual([
+      { id: '3934672', name: 'Jalen Brunson', conference: 'East', position: 'G', height: 74, age: 30, team: 'NY', photo: true },
+      { id: '4066261', name: 'Bam Adebayo', conference: 'East', position: 'C', height: 81, age: 29, team: 'MIA', photo: true },
+    ]) // Towns has no age, and the other one no stats
+    expect(calls.server).toEqual([])
+  })
+
+  it('fails without players, rather than having no answer', async () => {
+    stubFetch({ espn: espnAt({ [STATS]: 'player_stats', [LIST]: json({ items: [] }), [STANDINGS]: 'standings' }) })
+    await expect(api.guessPlayers()).rejects.toMatchObject({ kind: 'server' })
+  })
+})

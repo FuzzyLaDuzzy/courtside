@@ -806,3 +806,17 @@ export interface Move {
   text: string
   trade: boolean
 }
+
+/** A player as "Guess the player" knows them. */
+export interface GuessPlayer {
+  id: string
+  name: string
+  headshot: string | null
+  team: TeamRef
+  conference: string
+  /** G, F or C. */
+  position: string
+  /** Inches. */
+  height: number
+  age: number
+}
