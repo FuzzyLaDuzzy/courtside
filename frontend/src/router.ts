@@ -97,6 +97,7 @@ export const router = createRouter({
       component: () => import('@/views/LotteryView.vue'),
       meta: { title: 'Draft lottery', tab: 'standings' },
     },
+    { path: '/last-night', name: 'last-night', component: () => import('@/views/LastNightView.vue'), meta: { title: 'Last night', tab: 'last-night' } },
     { path: '/picks', name: 'picks', component: () => import('@/views/PicksView.vue'), meta: { title: 'Picks', tab: 'picks' } },
     { path: '/news', name: 'news', component: () => import('@/views/NewsView.vue'), meta: { title: 'News', tab: 'news' } },
     { path: '/news/:id(\\d+)', name: 'story', component: () => import('@/views/StoryView.vue'), meta: { title: 'News', tab: 'news', detail: true } },

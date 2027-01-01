@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDown, CalendarX2, RefreshCw, TriangleAlert, WifiOff } from '@lucide/vue'
+import { ArrowDown, CalendarX2, Medal, RefreshCw, TriangleAlert, WifiOff } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import DateStrip from '@/components/games/DateStrip.vue'
@@ -186,6 +186,13 @@ const errorCopy = computed(() => {
         <span v-if="liveCount" class="inline-flex items-center gap-1.5 font-semibold text-live">
           <span class="size-1.5 rounded-full bg-live" /> {{ liveCount }} live
         </span>
+        <!-- On a computer it's in the sidebar. -->
+        <RouterLink
+          :to="{ name: 'last-night' }"
+          class="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1.5 text-sm font-semibold text-accent transition hover:bg-accent/25 lg:hidden"
+        >
+          <Medal class="size-4" aria-hidden="true" /> Last night
+        </RouterLink>
         <span>Times in {{ zoneName }} time</span>
         <button
           type="button"

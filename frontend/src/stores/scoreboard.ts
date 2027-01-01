@@ -10,6 +10,7 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
   const days = createEntryCache((date, { fresh }) => api.scoreboard(date, { fresh }), { kind: 'scoreboard', limit: 10 })
   // How exciting each game of a day is (badges on Scores), loaded after the scores themselves.
   const ratings = createEntryCache((date, { fresh }) => api.ratings(date, { fresh }), { kind: 'ratings', limit: 10 })
+  const recaps = createEntryCache((date, { fresh }) => api.recap(date, { fresh }), { kind: 'recap', limit: 3 })
   const gameDays = ref<ReadonlySet<string> | null>(null)
   let calendar: Promise<void> | null = null
 
@@ -38,6 +39,8 @@ export const useScoreboardStore = defineStore('scoreboard', () => {
     ratings: ratings.entries,
     getRatings: ratings.get,
     loadRatings: ratings.load,
+    getRecap: recaps.get,
+    loadRecap: recaps.load,
     gameDays,
     loadCalendar,
   }

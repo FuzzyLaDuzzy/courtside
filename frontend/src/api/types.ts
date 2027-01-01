@@ -244,6 +244,32 @@ export interface DayRatings {
   games: GameRating[]
 }
 
+/** One player's night, in a day's recap. */
+export interface BestLine {
+  id: string
+  name: string
+  headshot: string | null
+  teamId: string
+  stats: StatLine
+  /** Game score: what the recap ranks by. */
+  score: number
+}
+
+/** What a day's recap takes from a finished game's summary. */
+export interface GameRecap {
+  gameId: string
+  rating: GameRating | null
+  /** The home team's chance of winning at tip-off (ESPN's model). */
+  homeChance: number | null
+  /** The game's best performances, best first. */
+  best: BestLine[]
+}
+
+export interface DayRecap {
+  date: string
+  games: GameRecap[]
+}
+
 /** A field-goal attempt and where on the half court it was taken from. */
 export interface Shot {
   /** The play's id. */

@@ -14,13 +14,13 @@ const items = computed(() => NAV_ITEMS.filter((item) => !item.ai || ai.enabled))
 </script>
 
 <template>
-  <aside class="glass-bar fixed inset-y-0 left-0 z-30 w-64 flex-col border-r border-line px-4 py-6">
+  <aside class="glass-bar fixed inset-y-0 left-0 z-30 w-64 flex-col overflow-y-auto border-r border-line px-4 py-6">
     <RouterLink to="/" class="flex items-center gap-2.5 px-2" aria-label="Courtside home">
       <BrandMark class="size-9" />
       <Wordmark class="text-[1.7rem]" />
     </RouterLink>
 
-    <nav class="mt-10 flex flex-col gap-1" aria-label="Main">
+    <nav class="mt-6 flex flex-col gap-0.5" aria-label="Main">
       <RouterLink
         v-for="item in items"
         :key="item.tab"
@@ -45,7 +45,7 @@ const items = computed(() => NAV_ITEMS.filter((item) => !item.ai || ai.enabled))
       </RouterLink>
     </nav>
 
-    <div class="mt-auto space-y-2">
+    <div class="mt-auto space-y-2 pt-2">
       <InstallButton with-label />
       <ThemeToggle with-label />
     </div>
