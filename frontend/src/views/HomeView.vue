@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ArrowDown, CalendarX2, Medal, RefreshCw, TriangleAlert, WifiOff } from '@lucide/vue'
+import { ArrowDown, CalendarX2, Medal, RefreshCw, TriangleAlert, UserRoundSearch, WifiOff } from '@lucide/vue'
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import DateStrip from '@/components/games/DateStrip.vue'
@@ -182,16 +182,22 @@ const errorCopy = computed(() => {
           {{ heading }}
         </h1>
       </div>
-      <div class="flex items-center gap-3 text-xs text-ink-dim">
+      <div class="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs text-ink-dim">
         <span v-if="liveCount" class="inline-flex items-center gap-1.5 font-semibold text-live">
           <span class="size-1.5 rounded-full bg-live" /> {{ liveCount }} live
         </span>
-        <!-- On a computer it's in the sidebar. -->
+        <!-- On a computer these are in the sidebar. -->
         <RouterLink
           :to="{ name: 'last-night' }"
           class="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1.5 text-sm font-semibold text-accent transition hover:bg-accent/25 lg:hidden"
         >
           <Medal class="size-4" aria-hidden="true" /> Last night
+        </RouterLink>
+        <RouterLink
+          :to="{ name: 'guess' }"
+          class="inline-flex items-center gap-1.5 rounded-full bg-accent/15 px-3 py-1.5 text-sm font-semibold text-accent transition hover:bg-accent/25 lg:hidden"
+        >
+          <UserRoundSearch class="size-4" aria-hidden="true" /> Guess the player
         </RouterLink>
         <span>Times in {{ zoneName }} time</span>
         <button

@@ -19,7 +19,7 @@ type ViewTransitionDocument = Document & {
  * Phones and tablets skip View Transitions: on a phone-speed CPU they made each page change about
  * three times the work of the plain CSS slide (App.vue), and swallowed taps until they finished.
  */
-const touchScreen = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches === true
+export const touchScreen = typeof window !== 'undefined' && window.matchMedia?.('(pointer: coarse)').matches === true
 
 /** The View Transitions API, when available, motion is allowed and the screen isn't a touch screen. */
 export function viewTransitions(): ViewTransitionDocument['startViewTransition'] | null {

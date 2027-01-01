@@ -8,6 +8,7 @@ import type {
   GameRating,
   GameRecap,
   GameSummary,
+  GuessPlayer,
   LeagueLeaders,
   Matchup,
   Move,
@@ -31,13 +32,13 @@ import { readSaved, writeSaved } from '@/lib/savedData'
 import { currentSeason, seasonLabel } from '@/lib/sim'
 import { mapGamelog, mapOverview } from './athletes'
 import { mapGameDetail } from './boxscore'
-import { ESPN_CORE, ESPN_SITE, ESPN_STORIES, ESPN_WEB, espnJSON } from './client'
+import { ESPN_CORE, ESPN_PLAYERS, ESPN_SITE, ESPN_STORIES, ESPN_WEB, espnJSON } from './client'
 import { mapCareer, mapRecord } from './history'
 import { mapLeaders } from './leaders'
 import { mapCalendar, mapScoreboard } from './mappers'
 import { buildMatchup } from './matchup'
 import { mapMoves, mapNews } from './news'
-import { dig } from './parse'
+import { dicts, dig, toInt, toStr } from './parse'
 import { teamSplit } from './roster'
 import { buildSeasonInput, pointMargins } from './season'
 import { seasonGames, seasonsRunner } from './seasons'
@@ -192,6 +193,29 @@ async function playersByTeam(season: number | null, options?: RequestOptions): P
   return mapPlayerSeasonStats(await espnJSON(`${STATISTICS}/byathlete`, params, options))
 }
 
+/** Everyone with season stats, most minutes first, for "Guess the player". */
+async function guessPlayers(options?: RequestOptions): Promise<GuessPlayer[]> {
+  const [byTeam, list, { conferences }] = await Promise.all([
+    playersByTeam(null, options),
+    espnJSON(ESPN_PLAYERS, { limit: 1000, active: 'true' }, options),
+    standings(options),
+  ])
+  const bios = new Map(dicts(dig(list, 'items')).map((bio) => [toStr(bio.id), bio]))
+  const players = conferences
+    .flatMap(({ shortName, entries }) =>
+      entries.flatMap(({ team }) => (byTeam.get(team.id) ?? []).filter((p) => !p.left).map((p) => ({ ...p, team, conference: shortName }))),
+    )
+    .sort((a, b) => b.games * b.minutes - a.games * a.minutes)
+    .flatMap(({ id, name, headshot, team, conference, position }): GuessPlayer[] => {
+      const height = toInt(bios.get(id)?.height)
+      const age = toInt(bios.get(id)?.age)
+      // ESPN calls a few players PF or SG and the rest just F or G.
+      return position && height && age ? [{ id, name, headshot, team, conference, position: position.slice(-1), height, age }] : []
+    })
+  if (!players.length) throw new ApiError('server', 'ESPN had no players to guess')
+  return players
+}
+
 /** Traded players' combined lines swapped for their numbers with this team, from their careers. */
 async function withTeamSplits(players: SimPlayer[], season: number, teamId: string, options?: RequestOptions): Promise<SimPlayer[]> {
   const traded = players.filter((p) => p.traded)
@@ -213,6 +237,7 @@ export const espn = {
   scoreboard,
   ratings,
   recap,
+  guessPlayers,
   // Any scoreboard carries the season's game days; today's is the one the browser most likely has.
   calendar: async (options?: RequestOptions): Promise<Calendar> => mapCalendar(await espnJSON(`${ESPN_SITE}/scoreboard`, undefined, options)),
   game,
