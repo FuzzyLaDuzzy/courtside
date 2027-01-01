@@ -3,8 +3,10 @@ import type {
   Backtest,
   Calendar,
   DayRatings,
+  DayRecap,
   GameDetail,
   GameRating,
+  GameRecap,
   GameSummary,
   LeagueLeaders,
   Matchup,
@@ -24,6 +26,7 @@ import type {
   TeamSeason,
 } from '@/api/types'
 import { leagueToday } from '@/lib/dates'
+import { recapGame } from '@/lib/recap'
 import { readSaved, writeSaved } from '@/lib/savedData'
 import { currentSeason, seasonLabel } from '@/lib/sim'
 import { mapGamelog, mapOverview } from './athletes'
@@ -77,14 +80,16 @@ async function game(id: string, options?: RequestOptions): Promise<GameDetail> {
 
 /** How long a live game's rating is reused: Scores refreshes every 30 s, and a summary is ~50 KB. */
 const LIVE_RATING_MS = 2 * 60_000
-/** Each game's rating, kept while the app runs: for good once the game is over, as it can't change. */
-const rated = new Map<string, { rating: GameRating | null; final: boolean; at: number }>()
+/** What the ratings and the recap take from each game's summary, kept while the app runs: for good once the game is over, as it can't change. */
+interface Read {
+  recap: GameRecap
+  final: boolean
+  at: number
+}
+const read = new Map<string, Read>()
 
-/**
- * How exciting each started game of a day is, from each game's play-by-play (service.ratings). A
- * game whose summary fails is left out, or keeps its last rating, as the server's cache would.
- */
-async function ratings(date: string, options?: RequestOptions): Promise<DayRatings> {
+/** Reads the summaries of a day's started games. One that fails is left out, or keeps its last reading, as the server's cache would. */
+async function startedGames(date: string, options?: RequestOptions): Promise<{ started: GameSummary[]; kept: Read[] }> {
   const kept = boards.get(date)
   const board = await (kept !== undefined && Date.now() - kept.at < BOARD_REUSE_MS
     ? kept.board.catch(() => scoreboard(date, options)) // Scores' request failed (or was cancelled): try once more
@@ -92,7 +97,7 @@ async function ratings(date: string, options?: RequestOptions): Promise<DayRatin
   const started = board.games.filter((g) => g.status.state === 'in' || g.status.state === 'post')
   const now = Date.now()
   const due = started.filter((g) => {
-    const kept = rated.get(g.id)
+    const kept = read.get(g.id)
     if (kept === undefined) return true
     // Over on the scoreboard: ask now. Scores stops refreshing with the last game, so there may be no later.
     return !kept.final && (g.status.state === 'post' || now - kept.at >= LIVE_RATING_MS)
@@ -101,10 +106,23 @@ async function ratings(date: string, options?: RequestOptions): Promise<DayRatin
   due.forEach((g, i) => {
     const detail = details[i]!
     if (detail.status === 'fulfilled') {
-      rated.set(g.id, { rating: detail.value.rating ?? null, final: detail.value.game.status.state === 'post', at: now })
+      read.set(g.id, { recap: recapGame(detail.value), final: detail.value.game.status.state === 'post', at: now })
     }
   })
-  const games = started.map((g) => rated.get(g.id)?.rating).filter((rating): rating is GameRating => Boolean(rating))
+  return { started, kept: started.map((g) => read.get(g.id)).filter((kept) => kept !== undefined) }
+}
+
+/** How exciting each started game of a day is, from each game's play-by-play (service.ratings). */
+async function ratings(date: string, options?: RequestOptions): Promise<DayRatings> {
+  const { kept } = await startedGames(date, options)
+  return { date, games: kept.map(({ recap }) => recap.rating).filter((rating): rating is GameRating => Boolean(rating)) }
+}
+
+/** A day's finished games: who played best, how good each was and who was expected to win. */
+async function recap(date: string, options?: RequestOptions): Promise<DayRecap> {
+  const { started, kept } = await startedGames(date, options)
+  const games = kept.filter(({ final }) => final).map(({ recap }) => recap)
+  if (!games.length && started.some((g) => g.status.state === 'post')) throw new ApiError('server', 'No summary of a finished game could be read')
   return { date, games }
 }
 
@@ -194,6 +212,7 @@ async function withTeamSplits(players: SimPlayer[], season: number, teamId: stri
 export const espn = {
   scoreboard,
   ratings,
+  recap,
   // Any scoreboard carries the season's game days; today's is the one the browser most likely has.
   calendar: async (options?: RequestOptions): Promise<Calendar> => mapCalendar(await espnJSON(`${ESPN_SITE}/scoreboard`, undefined, options)),
   game,

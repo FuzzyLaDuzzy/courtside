@@ -462,6 +462,22 @@ describe('ratings', () => {
     expect(calls.server).toEqual([])
   })
 
+  it("recaps a day's finished games from the summaries the ratings already downloaded", async () => {
+    const calls = stubFetch({ espn: espnAt(FINAL_DAY) })
+    const fresh = await freshApi()
+    await fresh.ratings('20261127')
+    const { games } = await fresh.recap('20261127')
+    expect(games.map((g) => [g.gameId, g.best[0]?.name, g.homeChance])).toEqual([['401909326', 'Bam Adebayo', 0.653]])
+    expect(asked(calls, summary('401909326'))).toBe(1)
+  })
+
+  it('leaves live games out of the recap, and says so when no finished one could be read', async () => {
+    stubFetch({ espn: espnAt(LIVE_DAY) })
+    await expect((await freshApi()).recap('20261128')).resolves.toEqual({ date: '20261128', games: [] })
+    stubFetch({ espn: espnAt({ [`${SITE}/scoreboard?dates=20261127`]: 'scoreboard_final' }) })
+    await expect((await freshApi()).recap('20261127')).rejects.toMatchObject({ kind: 'server' })
+  })
+
   it('does not download a finished game again', async () => {
     vi.useFakeTimers({ toFake: ['Date'] })
     const calls = stubFetch({ espn: espnAt(FINAL_DAY) })

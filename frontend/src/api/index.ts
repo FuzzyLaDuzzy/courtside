@@ -43,7 +43,8 @@ export async function direct<T>(fromEspn: () => Promise<T>, fromServer: () => Pr
 /**
  * The app's only door to data. Everything a screen shows comes straight from ESPN, with the
  * Courtside API as the fallback, except the AI and the game alerts (they need the server's keys), the
- * calendar feed (calendar apps need a web address) and the news (ESPN's alone: the server has no copy).
+ * calendar feed (calendar apps need a web address), the news and a day's recap (ESPN's alone: the
+ * server has no copy).
  */
 export const api = {
   scoreboard: (date: string, options?: RequestOptions) =>
@@ -64,6 +65,7 @@ export const api = {
       () => getJSON<DayRatings>('/ratings', { date }, options),
       options?.signal,
     ),
+  recap: espn.recap,
   game: (id: string, options?: RequestOptions) =>
     direct(
       () => espn.game(id, options),

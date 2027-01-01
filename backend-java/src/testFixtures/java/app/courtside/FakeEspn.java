@@ -40,8 +40,8 @@ public final class FakeEspn {
     /** The live game again, as recorded before tip-off (its own id is the live one's). */
     public static final String GAME_BEFORE_TIP_OFF = "900000001";
 
-    /** A day whose games haven't started. */
-    public static final String DAY_BEFORE_TIP_OFF = "20270101";
+    /** A day whose games haven't started. Long past, so it's never the browser tests' today or yesterday. */
+    public static final String DAY_BEFORE_TIP_OFF = "20261001";
 
     /** A game ESPN always fails on. */
     public static final String GAME_THAT_FAILS = "900000002";
