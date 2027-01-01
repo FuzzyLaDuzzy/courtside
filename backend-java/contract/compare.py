@@ -34,10 +34,10 @@ REQUESTS = [
     ("GET", "/api/health"),
     ("GET", "/api/scoreboard"),  # today: a live game
     ("GET", "/api/scoreboard?date=20261127"),  # finished games
-    ("GET", "/api/scoreboard?date=20270101"),  # games that haven't started
+    ("GET", "/api/scoreboard?date=20261001"),  # games that haven't started
     ("GET", "/api/ratings"),
     ("GET", "/api/ratings?date=20261127"),
-    ("GET", "/api/ratings?date=20270101"),
+    ("GET", "/api/ratings?date=20261001"),
     ("GET", "/api/calendar"),
     ("GET", "/api/games/401909326"),  # finished
     ("GET", "/api/games/401910046"),  # live
